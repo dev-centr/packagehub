@@ -2,6 +2,10 @@
 
 This repository uses link:apps/docs/content/docs/changelog.mdx[Fumadocs-based changelogs] in its documentation.
 
+== 2026-11-15
+
+* The README contents list now sits under the header inside the expander.
+
 == Unreleased
 
 * Remove unused `create-fumadocs-app` scaffolder and `scripts/create-docs.mjs`.

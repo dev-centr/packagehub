@@ -1,5 +1,6 @@
 ifndef::env-github[:icons: font]
-:toc: preamble
+:toc: macro
+:toc-title:
 :toclevels: 2
 :sectanchors:
 
@@ -41,6 +42,15 @@ link:https://pkgpublish.dev[pkgpublish.dev] ·
 link:https://github.com/dev-centr/packagehub/issues[Report Bug] ·
 link:https://github.com/dev-centr/packagehub/issues[Request Feature]
 endif::[]
+
+++++
+<details>
+<summary>Table of Contents</summary>
+++++
+toc::[]
+++++
+</details>
+++++
 
 == About The Project
 
