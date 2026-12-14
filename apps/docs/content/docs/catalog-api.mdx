@@ -1,0 +1,143 @@
+---
+title: Catalog API
+description: Specification for the PackageHub catalog API that serves libraries to Library Toolbox and the Library Store
+---
+
+# Catalog API
+
+Status: specification, written 2026-12-14. The server is not implemented yet.
+
+The catalog API serves the library catalog to **Library Toolbox** (the desktop browser for libraries) and the **Library Store** on `https://packagehub.dev`. It covers several ecosystems, such as Web (JS/TS) and D (DUB). It also lets library authors register their libraries and host demos.
+
+Finished apps are out of scope. They belong to a future, separate App Store that links to and from the Library Store.
+
+Base URL: `https://packagehub.dev/api/catalog/v1`.
+
+## Read endpoints
+
+All read endpoints are public `GET` requests that return JSON. Responses carry an `ETag`; clients send `If-None-Match` and get `304` when nothing changed. Clients cache the last good response so they still open offline.
+
+| Path | Returns |
+|---|---|
+| `/ecosystems` | Ecosystems: `[{id, name, summary, libraries}]` |
+| `/collections?ecosystem=` | Shelves, optionally within one ecosystem: `[{id, ecosystem, name, summary, libraries}]` |
+| `/libraries?ecosystem=&collection=&tag=&q=&cursor=&limit=` | Library cards, paginated with `cursor` |
+| `/libraries/{id}` | One library's details |
+| `/libraries/{id}/related` | Related libraries with relation and note |
+| `/libraries/{id}/demo` | The runnable demo declaration, or `404` |
+| `/snapshot` | The whole published catalog in one document, for offline caches and mirrors |
+| `/changes?since=<revision>` | Ids changed after a revision, so clients can refresh incrementally |
+
+Errors use one shape: `{"error": {"code": "not-found", "message": "..."}}`.
+
+## Schema
+
+The JSON schema mirrors the SDL catalog that Library Toolbox already reads (`catalog/seed.sdl`), so the engine can map one to the other without new concepts.
+
+### Library card
+
+```json
+{
+  "id": "react-scrollama",
+  "name": "react-scrollama",
+  "summary": "A lightweight scrollytelling interface for React using the IntersectionObserver.",
+  "ecosystem": "web",
+  "collections": ["scrollytelling"],
+  "tags": ["scrollytelling", "react"],
+  "icon": "",
+  "registries": [{ "registry": "npm", "name": "react-scrollama" }]
+}
+```
+
+### Library details
+
+Card fields plus:
+
+| Field | Type | Meaning |
+|---|---|---|
+| `description` | string | Longer text |
+| `repo`, `homepage`, `license` | string | Links and license |
+| `packagehubUrl` | string | The library's Library Store page on `packagehub.dev` |
+| `screenshots` | `[{label, url, width, height, alt}]` | Images shown in the details gallery. Only images the author or a curator supplied, or official images from the library's repo or docs |
+| `demos` | `[{label, url}]` | Hosted or external demos |
+| `examples` | `[{label, url}]` | Example sites |
+| `related` | `[{id, relation, note}]` | `relation` is wraps, wrapped-by, alternative, companion, or successor |
+| `demoRun` | object or null | How to run the demo locally (below) |
+| `kind` | string | `component`. Libraries only |
+| `revision`, `updatedAt` | string | For caching |
+
+### Runnable demo (`demoRun`)
+
+```json
+{
+  "kind": "component",
+  "fetch": "git",
+  "repo": "https://github.com/squirrelsquirrel88/react-scrollama.git",
+  "ref": "411254839b85cf72c084677c331831e231960d1c",
+  "dir": "example",
+  "install": ["npm install"],
+  "run": "npm start",
+  "serve": "",
+  "open": "/"
+}
+```
+
+- `fetch` is `git` (with `repo` and a commit id in `ref`) or `npm-create` (with `create`).
+- `serve` names a folder of plain files when no dev server is needed.
+- Only `kind: "component"` demos run in Library Toolbox.
+
+## Library registration
+
+Authors list their own work. Registration needs a signed-in DevCentr account.
+
+| Method | Path | Purpose |
+|---|---|---|
+| `POST` | `/registrations` | Submit a library. Body: the details schema, plus `repository` proof |
+| `GET` | `/registrations` | The caller's submissions and their status |
+| `GET` | `/registrations/{id}` | One submission |
+| `PUT` | `/registrations/{id}` | Update a draft or a published entry (creates a new revision for review) |
+| `POST` | `/registrations/{id}/screenshots` | Upload a screenshot (multipart image) |
+| `DELETE` | `/registrations/{id}` | Withdraw a submission |
+
+Flow:
+
+1. The author signs in (see below).
+2. The author submits the library, or registers a repository on disk through the `libtoolbox` CLI, which reads the repository and proposes the entry.
+3. PackageHub checks that the author controls the repository or package (for example a file in the repository, or registry ownership).
+4. The submission is `draft`, then `in-review`, then `published` or `rejected` with a reason. Whether review is required for every submission is an open question.
+5. Published entries appear in the read endpoints and in the Library Store.
+
+## Demo hosting
+
+| Method | Path | Purpose |
+|---|---|---|
+| `POST` | `/registrations/{id}/demos` | Upload a built static demo (zip) or point to a demo folder and pinned commit in the repository |
+| `GET` | `/registrations/{id}/demos` | Hosted demos and their status |
+| `DELETE` | `/registrations/{id}/demos/{demo}` | Remove a hosted demo |
+
+Hosted demos are served from `https://packagehub.dev/demos/{library}/{demo}/` as static files, on a separate path so demo scripts cannot read Library Store cookies. Authors can also declare a `demoRun` so users can run the demo locally in Library Toolbox and compare it with the catalog's description and screenshots.
+
+## Sign-in: DevCentr accounts
+
+PackageHub reuses DevCentr accounts. It has no accounts of its own.
+
+1. A write endpoint called without a session answers `401` with a sign-in URL.
+2. The client sends the user to DevCentr's login flow, with a return URL on `packagehub.dev`.
+3. DevCentr signs the user in and returns to PackageHub with proof of identity.
+4. PackageHub creates its own session for that DevCentr account.
+
+Which protocol DevCentr's login flow offers (OIDC or another) is an open question. No auth work is done yet.
+
+## Clients
+
+- **Library Toolbox** adds a `packagehub` catalog provider that reads the read endpoints and caches them.
+- **Library Store** renders the same catalog on the web.
+- **`libtoolbox` CLI** registers a repository on disk through the registration endpoints.
+- **Package Publish** and `pkgpub` manage publishing, which is separate from catalog registration.
+
+## Open questions
+
+1. Is review required for every registration, or only for new authors?
+2. Which login protocol does DevCentr's login flow offer to other sites?
+3. Who curates shelves and relations when authors disagree?
+4. Size and type limits for uploaded screenshots and demos.
