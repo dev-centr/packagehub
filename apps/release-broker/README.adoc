@@ -1,0 +1,71 @@
+= Release broker
+:toc: macro
+:toc-title:
+
+**Let any repository subscribe to another repository's releases.**
+GitHub's `repository_dispatch` is point-to-point: a producer has to list every consumer and hold a token for each one.
+The release broker is a GitHub App plus a Cloudflare Worker that turns that around.
+Consumers declare what they follow, and the broker sends each of them a `repository_dispatch` when the producer publishes.
+
+It is planned as a feature of https://pkgpublish.dev[pkgpublish] (working name pkgpub), part of link:../../README.adoc[PackageHub].
+Status: first local version. Not deployed yet.
+
+toc::[]
+
+== What it does
+
+* *Subscribe by declaring.* A repository installs the App and adds `.github/subscriptions.kdl`, or a `subscribes-<repo>` topic inside an organization.
+* *Fan out on release.* A `release` webhook from the producer becomes one `repository_dispatch` per subscriber, sent with that subscriber's short-lived installation token. No personal access tokens.
+* *Follow packages too.* npm and DUB packages are polled every 15 minutes and feed the same fan-out.
+* *Retry and report.* Every delivery is recorded and retried with backoff. A read API and status page show producers, subscribers, deliveries and token status.
+
+Scheduled polling in each subscriber stays the baseline. The broker makes updates arrive in seconds instead of hours; it does not replace the poll.
+
+== Subscribing
+
+[source,kdl]
+----
+subscriptions version=1 {
+    subscribe producer="dev-centr/facto-lib" {
+        line "1"
+        dispatch
+    }
+    subscribe producer="npm:left-pad" { dispatch; }
+}
+----
+
+[source,yaml]
+----
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  repository_dispatch:
+    types: [upstream-release]
+----
+
+The payload carries `producer`, `tag`, `version`, `url`, `released_at` and `source`.
+
+== Running it locally
+
+[source,powershell]
+----
+npm install
+npm test
+npm run dev:setup
+npm run db:migrate:local
+npm run mock:github     # terminal 1
+npm run dev             # terminal 2, http://127.0.0.1:8787
+npm run simulate        # terminal 3: install, release, cron
+----
+
+== Documentation
+
+* link:docs/modules/ROOT/pages/specification.adoc[Specification]
+* link:docs/modules/ROOT/pages/subscriptions-kdl.adoc[subscriptions.kdl reference]
+* link:docs/modules/ROOT/pages/read-api.adoc[Read API]
+* link:docs/modules/ROOT/pages/setup.adoc[Setup] (GitHub App, D1, secrets)
+* link:docs/modules/ROOT/pages/local-development.adoc[Local development]
+
+== Changelog
+
+See link:docs/modules/ROOT/pages/changelog.adoc[the changelog].

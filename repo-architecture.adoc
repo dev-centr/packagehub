@@ -9,6 +9,7 @@ PackageHub is a pnpm workspace monorepo with two applications and shared tooling
 | Path | Purpose
 | `apps/web` | SolidStart app — main product (dashboard, GitHub/registry connections, publish UI)
 | `apps/docs` | Fumadocs (Next.js) — documentation site (MDX in `content/docs/`), built for packagehub.dev
+| `apps/release-broker` | Cloudflare Worker + GitHub App: release subscription broker (planned pkgpublish feature). Own npm package and lockfile, not in the pnpm workspace
 | `scripts/` | One-off scripts (optional)
 | `README.adoc` | Project overview and quick links
 | `install.adoc` | Installation steps
@@ -29,6 +30,12 @@ PackageHub is a pnpm workspace monorepo with two applications and shared tooling
 * Content: `content/docs/*.mdx`; sidebar order in `content/docs/meta.json`.
 * Source config: `source.config.ts`; Fumadocs loader in `lib/source.ts`.
 * Build: static export (`output: 'export'`) for deployment at packagehub.dev (root-relative).
+
+== Release broker (`apps/release-broker`)
+
+* Stack: TypeScript Cloudflare Worker, D1 (SQLite), Vitest in the Workers runtime (`@cloudflare/vitest-plugin`).
+* Not in `pnpm-workspace.yaml`: it uses npm and its own `package-lock.json` so Wrangler and workerd stay out of the web and docs installs.
+* Docs: Antora component `release-broker` in `apps/release-broker/docs/` (spec, setup, read API, changelog).
 
 == CI/CD
 

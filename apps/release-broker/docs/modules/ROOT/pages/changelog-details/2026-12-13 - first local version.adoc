@@ -1,0 +1,18 @@
+= 2026-12-13
+:hide-page:
+:navtree-parent: changelog.adoc
+
+== First local version of the release broker
+
+GitHub cannot let one repository subscribe to another repository's releases, because `+repository_dispatch+` is point-to-point.
+This version adds a broker that fills that gap, planned as a pkgpub feature.
+
+* *GitHub App*: manifest in `+github-app/manifest.json+` with metadata read and contents read and write (GitHub requires contents write for `+repository_dispatch+`), and events `+release+`, `+push+` and `+repository+`. `+github-app/create-app.html+` starts the manifest flow and `+scripts/convert-manifest.mjs+` stores the resulting credentials as Worker secrets without printing them.
+* *Webhooks*: `+X-Hub-Signature-256+` verification, installation and repository indexing, reindexing on pushes that change `+.github/subscriptions.kdl+`, and release fan-out.
+* *Subscriptions*: a KDL parser (KDL 2 with KDL 1 leniency) reads the automated-updating spec's version 1 schema. Extensions: `+npm:+` and `+dub:+` producers, `+dispatch broker=#true+`, `+dispatch event="..."+` and `+prerelease+`. A syntax error keeps the last good subscriptions.
+* *Fan-out*: one delivery per release, subscriber and event type, sent with the subscriber installation's short-lived token, retried after 1 minute, 5 minutes, 30 minutes, 2 hours and 12 hours, then marked failed.
+* *Polling*: npm, DUB, and GitHub repositories without the App, every 15 minutes; the first poll is a baseline.
+* *Read API*: producers, subscribers, subscriptions, deliveries, installations with token status, and a graph in the Vibrato edge model.
+* *Tests*: 31 Vitest tests in the Workers runtime against a mocked GitHub, npm and DUB.
+
+See xref:specification.adoc[] and xref:setup.adoc[].

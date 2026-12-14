@@ -1,0 +1,34 @@
+= Build brief: release subscription broker
+:hide-page:
+:navtree-parent: changelog.adoc
+
+The request this first version was built from, as relayed to the building agent on 2026-12-13.
+Ryan's own words were "yeah, let's make it for real", answering a proposal for a GitHub App broker that fans out `+repository_dispatch+` to subscribed repositories.
+
+[source,text]
+----
+GOAL: Spec and build a working local first version of an in-house release subscription broker for
+GitHub repos. GitHub has no way for one repo to subscribe to another repo's releases:
+repository_dispatch is point-to-point and needs a PAT per target. It is planned as a feature of
+pkgpub/pkgpublish; keep the name easy to change.
+
+DESIGN (already agreed):
+1. A GitHub App that producer and consumer repos install. It receives release (published) webhooks,
+   plus installation, installation_repositories, and push events (to reindex when a consumer's
+   default branch changes .github/subscriptions.kdl).
+2. A subscriber index built from each consumer's .github/subscriptions.kdl (KDL) and/or
+   subscribes-<producer> repo topics. Installing the App is how a repo opts in.
+3. Fan-out: on a release, send repository_dispatch to every subscriber using short-lived App
+   installation tokens. event_type like upstream-release with a payload of producer, tag, version,
+   url and released_at. Record each delivery with its status and retry failed ones.
+4. Registry polling for producers not on GitHub: Worker cron triggers poll npm and DUB and feed the
+   same fan-out. Design it so winget and others can be added later.
+5. A read API that lists producers, subscribers, deliveries and token status, for Vibrato's
+   dependency-status graph. A minimal status page is fine.
+6. Scheduled polling stays the public fallback for repos that won't install the App.
+Stack: TypeScript Cloudflare Worker with D1 via wrangler; tests with vitest in the Workers runtime.
+Verify X-Hub-Signature-256. Secrets only in wrangler secrets / .dev.vars.
+
+RULES: local only. Do not create the GitHub App, deploy, create a GitHub repo, push, tag or publish.
+Ship an App manifest and a setup doc instead.
+----

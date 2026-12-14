@@ -1,0 +1,304 @@
+= Release broker specification
+:description: Specification for the release subscription broker: GitHub App events, subscriber index, repository_dispatch fan-out with installation tokens, delivery records and retries, npm and DUB polling, and the read API.
+:page-audience: Developers and maintainers
+:page-orig-author: Ryan Johnson
+:page-last-author: name=Ryan Johnson; harness=Grok Bot
+:page-created: 2026-12-13
+:page-last-edited: 2026-12-13
+:page-diataxis: reference
+:page-doc-type: specification
+:page-keywords: release broker, specification, GitHub App, repository_dispatch, installation token, D1, Cloudflare Worker, subscriptions.kdl, npm, DUB, polling, retries
+:page-lang: en
+:toc:
+:toclevels: 3
+:page-status: draft
+
+This page specifies the release subscription broker.
+It extends the subscription model of the Vibrato automated-updating specification (`+docs/modules/specifications/pages/features/automated-updating.adoc+` in `+dev-centr/vibrato+`) and follows the agent-rules `+release-signals+` policy.
+
+== Problem
+
+GitHub cannot do publish/subscribe between repositories.
+
+* `+repository_dispatch+` is point-to-point. The sender must list every target and hold a token that can reach each one.
+* A fine-grained personal access token belongs to one resource owner, so one token cannot reach consumers in several organizations. A classic token can, but it is broad and tied to a person.
+* `+release+` and `+workflow_run+` events only fire inside the repository that produced them.
+
+Today the reference case, Antora docs hubs following `+facto-stack+` and Valentus rolling releases, uses a hard-coded list of 11 hubs and a `+DOCS_DISPATCH_TOKEN+` classic PAT that does not exist yet, so the chain is inert.
+
+== Goals and non-goals
+
+Goals:
+
+* Any repository can subscribe to a producer by installing one GitHub App and declaring the subscription. The producer keeps no list.
+* Deliveries use short-lived GitHub App installation tokens, not personal access tokens.
+* Producers that are not GitHub repositories (npm and DUB packages) feed the same fan-out through registry polling. Adding winget or other registries means writing one adapter.
+* Every delivery is recorded, retried on transient failure, and visible through a read API that Vibrato's dependency-status graph can consume.
+
+Non-goals:
+
+* Replacing subscriber-side polling. Polling stays the default for every subscriber, and the only path for repositories that do not install the App.
+* Running consumer builds. The broker only sends the dispatch. What the consumer does with it is in the consumer's workflow.
+* Writing to repositories beyond `+repository_dispatch+`. The broker never pushes, opens pull requests or edits files.
+
+== Architecture
+
+[source,text]
+----
+producer repo --release webhook--> /webhooks/github --+
+npm / DUB registries <--cron poll (*/15)--------------+--> releases --> deliveries --repository_dispatch--> subscriber repos
+subscriber repos --installation / push / repository webhooks--> indexer --> subscriptions
+                                                   read API (/api/*) and status page (/) <-- Vibrato
+----
+
+* *Runtime*: one Cloudflare Worker (TypeScript) with a D1 (SQLite) database.
+* *GitHub App*: receives webhooks and mints installation tokens.
+* *Crons*: `+*/15 * * * *+` polls registries and retries due deliveries. `+7 3 * * *+` (03:07 UTC, 9:07 PM CT) reindexes every installation and prunes the webhook log.
+
+== GitHub App
+
+=== Permissions
+
+[cols="1,1,3",options="header"]
+|===
+| Permission | Access | Why
+
+| Metadata
+| Read
+| Required for every App. Lists installation repositories, topics and default branches, and delivers `+repository+` events.
+
+| Contents
+| Read and write
+| Read: fetch `+.github/subscriptions.kdl+` and receive `+push+` and `+release+` events. Write: GitHub requires contents write to send `+repository_dispatch+` (`+POST /repos/{owner}/{repo}/dispatches+`). The broker never writes file contents.
+|===
+
+There is no narrower permission for `+repository_dispatch+`; see <<open-questions>>.
+
+=== Events
+
+[cols="1,3",options="header"]
+|===
+| Event | Handling
+
+| `+installation+`
+| `+created+`, `+unsuspend+` and `+new_permissions_accepted+`: record the installation and index all its repositories in the background. `+suspend+`: mark it suspended. `+deleted+`: remove its repositories and subscriptions. Delivered automatically to every App.
+
+| `+installation_repositories+`
+| Index added repositories, remove removed ones. Delivered automatically.
+
+| `+push+`
+| Reindex the repository when a push to its default branch adds, modifies or removes `+.github/subscriptions.kdl+`. Other pushes are ignored.
+
+| `+repository+`
+| `+deleted+` and `+transferred+`: remove the repository. `+renamed+`: remove the old name and reindex. Other actions: reindex.
+
+| `+release+`
+| `+published+`, not a draft: record the release, plan deliveries and send them in the background. Other actions are ignored.
+
+| `+ping+`
+| Answer `+pong+`.
+|===
+
+Topic changes do not send a webhook, so the daily reindex picks them up.
+
+=== Webhook verification
+
+Every request to `+/webhooks/github+` must carry `+X-Hub-Signature-256+`: the HMAC-SHA256 of the raw body with the webhook secret.
+The Worker verifies it with `+crypto.subtle.verify+`, which compares in constant time, and answers 401 when it does not match.
+Without a configured secret it answers 500 and does nothing.
+Handled events are written to `+webhook_log+` (event, action, repository, summary, `+X-GitHub-Delivery+`) and pruned after 30 days.
+
+=== Tokens
+
+. The Worker signs an App JWT (RS256, `+iat+` 60 seconds in the past, `+exp+` 9 minutes ahead) with the App private key. GitHub issues PKCS#1 keys, which WebCrypto cannot import, so the Worker wraps them in PKCS#8 itself. PKCS#8 keys and keys stored with literal `+\n+` work too.
+. It exchanges the JWT for an installation access token (`+POST /app/installations/{id}/access_tokens+`), valid for one hour.
+. Tokens are cached in isolate memory until 5 minutes before expiry and dropped on a 401. They are never written to D1 or logs.
+. Each mint records the installation's *token status* (`+ok+` or `+error+` with GitHub's message, check time, expiry) in D1. The read API maps it to the automated-updating spec's `+present+`, `+missing+` and `+unknown+`.
+
+A dispatch to a subscriber uses the token of the *subscriber's* installation, so one App installed in several organizations reaches all of them.
+
+== Subscriber index
+
+=== Sources
+
+* `+.github/subscriptions.kdl+` on the default branch (or the pushed commit). See xref:subscriptions-kdl.adoc[].
+* `+subscribes-<producer-repo>+` repository topics. A topic subscription is stored with producer `+*/<repo>+` and matches a producer with that repository name when the subscriber and producer have the same owner, or both owners are on `+ALLOWED_OWNERS+`. This keeps topic discovery internal, as the automated-updating spec decided. A KDL subscription to the same repository name wins over the topic.
+
+=== Rules
+
+* Every indexed repository is also recorded as a *producer* with its installation, so its releases arrive by webhook.
+* A repository never subscribes to itself.
+* When `+subscriptions.kdl+` has a syntax error, the repository is marked `+error+` with the parser's line and column, and its *last good subscriptions are kept*. A broken edit never silently unsubscribes.
+* Schema problems (unknown fields, invalid producer names, unsupported registries, duplicates) are warnings. The valid subscriptions still count, and the warnings are shown in the read API.
+* Producers named by subscriptions (npm, DUB, GitHub repositories without the App) are recorded so the poller can watch them.
+
+=== Allow list
+
+`+ALLOWED_OWNERS+` (comma-separated account logins) limits which installations the broker serves.
+Installations from other accounts are recorded as `+not-allowed+` and ignored.
+The default is Ryan's accounts: `+antora-supplemental+`, `+dlang-supplemental+`, `+dev-centr+` and `+AMDphreak+`.
+An empty value serves anyone who installs the App, which is the setting for a public pkgpub launch.
+
+== Fan-out
+
+=== Matching
+
+A release from producer _P_ with version _V_ goes to subscription _S_ when all of these hold:
+
+* _S_ names _P_, or _S_ is a topic subscription that resolves to _P_ (see above).
+* _S_ accepts dispatches: it has a `+dispatch+` node that is not turned off, or it came from a topic. A KDL subscription without `+dispatch+` is polling only, as the automated-updating spec defines.
+* The subscriber's installation is active.
+* _S_ has no `+line+`, or _V_ is on that line (`+0.5+` matches `+0.5.13+` but not `+0.50.1+`).
+* The release is not a prerelease (GitHub's flag, or a `+-+` in the version), unless _S_ sets `+prerelease+`.
+* When _P_ is a private repository, the subscriber has the same owner.
+
+Draft releases are never delivered.
+The version comes from the tag: `+v1.2.3+`, `+pkg@1.2.3+` and `+release-1.2+` all work.
+
+=== Event type and payload
+
+The `+event_type+` is chosen per subscription:
+
+. `+dispatch event="..."+` when set (broker extension).
+. Otherwise `+DEFAULT_EVENT_TYPE+` (`+upstream-release+`) when the subscription lists no `+events+` or lists that type.
+. Otherwise the first listed event. A docs hub that listens for `+extension-updated+` gets `+extension-updated+`, so existing listeners work unchanged.
+
+[source,json]
+----
+{
+  "event_type": "upstream-release",
+  "client_payload": {
+    "producer": "dev-centr/facto-lib",
+    "tag": "v1.4.0",
+    "version": "1.4.0",
+    "url": "https://github.com/dev-centr/facto-lib/releases/tag/v1.4.0",
+    "released_at": "2026-12-13T18:00:00Z",
+    "source": "github",
+    "broker": "pkgpub",
+    "delivery_id": 42
+  }
+}
+----
+
+`+source+` is `+github+`, `+npm+` or `+dub+`. GitHub allows at most 10 top-level `+client_payload+` keys; this uses 8.
+
+A subscriber's workflow listens like this:
+
+[source,yaml]
+----
+on:
+  schedule:
+    - cron: '17 */6 * * *'   # polling stays the baseline
+  workflow_dispatch:
+  repository_dispatch:
+    types: [upstream-release]
+----
+
+=== Deliveries and retries
+
+* Each (release, subscriber, event type) gets one row in `+deliveries+`, inserted with `+INSERT OR IGNORE+`. A redelivered webhook or a duplicate poll never sends twice.
+* Deliveries are planned synchronously before the webhook answers, then sent in `+waitUntil+`. Anything not sent there is picked up by the next cron.
+* Before sending, a worker claims the row (`+status = 'sending'+` with a 5-minute lease), so the webhook handler and the cron never send the same delivery twice. An expired lease makes the row due again.
+
+[cols="1,3",options="header"]
+|===
+| GitHub answer | Result
+
+| 204
+| `+delivered+`.
+
+| 5xx, 408, 429, 401, 403 with rate limiting (`+x-ratelimit-remaining: 0+` or `+Retry-After+`), network error, token mint failure other than 403/404
+| `+retrying+`, after 1 minute, 5 minutes, 30 minutes, 2 hours, then 12 hours, or `+Retry-After+` when longer. The sixth failure is final: `+failed+` with "gave up after 6 attempts".
+
+| 403 without rate limiting (the App lacks contents write on the repository), 404 (repository gone or App removed), 422 (invalid request), token mint 403/404
+| `+failed+` at once.
+|===
+
+== Registry polling
+
+The `+*/15+` cron polls producers that have at least one subscriber and no webhook, oldest poll first, 50 per run:
+
+[cols="1,2,2",options="header"]
+|===
+| Source | Request | Release URL
+
+| `+npm:<name>+`
+| `+GET {NPM_REGISTRY_URL}/<name>/latest+` (scoped names use `+%2F+`)
+| `+https://www.npmjs.com/package/<name>/v/<version>+`
+
+| `+dub:<name>+`
+| `+GET {DUB_REGISTRY_URL}/api/packages/<name>/latest+` (sub-packages poll their parent)
+| `+https://code.dlang.org/packages/<name>+`
+
+| `+owner/repo+` without the App
+| `+GET /repos/{owner}/{repo}/releases/latest+` with a subscriber's installation token (public repositories)
+| The release's `+html_url+`
+|===
+
+The first poll of a producer records a *baseline* and sends nothing, so subscribing never triggers a burst of old releases.
+A later change of the latest tag records a release and plans deliveries exactly like a webhook.
+`+released_at+` is the poll time for npm and DUB, whose `+latest+` endpoints carry no date.
+
+New registries implement `+RegistryAdapter+` (`+src/poller.ts+`) and add their prefix in `+src/producers.ts+`. winget would read `+microsoft/winget-pkgs+` manifests; PyPI and crates.io have JSON APIs of the same shape.
+
+== Data model
+
+D1 migration `+migrations/0001_init.sql+`. Keys are lowercase; timestamps are ISO 8601 UTC.
+
+[cols="1,3",options="header"]
+|===
+| Table | Holds
+
+| `+installations+`
+| Installation id, account, status (`+active+`, `+suspended+`, `+not-allowed+`), token status, check time, expiry and error. Never the token.
+
+| `+repositories+`
+| Indexed repositories: installation, default branch, private flag, topics, `+subscriptions_status+` (`+ok+`, `+missing+`, `+error+`) and error or warnings.
+
+| `+subscriptions+`
+| One row per subscriber and producer, with every `+subscriptions.kdl+` field and the origin (`+kdl+` or `+topic+`).
+
+| `+producers+`
+| GitHub repositories and registry packages: installation (webhook) or none (poll), last tag, version and release time, poll status.
+
+| `+releases+`
+| One row per producer and tag.
+
+| `+deliveries+`
+| Status, attempts, last HTTP status and error, next attempt time, delivery time.
+
+| `+webhook_log+`
+| Recent webhook events, 30 days.
+|===
+
+== Read API
+
+See xref:read-api.adoc[]. The graph endpoint emits edges in the automated-updating spec's edge model with `+signalType: "webhook"+` and a `+relay+` field naming the broker.
+
+== Security
+
+* Secrets (`+GITHUB_APP_PRIVATE_KEY+`, `+GITHUB_WEBHOOK_SECRET+`, `+READ_API_TOKEN+`) live only in Worker secrets or a gitignored `+.dev.vars+`. `+GITHUB_APP_ID+` is stored the same way for convenience.
+* Installation tokens stay in memory. The read API and status page never show tokens, only status.
+* Without `+READ_API_TOKEN+`, the read API and status page show public repositories only. With it, a matching `+Authorization: Bearer+` header (or `+?token=+`) shows everything.
+* Private producers fan out only within their owner.
+* Topic subscriptions are internal only (same owner or allow-listed owners).
+* The App can write contents because GitHub requires that for dispatches; the code calls only the dispatch endpoint with it.
+
+== Relation to the automated-updating spec
+
+* The broker reads the spec's `+subscriptions.kdl+` version 1 unchanged and adds optional fields (see xref:subscriptions-kdl.adoc#extensions[extensions]).
+* It replaces the hard-coded hub list and the `+DOCS_DISPATCH_TOKEN+` classic PAT for subscribers that install the App. That is the "GitHub Apps installed per org" upgrade the spec deferred.
+* In Vibrato's graph a broker delivery is a `+webhook+` signal (the taxonomy's "GitHub App webhook ... delivered to an endpoint outside GitHub Actions"), with `+relay+` naming the broker and `+trigger+` set to `+release webhook+` or `+broker poll+`. Whether it deserves its own `+broker+` type is an open question.
+* Subscribers still need their scheduled poll. Vibrato's "dispatch without polling fallback" finding applies to broker subscribers too.
+
+[#open-questions]
+== Open questions
+
+. *Contents write.* GitHub only allows `+repository_dispatch+` with contents write. Is that acceptable for outside subscribers, or should the broker split into a read-only producer App and a dispatch App that only subscribers install?
+. *Signal type.* Keep broker deliveries as `+webhook+` in Vibrato's taxonomy, or add a `+broker+` type?
+. *App owner and name.* Create the App under `+dev-centr+` or a new pkgpub organization? The App name must be unique on GitHub, and it is visible on every install.
+. *Domain.* `+broker.pkgpublish.dev+`, a `+pkgpub.dev+` name, `+pkg.devcentr.org+`, or the `+workers.dev+` hostname until the naming decision is made. The webhook URL is the only thing that changes.
+. *Public launch.* Empty `+ALLOWED_OWNERS+` for anyone, or keep an allow list and add an install request form?
+. *Topic resolution.* Topic subscriptions only resolve within an owner or allow-listed owners. Should allow-listed owners be treated as one "internal" group (current behaviour) or should each topic name its owner?
+. *Payload.* Add the release notes body or asset list? Payload size and the 10-key limit argue against it; the URL lets the consumer fetch them.
+. *Pagination.* Installations with more than 5000 repositories stop at 50 pages; the D1 indexing loop runs inside one `+waitUntil+`. Very large installations would need a queue (Cloudflare Queues).

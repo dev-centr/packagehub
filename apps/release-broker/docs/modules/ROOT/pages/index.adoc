@@ -1,0 +1,41 @@
+= Release broker
+:description: Overview of the release subscription broker: a GitHub App and Cloudflare Worker that lets any repository subscribe to another repository's or package's releases.
+:page-audience: Developers and maintainers
+:page-orig-author: Ryan Johnson
+:page-last-author: name=Ryan Johnson; harness=Grok Bot
+:page-created: 2026-12-13
+:page-last-edited: 2026-12-13
+:page-diataxis: explanation
+:page-doc-type: overview
+:page-keywords: release broker, subscriptions, repository_dispatch, GitHub App, pkgpub, pkgpublish
+:page-lang: en
+:toc:
+:toclevels: 3
+
+GitHub has no way for one repository to subscribe to another repository's releases.
+`+repository_dispatch+` is point-to-point: the producer has to name every consumer and hold a token that can reach each one.
+The *release broker* closes that gap.
+A producer publishes once, and every repository that has opted in gets a `+repository_dispatch+` event a few seconds later.
+
+It is planned as a feature of the pkgpub (pkgpublish) publishing service.
+The product name is not final, so the code keeps it in one setting (`+BROKER_NAME+`) and the Worker name.
+
+== How it works
+
+. *Install the GitHub App.* Installing it on a repository is how that repository opts in, as a producer, a subscriber, or both.
+. *Declare subscriptions.* A subscriber lists what it follows in `+.github/subscriptions.kdl+`, the same file the Vibrato automated-updating spec defines, or adds a `+subscribes-<producer-repo>+` topic for producers in the same organization.
+. *Publish.* When a producer publishes a GitHub release, GitHub sends the App a `+release+` webhook. For npm and DUB packages, the broker polls the registry every 15 minutes instead.
+. *Fan out.* The broker sends `+repository_dispatch+` to every matching subscriber, using a short-lived installation token for that subscriber's installation. No personal access tokens are involved.
+. *Record and retry.* Each delivery is stored with its status. Failed deliveries are retried with backoff, and the read API shows producers, subscribers, deliveries and token status.
+
+Scheduled polling in each subscriber stays the public fallback, as the agent-rules `+release-signals+` policy requires.
+The broker is a faster path on top of polling, not a replacement for it.
+
+== Pages
+
+* xref:specification.adoc[Specification]: design, data model, matching rules, retries and security.
+* xref:subscriptions-kdl.adoc[subscriptions.kdl]: the declaration format and the broker's extensions to it.
+* xref:read-api.adoc[Read API]: JSON endpoints for Vibrato and other tools.
+* xref:setup.adoc[Setup]: the steps that create the GitHub App, the D1 database and the secrets.
+* xref:local-development.adoc[Local development]: running the Worker under `+wrangler dev+` against a mock GitHub.
+* xref:changelog.adoc[Changelog]

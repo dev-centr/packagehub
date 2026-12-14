@@ -89,6 +89,7 @@ Because most registries only trust a fixed set of OIDC issuers (e.g. GitHub Acti
 
 * *Web app* (`apps/web`): SolidStart — today includes dashboard flows that will split toward **pkgpublish.dev**; browse/marketing faces **packagehub.dev**.
 * *Docs* (`apps/docs`): Fumadocs (Next.js) — user and contributor docs; deployed via GitHub Actions.
+* *Release broker* (`apps/release-broker`): GitHub App and Cloudflare Worker that let repositories subscribe to other repositories' and packages' releases. Planned pkgpublish feature, local only so far. See link:apps/release-broker/README.adoc[its README].
 
 *Canonical path in code hive:* `Z:\code\github.com\dev-centr\PackageHub` — clone or work from there to match the FOLDER_SCHEMA.
 

@@ -1,0 +1,7 @@
+* xref:index.adoc[Overview]
+* xref:specification.adoc[Specification]
+* xref:subscriptions-kdl.adoc[subscriptions.kdl]
+* xref:read-api.adoc[Read API]
+* xref:setup.adoc[Setup]
+* xref:local-development.adoc[Local development]
+* xref:changelog.adoc[Changelog]

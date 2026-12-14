@@ -1,0 +1,65 @@
+= Local development
+:description: Running the release broker locally: tests, wrangler dev against a mock GitHub, npm and DUB, and simulated webhooks and crons.
+:page-audience: Developers and maintainers
+:page-orig-author: Ryan Johnson
+:page-last-author: name=Ryan Johnson; harness=Grok Bot
+:page-created: 2026-12-13
+:page-last-edited: 2026-12-13
+:page-diataxis: how-to
+:page-doc-type: how-to
+:page-keywords: local development, wrangler dev, vitest, mock GitHub, simulate webhook, D1 local
+:page-lang: en
+:toc:
+:toclevels: 3
+
+Everything here runs on your machine with no GitHub App and no Cloudflare account.
+Run commands from `+apps/release-broker+`.
+This app is not part of the pnpm workspace; it uses npm and its own `+package-lock.json+`.
+
+== Tests
+
+[source,powershell]
+----
+npm install
+npm test
+npm run typecheck
+----
+
+Tests run inside the Workers runtime (`+@cloudflare/vitest-plugin+`) with a local D1 database.
+GitHub, npm and DUB are replaced by an in-memory mock (`+test/helpers.ts+`), and a fresh RSA key is generated per run, so no real credentials are involved.
+`+npm run typecheck+` first runs `+wrangler types+`, which writes the gitignored `+worker-configuration.d.ts+`.
+
+== wrangler dev with a mock GitHub
+
+Use three terminals:
+
+[source,powershell]
+----
+# 1. Throwaway .dev.vars pointing at the mock (test key, random webhook secret; values are not printed)
+npm run dev:setup
+npm run db:migrate:local
+npm run mock:github        # GitHub, npm and DUB mock on http://127.0.0.1:8788
+
+# 2.
+npm run dev                # Worker on http://127.0.0.1:8787, with cron triggers enabled
+
+# 3.
+npm run simulate -- install          # installation.created for dev-centr (1) and dlang-supplemental (2)
+npm run simulate -- release v1.4.0   # release.published for dev-centr/facto-lib
+npm run simulate -- cron             # poll npm/DUB and retry due deliveries
+----
+
+The mock logs every token mint and dispatch.
+`+dev-centr/site+` answers its first dispatch with a simulated 502, so its delivery shows `+retrying+` and goes out on the first cron after its one-minute backoff.
+To simulate a registry release:
+
+[source,powershell]
+----
+Invoke-WebRequest -Method POST "http://127.0.0.1:8788/__mock/npm/left-pad?version=1.4.0"
+npm run simulate -- cron
+----
+
+Then open http://127.0.0.1:8787/ or http://127.0.0.1:8787/api/graph.
+`+GET http://127.0.0.1:8788/__mock/state+` lists the dispatches the mock received.
+
+`+.dev.vars+` is gitignored. `+npm run dev:setup+` never overwrites an existing one without `+--force+`.
