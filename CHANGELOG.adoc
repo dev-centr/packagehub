@@ -2,6 +2,10 @@
 
 This repository uses link:apps/docs/content/docs/changelog.mdx[Fumadocs-based changelogs] in its documentation.
 
+== 2026-12-14
+
+* Release broker deployed at https://broker.packagehub.dev/ on the Cloudflare free plan, open to anyone with per-installation limits. Its terms are now publisher and subscriber, and a combined status page is at `/v2`. The GitHub App, owned by `dev-centr`, is ready to create. Details: link:apps/release-broker/docs/modules/ROOT/pages/changelog.adoc[release broker changelog].
+
 == 2026-12-13
 
 * Add `apps/release-broker`: first local version of the release subscription broker, a GitHub App and Cloudflare Worker that sends `repository_dispatch` to repositories subscribed to a producer's releases. Planned as a pkgpublish feature; not deployed. Its own changelog: link:apps/release-broker/docs/modules/ROOT/pages/changelog.adoc[release broker changelog].

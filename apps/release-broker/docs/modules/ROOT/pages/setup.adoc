@@ -1,68 +1,62 @@
 = Setup
-:description: Steps to create the release broker's Cloudflare D1 database and Worker, the GitHub App from its manifest, and the secrets, and to verify the first delivery.
+:description: How the release broker is deployed on packagehub.dev on the Cloudflare free plan, and the steps that create its GitHub App, store the secrets and verify the first delivery.
 :page-audience: Developers and maintainers
 :page-orig-author: Ryan Johnson
 :page-last-author: name=Ryan Johnson; harness=Grok Bot
 :page-created: 2026-12-13
-:page-last-edited: 2026-12-13
+:page-last-edited: 2026-12-14
 :page-diataxis: how-to
 :page-doc-type: how-to
-:page-keywords: setup, GitHub App manifest, wrangler, D1, secrets, deploy, domain
+:page-keywords: setup, GitHub App manifest, wrangler, D1, secrets, deploy, packagehub.dev, free plan
 :page-lang: en
 :toc:
 :toclevels: 3
 
-These steps create real resources, so they need Ryan.
-Nothing here has been run yet.
 Run commands from `+apps/release-broker+`.
 
-== 1. Decide the names
+== Decisions
 
-* *App name*: unique on GitHub and shown on every install. The manifest says `+pkgpub release broker+`.
-* *App owner*: the `+dev-centr+` organization or a personal account.
-* *Host*: the `+workers.dev+` hostname to start, or a custom domain (`+broker.pkgpublish.dev+`, a `+pkgpub.dev+` name, `+pkg.devcentr.org+`). Only the webhook URL depends on it.
-* *Allow list*: `+ALLOWED_OWNERS+` in `+wrangler.jsonc+`. The default serves only Ryan's accounts.
+* *App*: one GitHub App, *PackageHub Release Broker*, owned by the `+dev-centr+` organization and installable by anyone (`+"public": true+` in the manifest).
+* *Host*: `+broker.packagehub.dev+`, a Worker custom domain on the `+packagehub.dev+` zone. The `+workers.dev+` address remains enabled as a second hostname. No `+devcentr.org+` names and no redirects.
+* *Plan*: Cloudflare free plan only (Workers Free, D1 Free, cron triggers). See xref:specification.adoc#_hosting_and_the_free_plan[Hosting and the free plan].
+* *Access*: open to anyone (`+ALLOWED_OWNERS+` empty), with the limits in xref:specification.adoc#_limits[Limits].
 
-== 2. Cloudflare: database and Worker
+== 1. Cloudflare: database and Worker (done 2026-12-14)
 
-[source,powershell]
-----
-npx wrangler login
-npx wrangler d1 create release-broker
-----
-
-Copy the printed `+database_id+` into `+wrangler.jsonc+`, replacing the zero placeholder, then:
+`+wrangler.jsonc+` pins `+account_id+` because the wrangler login can see more than one account.
 
 [source,powershell]
 ----
-npx wrangler d1 migrations apply release-broker --remote
-npx wrangler deploy
+npx wrangler d1 create release-broker          # id `+aabca6de-e31e-48c3-8f6c-a43abcd0e6e4+`, now in wrangler.jsonc
+npm run db:migrate:remote                      # wrangler d1 migrations apply release-broker --remote
+npm run deploy                                 # wrangler deploy
 ----
 
-`+wrangler deploy+` prints the Worker URL. Without secrets the Worker answers 500 to webhooks and does nothing else, which is safe.
+`+wrangler deploy+` attaches the custom domain from the `+routes+` entry (`+custom_domain: true+`) and creates its DNS record and certificate.
+Until the secrets exist, the Worker answers 500 to webhooks and does nothing else, which is safe; the status pages and `+/api/health+` already work.
 
-For a custom domain, add a `+routes+` entry with `+custom_domain: true+` to `+wrangler.jsonc+` (the zone must be on the Cloudflare account) and deploy again.
+== 2. GitHub: create the App from the manifest
 
-== 3. GitHub: create the App from the manifest
+This step needs a browser signed in to GitHub as an owner of `+dev-centr+`.
 
-. Open `+github-app/create-app.html+` in a browser. Set the owner organization and the broker host, check the manifest, and choose *Continue on github.com*.
-. Review the App on GitHub (permissions: metadata read, contents read and write; events: release, push, repository) and create it.
-. GitHub redirects to the broker's status page with `+?code=...+` in the address bar. Within an hour, run:
+. Open `+apps/release-broker/github-app/create-app.html+` from a packagehub checkout in a browser; it is a local file. The owner is fixed to `+dev-centr+` and the host is `+broker.packagehub.dev+`. Check the manifest and choose *Continue on github.com*, which posts to `+https://github.com/organizations/dev-centr/settings/apps/new+`.
+. Review the App on GitHub (permissions: metadata read, contents read and write; events: release, push, repository; webhook `+https://broker.packagehub.dev/webhooks/github+`) and create it.
+. GitHub redirects to `+https://broker.packagehub.dev/?code=...+`. Within an hour, run:
 +
 [source,powershell]
 ----
 node scripts/convert-manifest.mjs <code>
 ----
 +
-This exchanges the code for the App's id, private key and webhook secret and pipes them straight into `+wrangler secret put+`. It prints only the App's id, slug and URL.
+This exchanges the code for the App's id, private key and webhook secret and pipes them straight into `+wrangler secret put+` on the deployed Worker. It prints only the App's id, slug and URL.
 
-To do it by hand instead, create the App in GitHub's settings with the same permissions, events and webhook URL (`+https://<host>/webhooks/github+`), generate a private key and a webhook secret, and set them with `+npx wrangler secret put GITHUB_APP_ID+`, `+GITHUB_APP_PRIVATE_KEY+` and `+GITHUB_WEBHOOK_SECRET+`, pasting each value at the prompt. Keep the private key in Bitwarden.
+To do it by hand instead, create the App in GitHub's settings with the same permissions, events and webhook URL, generate a private key and a webhook secret, and set them with `+npx wrangler secret put GITHUB_APP_ID+`, `+GITHUB_APP_PRIVATE_KEY+` and `+GITHUB_WEBHOOK_SECRET+`, pasting each value at the prompt. Keep the private key in Bitwarden.
 
-Optional: `+npx wrangler secret put READ_API_TOKEN+` to require a token for the read API and status page and show private repositories.
+Optional: `+npx wrangler secret put READ_API_TOKEN+` to require a token for the read API and status pages and show private repositories.
 
-== 4. Install and subscribe
+== 3. Install and subscribe
 
-. Install the App on the producer repositories and the subscriber repositories (all repositories of an organization is fine; only repositories with subscriptions or releases matter).
+. Install the App on the publisher repositories and the subscriber repositories (all repositories of an organization is fine; only repositories with subscriptions or releases matter, and indexing stops at 500 per installation).
 . In each subscriber, add `+.github/subscriptions.kdl+` with a `+dispatch+` node and listen for the event in a workflow that also keeps its schedule:
 +
 [source,yaml]
@@ -74,11 +68,11 @@ on:
   repository_dispatch:
     types: [upstream-release]
 ----
-. Open the status page and check that the subscriber shows up and its installation token status is `+ok+`.
+. Open https://broker.packagehub.dev/v2 and check that the subscriber appears under its publisher and that its installation token status is `+ok+` on https://broker.packagehub.dev/. Large installations are indexed a few repositories per minute.
 
-== 5. Verify
+== 4. Verify
 
-. Publish a release in a producer (a prerelease will not be delivered unless the subscription sets `+prerelease+`).
+. Publish a release in a publisher (a prerelease is not delivered unless the subscription sets `+prerelease+`).
 . Check `+/api/deliveries+` for `+delivered+`, and the subscriber's Actions tab for a `+repository_dispatch+` run.
 . In the App's settings, *Advanced* lists recent webhook deliveries and can redeliver them; redelivery is safe.
 
@@ -88,4 +82,4 @@ For the Antora docs hubs, the App replaces the `+DOCS_DISPATCH_TOKEN+` classic P
 
 . Install the App on `+antora-supplemental/facto-stack+`, `+antora-supplemental/valentus-theme+` and the hubs.
 . Give each hub a `+subscriptions.kdl+` with `+events "extension-updated"+` and `+dispatch internal=#true+`. The broker then sends `+extension-updated+`, which the hubs already listen for.
-. Keep the hubs' scheduled poll. The reusable `+docs-hub-extension-dispatch.yml+` can stay until every hub is on the broker; duplicate rebuilds are harmless. Changing the antora-supplemental workflows belongs to the Antora bot.
+. Keep the hubs' scheduled poll. The reusable `+docs-hub-extension-dispatch.yml+` can remain in place until every hub is on the broker; duplicate rebuilds are harmless. Changing the antora-supplemental workflows belongs to the Antora bot.

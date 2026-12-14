@@ -1,33 +1,38 @@
 {
-  // Release subscription broker (planned pkgpub / pkgpublish feature).
-  // The product name is not final: BROKER_NAME below and "name" are the only places it appears.
+  // Release subscription broker, part of PackageHub (packagehub.dev).
+  // Runs entirely on Cloudflare's free tier: Workers Free, D1 free, two cron triggers, no Queues.
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "pkgpub-release-broker",
+  "name": "packagehub-release-broker",
   "main": "src/index.ts",
   "compatibility_date": "2026-12-01",
+  // Ryan's Cloudflare account, which holds the packagehub.dev zone (not a secret).
+  "account_id": "1b6eebdcb1b4ca0746c6f1690a30ce94",
+  "workers_dev": true,
+  "routes": [{ "pattern": "broker.packagehub.dev", "custom_domain": true }],
   "observability": { "enabled": true },
   "triggers": {
-    // Every 15 minutes: poll npm/DUB (and GitHub producers without the App), retry due deliveries.
-    // Daily at 03:07 UTC: full reindex of every installation (catches topic edits, missed webhooks).
-    "crons": ["*/15 * * * *", "7 3 * * *"]
+    // Every minute: send due deliveries and index flagged repositories within the free-tier budget
+    // of 50 external fetches per run; every 15th minute also poll npm, DUB and GitHub repos without the App.
+    // Daily at 03:07 UTC: flag every repository for a refresh (topic edits send no webhook).
+    "crons": ["* * * * *", "7 3 * * *"]
   },
   "d1_databases": [
     {
       "binding": "DB",
       "database_name": "release-broker",
-      // Replace with the id printed by "wrangler d1 create release-broker" before deploying.
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "aabca6de-e31e-48c3-8f6c-a43abcd0e6e4",
       "migrations_dir": "migrations"
     }
   ],
   "vars": {
-    "BROKER_NAME": "pkgpub",
+    "BROKER_NAME": "packagehub",
     "DEFAULT_EVENT_TYPE": "upstream-release",
     "GITHUB_API_URL": "https://api.github.com",
     "NPM_REGISTRY_URL": "https://registry.npmjs.org",
     "DUB_REGISTRY_URL": "https://code.dlang.org",
-    // Comma-separated installation account logins allowed to use the broker. Empty = anyone who installs the App.
-    "ALLOWED_OWNERS": "antora-supplemental,dlang-supplemental,dev-centr,AMDphreak"
+    // Open to anyone by default. Set comma-separated account logins here to restrict who can use it.
+    "ALLOWED_OWNERS": ""
+    // Free-tier limits (see src/limits.ts) can be overridden here, e.g. "MAX_FANOUT_PER_RELEASE": "300".
   }
   // Secrets (wrangler secret put / .dev.vars only): GITHUB_APP_ID, GITHUB_APP_PRIVATE_KEY,
   // GITHUB_WEBHOOK_SECRET, READ_API_TOKEN (optional).

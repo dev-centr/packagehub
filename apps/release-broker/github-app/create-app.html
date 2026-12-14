@@ -2,19 +2,19 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Create the release broker GitHub App</title>
+<title>Create the PackageHub Release Broker GitHub App</title>
 <style>body{font:15px/1.5 system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem}label{display:block;margin:.75rem 0 .25rem}input,textarea{width:100%;font:inherit}textarea{height:18rem;font-family:ui-monospace,monospace;font-size:13px}button{margin-top:1rem;font:inherit;padding:.4rem 1rem}</style>
 </head>
 <body>
-<h1>Create the release broker GitHub App</h1>
+<h1>Create the PackageHub Release Broker GitHub App</h1>
 <p>Opens GitHub's "Create GitHub App from manifest" page. Nothing is created until you confirm on github.com.
 After you confirm, GitHub redirects to the redirect URL with <code>?code=...</code>; pass that code to
 <code>node scripts/convert-manifest.mjs &lt;code&gt;</code> within an hour.</p>
 <form id="f" method="post">
-  <label for="owner">Owner organization (leave empty to create the App on your personal account)</label>
-  <input id="owner" value="dev-centr">
+  <p>Owner: the <strong>dev-centr</strong> organization (posts to
+  <code>https://github.com/organizations/dev-centr/settings/apps/new</code>).</p>
   <label for="host">Broker host (the Worker's public hostname, no scheme)</label>
-  <input id="host" value="pkgpub-release-broker.YOUR-SUBDOMAIN.workers.dev">
+  <input id="host" value="broker.packagehub.dev">
   <label for="manifest">Manifest (from github-app/manifest.json; BROKER_HOST is replaced with the host above)</label>
   <textarea id="manifest"></textarea>
   <input type="hidden" name="manifest" id="payload">
@@ -22,15 +22,15 @@ After you confirm, GitHub redirects to the redirect URL with <code>?code=...</co
 </form>
 <script>
 const manifest = {
-  "name": "pkgpub release broker",
-  "url": "https://pkgpublish.dev",
-  "description": "Subscribe a repository to another repository's (or an npm/DUB package's) releases. Installing the App opts a repo in; the broker sends repository_dispatch to every subscriber when a producer publishes.",
+  "name": "PackageHub Release Broker",
+  "url": "https://packagehub.dev",
+  "description": "Subscribe a repository to another repository's (or an npm/DUB package's) releases. Installing the App opts a repo in; the broker sends repository_dispatch to every subscriber when a publisher publishes.",
   "hook_attributes": {
     "url": "https://BROKER_HOST/webhooks/github",
     "active": true
   },
   "redirect_url": "https://BROKER_HOST/",
-  "public": false,
+  "public": true,
   "default_permissions": {
     "metadata": "read",
     "contents": "write"
@@ -43,14 +43,11 @@ const manifest = {
 };
 document.getElementById("manifest").value = JSON.stringify(manifest, null, 2);
 document.getElementById("f").addEventListener("submit", (e) => {
-  const owner = document.getElementById("owner").value.trim();
   const host = document.getElementById("host").value.trim();
   const text = document.getElementById("manifest").value.replaceAll("BROKER_HOST", host);
   document.getElementById("payload").value = JSON.stringify(JSON.parse(text));
-  e.target.action = owner
-    ? "https://github.com/organizations/" + encodeURIComponent(owner) + "/settings/apps/new"
-    : "https://github.com/settings/apps/new";
+  e.target.action = "https://github.com/organizations/dev-centr/settings/apps/new";
 });
-<\/script>
+</script>
 </body>
 </html>

@@ -2,19 +2,29 @@
 :description: Changes to the release subscription broker.
 :page-orig-author: Ryan Johnson
 :page-last-author: name=Ryan Johnson; harness=Grok Bot
-:page-last-edited: 2026-12-13
+:page-last-edited: 2026-12-14
 :toc:
 :toclevels: 3
+
+== 2026-12-14
+
+=== Deployed on packagehub.dev, open to anyone, publisher and subscriber terms
+* Deployed to `+https://broker.packagehub.dev+` on the Cloudflare free plan, with a D1 database and two cron triggers. The GitHub App (one App, owned by `+dev-centr+`) is ready to create from `+github-app/create-app.html+`.
+* Open to anyone: `+ALLOWED_OWNERS+` is empty by default. Private publishers still reach only same-owner subscribers. New per-installation limits on subscriptions, repositories and fan-out, and a per-invocation subrequest budget that fits the free plan.
+* Terminology is publisher and subscriber everywhere: `+/api/publishers+`, the `+publisher+` payload key, `+subscribe publisher=+` (the spec's `+producer=+` still works), tables and docs.
+* New combined status page at `+/v2+`; plain labels "Subscribed via" and "Releases followed" with tooltips and a legend. The local mock GitHub explains itself at its root.
+* Details: xref:changelog-details/2026-12-14 - deployment and limits.adoc[Deployed on packagehub.dev, open to anyone]
 
 == 2026-12-13
 
 === First local version of the release broker
-* GitHub App manifest, Cloudflare Worker and D1 schema for a release subscription broker: repositories subscribe in `+.github/subscriptions.kdl+` or with `+subscribes-*+` topics, and the broker sends `+repository_dispatch+` to every subscriber when a producer publishes.
+* GitHub App manifest, Cloudflare Worker and D1 schema for a release subscription broker: repositories subscribe in `+.github/subscriptions.kdl+` or with `+subscribes-*+` topics, and the broker sends `+repository_dispatch+` to every subscriber when a publisher publishes.
 * npm and DUB polling feeds the same fan-out. Deliveries are recorded and retried with backoff.
-* Read API and status page for producers, subscribers, deliveries and token status.
+* Read API and status page for publishers, subscribers, deliveries and token status.
 * Local only: not deployed, and the GitHub App does not exist yet.
 * Details: xref:changelog-details/2026-12-13 - first local version.adoc[First local version of the release broker]
 
 == History and reports
 
+* 2026-12-14: xref:changelog-details/history/2026-12-14-review-decisions.adoc[Review decisions]: hosting, App ownership, open access, terminology and status page changes.
 * 2026-12-13: xref:changelog-details/history/2026-12-13-build-brief.adoc[Build brief]: the request this first version was built from.

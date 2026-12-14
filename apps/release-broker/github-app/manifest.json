@@ -1,13 +1,13 @@
 {
-  "name": "pkgpub release broker",
-  "url": "https://pkgpublish.dev",
-  "description": "Subscribe a repository to another repository's (or an npm/DUB package's) releases. Installing the App opts a repo in; the broker sends repository_dispatch to every subscriber when a producer publishes.",
+  "name": "PackageHub Release Broker",
+  "url": "https://packagehub.dev",
+  "description": "Subscribe a repository to another repository's (or an npm/DUB package's) releases. Installing the App opts a repo in; the broker sends repository_dispatch to every subscriber when a publisher publishes.",
   "hook_attributes": {
     "url": "https://BROKER_HOST/webhooks/github",
     "active": true
   },
   "redirect_url": "https://BROKER_HOST/",
-  "public": false,
+  "public": true,
   "default_permissions": {
     "metadata": "read",
     "contents": "write"

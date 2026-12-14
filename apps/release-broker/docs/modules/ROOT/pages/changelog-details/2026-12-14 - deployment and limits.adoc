@@ -1,0 +1,19 @@
+= 2026-12-14
+:hide-page:
+:navtree-parent: changelog.adoc
+
+== Deployed on packagehub.dev, open to anyone
+
+The first deployment, after Ryan's review of the local version.
+
+* *Hosting*: Worker `+packagehub-release-broker+` with custom domain `+broker.packagehub.dev+` and its `+workers.dev+` address, D1 database `+release-broker+`, on the Cloudflare free plan only. `+wrangler.jsonc+` pins the account id.
+* *Free-plan design*: a per-invocation subrequest budget (`+SUBREQUEST_BUDGET+`, 45 of the 50 allowed). Work that does not fit waits in D1. Repositories are recorded on install and indexed a few per minute (`+needs_index+`). The crons are now `+* * * * *+` (deliveries, indexing, and registry polling every 15 minutes) and `+7 3 * * *+` (mark everything for reindexing, prune the webhook log).
+* *Open access*: `+ALLOWED_OWNERS+` defaults to empty, so anyone who installs the App is served. The manifest makes the App public. The private-repository rule is unchanged.
+* *Limits*: `+MAX_SUBSCRIPTIONS_PER_REPO+` (50), `+MAX_SUBSCRIPTIONS_PER_INSTALLATION+` (1000), `+MAX_REPOS_PER_INSTALLATION+` (500), `+MAX_FANOUT_PER_RELEASE+` (300), `+MAX_FANOUT_PER_INSTALLATION_PER_DAY+` (2000) and `+MAX_RELEASES_PER_PUBLISHER_PER_DAY+` (20). Notes on installations and releases show when one applied.
+* *Terminology*: producer and consumer became publisher and subscriber in code, the D1 schema, the API (`+/api/publishers+`), payloads and docs. `+subscriptions.kdl+` accepts `+publisher=+` (preferred) and the Vibrato spec's `+producer=+`.
+* *GitHub App*: one App for publishers and subscribers, named PackageHub Release Broker and owned by `+dev-centr+`. `+create-app.html+` posts to the dev-centr organization's manifest page with host `+broker.packagehub.dev+`.
+* *Status pages*: `+/+` keeps its separate tables, with the columns renamed to "Subscribed via" (`+subscriptions.kdl+` or `+repo topic subscribes-<repo>+`) and "Releases followed" (`+0.5.x only+` or `+all releases+`), header tooltips and a legend. The new `+/v2+` shows one row per publisher with its subscribers in a nested table, owner avatars, Simple Icons marks for GitHub, npm and DUB (CC0), webhook and poll icons, and links to each repository or package page.
+* *Local development*: the mock GitHub's root page explains what it is instead of answering "Bad credentials".
+* *Tests*: 38 Vitest tests (31 before), adding open access, each fan-out and subscription limit, the subrequest budget carrying work to the next cron run, the `+producer=+` key and the `+/v2+` page.
+
+See xref:specification.adoc[] and xref:setup.adoc[].

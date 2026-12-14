@@ -1,0 +1,17 @@
+= Review decisions: release broker
+:hide-page:
+:navtree-parent: changelog.adoc
+
+Ryan's decisions after reviewing the first local version, relayed to the building agent on 2026-12-14. Summarized from the brief:
+
+. Push branch `+agent/release-broker+` to `+dev-centr/packagehub+`; do not merge to main.
+. The App owner is the `+dev-centr+` organization.
+. Host everything on `+packagehub.dev+` on the Cloudflare free plan only, for example `+broker.packagehub.dev+`. No `+devcentr.org+` subdomains and no redirects.
+. Deploy now: create D1, apply migrations remotely, `+wrangler deploy+`. Never print secrets.
+. One GitHub App, with no publisher and dispatch split.
+. Open to anyone: remove the default owner allow list, keep the private-repository rule, and add light free-plan abuse protection (per-installation caps on subscriptions and fan-out).
+. Terminology is strictly publisher and subscriber, never producer and consumer: code, API paths, UI, docs and KDL schema docs. Accept the Vibrato spec's `+producer=+` key and document `+publisher+` as preferred.
+. Prepare the GitHub App creation for Ryan to finish in his browser.
+
+Status page: keep the current page and add a combined variation at a separate route, with owner avatars, ecosystem and signal icons, links that inherit the text color and underline on hover or focus, and plain labels with tooltips or a legend in place of the "topic" origin and the "Line" column.
+The mock GitHub should explain itself at its root instead of answering "bad credentials".
