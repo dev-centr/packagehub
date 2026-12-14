@@ -4,7 +4,7 @@
 //   node scripts/simulate.mjs install            installation.created for the mock installations 1 and 2
 //   node scripts/simulate.mjs release [tag]      release.published for dev-centr/facto-lib (default v1.4.0)
 //   node scripts/simulate.mjs push               push to dev-centr/docs touching .github/subscriptions.kdl
-//   node scripts/simulate.mjs cron               run the */15 cron (poll registries, retry deliveries)
+//   node scripts/simulate.mjs cron               run the cron with polling (send due deliveries, index, poll registries)
 //   node scripts/simulate.mjs all                install, release, cron
 import { createHmac, randomUUID } from "node:crypto";
 import { readFileSync } from "node:fs";

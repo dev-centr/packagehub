@@ -1,15 +1,15 @@
 import { KdlNode, KdlValue, parseKdl } from "./kdl";
-import { normalizeProducer, ProducerSource } from "./producers";
+import { normalizePublisher, PublisherSource } from "./publishers";
 
 /**
  * One subscription from .github/subscriptions.kdl (schema: Vibrato automated-updating spec, version 1)
- * or from a subscribes-<producer-repo> topic.
+ * or from a subscribes-<publisher-repo> topic.
  */
 export interface SubscriptionSpec {
-  /** Producer key: "owner/repo" (lowercase), "*\/repo" for topic subscriptions, "npm:name", "dub:name". */
-  producer: string;
-  producerName: string;
-  source: ProducerSource;
+  /** Publisher key: "owner/repo" (lowercase), "*\/repo" for topic subscriptions, "npm:name", "dub:name". */
+  publisher: string;
+  publisherName: string;
+  source: PublisherSource;
   origin: "kdl" | "topic";
   events: string[];
   line: string | null;
@@ -61,12 +61,13 @@ export function parseSubscriptions(text: string): ParsedSubscriptions {
   const seen = new Set<string>();
   const subscriptions: SubscriptionSpec[] = [];
   for (const n of subscribeNodes) {
-    const rawProducer = str(n.props.producer) ?? str(n.args[0]);
-    if (!rawProducer) {
-      warnings.push(`line ${n.line}: subscribe needs producer="owner/repo"`);
+    // "publisher" is the preferred key; "producer" is the original key in the Vibrato spec and still accepted.
+    const rawPublisher = str(n.props.publisher) ?? str(n.props.producer) ?? str(n.args[0]);
+    if (!rawPublisher) {
+      warnings.push(`line ${n.line}: subscribe needs publisher="owner/repo"`);
       continue;
     }
-    const ref = normalizeProducer(rawProducer);
+    const ref = normalizePublisher(rawPublisher);
     if ("error" in ref) {
       warnings.push(`line ${n.line}: ${ref.error}`);
       continue;
@@ -77,8 +78,8 @@ export function parseSubscriptions(text: string): ParsedSubscriptions {
     }
     seen.add(ref.key);
     const sub: SubscriptionSpec = {
-      producer: ref.key,
-      producerName: ref.name,
+      publisher: ref.key,
+      publisherName: ref.name,
       source: ref.source,
       origin: "kdl",
       events: [],
@@ -133,17 +134,17 @@ export function parseSubscriptions(text: string): ParsedSubscriptions {
   return { version, subscriptions, warnings };
 }
 
-/** subscribes-<producer-repo> topics. The owner is resolved at fan-out time (same owner, or both in ALLOWED_OWNERS). */
+/** subscribes-<publisher-repo> topics. The owner is resolved at fan-out time (same owner, or both in ALLOWED_OWNERS). */
 export function topicSubscriptions(topics: string[], alreadyDeclared: SubscriptionSpec[]): SubscriptionSpec[] {
-  const declaredRepos = new Set(alreadyDeclared.filter((s) => s.source === "github").map((s) => s.producer.split("/")[1]));
+  const declaredRepos = new Set(alreadyDeclared.filter((s) => s.source === "github").map((s) => s.publisher.split("/")[1]));
   const out: SubscriptionSpec[] = [];
   for (const t of topics) {
     const m = /^subscribes-([a-z0-9._-]+)$/.exec(t.toLowerCase());
     if (!m || declaredRepos.has(m[1])) continue;
     declaredRepos.add(m[1]);
     out.push({
-      producer: `*/${m[1]}`,
-      producerName: `*/${m[1]}`,
+      publisher: `*/${m[1]}`,
+      publisherName: `*/${m[1]}`,
       source: "github",
       origin: "topic",
       events: [],

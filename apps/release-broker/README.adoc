@@ -3,34 +3,35 @@
 :toc-title:
 
 **Let any repository subscribe to another repository's releases.**
-GitHub's `repository_dispatch` is point-to-point: a producer has to list every consumer and hold a token for each one.
+GitHub's `repository_dispatch` is point-to-point: a publisher has to list every subscriber and hold a token for each one.
 The release broker is a GitHub App plus a Cloudflare Worker that turns that around.
-Consumers declare what they follow, and the broker sends each of them a `repository_dispatch` when the producer publishes.
+Subscribers declare what they follow, and the broker sends each of them a `repository_dispatch` when the publisher publishes.
 
-It is planned as a feature of https://pkgpublish.dev[pkgpublish] (working name pkgpub), part of link:../../README.adoc[PackageHub].
-Status: first local version. Not deployed yet.
+It is part of link:../../README.adoc[PackageHub] and runs at https://broker.packagehub.dev/ on the Cloudflare free plan.
+Anyone can install the App; light per-installation limits keep the free plan available to everyone.
+Status: deployed; the GitHub App is being created.
 
 toc::[]
 
 == What it does
 
 * *Subscribe by declaring.* A repository installs the App and adds `.github/subscriptions.kdl`, or a `subscribes-<repo>` topic inside an organization.
-* *Fan out on release.* A `release` webhook from the producer becomes one `repository_dispatch` per subscriber, sent with that subscriber's short-lived installation token. No personal access tokens.
+* *Fan out on release.* A `release` webhook from the publisher becomes one `repository_dispatch` per subscriber, sent with that subscriber's short-lived installation token. No personal access tokens.
 * *Follow packages too.* npm and DUB packages are polled every 15 minutes and feed the same fan-out.
-* *Retry and report.* Every delivery is recorded and retried with backoff. A read API and status page show producers, subscribers, deliveries and token status.
+* *Retry and report.* Every delivery is recorded and retried with backoff. A read API and two status pages (https://broker.packagehub.dev/[separate tables], https://broker.packagehub.dev/v2[combined view]) show publishers, subscribers, deliveries and token status.
 
-Scheduled polling in each subscriber stays the baseline. The broker makes updates arrive in seconds instead of hours; it does not replace the poll.
+Scheduled polling in each subscriber remains the baseline. The broker makes updates arrive in seconds instead of hours; it does not replace the poll.
 
 == Subscribing
 
 [source,kdl]
 ----
 subscriptions version=1 {
-    subscribe producer="dev-centr/facto-lib" {
+    subscribe publisher="dev-centr/facto-lib" {
         line "1"
         dispatch
     }
-    subscribe producer="npm:left-pad" { dispatch; }
+    subscribe publisher="npm:left-pad" { dispatch; }
 }
 ----
 
@@ -43,7 +44,8 @@ on:
     types: [upstream-release]
 ----
 
-The payload carries `producer`, `tag`, `version`, `url`, `released_at` and `source`.
+`publisher=` is the preferred key; the Vibrato spec's `producer=` works too.
+The payload carries `publisher`, `tag`, `version`, `url`, `released_at` and `source`.
 
 == Running it locally
 
@@ -63,7 +65,7 @@ npm run simulate        # terminal 3: install, release, cron
 * link:docs/modules/ROOT/pages/specification.adoc[Specification]
 * link:docs/modules/ROOT/pages/subscriptions-kdl.adoc[subscriptions.kdl reference]
 * link:docs/modules/ROOT/pages/read-api.adoc[Read API]
-* link:docs/modules/ROOT/pages/setup.adoc[Setup] (GitHub App, D1, secrets)
+* link:docs/modules/ROOT/pages/setup.adoc[Setup] (GitHub App, D1, secrets, deployment)
 * link:docs/modules/ROOT/pages/local-development.adoc[Local development]
 
 == Changelog

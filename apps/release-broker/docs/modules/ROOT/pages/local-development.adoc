@@ -4,7 +4,7 @@
 :page-orig-author: Ryan Johnson
 :page-last-author: name=Ryan Johnson; harness=Grok Bot
 :page-created: 2026-12-13
-:page-last-edited: 2026-12-13
+:page-last-edited: 2026-12-14
 :page-diataxis: how-to
 :page-doc-type: how-to
 :page-keywords: local development, wrangler dev, vitest, mock GitHub, simulate webhook, D1 local
@@ -59,7 +59,8 @@ Invoke-WebRequest -Method POST "http://127.0.0.1:8788/__mock/npm/left-pad?versio
 npm run simulate -- cron
 ----
 
-Then open http://127.0.0.1:8787/ or http://127.0.0.1:8787/api/graph.
+Then open http://127.0.0.1:8787/ (separate tables), http://127.0.0.1:8787/v2 (combined view) or http://127.0.0.1:8787/api/graph.
 `+GET http://127.0.0.1:8788/__mock/state+` lists the dispatches the mock received.
+The mock's root, http://127.0.0.1:8788/, explains what the mock is; its API routes answer "Bad credentials" to a browser because they expect the broker's tokens.
 
 `+.dev.vars+` is gitignored. `+npm run dev:setup+` never overwrites an existing one without `+--force+`.

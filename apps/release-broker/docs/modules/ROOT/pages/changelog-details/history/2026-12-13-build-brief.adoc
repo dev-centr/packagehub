@@ -3,6 +3,7 @@
 :navtree-parent: changelog.adoc
 
 The request this first version was built from, as relayed to the building agent on 2026-12-13.
+The brief says producer and consumer; since 2026-12-14 the broker says publisher and subscriber. The text below is kept as relayed.
 Ryan's own words were "yeah, let's make it for real", answering a proposal for a GitHub App broker that fans out `+repository_dispatch+` to subscribed repositories.
 
 [source,text]

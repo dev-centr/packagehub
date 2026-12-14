@@ -1,9 +1,10 @@
-import { getInstallation, logWebhook, removeRepositories, upsertInstallation, upsertProducer } from "./db";
+import { getInstallation, logWebhook, removeRepositories, upsertInstallation, upsertPublisher } from "./db";
 import { verifyWebhookSignature } from "./crypto";
 import type { Env } from "./env";
 import { planDeliveries, processDueDeliveries, recordRelease, ReleaseInput } from "./fanout";
 import { GhRepo, GitHubClient } from "./github";
-import { indexInstallation, indexRepository, removeInstallation, SUBSCRIPTIONS_PATH } from "./indexer";
+import { indexInstallation, indexPending, indexRepository, NEEDS_META, removeInstallation, saveRepository, SUBSCRIPTIONS_PATH } from "./indexer";
+import { limit } from "./limits";
 import { errorText, json, versionFromTag } from "./util";
 
 interface Result {
@@ -75,15 +76,10 @@ async function route(
       if (removed.length) await removeRepositories(env, removed.map((r) => r.full_name));
       const added: GhRepo[] = p.repositories_added ?? [];
       if (status === "active" && added.length) {
-        background(
-          "index added repositories",
-          (async () => {
-            for (const r of added) {
-              const full = await gh.getRepo(inst.id, r.full_name);
-              if (full) await indexRepository(env, gh, inst.id, full);
-            }
-          })(),
-        );
+        const cap = limit(env, "MAX_REPOS_PER_INSTALLATION");
+        const count = await env.DB.prepare("SELECT COUNT(*) AS n FROM repositories WHERE installation_id = ?1").bind(inst.id).first<{ n: number }>();
+        for (const r of added.slice(0, Math.max(0, cap - (count?.n ?? 0)))) await saveRepository(env, inst.id, r, NEEDS_META);
+        background("index added repositories", indexPending(env, gh, { installationId: inst.id }));
       }
       return { status: 202, summary: `${added.length} added, ${removed.length} removed` };
     }
@@ -112,13 +108,8 @@ async function route(
         await removeRepositories(env, [`${owner}/${p.changes.repository.name.from}`]);
       }
       if (!installationId || !(await activeInstallation(env, installationId))) return { status: 202, summary: "ignored: installation not active" };
-      background(
-        "reindex repository",
-        (async () => {
-          const full = await gh.getRepo(installationId, repo.full_name);
-          if (full) await indexRepository(env, gh, installationId, full);
-        })(),
-      );
+      await saveRepository(env, installationId, repo, NEEDS_META);
+      background("reindex repository", indexPending(env, gh, { fullName: repo.full_name }));
       return { status: 202, summary: `reindexing ${repo.full_name}` };
     }
 
@@ -129,9 +120,9 @@ async function route(
       if (rel.draft) return { status: 202, summary: "ignored: draft" };
       if (!installationId || !(await activeInstallation(env, installationId))) return { status: 202, summary: "ignored: installation not active" };
       const key = repo.full_name.toLowerCase();
-      await upsertProducer(env, { key, source: "github", name: repo.full_name, installationId, private: !!repo.private });
+      await upsertPublisher(env, { key, source: "github", name: repo.full_name, installationId, private: !!repo.private });
       const input: ReleaseInput = {
-        producer: key,
+        publisher: key,
         source: "github",
         tag: rel.tag_name,
         version: versionFromTag(rel.tag_name),

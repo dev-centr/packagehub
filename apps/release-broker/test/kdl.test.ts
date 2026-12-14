@@ -3,10 +3,10 @@ import { KdlParseError, parseKdl } from "../src/kdl";
 
 describe("parseKdl", () => {
   it("parses nodes, arguments, properties and children", () => {
-    const [n] = parseKdl('subscriptions version=1 {\n  subscribe producer="a/b" {\n    events "x" "y"\n  }\n}\n');
+    const [n] = parseKdl('subscriptions version=1 {\n  subscribe publisher="a/b" {\n    events "x" "y"\n  }\n}\n');
     expect(n.name).toBe("subscriptions");
     expect(n.props.version).toBe(1);
-    expect(n.children[0].props.producer).toBe("a/b");
+    expect(n.children[0].props.publisher).toBe("a/b");
     expect(n.children[0].children[0].args).toEqual(["x", "y"]);
     expect(n.children[0].children[0].line).toBe(3);
   });

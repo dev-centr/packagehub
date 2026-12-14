@@ -1,6 +1,7 @@
 import { recordTokenStatus } from "./db";
 import { createAppJwt, importAppPrivateKey } from "./crypto";
 import type { Env } from "./env";
+import { Budget } from "./limits";
 import { errorText } from "./util";
 
 export interface GhRepo {
@@ -52,7 +53,13 @@ async function messageOf(res: Response): Promise<string> {
 
 export class GitHubClient {
   private key?: Promise<CryptoKey>;
-  constructor(private readonly env: Env) {}
+  readonly budget: Budget;
+  constructor(
+    private readonly env: Env,
+    budget?: Budget,
+  ) {
+    this.budget = budget ?? Budget.for(env);
+  }
 
   private get base(): string {
     return (this.env.GITHUB_API_URL || "https://api.github.com").replace(/\/+$/, "");
@@ -62,7 +69,7 @@ export class GitHubClient {
     return {
       authorization: auth,
       accept,
-      "user-agent": `${this.env.BROKER_NAME || "pkgpub"}-release-broker`,
+      "user-agent": `${this.env.BROKER_NAME || "packagehub"}-release-broker`,
       "x-github-api-version": "2022-11-28",
     };
   }
@@ -80,6 +87,7 @@ export class GitHubClient {
     const cached = tokenCache.get(installationId);
     if (cached && cached.expiresAt - Date.now() > 5 * 60_000) return cached.token;
     let res: Response;
+    this.budget.take();
     try {
       res = await fetch(`${this.base}/app/installations/${installationId}/access_tokens`, {
         method: "POST",
@@ -102,6 +110,7 @@ export class GitHubClient {
 
   async request(installationId: number, method: string, path: string, opts: { body?: unknown; accept?: string } = {}): Promise<Response> {
     const token = await this.installationToken(installationId);
+    this.budget.take();
     const headers = this.headers(`token ${token}`, opts.accept);
     if (opts.body !== undefined) headers["content-type"] = "application/json";
     const res = await fetch(`${this.base}${path}`, {

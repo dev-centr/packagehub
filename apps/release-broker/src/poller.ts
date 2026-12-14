@@ -1,8 +1,9 @@
-import type { ProducerRow } from "./db";
+import type { PublisherRow } from "./db";
 import type { Env } from "./env";
 import { planDeliveries, recordRelease } from "./fanout";
 import { GitHubClient } from "./github";
-import type { ProducerSource } from "./producers";
+import { BudgetExhausted } from "./limits";
+import type { PublisherSource } from "./publishers";
 import { errorText, nowIso, versionFromTag } from "./util";
 
 export interface LatestRelease {
@@ -15,18 +16,19 @@ export interface LatestRelease {
 
 /**
  * A registry adapter answers "what is the latest release of <name>?". Add winget, PyPI, crates.io, ...
- * by writing one adapter and adding its prefix to producers.ts.
+ * by writing one adapter and adding its prefix to publishers.ts.
  */
 export interface RegistryAdapter {
-  source: ProducerSource;
-  latest(name: string, env: Env, gh: GitHubClient, producer: ProducerRow): Promise<LatestRelease | null>;
+  source: PublisherSource;
+  latest(name: string, env: Env, gh: GitHubClient, publisher: PublisherRow): Promise<LatestRelease | null>;
 }
 
-const UA = (env: Env) => ({ "user-agent": `${env.BROKER_NAME || "pkgpub"}-release-broker`, accept: "application/json" });
+const UA = (env: Env) => ({ "user-agent": `${env.BROKER_NAME || "packagehub"}-release-broker`, accept: "application/json" });
 
 export const npmAdapter: RegistryAdapter = {
   source: "npm",
-  async latest(name, env) {
+  async latest(name, env, gh) {
+    gh.budget.take();
     const base = (env.NPM_REGISTRY_URL || "https://registry.npmjs.org").replace(/\/+$/, "");
     const res = await fetch(`${base}/${name.replace("/", "%2F")}/latest`, { headers: UA(env) });
     if (res.status === 404) return null;
@@ -45,7 +47,8 @@ export const npmAdapter: RegistryAdapter = {
 
 export const dubAdapter: RegistryAdapter = {
   source: "dub",
-  async latest(name, env) {
+  async latest(name, env, gh) {
+    gh.budget.take();
     const base = (env.DUB_REGISTRY_URL || "https://code.dlang.org").replace(/\/+$/, "");
     const pkg = name.split(":")[0];
     const res = await fetch(`${base}/api/packages/${encodeURIComponent(pkg)}/latest`, { headers: UA(env) });
@@ -63,18 +66,18 @@ export const dubAdapter: RegistryAdapter = {
   },
 };
 
-/** GitHub producers that have not installed the App: read releases/latest with a subscriber's installation token (public repos). */
+/** GitHub publishers that have not installed the App: read releases/latest with a subscriber's installation token (public repos). */
 export const githubPollAdapter: RegistryAdapter = {
   source: "github",
-  async latest(_name, env, gh, producer) {
+  async latest(_name, env, gh, publisher) {
     const sub = await env.DB.prepare(
       `SELECT rp.installation_id FROM subscriptions s JOIN repositories rp ON rp.full_name = s.subscriber
-       JOIN installations i ON i.id = rp.installation_id WHERE s.producer = ?1 AND i.status = 'active' LIMIT 1`,
+       JOIN installations i ON i.id = rp.installation_id WHERE s.publisher = ?1 AND i.status = 'active' LIMIT 1`,
     )
-      .bind(producer.key)
+      .bind(publisher.key)
       .first<{ installation_id: number }>();
     if (!sub) return null;
-    const rel = await gh.latestRelease(sub.installation_id, producer.name);
+    const rel = await gh.latestRelease(sub.installation_id, publisher.name);
     if (!rel || rel.draft) return null;
     return {
       tag: rel.tag_name,
@@ -86,7 +89,7 @@ export const githubPollAdapter: RegistryAdapter = {
   },
 };
 
-export const adapters: Partial<Record<ProducerSource, RegistryAdapter>> = {
+export const adapters: Partial<Record<PublisherSource, RegistryAdapter>> = {
   npm: npmAdapter,
   dub: dubAdapter,
   github: githubPollAdapter,
@@ -101,24 +104,25 @@ export interface PollSummary {
 }
 
 /**
- * Poll producers that have subscribers but no webhook: npm, DUB, and GitHub repos without the App.
+ * Poll publishers that have subscribers but no webhook: npm, DUB, and GitHub repos without the App.
  * The first poll records a baseline; a later change records a release and plans deliveries.
  */
-export async function pollProducers(env: Env, gh: GitHubClient, opts: { now?: Date; limit?: number } = {}): Promise<PollSummary> {
+export async function pollPublishers(env: Env, gh: GitHubClient, opts: { now?: Date; limit?: number } = {}): Promise<PollSummary> {
   const now = opts.now ?? new Date();
   const ts = nowIso(now);
   const rows = await env.DB.prepare(
-    `SELECT p.* FROM producers p
+    `SELECT p.* FROM publishers p
      WHERE (p.source <> 'github' OR p.installation_id IS NULL)
-       AND EXISTS (SELECT 1 FROM subscriptions s WHERE s.producer = p.key)
+       AND EXISTS (SELECT 1 FROM subscriptions s WHERE s.publisher = p.key)
      ORDER BY COALESCE(p.last_polled_at, '') ASC LIMIT ?1`,
   )
     .bind(opts.limit ?? 50)
-    .all<ProducerRow>();
+    .all<PublisherRow>();
   const summary: PollSummary = { polled: 0, baselined: 0, released: 0, planned: 0, errors: 0 };
   for (const p of rows.results) {
     const adapter = adapters[p.source];
     if (!adapter) continue;
+    if (!gh.budget.has(p.source === "github" ? 2 : 1)) break;
     summary.polled++;
     try {
       const latest = await adapter.latest(p.name, env, gh, p);
@@ -127,7 +131,7 @@ export async function pollProducers(env: Env, gh: GitHubClient, opts: { now?: Da
         continue;
       }
       if (p.last_tag === null) {
-        await env.DB.prepare("UPDATE producers SET last_version = ?2, last_tag = ?3, last_polled_at = ?4, poll_status = 'baseline', poll_error = NULL WHERE key = ?1")
+        await env.DB.prepare("UPDATE publishers SET last_version = ?2, last_tag = ?3, last_polled_at = ?4, poll_status = 'baseline', poll_error = NULL WHERE key = ?1")
           .bind(p.key, latest.version, latest.tag, ts)
           .run();
         summary.baselined++;
@@ -135,7 +139,7 @@ export async function pollProducers(env: Env, gh: GitHubClient, opts: { now?: Da
       }
       if (latest.tag !== p.last_tag) {
         const input = {
-          producer: p.key,
+          publisher: p.key,
           source: p.source,
           tag: latest.tag,
           version: latest.version,
@@ -152,6 +156,7 @@ export async function pollProducers(env: Env, gh: GitHubClient, opts: { now?: Da
       }
       await setPoll(env, p.key, ts, "ok", null);
     } catch (e) {
+      if (e instanceof BudgetExhausted) break;
       summary.errors++;
       await setPoll(env, p.key, ts, "error", errorText(e));
     }
@@ -160,5 +165,5 @@ export async function pollProducers(env: Env, gh: GitHubClient, opts: { now?: Da
 }
 
 async function setPoll(env: Env, key: string, ts: string, status: string, error: string | null): Promise<void> {
-  await env.DB.prepare("UPDATE producers SET last_polled_at = ?2, poll_status = ?3, poll_error = ?4 WHERE key = ?1").bind(key, ts, status, error).run();
+  await env.DB.prepare("UPDATE publishers SET last_polled_at = ?2, poll_status = ?3, poll_error = ?4 WHERE key = ?1").bind(key, ts, status, error).run();
 }

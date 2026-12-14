@@ -17,14 +17,14 @@ const state = {
       files: {
         ".github/subscriptions.kdl": kdl(`
 subscriptions version=1 {
-    subscribe producer="dev-centr/facto-lib" {
+    subscribe publisher="dev-centr/facto-lib" {
         line "1"
         pin rolling=#true
         poll schedule="17 */6 * * *" source="rolling-tag"
         dispatch internal=#true
     }
-    subscribe producer="npm:left-pad" { dispatch broker=#true; }
-    subscribe producer="dub:tgc" { dispatch; }
+    subscribe publisher="npm:left-pad" { dispatch broker=#true; }
+    subscribe publisher="dub:tgc" { dispatch; }
 }`),
       },
     },
@@ -36,7 +36,7 @@ subscriptions version=1 {
       files: {
         ".github/subscriptions.kdl": kdl(`
 subscriptions version=1 {
-    subscribe producer="dev-centr/facto-lib" {
+    subscribe publisher="dev-centr/facto-lib" {
         events "extension-updated"
         dispatch internal=#true
     }
@@ -65,6 +65,21 @@ createServer(async (req, res) => {
   for await (const chunk of req) body += chunk;
   const p = url.pathname;
   let m;
+  if (p === "/" && req.method === "GET") {
+    res.writeHead(200, { "content-type": "text/html; charset=utf-8" });
+    return res.end(`<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Mock GitHub for the release broker</title>
+<style>body{font:15px/1.5 system-ui,sans-serif;max-width:44rem;margin:2rem auto;padding:0 1rem}code{font-size:13px}</style></head><body>
+<h1>Mock GitHub (local development only)</h1>
+<p>This server stands in for api.github.com and the npm and DUB registries so the broker on
+<a href="http://127.0.0.1:8787/">127.0.0.1:8787</a> can run without a real GitHub App. It is not meant to be browsed:
+its API routes expect the broker's App JWT or installation token, so opening them directly returns "Bad credentials", the same answer real GitHub gives.</p>
+<ul>
+<li><a href="/__mock/state"><code>/__mock/state</code></a> shows the fake registry versions and every repository_dispatch the broker sent.</li>
+<li><code>node scripts/simulate.mjs</code> sends signed webhooks to the broker and bumps fake npm/DUB versions.</li>
+<li>The broker's status pages: <a href="http://127.0.0.1:8787/">separate tables</a> and <a href="http://127.0.0.1:8787/v2">combined view</a>.</li>
+</ul>
+<p>Stop it with Ctrl+C in its terminal; nothing else depends on it.</p></body></html>`);
+  }
   if (p === "/__mock/state") return send(res, 200, { npm: state.npm, dub: state.dub, dispatches: state.dispatches });
   if ((m = /^\/__mock\/(npm|dub)\/(.+)$/.exec(p)) && req.method === "POST") {
     state[m[1]][decodeURIComponent(m[2])] = url.searchParams.get("version");

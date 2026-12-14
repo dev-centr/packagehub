@@ -1,11 +1,11 @@
 {
-  "name": "pkgpub-release-broker",
+  "name": "packagehub-release-broker",
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Release subscription broker: a GitHub App + Cloudflare Worker that fans out repository_dispatch to repos that subscribe to a producer's releases.",
+  "description": "Release subscription broker for PackageHub: a GitHub App + Cloudflare Worker that sends repository_dispatch to every repository subscribed to a publisher's releases.",
   "scripts": {
-    "dev": "wrangler dev --test-scheduled --port 8787",
+    "dev": "wrangler dev --test-scheduled --port 8787 --ip 127.0.0.1",
     "test": "vitest run",
     "test:watch": "vitest",
     "types": "wrangler types",
@@ -13,7 +13,9 @@
     "db:migrate:local": "wrangler d1 migrations apply release-broker --local",
     "dev:setup": "node scripts/dev-setup.mjs",
     "mock:github": "node scripts/mock-github.mjs",
-    "simulate": "node scripts/simulate.mjs"
+    "simulate": "node scripts/simulate.mjs",
+    "db:migrate:remote": "wrangler d1 migrations apply release-broker --remote",
+    "deploy": "wrangler deploy"
   },
   "devDependencies": {
     "@cloudflare/vitest-plugin": "^1.11.3",

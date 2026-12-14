@@ -32,12 +32,12 @@ export async function testEnv(over: Partial<Env> = {}): Promise<Env> {
   const keys = await testKeys();
   return {
     ...(bindings as unknown as Env),
-    BROKER_NAME: "pkgpub",
+    BROKER_NAME: "packagehub",
     DEFAULT_EVENT_TYPE: "upstream-release",
     GITHUB_API_URL: "https://api.github.test",
     NPM_REGISTRY_URL: "https://npm.test",
     DUB_REGISTRY_URL: "https://dub.test",
-    ALLOWED_OWNERS: "dev-centr,dlang-supplemental",
+    ALLOWED_OWNERS: "",
     GITHUB_APP_ID: APP_ID,
     GITHUB_APP_PRIVATE_KEY: keys.pkcs1Pem,
     GITHUB_WEBHOOK_SECRET: WEBHOOK_SECRET,
@@ -48,7 +48,7 @@ export async function testEnv(over: Partial<Env> = {}): Promise<Env> {
 
 export async function resetDb(env: Env): Promise<void> {
   await env.DB.batch(
-    ["deliveries", "releases", "subscriptions", "producers", "repositories", "installations", "webhook_log"].map((t) => env.DB.prepare(`DELETE FROM ${t}`)),
+    ["deliveries", "releases", "subscriptions", "publishers", "repositories", "installations", "webhook_log"].map((t) => env.DB.prepare(`DELETE FROM ${t}`)),
   );
   clearTokenCache();
 }

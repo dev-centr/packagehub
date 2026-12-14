@@ -13,7 +13,7 @@ if (!code) {
 const envArgs = rest[0] === "--env" && rest[1] ? ["--env", rest[1]] : [];
 const res = await fetch(`https://api.github.com/app-manifests/${encodeURIComponent(code)}/conversions`, {
   method: "POST",
-  headers: { accept: "application/vnd.github+json", "user-agent": "pkgpub-release-broker-setup", "x-github-api-version": "2022-11-28" },
+  headers: { accept: "application/vnd.github+json", "user-agent": "packagehub-release-broker-setup", "x-github-api-version": "2022-11-28" },
 });
 const app = await res.json();
 if (!res.ok) {

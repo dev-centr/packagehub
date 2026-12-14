@@ -1,20 +1,21 @@
 import type { DeliveryRow, SubscriptionRow } from "./db";
 import type { Env } from "./env";
 import { GitHubClient, GitHubError } from "./github";
-import type { ProducerSource } from "./producers";
+import { BudgetExhausted, limit } from "./limits";
+import type { PublisherSource } from "./publishers";
 import { chooseEventType } from "./subscriptions";
 import { errorText, isPrereleaseVersion, lineMatches, nowIso, ownerOf, parseOwners } from "./util";
 
 export interface ReleaseInput {
-  /** Producer key (owner/repo lowercase, npm:name, dub:name). */
-  producer: string;
-  source: ProducerSource;
+  /** Publisher key (owner/repo lowercase, npm:name, dub:name). */
+  publisher: string;
+  source: PublisherSource;
   tag: string;
   version: string | null;
   url: string | null;
   releasedAt: string | null;
   prerelease: boolean;
-  /** Private GitHub producers only fan out to subscribers with the same owner. */
+  /** Private GitHub publishers only fan out to subscribers with the same owner. */
   private: boolean;
 }
 
@@ -25,16 +26,16 @@ const LEASE_S = 300;
 
 export async function recordRelease(env: Env, r: ReleaseInput): Promise<{ releaseId: number; isNew: boolean }> {
   const ins = await env.DB.prepare(
-    `INSERT OR IGNORE INTO releases (producer, source, tag, version, url, released_at, prerelease, received_at)
+    `INSERT OR IGNORE INTO releases (publisher, source, tag, version, url, released_at, prerelease, received_at)
      VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8)`,
   )
-    .bind(r.producer, r.source, r.tag, r.version, r.url, r.releasedAt, r.prerelease ? 1 : 0, nowIso())
+    .bind(r.publisher, r.source, r.tag, r.version, r.url, r.releasedAt, r.prerelease ? 1 : 0, nowIso())
     .run();
-  const row = await env.DB.prepare("SELECT id FROM releases WHERE producer = ?1 AND tag = ?2").bind(r.producer, r.tag).first<{ id: number }>();
+  const row = await env.DB.prepare("SELECT id FROM releases WHERE publisher = ?1 AND tag = ?2").bind(r.publisher, r.tag).first<{ id: number }>();
   await env.DB.prepare(
-    "UPDATE producers SET last_version = COALESCE(?2, last_version), last_tag = ?3, last_release_at = ?4 WHERE key = ?1",
+    "UPDATE publishers SET last_version = COALESCE(?2, last_version), last_tag = ?3, last_release_at = ?4 WHERE key = ?1",
   )
-    .bind(r.producer, r.version, r.tag, r.releasedAt ?? nowIso())
+    .bind(r.publisher, r.version, r.tag, r.releasedAt ?? nowIso())
     .run();
   return { releaseId: row!.id, isNew: (ins.meta.changes ?? 0) > 0 };
 }
@@ -43,50 +44,83 @@ type MatchRow = SubscriptionRow & { installation_id: number };
 
 /** Find matching subscribers and create one pending delivery per (subscriber, event_type). Idempotent. */
 export async function planDeliveries(env: Env, releaseId: number, r: ReleaseInput, now = new Date()): Promise<number> {
-  const repoName = r.source === "github" ? r.producer.split("/")[1] : null;
+  const repoName = r.source === "github" ? r.publisher.split("/")[1] : null;
   const rows = await env.DB.prepare(
     `SELECT s.*, rp.installation_id FROM subscriptions s
      JOIN repositories rp ON rp.full_name = s.subscriber
      JOIN installations i ON i.id = rp.installation_id
-     WHERE (s.producer = ?1 OR s.producer = ?2) AND s.dispatch = 1 AND i.status = 'active'`,
+     WHERE (s.publisher = ?1 OR s.publisher = ?2) AND s.dispatch = 1 AND i.status = 'active'`,
   )
-    .bind(r.producer, repoName ? `*/${repoName}` : null)
+    .bind(r.publisher, repoName ? `*/${repoName}` : null)
     .all<MatchRow>();
 
   const allowed = parseOwners(env.ALLOWED_OWNERS);
-  const producerOwner = r.source === "github" ? ownerOf(r.producer) : null;
+  const publisherOwner = r.source === "github" ? ownerOf(r.publisher) : null;
   const prerelease = r.prerelease || isPrereleaseVersion(r.version);
   const planned = new Map<string, { subscriber: string; eventType: string }>();
   for (const s of rows.results) {
-    if (s.subscriber === r.producer) continue;
+    if (s.subscriber === r.publisher) continue;
     const subOwner = ownerOf(s.subscriber);
-    if (s.producer.startsWith("*/")) {
+    if (s.publisher.startsWith("*/")) {
       // Topic discovery is internal only: same owner, or both owners on the allow list.
-      const internal = subOwner === producerOwner || (allowed.has(subOwner) && allowed.has(producerOwner ?? ""));
+      const internal = subOwner === publisherOwner || (allowed.has(subOwner) && allowed.has(publisherOwner ?? ""));
       if (!internal) continue;
     }
-    if (r.private && subOwner !== producerOwner) continue;
+    if (r.private && subOwner !== publisherOwner) continue;
     if (prerelease && !s.prerelease) continue;
     if (!lineMatches(s.line, r.version)) continue;
     const eventType = chooseEventType({ eventType: s.event_type, events: JSON.parse(s.events) as string[] }, env.DEFAULT_EVENT_TYPE || "upstream-release");
     planned.set(`${s.subscriber}\u0000${eventType}`, { subscriber: s.subscriber, eventType });
   }
   if (planned.size === 0) return 0;
+
+  // Abuse guard rails (free tier): releases per publisher per day, fan-out per release, fan-out per installation per day.
+  const dayAgo = nowIso(new Date(now.getTime() - 86400_000));
+  let targets = [...planned.values()];
+  const notes: string[] = [];
+  const recent = await env.DB.prepare("SELECT COUNT(*) AS n FROM releases WHERE publisher = ?1 AND received_at > ?2 AND id <> ?3")
+    .bind(r.publisher, dayAgo, releaseId)
+    .first<{ n: number }>();
+  if ((recent?.n ?? 0) >= limit(env, "MAX_RELEASES_PER_PUBLISHER_PER_DAY")) {
+    notes.push(`not delivered: more than ${limit(env, "MAX_RELEASES_PER_PUBLISHER_PER_DAY")} releases in 24 hours (MAX_RELEASES_PER_PUBLISHER_PER_DAY)`);
+    targets = [];
+  }
+  const perRelease = limit(env, "MAX_FANOUT_PER_RELEASE");
+  if (targets.length > perRelease) {
+    notes.push(`${targets.length - perRelease} subscribers skipped (MAX_FANOUT_PER_RELEASE)`);
+    targets = targets.slice(0, perRelease);
+  }
+  const pub = await env.DB.prepare("SELECT installation_id FROM publishers WHERE key = ?1").bind(r.publisher).first<{ installation_id: number | null }>();
+  if (pub?.installation_id && targets.length) {
+    const used = await env.DB.prepare(
+      `SELECT COUNT(*) AS n FROM deliveries d JOIN releases rl ON rl.id = d.release_id JOIN publishers p ON p.key = rl.publisher
+       WHERE p.installation_id = ?1 AND d.created_at > ?2 AND d.release_id <> ?3`,
+    )
+      .bind(pub.installation_id, dayAgo, releaseId)
+      .first<{ n: number }>();
+    const room = Math.max(0, limit(env, "MAX_FANOUT_PER_INSTALLATION_PER_DAY") - (used?.n ?? 0));
+    if (targets.length > room) {
+      notes.push(`${targets.length - room} subscribers skipped: the publisher's installation reached MAX_FANOUT_PER_INSTALLATION_PER_DAY`);
+      targets = targets.slice(0, room);
+    }
+  }
+  if (notes.length) await env.DB.prepare("UPDATE releases SET note = ?2 WHERE id = ?1").bind(releaseId, notes.join("; ")).run();
+  if (targets.length === 0) return 0;
   const ts = nowIso(now);
   await env.DB.batch(
-    [...planned.values()].map((p) =>
+    targets.map((p) =>
       env.DB.prepare(
         `INSERT OR IGNORE INTO deliveries (release_id, subscriber, event_type, status, attempts, next_attempt_at, created_at, updated_at)
          VALUES (?1, ?2, ?3, 'pending', 0, ?4, ?4, ?4)`,
       ).bind(releaseId, p.subscriber, p.eventType, ts),
     ),
   );
-  return planned.size;
+  return targets.length;
 }
 
 type DueRow = DeliveryRow & {
-  producer: string;
-  producer_name: string | null;
+  publisher: string;
+  publisher_name: string | null;
   source: string;
   tag: string;
   version: string | null;
@@ -112,11 +146,11 @@ export async function processDueDeliveries(
   const now = opts.now ?? new Date();
   const ts = nowIso(now);
   const rows = await env.DB.prepare(
-    `SELECT d.*, rl.producer, p.name AS producer_name, rl.source, rl.tag, rl.version, rl.url, rl.released_at,
+    `SELECT d.*, rl.publisher, p.name AS publisher_name, rl.source, rl.tag, rl.version, rl.url, rl.released_at,
             rp.installation_id, rp.display_name
      FROM deliveries d
      JOIN releases rl ON rl.id = d.release_id
-     LEFT JOIN producers p ON p.key = rl.producer
+     LEFT JOIN publishers p ON p.key = rl.publisher
      LEFT JOIN repositories rp ON rp.full_name = d.subscriber
      WHERE d.status IN ('pending', 'retrying', 'sending') AND (d.next_attempt_at IS NULL OR d.next_attempt_at <= ?1)
        AND (?2 IS NULL OR d.release_id = ?2)
@@ -127,6 +161,8 @@ export async function processDueDeliveries(
 
   const summary: ProcessSummary = { attempted: 0, delivered: 0, retrying: 0, failed: 0 };
   for (const d of rows.results) {
+    // A token mint and the dispatch may both need a fetch; leave the rest for the next run.
+    if (!gh.budget.has(2)) break;
     // Claim with a lease so the webhook's waitUntil and the cron do not both send it.
     const lease = nowIso(new Date(now.getTime() + LEASE_S * 1000));
     const claim = await env.DB.prepare(
@@ -137,6 +173,11 @@ export async function processDueDeliveries(
     if ((claim.meta.changes ?? 0) === 0) continue;
     summary.attempted++;
     const outcome = await attempt(env, gh, d);
+    if (outcome.kind === "deferred") {
+      summary.attempted--;
+      await env.DB.prepare("UPDATE deliveries SET status = ?2, next_attempt_at = ?3 WHERE id = ?1").bind(d.id, d.status === "sending" ? "retrying" : d.status, ts).run();
+      break;
+    }
     const attempts = d.attempts + 1;
     if (outcome.kind === "delivered") {
       summary.delivered++;
@@ -169,20 +210,21 @@ export async function processDueDeliveries(
 type Outcome =
   | { kind: "delivered"; status: number }
   | { kind: "retry"; status: number | null; error: string; retryAfter?: number | null }
-  | { kind: "failed"; status: number | null; error: string };
+  | { kind: "failed"; status: number | null; error: string }
+  | { kind: "deferred" };
 
 async function attempt(env: Env, gh: GitHubClient, d: DueRow): Promise<Outcome> {
   if (d.installation_id === null || !d.display_name) {
     return { kind: "failed", status: null, error: "subscriber no longer has the App installed" };
   }
   const payload = {
-    producer: d.producer_name ?? d.producer,
+    publisher: d.publisher_name ?? d.publisher,
     tag: d.tag,
     version: d.version,
     url: d.url,
     released_at: d.released_at,
     source: d.source,
-    broker: env.BROKER_NAME || "pkgpub",
+    broker: env.BROKER_NAME || "packagehub",
     delivery_id: d.id,
   };
   try {
@@ -195,6 +237,7 @@ async function attempt(env: Env, gh: GitHubClient, d: DueRow): Promise<Outcome> 
     // 403 without rate limiting: the App lacks contents:write on this repo. 404/422: gone or invalid.
     return { kind: "failed", status: res.status, error };
   } catch (e) {
+    if (e instanceof BudgetExhausted) return { kind: "deferred" };
     const status = e instanceof GitHubError && e.status ? e.status : null;
     if (status === 404 || status === 403) return { kind: "failed", status, error: errorText(e) };
     return { kind: "retry", status, error: errorText(e) };

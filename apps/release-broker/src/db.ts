@@ -1,5 +1,5 @@
 import type { Env } from "./env";
-import type { ProducerSource } from "./producers";
+import type { PublisherSource } from "./publishers";
 import type { SubscriptionSpec } from "./subscriptions";
 import { nowIso, parseOwners } from "./util";
 
@@ -12,6 +12,7 @@ export interface InstallationRow {
   token_checked_at: string | null;
   token_expires_at: string | null;
   token_error: string | null;
+  note: string | null;
 }
 
 export interface RepositoryRow {
@@ -24,11 +25,12 @@ export interface RepositoryRow {
   subscriptions_status: string;
   subscriptions_error: string | null;
   indexed_at: string | null;
+  needs_index: number;
 }
 
-export interface ProducerRow {
+export interface PublisherRow {
   key: string;
-  source: ProducerSource;
+  source: PublisherSource;
   name: string;
   installation_id: number | null;
   private: number;
@@ -43,8 +45,8 @@ export interface ProducerRow {
 export interface SubscriptionRow {
   id: number;
   subscriber: string;
-  producer: string;
-  producer_name: string;
+  publisher: string;
+  publisher_name: string;
   source: string;
   origin: string;
   events: string;
@@ -119,30 +121,30 @@ export async function recordTokenStatus(
     .run();
 }
 
-export async function upsertProducer(
+export async function upsertPublisher(
   env: Env,
-  p: { key: string; source: ProducerSource; name: string; installationId?: number | null; private?: boolean },
+  p: { key: string; source: PublisherSource; name: string; installationId?: number | null; private?: boolean },
 ): Promise<void> {
   // installation_id and private only move when the caller knows them (a repo with the App installed).
   await env.DB.prepare(
-    `INSERT INTO producers (key, source, name, installation_id, private, created_at)
+    `INSERT INTO publishers (key, source, name, installation_id, private, created_at)
      VALUES (?1, ?2, ?3, ?4, ?5, ?6)
      ON CONFLICT(key) DO UPDATE SET
-       name = CASE WHEN ?4 IS NOT NULL OR producers.source <> 'github' THEN ?3 ELSE producers.name END,
-       installation_id = COALESCE(?4, producers.installation_id),
-       private = CASE WHEN ?4 IS NOT NULL THEN ?5 ELSE producers.private END`,
+       name = CASE WHEN ?4 IS NOT NULL OR publishers.source <> 'github' THEN ?3 ELSE publishers.name END,
+       installation_id = COALESCE(?4, publishers.installation_id),
+       private = CASE WHEN ?4 IS NOT NULL THEN ?5 ELSE publishers.private END`,
   )
     .bind(p.key, p.source, p.name, p.installationId ?? null, p.private ? 1 : 0, nowIso())
     .run();
 }
 
-export async function clearProducerInstallation(env: Env, installationId: number, keys?: string[]): Promise<void> {
+export async function clearPublisherInstallation(env: Env, installationId: number, keys?: string[]): Promise<void> {
   if (keys) {
     for (const k of keys) {
-      await env.DB.prepare("UPDATE producers SET installation_id = NULL WHERE key = ?1 AND installation_id = ?2").bind(k, installationId).run();
+      await env.DB.prepare("UPDATE publishers SET installation_id = NULL WHERE key = ?1 AND installation_id = ?2").bind(k, installationId).run();
     }
   } else {
-    await env.DB.prepare("UPDATE producers SET installation_id = NULL WHERE installation_id = ?1").bind(installationId).run();
+    await env.DB.prepare("UPDATE publishers SET installation_id = NULL WHERE installation_id = ?1").bind(installationId).run();
   }
 }
 
@@ -152,13 +154,13 @@ export async function replaceSubscriptions(env: Env, subscriber: string, subs: S
   for (const s of subs) {
     stmts.push(
       env.DB.prepare(
-        `INSERT INTO subscriptions (subscriber, producer, producer_name, source, origin, events, line, rolling, prerelease, dispatch,
+        `INSERT INTO subscriptions (subscriber, publisher, publisher_name, source, origin, events, line, rolling, prerelease, dispatch,
            event_type, poll_schedule, poll_source, refresh, frozen_lockfile, indexed_at)
          VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15, ?16)`,
       ).bind(
         subscriber,
-        s.producer,
-        s.producerName,
+        s.publisher,
+        s.publisherName,
         s.source,
         s.origin,
         JSON.stringify(s.events),
@@ -183,7 +185,7 @@ export async function removeRepositories(env: Env, fullNames: string[]): Promise
     await env.DB.batch([
       env.DB.prepare("DELETE FROM subscriptions WHERE subscriber = ?1").bind(name),
       env.DB.prepare("DELETE FROM repositories WHERE full_name = ?1").bind(name),
-      env.DB.prepare("UPDATE producers SET installation_id = NULL WHERE key = ?1").bind(name),
+      env.DB.prepare("UPDATE publishers SET installation_id = NULL WHERE key = ?1").bind(name),
     ]);
   }
 }

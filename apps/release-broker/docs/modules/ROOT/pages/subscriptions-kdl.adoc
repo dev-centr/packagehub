@@ -4,10 +4,10 @@
 :page-orig-author: Ryan Johnson
 :page-last-author: name=Ryan Johnson; harness=Grok Bot
 :page-created: 2026-12-13
-:page-last-edited: 2026-12-13
+:page-last-edited: 2026-12-14
 :page-diataxis: reference
 :page-doc-type: reference
-:page-keywords: subscriptions.kdl, KDL, subscribe, producer, dispatch, poll, line, prerelease, npm, DUB
+:page-keywords: subscriptions.kdl, KDL, subscribe, publisher, dispatch, poll, line, prerelease, npm, DUB
 :page-lang: en
 :toc:
 :toclevels: 3
@@ -21,7 +21,7 @@ The broker reads it unchanged and adds a few optional fields, listed under <<ext
 [source,kdl]
 ----
 subscriptions version=1 {
-    subscribe producer="antora-supplemental/facto-stack" {
+    subscribe publisher="antora-supplemental/facto-stack" {
         events "extension-updated"
         line "0.5"
         pin rolling=#true
@@ -30,11 +30,11 @@ subscriptions version=1 {
         poll schedule="17 */6 * * *" source="supported-lines.json"
         dispatch internal=#true
     }
-    subscribe producer="npm:@antora/site-generator" {
+    subscribe publisher="npm:@antora/site-generator" {
         poll "17 */6 * * *"
         dispatch broker=#true event="antora-updated"
     }
-    subscribe producer="dub:tgc" {
+    subscribe publisher="dub:tgc" {
         line "0"
         dispatch
     }
@@ -50,14 +50,14 @@ subscriptions version=1 {
 | `+subscriptions version=1+`
 | Root node. A newer version is parsed as version 1 with a warning. Bare top-level `+subscribe+` nodes are also accepted.
 
-| `+producer+`
-| What to follow: `+owner/repo+` (or `+github:owner/repo+`), `+npm:<name>+` (scoped names allowed) or `+dub:<name>+` (sub-packages as `+dub:pkg:sub+`). Case-insensitive. May also be the first argument.
+| `+publisher+`
+| The publisher to follow. The Vibrato spec calls this key `+producer+`; the broker accepts both and `+publisher+` is preferred. Values: `+owner/repo+` (or `+github:owner/repo+`), `+npm:<name>+` (scoped names allowed) or `+dub:<name>+` (sub-packages as `+dub:pkg:sub+`). Case-insensitive. May also be the first argument.
 
 | `+events+`
 | Dispatch event types the subscriber's workflow listens for. Decides the `+event_type+` the broker sends (see below).
 
 | `+line+`
-| Rolling line. `+"0.5"+` matches 0.5.x, `+"4"+` matches 4.x.y. Absent means every release.
+| Release line, a version prefix: `+"0.5"+` matches 0.5.x, `+"4"+` matches 4.x.y. Absent means every release. The status pages show it as "Releases followed" (`+0.5.x only+` or `+all releases+`).
 
 | `+pin rolling=#true+`
 | The subscriber floats on a rolling line, so it must not install with a frozen lockfile. Recorded for Vibrato.
@@ -84,8 +84,8 @@ These fields are optional and ignored by tools that do not know them.
 |===
 | Field | Meaning
 
-| `+npm:+` and `+dub:+` producers
-| Registry producers. The broker polls them every 15 minutes. The automated-updating spec only names GitHub repositories.
+| `+npm:+` and `+dub:+` publishers
+| Registry publishers. The broker polls them every 15 minutes. The automated-updating spec only names GitHub repositories.
 
 | `+dispatch broker=#true+`
 | Accept dispatches from the broker even when the subscriber is not internal.
@@ -105,16 +105,18 @@ These fields are optional and ignored by tools that do not know them.
 
 == Topics
 
-A repository can also subscribe with a topic `+subscribes-<producer-repo>+`, for example `+subscribes-facto-stack+`.
-Topic subscriptions always accept dispatches, use the default event type, and only resolve to producers with the same owner or an owner on the broker's allow list.
+A repository can also subscribe with a topic `+subscribes-<publisher-repo>+`, for example `+subscribes-facto-stack+`.
+Topic subscriptions always accept dispatches, use the default event type, and only resolve to publishers with the same owner, or with an owner on the broker's allow list when one is set.
+The status pages show them as "Subscribed via: repo topic subscribes-<repo>"; KDL subscriptions show "subscriptions.kdl".
 Use the KDL file for anything else.
 
 == Errors
 
 * A syntax error marks the repository `+error+` with the line and column. The broker keeps its last good subscriptions until the file parses again.
-* Unknown fields, invalid producer names, unsupported registries (`+winget:+` for now) and duplicate producers are warnings. Check them at `+/api/subscribers+` (`+subscriptionsError+`).
+* More than `+MAX_SUBSCRIPTIONS_PER_REPO+` (50) subscriptions in one file, or more than `+MAX_SUBSCRIPTIONS_PER_INSTALLATION+` (1000) across an installation: the rest are ignored with a warning.
+* Unknown fields, invalid publisher names, unsupported registries (`+winget:+` for now) and duplicate publishers are warnings. Check them at `+/api/subscribers+` (`+subscriptionsError+`).
 
 == Keep the poll
 
-The broker only speeds things up.
-Keep a scheduled workflow in every subscriber that reads the producer and rebuilds on change, as the `+release-signals+` policy requires, and keep the install step unfrozen on rolling subscribers.
+The broker only speeds things up; the scheduled poll remains the fallback.
+Keep a scheduled workflow in every subscriber that reads the publisher and rebuilds on change, as the `+release-signals+` policy requires, and keep the install step unfrozen on rolling subscribers.

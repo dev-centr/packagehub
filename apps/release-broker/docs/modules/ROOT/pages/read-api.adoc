@@ -1,13 +1,13 @@
 = Read API
-:description: Reference for the release broker's read-only JSON API and status page: producers, subscribers, subscriptions, deliveries, installations with token status, and a graph for Vibrato.
+:description: Reference for the release broker's read-only JSON API and status page: publishers, subscribers, subscriptions, deliveries, installations with token status, and a graph for Vibrato.
 :page-audience: Developers and maintainers
 :page-orig-author: Ryan Johnson
 :page-last-author: name=Ryan Johnson; harness=Grok Bot
 :page-created: 2026-12-13
-:page-last-edited: 2026-12-13
+:page-last-edited: 2026-12-14
 :page-diataxis: reference
 :page-doc-type: reference
-:page-keywords: read API, JSON, producers, subscribers, deliveries, token status, graph, Vibrato, status page
+:page-keywords: read API, JSON, publishers, subscribers, deliveries, token status, graph, Vibrato, status page
 :page-lang: en
 :toc:
 :toclevels: 3
@@ -17,30 +17,41 @@ Without `+READ_API_TOKEN+` they show public repositories only.
 With it configured, send `+Authorization: Bearer <token>+` (or `+?token=<token>+`, which can end up in logs) to see private repositories too; requests without it get 401.
 No endpoint ever returns a token.
 
+== Status page labels
+
+Both HTML pages explain their columns in header tooltips and a legend:
+
+* *Subscribed via*: how the subscriber signed up. `+subscriptions.kdl+` means a `+.github/subscriptions.kdl+` file; `+repo topic subscribes-<repo>+` means a GitHub topic on the subscriber repository (internal, same owner only). The API field is `+origin+` (`+kdl+` or `+topic+`).
+* *Releases followed*: the subscription's `+line+`. `+0.5.x only+` for line `+"0.5"+`, `+all releases+` when no line is set.
+* *Dispatch*: the `+repository_dispatch+` event type sent, or `+polling only+`.
+
 [cols="2,3",options="header"]
 |===
 | Endpoint | Returns
 
 | `+/+`
-| HTML status page: installations, producers, subscriptions and the 50 most recent deliveries.
+| HTML status page with separate tables: installations, publishers, subscriptions and the 50 most recent deliveries.
+
+| `+/v2+`
+| HTML combined view: one row per publisher with its subscribers in a nested table, owner avatars, GitHub, npm and DUB icons, signal icons, and links to each repository or package page.
 
 | `+/api/health+`
 | `+{ ok, name, version }+`.
 
-| `+/api/producers+`
-| Producers with `+signal+` (`+webhook+` when the repository has the App, `+poll+` otherwise), last tag, version and release time, poll status and error, and subscriber count (including topic subscribers).
+| `+/api/publishers+`
+| Publishers with `+signal+` (`+webhook+` when the repository has the App, `+poll+` otherwise), last tag, version and release time, poll status and error, and subscriber count (including topic subscribers).
 
 | `+/api/subscribers+`
 | Repositories that subscribe to something or whose `+subscriptions.kdl+` failed: topics, `+subscriptionsStatus+`, `+subscriptionsError+` (parse error or warnings), indexed time and subscription count.
 
-| `+/api/subscriptions?producer=&subscriber=+`
+| `+/api/subscriptions?publisher=&subscriber=+`
 | Every subscription with all its `+subscriptions.kdl+` fields and its origin (`+kdl+` or `+topic+`).
 
-| `+/api/deliveries?status=&producer=&subscriber=&limit=+`
+| `+/api/deliveries?status=&publisher=&subscriber=&limit=+`
 | Deliveries, newest first (default 200, at most 1000): release tag and version, subscriber, event type, status (`+pending+`, `+sending+`, `+retrying+`, `+delivered+`, `+failed+`), attempts, last HTTP status and error, next attempt.
 
 | `+/api/installations+`
-| Installations with status and `+tokenStatus+` (`+present+`, `+missing+`, `+unknown+`), check time, expiry and error.
+| Installations with status, any limit `+note+`, and `+tokenStatus+` (`+present+`, `+missing+`, `+unknown+`), check time, expiry and error.
 
 | `+/api/graph+`
 | Nodes and update-signal edges for Vibrato (below).
@@ -56,7 +67,7 @@ Edges follow the edge model of the Vibrato automated-updating spec:
   "id": "broker:dev-centr/facto-lib->dev-centr/docs",
   "kind": "update-signal",
   "signalType": "webhook",
-  "relay": "pkgpub-release-broker",
+  "relay": "packagehub-release-broker",
   "from": "dev-centr/facto-lib",
   "to": "dev-centr/docs",
   "eventType": "upstream-release",
@@ -68,6 +79,6 @@ Edges follow the edge model of the Vibrato automated-updating spec:
 }
 ----
 
-* `+trigger+` is `+release webhook+` for producers with the App and `+broker poll+` for npm, DUB and GitHub repositories without it.
+* `+trigger+` is `+release webhook+` for publishers with the App and `+broker poll+` for npm, DUB and GitHub repositories without it.
 * `+state+` is `+inert+` when the subscriber's installation token fails, `+broken+` when the last delivery failed, `+ok+` when it was delivered, `+unverified+` before any delivery, and `+poll-only+` for subscriptions without `+dispatch+`.
-* Topic subscriptions become one edge per matching known producer.
+* Topic subscriptions become one edge per matching known publisher.

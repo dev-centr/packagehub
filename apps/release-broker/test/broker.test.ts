@@ -7,23 +7,23 @@ import worker from "../src/index";
 import { get, MockGitHub, resetDb, sendWebhook, testEnv } from "./helpers";
 
 const DOCS_KDL = `subscriptions version=1 {
-    subscribe producer="dev-centr/facto-lib" {
+    subscribe publisher="dev-centr/facto-lib" {
         line "1"
         pin rolling=#true
         poll schedule="17 */6 * * *" source="rolling-tag"
         dispatch internal=#true
     }
-    subscribe producer="npm:left-pad" { dispatch broker=#true; }
-    subscribe producer="dub:tgc" { dispatch event="dub-updated"; }
+    subscribe publisher="npm:left-pad" { dispatch broker=#true; }
+    subscribe publisher="dub:tgc" { dispatch event="dub-updated"; }
 }
 `;
 
 const DLANG_KDL = `subscriptions version=1 {
-    subscribe producer="dev-centr/facto-lib" {
+    subscribe publisher="dev-centr/facto-lib" {
         events "extension-updated"
         dispatch internal=#true
     }
-    subscribe producer="dev-centr/secret-lib" { dispatch; }
+    subscribe publisher="dev-centr/secret-lib" { dispatch; }
 }
 `;
 
@@ -37,8 +37,8 @@ function scenario(): MockGitHub {
     .addRepo({ full_name: "dev-centr/docs", installation: 1, files: { ".github/subscriptions.kdl": DOCS_KDL } })
     .addRepo({ full_name: "dev-centr/site", installation: 1, topics: ["subscribes-facto-lib"] })
     .addRepo({ full_name: "dlang-supplemental/docs", installation: 2, files: { ".github/subscriptions.kdl": DLANG_KDL } })
-    .addRepo({ full_name: "dlang-supplemental/poll-only", installation: 2, files: { ".github/subscriptions.kdl": 'subscribe producer="dev-centr/facto-lib"' } })
-    .addRepo({ full_name: "stranger/fork", installation: 3, files: { ".github/subscriptions.kdl": 'subscribe producer="dev-centr/facto-lib" { dispatch; }' } });
+    .addRepo({ full_name: "dlang-supplemental/poll-only", installation: 2, files: { ".github/subscriptions.kdl": 'subscribe publisher="dev-centr/facto-lib"' } })
+    .addRepo({ full_name: "stranger/fork", installation: 3, files: { ".github/subscriptions.kdl": 'subscribe publisher="dev-centr/facto-lib" { dispatch; }' } });
 }
 
 const release = (repo: string, tag: string, extra: Record<string, unknown> = {}, repoExtra: Record<string, unknown> = {}) => ({
@@ -63,7 +63,8 @@ async function installAll() {
 }
 
 beforeEach(async () => {
-  env = await testEnv();
+  // These scenarios use an allow list; open access (the default) has its own test below.
+  env = await testEnv({ ALLOWED_OWNERS: "dev-centr,dlang-supplemental" });
   await resetDb(env);
   gh = scenario();
   gh.install();
@@ -93,22 +94,22 @@ describe("indexing", () => {
       { id: 2, status: "active", token_status: "ok" },
       { id: 3, status: "not-allowed", token_status: "unknown" },
     ]);
-    const subs = await rows<{ subscriber: string; producer: string; origin: string; dispatch: number }>(
+    const subs = await rows<{ subscriber: string; publisher: string; origin: string; dispatch: number }>(
       env,
-      "SELECT subscriber, producer, origin, dispatch FROM subscriptions ORDER BY subscriber, producer",
+      "SELECT subscriber, publisher, origin, dispatch FROM subscriptions ORDER BY subscriber, publisher",
     );
     expect(subs).toEqual([
-      { subscriber: "dev-centr/docs", producer: "dev-centr/facto-lib", origin: "kdl", dispatch: 1 },
-      { subscriber: "dev-centr/docs", producer: "dub:tgc", origin: "kdl", dispatch: 1 },
-      { subscriber: "dev-centr/docs", producer: "npm:left-pad", origin: "kdl", dispatch: 1 },
-      { subscriber: "dev-centr/site", producer: "*/facto-lib", origin: "topic", dispatch: 1 },
-      { subscriber: "dlang-supplemental/docs", producer: "dev-centr/facto-lib", origin: "kdl", dispatch: 1 },
-      { subscriber: "dlang-supplemental/docs", producer: "dev-centr/secret-lib", origin: "kdl", dispatch: 1 },
-      { subscriber: "dlang-supplemental/poll-only", producer: "dev-centr/facto-lib", origin: "kdl", dispatch: 0 },
+      { subscriber: "dev-centr/docs", publisher: "dev-centr/facto-lib", origin: "kdl", dispatch: 1 },
+      { subscriber: "dev-centr/docs", publisher: "dub:tgc", origin: "kdl", dispatch: 1 },
+      { subscriber: "dev-centr/docs", publisher: "npm:left-pad", origin: "kdl", dispatch: 1 },
+      { subscriber: "dev-centr/site", publisher: "*/facto-lib", origin: "topic", dispatch: 1 },
+      { subscriber: "dlang-supplemental/docs", publisher: "dev-centr/facto-lib", origin: "kdl", dispatch: 1 },
+      { subscriber: "dlang-supplemental/docs", publisher: "dev-centr/secret-lib", origin: "kdl", dispatch: 1 },
+      { subscriber: "dlang-supplemental/poll-only", publisher: "dev-centr/facto-lib", origin: "kdl", dispatch: 0 },
     ]);
-    const producers = await rows<{ key: string; installation_id: number | null }>(env, "SELECT key, installation_id FROM producers ORDER BY key");
-    expect(producers.find((p) => p.key === "npm:left-pad")?.installation_id).toBeNull();
-    expect(producers.find((p) => p.key === "dev-centr/facto-lib")?.installation_id).toBe(1);
+    const publishers = await rows<{ key: string; installation_id: number | null }>(env, "SELECT key, installation_id FROM publishers ORDER BY key");
+    expect(publishers.find((p) => p.key === "npm:left-pad")?.installation_id).toBeNull();
+    expect(publishers.find((p) => p.key === "dev-centr/facto-lib")?.installation_id).toBe(1);
     // Every GitHub call after the token exchange used an installation token, never the JWT.
     expect(gh.tokenRequests.every((t) => t.jwt.split(".").length === 3)).toBe(true);
     expect(gh.unhandled).toEqual([]);
@@ -136,9 +137,9 @@ describe("indexing", () => {
     expect(repo.subscriptions_error).toMatch(/missing closing }/);
     expect((await rows(env, "SELECT 1 FROM subscriptions WHERE subscriber = 'dev-centr/docs'")).length).toBe(3);
 
-    gh.repos.get("dev-centr/docs")!.files![".github/subscriptions.kdl"] = 'subscribe producer="dub:tgc" { dispatch; }';
+    gh.repos.get("dev-centr/docs")!.files![".github/subscriptions.kdl"] = 'subscribe publisher="dub:tgc" { dispatch; }';
     await push([".github/subscriptions.kdl"]);
-    expect(await rows(env, "SELECT producer FROM subscriptions WHERE subscriber = 'dev-centr/docs'")).toEqual([{ producer: "dub:tgc" }]);
+    expect(await rows(env, "SELECT publisher FROM subscriptions WHERE subscriber = 'dev-centr/docs'")).toEqual([{ publisher: "dub:tgc" }]);
   });
 
   it("removes repositories and installations", async () => {
@@ -169,13 +170,13 @@ describe("fan-out", () => {
     expect(byRepo["dlang-supplemental/docs"].auth).toBe("token ghs_test_2");
     expect(byRepo["dev-centr/docs"].auth).toBe("token ghs_test_1");
     expect(byRepo["dev-centr/docs"].client_payload).toMatchObject({
-      producer: "dev-centr/facto-lib",
+      publisher: "dev-centr/facto-lib",
       tag: "v1.4.0",
       version: "1.4.0",
       url: "https://github.com/dev-centr/facto-lib/releases/tag/v1.4.0",
       released_at: "2026-12-13T12:00:00Z",
       source: "github",
-      broker: "pkgpub",
+      broker: "packagehub",
     });
     const deliveries = await rows<{ status: string; attempts: number }>(env, "SELECT status, attempts FROM deliveries");
     expect(deliveries).toHaveLength(3);
@@ -186,7 +187,7 @@ describe("fan-out", () => {
     expect(gh.dispatches).toHaveLength(3);
   });
 
-  it("honours rolling lines, prereleases, drafts and private producers", async () => {
+  it("honours rolling lines, prereleases, drafts and private publishers", async () => {
     await installAll();
     await sendWebhook(env, "release", release("dev-centr/facto-lib", "v2.0.0"));
     expect(gh.dispatches.map((d) => d.repo).sort()).toEqual(["dev-centr/site", "dlang-supplemental/docs"]);
@@ -260,7 +261,7 @@ describe("fan-out", () => {
 });
 
 describe("registry polling", () => {
-  it("baselines npm and DUB producers, then fans out on a new version", async () => {
+  it("baselines npm and DUB publishers, then fans out on a new version", async () => {
     await installAll();
     gh.npm.set("left-pad", "1.3.0");
     gh.dub.set("tgc", "0.2.0");
@@ -273,7 +274,7 @@ describe("registry polling", () => {
     expect(gh.dispatches).toEqual([]);
     const baseline = await rows<{ key: string; poll_status: string; last_version: string }>(
       env,
-      "SELECT key, poll_status, last_version FROM producers WHERE source <> 'github' ORDER BY key",
+      "SELECT key, poll_status, last_version FROM publishers WHERE source <> 'github' ORDER BY key",
     );
     expect(baseline).toEqual([
       { key: "dub:tgc", poll_status: "baseline", last_version: "0.2.0" },
@@ -283,7 +284,7 @@ describe("registry polling", () => {
     gh.npm.set("left-pad", "1.4.0");
     gh.dub.set("tgc", "v0.3.0");
     await run(new Date(Date.now() + 15 * 60_000));
-    const sent = gh.dispatches.map((d) => [d.repo, d.event_type, d.client_payload.producer, d.client_payload.version, d.client_payload.source]);
+    const sent = gh.dispatches.map((d) => [d.repo, d.event_type, d.client_payload.publisher, d.client_payload.version, d.client_payload.source]);
     expect(sent).toEqual(
       expect.arrayContaining([
         ["dev-centr/docs", "upstream-release", "left-pad", "1.4.0", "npm"],
@@ -293,29 +294,29 @@ describe("registry polling", () => {
     expect(sent).toHaveLength(2);
   });
 
-  it("polls GitHub producers that have not installed the App", async () => {
+  it("polls GitHub publishers that have not installed the App", async () => {
     gh.addRepo({ full_name: "outside/lib", installation: 99, latestRelease: { tag_name: "v1.0.0", html_url: "https://github.com/outside/lib/releases/tag/v1.0.0" } });
-    gh.repos.get("dev-centr/docs")!.files![".github/subscriptions.kdl"] = 'subscribe producer="outside/lib" { dispatch; }';
+    gh.repos.get("dev-centr/docs")!.files![".github/subscriptions.kdl"] = 'subscribe publisher="outside/lib" { dispatch; }';
     await installAll();
     const client = new GitHubClient(env);
-    const { pollProducers } = await import("../src/poller");
-    expect(await pollProducers(env, client)).toMatchObject({ baselined: 1 });
+    const { pollPublishers } = await import("../src/poller");
+    expect(await pollPublishers(env, client)).toMatchObject({ baselined: 1 });
     gh.repos.get("outside/lib")!.latestRelease = { tag_name: "v1.1.0", html_url: "https://github.com/outside/lib/releases/tag/v1.1.0", published_at: "2026-12-13T13:00:00Z" };
-    expect(await pollProducers(env, client)).toMatchObject({ released: 1, planned: 1 });
+    expect(await pollPublishers(env, client)).toMatchObject({ released: 1, planned: 1 });
     await processDueDeliveries(env, client);
     expect(gh.dispatches.map((d) => [d.repo, d.client_payload.tag])).toEqual([["dev-centr/docs", "v1.1.0"]]);
   });
 });
 
 describe("read API and status page", () => {
-  it("lists producers, subscribers, deliveries, installations and the graph", async () => {
+  it("lists publishers, subscribers, deliveries, installations and the graph", async () => {
     await installAll();
     await sendWebhook(env, "release", release("dev-centr/facto-lib", "v1.4.0"));
-    const producers = (await (await get(env, "/api/producers")).json()) as { producers: { key: string; subscribers: number; signal: string }[] };
-    expect(producers.producers.find((p) => p.key === "dev-centr/facto-lib")).toMatchObject({ subscribers: 4, signal: "webhook" });
-    expect(producers.producers.find((p) => p.key === "npm:left-pad")).toMatchObject({ signal: "poll" });
-    // Private producer hidden without a read token.
-    expect(producers.producers.some((p) => p.key === "dev-centr/secret-lib")).toBe(false);
+    const publishers = (await (await get(env, "/api/publishers")).json()) as { publishers: { key: string; subscribers: number; signal: string }[] };
+    expect(publishers.publishers.find((p) => p.key === "dev-centr/facto-lib")).toMatchObject({ subscribers: 4, signal: "webhook" });
+    expect(publishers.publishers.find((p) => p.key === "npm:left-pad")).toMatchObject({ signal: "poll" });
+    // Private publisher hidden without a read token.
+    expect(publishers.publishers.some((p) => p.key === "dev-centr/secret-lib")).toBe(false);
     const subscribers = (await (await get(env, "/api/subscribers")).json()) as { subscribers: { key: string }[] };
     expect(subscribers.subscribers.map((s) => s.key)).toContain("dlang-supplemental/docs");
     const deliveries = (await (await get(env, "/api/deliveries?status=delivered")).json()) as { deliveries: unknown[] };
@@ -336,12 +337,91 @@ describe("read API and status page", () => {
   it("requires the read token when one is configured and then shows private repos", async () => {
     await installAll();
     const locked = await testEnv({ READ_API_TOKEN: "read-token-for-tests" });
-    expect((await get(locked, "/api/producers")).status).toBe(401);
+    expect((await get(locked, "/api/publishers")).status).toBe(401);
     expect((await get(locked, "/")).status).toBe(401);
-    const ok = await get(locked, "/api/producers", { authorization: "Bearer read-token-for-tests" });
+    const ok = await get(locked, "/api/publishers", { authorization: "Bearer read-token-for-tests" });
     expect(ok.status).toBe(200);
-    const body = (await ok.json()) as { producers: { key: string }[] };
-    expect(body.producers.some((p) => p.key === "dev-centr/secret-lib")).toBe(true);
+    const body = (await ok.json()) as { publishers: { key: string }[] };
+    expect(body.publishers.some((p) => p.key === "dev-centr/secret-lib")).toBe(true);
     expect((await get(locked, "/api/health?token=read-token-for-tests")).status).toBe(200);
+  });
+});
+
+describe("open access and free-tier limits", () => {
+  it("serves any installation when ALLOWED_OWNERS is empty (the default)", async () => {
+    env = await testEnv();
+    await installAll();
+    const [stranger] = await rows<{ status: string }>(env, "SELECT status FROM installations WHERE id = 3");
+    expect(stranger.status).toBe("active");
+    await sendWebhook(env, "release", release("dev-centr/facto-lib", "v1.4.0"));
+    expect(gh.dispatches.map((d) => d.repo)).toContain("stranger/fork");
+    // Private publishers still reach only subscribers with the same owner.
+    gh.dispatches = [];
+    await sendWebhook(env, "release", release("dev-centr/secret-lib", "v1.0.0", {}, { private: true }));
+    expect(gh.dispatches).toEqual([]);
+  });
+
+  it("caps fan-out per release and releases per publisher per day", async () => {
+    env = await testEnv({ MAX_FANOUT_PER_RELEASE: "2", MAX_RELEASES_PER_PUBLISHER_PER_DAY: "1" });
+    await installAll();
+    expect(await (await sendWebhook(env, "release", release("dev-centr/facto-lib", "v1.4.0"))).json()).toMatchObject({ planned: 2 });
+    expect(await (await sendWebhook(env, "release", release("dev-centr/facto-lib", "v1.4.1"))).json()).toMatchObject({ planned: 0 });
+    const notes = await rows<{ tag: string; note: string }>(env, "SELECT tag, note FROM releases ORDER BY id");
+    expect(notes[0].note).toMatch(/MAX_FANOUT_PER_RELEASE/);
+    expect(notes[1].note).toMatch(/MAX_RELEASES_PER_PUBLISHER_PER_DAY/);
+    expect(gh.dispatches).toHaveLength(2);
+  });
+
+  it("caps fan-out per publisher installation per day", async () => {
+    env = await testEnv({ MAX_FANOUT_PER_INSTALLATION_PER_DAY: "3" });
+    await installAll();
+    expect(await (await sendWebhook(env, "release", release("dev-centr/facto-lib", "v1.4.0"))).json()).toMatchObject({ planned: 3 });
+    expect(await (await sendWebhook(env, "release", release("dev-centr/facto-lib", "v1.5.0"))).json()).toMatchObject({ planned: 0 });
+  });
+
+  it("caps subscriptions per repository", async () => {
+    env = await testEnv({ MAX_SUBSCRIPTIONS_PER_REPO: "1" });
+    await installAll();
+    expect(await rows(env, "SELECT publisher FROM subscriptions WHERE subscriber = 'dev-centr/docs'")).toHaveLength(1);
+    const [repo] = await rows<{ subscriptions_error: string }>(env, "SELECT subscriptions_error FROM repositories WHERE full_name = 'dev-centr/docs'");
+    expect(repo.subscriptions_error).toMatch(/MAX_SUBSCRIPTIONS_PER_REPO/);
+  });
+
+  it("keeps within the subrequest budget and finishes on the next cron run", async () => {
+    await installAll();
+    const { clearTokenCache } = await import("../src/github");
+    clearTokenCache();
+    const small = await testEnv({ ALLOWED_OWNERS: "dev-centr,dlang-supplemental", SUBREQUEST_BUDGET: "3" });
+    await sendWebhook(small, "release", release("dev-centr/facto-lib", "v1.4.0"));
+    expect(gh.dispatches.length).toBeLessThan(3);
+    expect((await rows(env, "SELECT 1 FROM deliveries WHERE status <> 'delivered'")).length).toBeGreaterThan(0);
+    const ctx = createExecutionContext();
+    await worker.scheduled(createScheduledController({ cron: "* * * * *", scheduledTime: Date.now() + 1000 }), env, ctx);
+    await waitOnExecutionContext(ctx);
+    expect(gh.dispatches).toHaveLength(3);
+    expect(await rows(env, "SELECT 1 FROM deliveries WHERE status <> 'delivered'")).toEqual([]);
+  });
+});
+
+describe("combined status page", () => {
+  it("nests subscribers under each publisher with links, avatars and icons", async () => {
+    await installAll();
+    await sendWebhook(env, "release", release("dev-centr/facto-lib", "v1.4.0"));
+    const res = await get(env, "/v2");
+    expect(res.status).toBe(200);
+    const html = await res.text();
+    expect(html).toContain('class="subs"');
+    expect(html).toContain('href="https://github.com/dev-centr/facto-lib"');
+    expect(html).toContain('href="https://www.npmjs.com/package/left-pad"');
+    expect(html).toContain("https://github.com/dlang-supplemental.png?size=40");
+    expect(html).toContain("repo topic subscribes-facto-lib");
+    expect(html).toContain("1.x only");
+    expect(html).toContain('aria-label="GitHub"');
+    expect(html).toContain("st-delivered");
+    expect(html).not.toContain("<script");
+    // The original page keeps its tables, with the plain labels.
+    const v1 = await (await get(env, "/")).text();
+    expect(v1).toContain("Subscribed via");
+    expect(v1).toContain("Releases followed");
   });
 });

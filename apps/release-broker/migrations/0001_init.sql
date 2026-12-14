@@ -1,5 +1,5 @@
 -- Release subscription broker schema, version 1.
--- Timestamps are ISO 8601 UTC strings. Repository and producer keys are lowercase.
+-- Timestamps are ISO 8601 UTC strings. Repository and publisher keys are lowercase.
 
 CREATE TABLE installations (
   id INTEGER PRIMARY KEY,                       -- GitHub installation id
@@ -10,6 +10,7 @@ CREATE TABLE installations (
   token_checked_at TEXT,
   token_expires_at TEXT,
   token_error TEXT,
+  note TEXT,                                    -- e.g. a limit that applies to this installation
   created_at TEXT NOT NULL,
   updated_at TEXT NOT NULL
 );
@@ -23,15 +24,16 @@ CREATE TABLE repositories (
   topics TEXT NOT NULL DEFAULT '[]',            -- JSON array
   subscriptions_status TEXT NOT NULL DEFAULT 'unknown', -- ok | missing | error | unknown
   subscriptions_error TEXT,                     -- parse error or warnings
-  indexed_at TEXT
+  indexed_at TEXT,
+  needs_index INTEGER NOT NULL DEFAULT 1        -- 0 current, 1 reread subscriptions.kdl, 2 also refresh metadata
 );
 CREATE INDEX repositories_installation ON repositories(installation_id);
 
 CREATE TABLE subscriptions (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   subscriber TEXT NOT NULL,                     -- repositories.full_name
-  producer TEXT NOT NULL,                       -- owner/repo | */repo (topic) | npm:name | dub:name
-  producer_name TEXT NOT NULL,
+  publisher TEXT NOT NULL,                       -- owner/repo | */repo (topic) | npm:name | dub:name
+  publisher_name TEXT NOT NULL,
   source TEXT NOT NULL,                         -- github | npm | dub
   origin TEXT NOT NULL,                         -- kdl | topic
   events TEXT NOT NULL DEFAULT '[]',
@@ -46,14 +48,14 @@ CREATE TABLE subscriptions (
   frozen_lockfile INTEGER,
   indexed_at TEXT NOT NULL
 );
-CREATE INDEX subscriptions_producer ON subscriptions(producer);
+CREATE INDEX subscriptions_publisher ON subscriptions(publisher);
 CREATE INDEX subscriptions_subscriber ON subscriptions(subscriber);
 
-CREATE TABLE producers (
+CREATE TABLE publishers (
   key TEXT PRIMARY KEY,                         -- owner/repo | npm:name | dub:name
   source TEXT NOT NULL,
   name TEXT NOT NULL,
-  installation_id INTEGER,                      -- set when the producer repo has the App (webhook path)
+  installation_id INTEGER,                      -- set when the publisher repo has the App (webhook path)
   private INTEGER NOT NULL DEFAULT 0,
   last_version TEXT,
   last_tag TEXT,
@@ -66,15 +68,16 @@ CREATE TABLE producers (
 
 CREATE TABLE releases (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
-  producer TEXT NOT NULL,
+  publisher TEXT NOT NULL,
   source TEXT NOT NULL,
   tag TEXT NOT NULL,
   version TEXT,
   url TEXT,
   released_at TEXT,
   prerelease INTEGER NOT NULL DEFAULT 0,
+  note TEXT,                                    -- why some or all subscribers were not planned (limits)
   received_at TEXT NOT NULL,
-  UNIQUE (producer, tag)
+  UNIQUE (publisher, tag)
 );
 
 CREATE TABLE deliveries (
