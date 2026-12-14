@@ -1,0 +1,19 @@
+/** Bindings and settings. Secrets come from "wrangler secret put" or .dev.vars, never from the repo. */
+export interface Env {
+  DB: D1Database;
+  /** Product name used in the User-Agent and dispatch payloads. Easy to rename (pkgpub, pkgpublish, ...). */
+  BROKER_NAME: string;
+  /** repository_dispatch event_type when a subscription does not choose one. */
+  DEFAULT_EVENT_TYPE: string;
+  GITHUB_API_URL: string;
+  NPM_REGISTRY_URL: string;
+  DUB_REGISTRY_URL: string;
+  /** Comma-separated installation account logins allowed to use the broker; empty allows all. */
+  ALLOWED_OWNERS?: string;
+  GITHUB_APP_ID?: string;
+  /** The App private key PEM (PKCS#1 as GitHub issues it, or PKCS#8). Literal "\n" sequences are accepted. */
+  GITHUB_APP_PRIVATE_KEY?: string;
+  GITHUB_WEBHOOK_SECRET?: string;
+  /** When set, the read API and status page need "Authorization: Bearer <token>" (or ?token=) and show private repos. */
+  READ_API_TOKEN?: string;
+}

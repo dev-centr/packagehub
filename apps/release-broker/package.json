@@ -1,0 +1,31 @@
+{
+  "name": "pkgpub-release-broker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Release subscription broker: a GitHub App + Cloudflare Worker that fans out repository_dispatch to repos that subscribe to a producer's releases.",
+  "scripts": {
+    "dev": "wrangler dev --test-scheduled --port 8787",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "types": "wrangler types",
+    "typecheck": "wrangler types && tsc --noEmit",
+    "db:migrate:local": "wrangler d1 migrations apply release-broker --local",
+    "dev:setup": "node scripts/dev-setup.mjs",
+    "mock:github": "node scripts/mock-github.mjs",
+    "simulate": "node scripts/simulate.mjs"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "^1.11.3",
+    "@cloudflare/workers-types": "^5.20261210.1",
+    "typescript": "^7.0.2",
+    "vitest": "~4.1",
+    "wrangler": "^4.173.1"
+  },
+  "allowScripts": {
+    "esbuild@0.28.1": true,
+    "esbuild@0.28.2": true,
+    "workerd@1.20260815.1": true,
+    "workerd@1.20261208.1": true
+  }
+}

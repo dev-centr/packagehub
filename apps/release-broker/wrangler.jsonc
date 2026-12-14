@@ -1,0 +1,34 @@
+{
+  // Release subscription broker (planned pkgpub / pkgpublish feature).
+  // The product name is not final: BROKER_NAME below and "name" are the only places it appears.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "pkgpub-release-broker",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "observability": { "enabled": true },
+  "triggers": {
+    // Every 15 minutes: poll npm/DUB (and GitHub producers without the App), retry due deliveries.
+    // Daily at 03:07 UTC: full reindex of every installation (catches topic edits, missed webhooks).
+    "crons": ["*/15 * * * *", "7 3 * * *"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "release-broker",
+      // Replace with the id printed by "wrangler d1 create release-broker" before deploying.
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "vars": {
+    "BROKER_NAME": "pkgpub",
+    "DEFAULT_EVENT_TYPE": "upstream-release",
+    "GITHUB_API_URL": "https://api.github.com",
+    "NPM_REGISTRY_URL": "https://registry.npmjs.org",
+    "DUB_REGISTRY_URL": "https://code.dlang.org",
+    // Comma-separated installation account logins allowed to use the broker. Empty = anyone who installs the App.
+    "ALLOWED_OWNERS": "antora-supplemental,dlang-supplemental,dev-centr,AMDphreak"
+  }
+  // Secrets (wrangler secret put / .dev.vars only): GITHUB_APP_ID, GITHUB_APP_PRIVATE_KEY,
+  // GITHUB_WEBHOOK_SECRET, READ_API_TOKEN (optional).
+}
