@@ -1,0 +1,80 @@
+# Fast, artifact-free checks for the desktop app. Packaging lives in desktop-release.yml.
+name: Desktop CI
+
+on:
+  push:
+    branches: [main]
+    paths: ["apps/desktop/**", ".github/workflows/desktop-ci.yml"]
+  pull_request:
+    branches: [main]
+    paths: ["apps/desktop/**", ".github/workflows/desktop-ci.yml"]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  engine:
+    name: Engine (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: apps/desktop/engine
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: dlang-community/setup-dlang@v2
+        with:
+          compiler: ldc-latest
+
+      - name: Test
+        run: dub test --compiler=ldc2
+
+      - name: Build
+        run: dub build --build=release --compiler=ldc2
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+
+      - name: Smoke (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: ./tests/smoke.ps1
+
+  desktop:
+    name: Desktop (Windows)
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: apps/desktop
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v6
+        with:
+          package_json_file: apps/desktop/package.json
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: apps/desktop/src-tauri
+
+      - name: Install
+        run: pnpm install --no-frozen-lockfile
+
+      - name: Typecheck and build the UI
+        run: pnpm build
+
+      - name: Rust tests
+        working-directory: apps/desktop/src-tauri
+        run: cargo test

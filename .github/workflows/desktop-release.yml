@@ -1,0 +1,145 @@
+# Tag desktop-vX.Y.Z (or Run workflow) to build the Windows installer with Ibex. A tag also publishes a
+# GitHub Release with the installer, SHA256SUMS.txt and latest.json, and refreshes latest.json on the moving
+# desktop-latest release, which is the address the app's update check reads. A manual run only keeps run artifacts.
+#
+# Phase 1 ships windows-x64 only; arm64, macOS and Linux are added slice by slice, not dropped.
+name: Desktop release
+
+on:
+  push:
+    tags:
+      - "desktop-v[0-9]+.[0-9]+.[0-9]+"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  # Ibex is built from source at this commit of dev-centr/ibex-install-builder, which has the app-kind
+  # and start-menu-shortcut keys, so a PackageHub release does not wait on an Ibex release.
+  IBEX_REF: a2df212119fe1b58f82743c7405a62ab99602e58
+  INSTALLER_NAME: PackageHub-windows-x64-setup.exe
+
+jobs:
+  windows-x64:
+    name: Windows x64 installer
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: apps/desktop
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: dlang-community/setup-dlang@v2
+        with:
+          compiler: ldc-latest
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: apps/desktop/src-tauri
+
+      - uses: pnpm/action-setup@v6
+        with:
+          package_json_file: apps/desktop/package.json
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+
+      - name: Install the Tauri CLI
+        shell: pwsh
+        run: cargo install tauri-cli --version "^2" --locked
+
+      - name: Check the version
+        id: version
+        shell: pwsh
+        run: |
+          $ver = (Get-Content -Raw VERSION).Trim()
+          if ("${{ github.ref_type }}" -eq "tag" -and "${{ github.ref_name }}" -ne "desktop-v$ver") {
+            throw "Tag ${{ github.ref_name }} does not match VERSION ($ver)"
+          }
+          ./scripts/stamp-version.ps1 -Version $ver
+          git diff --exit-code
+          if ($LASTEXITCODE -ne 0) { throw "A manifest disagrees with VERSION; run scripts/stamp-version.ps1 and commit" }
+          "version=$ver" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+          "RELEASE_VERSION=$ver" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          "PKGHUB_BUILD_ID=$($env:GITHUB_SHA.Substring(0, 12))" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+
+      - name: Install NSIS
+        shell: pwsh
+        run: |
+          choco install nsis -y --no-progress
+          "C:\Program Files (x86)\NSIS" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+
+      - name: Build Ibex
+        shell: pwsh
+        run: |
+          # Ibex's dub.json takes kdl-d from ../../dlang-supplemental/kdl-d, so mirror that layout.
+          $root = Join-Path $env:RUNNER_TEMP "src"
+          $ibex = Join-Path $root "dev-centr\ibex-install-builder"
+          git clone --filter=blob:none https://github.com/dev-centr/ibex-install-builder.git $ibex
+          git -C $ibex checkout --quiet $env:IBEX_REF
+          git clone --depth 1 https://github.com/dlang-supplemental/kdl-d.git (Join-Path $root "dlang-supplemental\kdl-d")
+          Push-Location $ibex
+          dub build --build=release --compiler=ldc2
+          if ($LASTEXITCODE -ne 0) { throw "Ibex build failed" }
+          dub build -c osh-shim --build=release --compiler=ldc2
+          if ($LASTEXITCODE -ne 0) { throw "osh-shim build failed" }
+          Pop-Location
+          $ibex | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+
+      - name: Test the engine
+        working-directory: apps/desktop/engine
+        run: dub test --compiler=ldc2
+
+      - name: Build the installer with Ibex
+        shell: pwsh
+        run: |
+          ./scripts/build-installer.ps1 -Plugin nsis
+          if (-not (Test-Path "dist/$env:INSTALLER_NAME")) { throw "Ibex did not produce $env:INSTALLER_NAME" }
+          ./scripts/make-feed.ps1 -Version $env:RELEASE_VERSION -Installer "dist/$env:INSTALLER_NAME"
+          Get-Content dist/SHA256SUMS.txt
+
+      - name: Keep the installer as a run artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: windows-x64
+          path: |
+            apps/desktop/dist/PackageHub-windows-x64-setup.exe
+            apps/desktop/dist/latest.json
+            apps/desktop/dist/SHA256SUMS.txt
+          retention-days: 14
+
+      - name: Publish the release
+        if: github.ref_type == 'tag'
+        uses: softprops/action-gh-release@v3
+        with:
+          name: PackageHub desktop ${{ steps.version.outputs.version }}
+          body: |
+            Windows x64 installer for the PackageHub desktop app. One installer ships both halves: the app (`PackageHub.exe`, Start menu shortcut) and the engine and CLI (`engine\pkghub.exe`), with the `pkghub` command put on PATH through the user shim folder. Per-user install, no administrator prompt; remove it from Windows Installed apps.
+
+            Verify the download against `SHA256SUMS.txt`.
+          generate_release_notes: true
+          fail_on_unmatched_files: true
+          files: |
+            apps/desktop/dist/PackageHub-windows-x64-setup.exe
+            apps/desktop/dist/latest.json
+            apps/desktop/dist/SHA256SUMS.txt
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Refresh the update feed
+        if: github.ref_type == 'tag'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view desktop-latest --repo ${{ github.repository }} *> $null
+          if ($LASTEXITCODE -ne 0) {
+            gh release create desktop-latest --repo ${{ github.repository }} --title "PackageHub desktop update feed" --notes "Moving release that holds latest.json for the app's update check."
+            if ($LASTEXITCODE -ne 0) { throw "Could not create desktop-latest" }
+          }
+          gh release upload desktop-latest dist/latest.json --repo ${{ github.repository }} --clobber
+          if ($LASTEXITCODE -ne 0) { throw "Could not upload latest.json" }
