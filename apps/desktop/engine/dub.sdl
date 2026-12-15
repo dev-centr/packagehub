@@ -1,0 +1,27 @@
+name "packagehub-engine"
+description "PackageHub desktop engine and the pkghub command: reads the release broker and the Library Store catalog, and keeps follows and notifications."
+homepage "https://github.com/dev-centr/packagehub"
+authors "DevCentr"
+license "MIT"
+copyright "Copyright (c) 2026 DevCentr"
+
+targetName "pkghub"
+sourcePaths "source"
+importPaths "source"
+stringImportPaths "." ".." "catalog"
+
+dependency "prohelp" version="~>0.5.0"
+
+configuration "application" {
+	targetType "executable"
+	mainSourceFile "source/app.d"
+}
+
+configuration "unittest" {
+	targetType "executable"
+	targetName "pkghub-tests"
+	mainSourceFile "tests/main.d"
+	excludedSourceFiles "source/app.d"
+	sourcePaths "source" "tests"
+	importPaths "source" "tests"
+}

@@ -1,0 +1,103 @@
+{
+  "nodes": [],
+  "edges": [
+    {
+      "id": "broker:dev-centr/facto-lib->dev-centr/docs",
+      "kind": "update-signal",
+      "signalType": "webhook",
+      "relay": "packagehub-release-broker",
+      "from": "dev-centr/facto-lib",
+      "to": "dev-centr/docs",
+      "eventType": "upstream-release",
+      "trigger": "release webhook",
+      "tokenStatus": "present",
+      "state": "ok",
+      "subscription": {
+        "origin": "kdl",
+        "line": "1",
+        "events": [],
+        "dispatch": true,
+        "pollSchedule": "17 */6 * * *"
+      },
+      "lastDelivery": {
+        "id": 3,
+        "status": "delivered",
+        "tag": "v1.4.0",
+        "at": "2026-12-14T05:16:15.000Z",
+        "error": null
+      }
+    },
+    {
+      "id": "broker:dev-centr/facto-lib->dev-centr/library-toolbox",
+      "kind": "update-signal",
+      "signalType": "webhook",
+      "relay": "packagehub-release-broker",
+      "from": "dev-centr/facto-lib",
+      "to": "dev-centr/library-toolbox",
+      "eventType": "upstream-release",
+      "trigger": "release webhook",
+      "tokenStatus": "present",
+      "state": "broken",
+      "subscription": {
+        "origin": "kdl",
+        "line": null,
+        "events": [],
+        "dispatch": true,
+        "pollSchedule": "17 */6 * * *"
+      },
+      "lastDelivery": {
+        "id": 4,
+        "status": "failed",
+        "tag": "v1.4.0",
+        "at": "2026-12-14T05:16:20.000Z",
+        "error": "Not Found: workflow dispatch target is missing"
+      }
+    },
+    {
+      "id": "broker:dev-centr/prohelp-docs->dev-centr/docs",
+      "kind": "update-signal",
+      "signalType": "webhook",
+      "relay": "packagehub-release-broker",
+      "from": "dev-centr/prohelp-docs",
+      "to": "dev-centr/docs",
+      "eventType": "upstream-release",
+      "trigger": "release webhook",
+      "tokenStatus": "present",
+      "state": "ok",
+      "subscription": {
+        "origin": "topic",
+        "line": null,
+        "events": [],
+        "dispatch": true,
+        "pollSchedule": "17 */6 * * *"
+      },
+      "lastDelivery": {
+        "id": 2,
+        "status": "delivered",
+        "tag": "v0.5.2",
+        "at": "2026-12-13T17:40:10.000Z",
+        "error": null
+      }
+    },
+    {
+      "id": "broker:dlang-supplemental/tgc->dev-centr/packagehub",
+      "kind": "update-signal",
+      "signalType": "webhook",
+      "relay": "packagehub-release-broker",
+      "from": "dlang-supplemental/tgc",
+      "to": "dev-centr/packagehub",
+      "eventType": "upstream-release",
+      "trigger": "broker poll",
+      "tokenStatus": "present",
+      "state": "unverified",
+      "subscription": {
+        "origin": "kdl",
+        "line": "0.3",
+        "events": [],
+        "dispatch": true,
+        "pollSchedule": "17 */6 * * *"
+      },
+      "lastDelivery": null
+    }
+  ]
+}

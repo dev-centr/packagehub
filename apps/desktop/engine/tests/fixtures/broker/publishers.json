@@ -1,0 +1,56 @@
+{
+  "publishers": [
+    {
+      "key": "dev-centr/facto-lib",
+      "source": "github",
+      "name": "facto-lib",
+      "signal": "webhook",
+      "lastTag": "v1.4.0",
+      "lastVersion": "1.4.0",
+      "lastReleaseAt": "2026-12-14T05:16:00.000Z",
+      "lastPolledAt": "2026-12-14T05:16:00.000Z",
+      "pollStatus": "ok",
+      "pollError": null,
+      "subscribers": 2
+    },
+    {
+      "key": "dev-centr/prohelp-docs",
+      "source": "github",
+      "name": "prohelp-docs",
+      "signal": "webhook",
+      "lastTag": "v0.5.2",
+      "lastVersion": "0.5.2",
+      "lastReleaseAt": "2026-12-13T17:40:00.000Z",
+      "lastPolledAt": "2026-12-13T17:40:00.000Z",
+      "pollStatus": "ok",
+      "pollError": null,
+      "subscribers": 1
+    },
+    {
+      "key": "dlang-supplemental/tgc",
+      "source": "github",
+      "name": "tgc",
+      "signal": "poll",
+      "lastTag": "v0.3.1",
+      "lastVersion": "0.3.1",
+      "lastReleaseAt": "2026-12-12T21:05:00.000Z",
+      "lastPolledAt": "2026-12-12T21:05:00.000Z",
+      "pollStatus": "ok",
+      "pollError": null,
+      "subscribers": 1
+    },
+    {
+      "key": "amdphreak/example-theme",
+      "source": "github",
+      "name": "example-theme",
+      "signal": "poll",
+      "lastTag": "v2.0.0",
+      "lastVersion": "2.0.0",
+      "lastReleaseAt": "2026-12-10T12:00:00.000Z",
+      "lastPolledAt": "2026-12-10T12:00:00.000Z",
+      "pollStatus": "ok",
+      "pollError": null,
+      "subscribers": 0
+    }
+  ]
+}

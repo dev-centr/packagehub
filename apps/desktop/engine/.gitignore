@@ -1,0 +1,6 @@
+.dub/
+*.exe
+*.pdb
+*.lib
+*.obj
+dub.selections.json

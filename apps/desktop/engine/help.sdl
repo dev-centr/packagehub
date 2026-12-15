@@ -1,0 +1,80 @@
+command "pkghub" {
+    title "PackageHub"
+    summary "Follow the releases that matter and browse the Library Store catalog"
+    description "PackageHub reads the release broker (broker.packagehub.dev) and the Library Store catalog (packagehub.dev), and keeps your follows and notifications. A headless engine owns that state and the background refresh; this command, the PackageHub desktop app, and the loopback HTTP API are clients of it. The engine starts the first time any command needs it. Everything read is public and read-only. Downloaded libraries, demos, and offline browsing belong to Library Toolbox (libtoolbox)."
+    homepage "https://packagehub.dev"
+    docs "https://github.com/dev-centr/packagehub/tree/main/apps/docs"
+    issues "https://github.com/dev-centr/packagehub/issues"
+
+    section "examples" {
+        summary "The commands to try first"
+        inline true
+        content "pkghub <command> [options]"
+
+        example "Read the broker and the catalog now" "pkghub sync"
+        example "Say whose repositories are yours" "pkghub owners dev-centr AMDphreak"
+        example "See what your repositories subscribe to, and who subscribes to them" "pkghub mine"
+        example "Recent releases the broker has seen" "pkghub feed"
+        example "Get a notification for each new release of a publisher" "pkghub follow dev-centr/facto-lib"
+    }
+
+    section "commands" {
+        summary "Subcommands, least dependent first"
+        inline true
+
+        section "engine" {
+            summary "Run, check, or stop the engine"
+            content "pkghub engine run\npkghub engine status [-json]\npkghub engine stop\n\n`engine run` keeps the engine in this terminal. Any other command starts it in the background when it is not running. Closing the desktop app or a terminal stops nothing."
+        }
+
+        section "sync" {
+            summary "Read the broker and the catalog now"
+            content "pkghub sync [-json]\n\nThe engine also reads both every 15 minutes while it runs. Reads are public and read-only. When a read fails, the last good copy is kept and marked as older."
+        }
+
+        section "broker" {
+            summary "Show what the broker reports: counts and failed deliveries"
+            content "pkghub broker [-json]"
+        }
+
+        section "publishers" {
+            summary "List the broker's publishers; * marks the ones you follow"
+            content "pkghub publishers [-json]\n\nA publisher is a repository or package that others subscribe to. The signal column is webhook (the broker's App is installed) or poll."
+        }
+
+        section "feed" {
+            summary "List recent releases, newest first"
+            content "pkghub feed [-json]\n\nThe broker keeps each publisher's latest release and the releases behind its deliveries, so the feed is as deep as that."
+        }
+
+        section "owners" {
+            summary "Show or set the GitHub owners whose repositories are yours"
+            content "pkghub owners [owner...]\n\nSign-in is not built yet, so PackageHub cannot ask GitHub who you are. Name your owners (for example dev-centr and AMDphreak) and `mine` filters the broker's data by them."
+        }
+
+        section "mine" {
+            summary "Show your repositories' subscriptions and publishers"
+            content "pkghub mine [-json]\n\nTwo lists: what your repositories subscribe to, and who subscribes to your repositories, each with its delivery state."
+        }
+
+        section "follow" {
+            summary "Follow a publisher to be notified of its releases, or stop with unfollow"
+            content "pkghub follow <owner/repo>\npkghub unfollow <owner/repo>"
+        }
+
+        section "inbox" {
+            summary "List notifications; --all marks them read"
+            content "pkghub inbox [--all] [-json]\n\nA notification is a new release of a publisher you follow or one of your repositories subscribes to, or a failed delivery to one of your repositories."
+        }
+
+        section "catalog" {
+            summary "List or show libraries in the Library Store catalog"
+            content "pkghub catalog [list] [--ecosystem E] [--collection C] [-q TEXT] [-json]\npkghub catalog show <id> [-json]\n\nThe catalog API is specified but not live, so this shows sample data and says so. Libraries you have downloaded open in Library Toolbox: `libtoolbox show <id>`."
+        }
+    }
+
+    section "environment" {
+        summary "Environment variables"
+        content "PKGHUB_BROKER_URL  release broker address (default https://broker.packagehub.dev)\nPKGHUB_CATALOG_URL  catalog API address (default https://packagehub.dev/api/catalog/v1)\nPKGHUB_STATE_DIR  where settings, follows, notifications, and the offline cache live\nPKGHUB_HTTP_PORT  engine port on 127.0.0.1 (default 17390)\nPKGHUB_POLL_MINUTES  minutes between background reads (default 15; overrides the setting)\nPKGHUB_ALLOWED_ORIGINS  extra browser origins allowed to call the API (comma-separated)"
+    }
+}

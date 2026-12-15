@@ -1,0 +1,293 @@
+{
+	"schema": "packagehub/catalog-snapshot@1",
+	"revision": "mock-1",
+	"note": "Sample data that stands in for the Library Store catalog API until it exists. Names, links, and summaries come from each package's own registry metadata (the same sample set Library Toolbox bundles).",
+	"ecosystems": [
+		{
+			"id": "web",
+			"name": "Web (JS/TS)",
+			"summary": "Libraries for browser and Node work in JavaScript and TypeScript."
+		},
+		{
+			"id": "d",
+			"name": "D (DUB)",
+			"summary": "Libraries for the D programming language, published on DUB."
+		}
+	],
+	"collections": [
+		{
+			"id": "text-layout",
+			"ecosystem": "web",
+			"name": "Text layout",
+			"summary": "Measure and lay out text without waiting on the browser's layout pass."
+		},
+		{
+			"id": "scrollytelling",
+			"ecosystem": "web",
+			"name": "Scrollytelling",
+			"summary": "Trigger story steps and graphics as a reader scrolls."
+		},
+		{
+			"id": "d-gui",
+			"ecosystem": "d",
+			"name": "GUI toolkits",
+			"summary": "Build graphical interfaces in D."
+		}
+	],
+	"libraries": [
+		{
+			"description": "",
+			"repo": "https://github.com/chenglou/pretext",
+			"homepage": "https://github.com/chenglou/pretext#readme",
+			"license": "MIT",
+			"packagehubUrl": "",
+			"icon": "",
+			"screenshots": [],
+			"demos": [
+				{
+					"label": "Pretext demos",
+					"url": "https://chenglou.me/pretext/"
+				}
+			],
+			"examples": [],
+			"related": [],
+			"demoRun": null,
+			"kind": "component",
+			"revision": "mock-1",
+			"updatedAt": "",
+			"id": "pretext",
+			"name": "Pretext",
+			"ecosystem": "web",
+			"collections": [
+				"text-layout"
+			],
+			"summary": "Fast, accurate and comprehensive text measurement and layout.",
+			"tags": [
+				"text-layout",
+				"text-measurement",
+				"line-breaking",
+				"typography",
+				"canvas",
+				"svg",
+				"unicode"
+			],
+			"registries": [
+				{
+					"registry": "npm",
+					"name": "@chenglou/pretext"
+				}
+			]
+		},
+		{
+			"description": "",
+			"repo": "https://github.com/russellgoldenberg/scrollama",
+			"homepage": "https://github.com/russellgoldenberg/scrollama#readme",
+			"license": "MIT",
+			"packagehubUrl": "",
+			"icon": "",
+			"screenshots": [],
+			"demos": [],
+			"examples": [
+				{
+					"label": "Basic",
+					"url": "https://russellsamora.github.io/scrollama/basic"
+				},
+				{
+					"label": "Progress",
+					"url": "https://russellsamora.github.io/scrollama/progress"
+				},
+				{
+					"label": "Sticky side",
+					"url": "https://russellsamora.github.io/scrollama/sticky-side"
+				}
+			],
+			"related": [
+				{
+					"id": "react-scrollama",
+					"relation": "alternative",
+					"note": "React component API in the same spirit. It does not depend on Scrollama."
+				}
+			],
+			"demoRun": {
+				"kind": "component",
+				"fetch": "git",
+				"repo": "https://github.com/russellgoldenberg/scrollama.git",
+				"ref": "afab8ab2509a7e0112bee4bd7c131eafc50ffc3a",
+				"dir": "",
+				"install": [],
+				"run": "",
+				"serve": "docs",
+				"open": "/basic/"
+			},
+			"kind": "component",
+			"revision": "mock-1",
+			"updatedAt": "",
+			"id": "scrollama",
+			"name": "Scrollama",
+			"ecosystem": "web",
+			"collections": [
+				"scrollytelling"
+			],
+			"summary": "Lightweight scrollytelling library using IntersectionObserver.",
+			"tags": [
+				"scrollytelling",
+				"scroll-driven",
+				"intersection-observer",
+				"step"
+			],
+			"registries": [
+				{
+					"registry": "npm",
+					"name": "scrollama"
+				}
+			]
+		},
+		{
+			"description": "",
+			"repo": "https://github.com/squirrelsquirrel88/react-scrollama",
+			"homepage": "https://github.com/squirrelsquirrel88/react-scrollama#readme",
+			"license": "MIT",
+			"packagehubUrl": "",
+			"icon": "",
+			"screenshots": [
+				{
+					"label": "Progress demo",
+					"url": "https://raw.githubusercontent.com/squirrelsquirrel88/react-scrollama/411254839b85cf72c084677c331831e231960d1c/example/public/demo-progress.gif"
+				},
+				{
+					"label": "Sticky demo",
+					"url": "https://raw.githubusercontent.com/squirrelsquirrel88/react-scrollama/411254839b85cf72c084677c331831e231960d1c/example/public/demo-sticky.gif"
+				}
+			],
+			"demos": [
+				{
+					"label": "Live demo",
+					"url": "https://squirrelsquirrel78.github.io/react-scrollama"
+				}
+			],
+			"examples": [],
+			"related": [
+				{
+					"id": "scrollama",
+					"relation": "alternative",
+					"note": "The framework-neutral library this one is named after. It does not depend on it."
+				}
+			],
+			"demoRun": {
+				"kind": "component",
+				"fetch": "git",
+				"repo": "https://github.com/squirrelsquirrel88/react-scrollama.git",
+				"ref": "411254839b85cf72c084677c331831e231960d1c",
+				"dir": "example",
+				"install": [
+					"npm install"
+				],
+				"run": "npm start",
+				"serve": "",
+				"open": "/"
+			},
+			"kind": "component",
+			"revision": "mock-1",
+			"updatedAt": "",
+			"id": "react-scrollama",
+			"name": "react-scrollama",
+			"ecosystem": "web",
+			"collections": [
+				"scrollytelling"
+			],
+			"summary": "A lightweight scrollytelling interface for React using the IntersectionObserver.",
+			"tags": [
+				"scrollytelling",
+				"react",
+				"scroll-driven",
+				"intersection-observer"
+			],
+			"registries": [
+				{
+					"registry": "npm",
+					"name": "react-scrollama"
+				}
+			]
+		},
+		{
+			"description": "",
+			"repo": "https://github.com/Samerion/Fluid",
+			"homepage": "https://libfluid.org",
+			"license": "BSL-1.0",
+			"packagehubUrl": "",
+			"icon": "",
+			"screenshots": [
+				{
+					"label": "Fluid showcase",
+					"url": "https://raw.githubusercontent.com/Samerion/Fluid/6ec33e272fa9800f522651d0a13e2dd79180a97a/resources/hello-fluid.png"
+				}
+			],
+			"demos": [],
+			"examples": [],
+			"related": [],
+			"demoRun": null,
+			"kind": "component",
+			"revision": "mock-1",
+			"updatedAt": "",
+			"id": "fluid",
+			"name": "Fluid",
+			"ecosystem": "d",
+			"collections": [
+				"d-gui"
+			],
+			"summary": "Declarative UI library for D, with a live-reload tour of its nodes.",
+			"tags": [
+				"gui",
+				"declarative",
+				"ui",
+				"d"
+			],
+			"registries": [
+				{
+					"registry": "dub",
+					"name": "fluid"
+				}
+			]
+		},
+		{
+			"description": "",
+			"repo": "https://github.com/buggins/dlangui",
+			"homepage": "https://buggins.github.io/dlangui/",
+			"license": "BSL-1.0",
+			"packagehubUrl": "",
+			"icon": "",
+			"screenshots": [
+				{
+					"label": "Widget example on Windows",
+					"url": "https://buggins.github.io/dlangui/screenshots/screenshot-example1-windows.png"
+				}
+			],
+			"demos": [],
+			"examples": [],
+			"related": [],
+			"demoRun": null,
+			"kind": "component",
+			"revision": "mock-1",
+			"updatedAt": "",
+			"id": "dlangui",
+			"name": "DlangUI",
+			"ecosystem": "d",
+			"collections": [
+				"d-gui"
+			],
+			"summary": "Cross-platform GUI library for D, with widget examples.",
+			"tags": [
+				"gui",
+				"widgets",
+				"cross-platform",
+				"d"
+			],
+			"registries": [
+				{
+					"registry": "dub",
+					"name": "dlangui"
+				}
+			]
+		}
+	]
+}

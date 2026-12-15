@@ -1,0 +1,39 @@
+{
+  "subscribers": [
+    {
+      "repo": "docs",
+      "key": "dev-centr/docs",
+      "installationId": 1,
+      "defaultBranch": "main",
+      "topics": [
+        "subscribes-prohelp-docs"
+      ],
+      "subscriptionsStatus": "ok",
+      "subscriptionsError": null,
+      "indexedAt": "2026-12-14T05:00:00.000Z",
+      "subscriptions": 2
+    },
+    {
+      "repo": "library-toolbox",
+      "key": "dev-centr/library-toolbox",
+      "installationId": 1,
+      "defaultBranch": "main",
+      "topics": [],
+      "subscriptionsStatus": "ok",
+      "subscriptionsError": null,
+      "indexedAt": "2026-12-14T05:00:00.000Z",
+      "subscriptions": 1
+    },
+    {
+      "repo": "packagehub",
+      "key": "dev-centr/packagehub",
+      "installationId": 1,
+      "defaultBranch": "main",
+      "topics": [],
+      "subscriptionsStatus": "ok",
+      "subscriptionsError": null,
+      "indexedAt": "2026-12-14T05:00:00.000Z",
+      "subscriptions": 1
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "deliveries": [
+    {
+      "id": 4,
+      "release_id": 4,
+      "subscriber": "dev-centr/library-toolbox",
+      "event_type": "upstream-release",
+      "status": "failed",
+      "attempts": 5,
+      "last_status": 404,
+      "last_error": "Not Found: workflow dispatch target is missing",
+      "next_attempt_at": null,
+      "delivered_at": null,
+      "created_at": "2026-12-14T05:16:20.000Z",
+      "updated_at": "2026-12-14T05:16:20.000Z",
+      "publisher": "dev-centr/facto-lib",
+      "tag": "v1.4.0",
+      "version": "1.4.0"
+    },
+    {
+      "id": 3,
+      "release_id": 3,
+      "subscriber": "dev-centr/docs",
+      "event_type": "upstream-release",
+      "status": "delivered",
+      "attempts": 1,
+      "last_status": 204,
+      "last_error": null,
+      "next_attempt_at": null,
+      "delivered_at": "2026-12-14T05:16:15.000Z",
+      "created_at": "2026-12-14T05:16:15.000Z",
+      "updated_at": "2026-12-14T05:16:15.000Z",
+      "publisher": "dev-centr/facto-lib",
+      "tag": "v1.4.0",
+      "version": "1.4.0"
+    },
+    {
+      "id": 2,
+      "release_id": 2,
+      "subscriber": "dev-centr/docs",
+      "event_type": "upstream-release",
+      "status": "delivered",
+      "attempts": 1,
+      "last_status": 204,
+      "last_error": null,
+      "next_attempt_at": null,
+      "delivered_at": "2026-12-13T17:40:10.000Z",
+      "created_at": "2026-12-13T17:40:10.000Z",
+      "updated_at": "2026-12-13T17:40:10.000Z",
+      "publisher": "dev-centr/prohelp-docs",
+      "tag": "v0.5.2",
+      "version": "0.5.2"
+    },
+    {
+      "id": 1,
+      "release_id": 1,
+      "subscriber": "dev-centr/docs",
+      "event_type": "upstream-release",
+      "status": "delivered",
+      "attempts": 1,
+      "last_status": 204,
+      "last_error": null,
+      "next_attempt_at": null,
+      "delivered_at": "2026-12-09T08:00:00.000Z",
+      "created_at": "2026-12-09T08:00:00.000Z",
+      "updated_at": "2026-12-09T08:00:00.000Z",
+      "publisher": "dev-centr/facto-lib",
+      "tag": "v1.3.0",
+      "version": "1.3.0"
+    }
+  ]
+}
