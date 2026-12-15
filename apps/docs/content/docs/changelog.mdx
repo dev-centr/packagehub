@@ -7,6 +7,16 @@ description: Notable changes to PackageHub
 
 Notable changes to PackageHub.
 
+## 2026-12-15 - Library Store live on packagehub.dev
+
+* The [Library Store](/docs/library-store) now runs on https://packagehub.dev: a server-rendered catalog with search, ecosystem, shelf and tag filters, library pages with install commands, versions and upstream downloads, light and dark themes, a sitemap, and WebMCP tools for agents.
+* The read endpoints of the [Catalog API](/docs/catalog-api) are live under `/api/catalog/v1», with ETags, CORS, cursor paging, `/tags», `/changes» with removals, and a `/libraries/{id}/download» redirect to the upstream file.
+* The catalog is seeded with 33 component libraries across Web (web components, Solid and React kits), Flutter, Qt and QML, and D (dew and dui first). A repeatable script reads every fact from npm, pub.dev, DUB and GitHub.
+* Library pages open in Library Toolbox through `libtoolbox://library/<ecosystem>/<id>» [deep links](/docs/deep-links), with a download fallback when the app is missing. `packagehub://» is reserved for the PackageHub desktop app.
+* The docs workflow no longer installs with a frozen lockfile.
+
+---
+
 ## 2026-12-14 - Catalog API specification
 
 * Added the [Catalog API](/docs/catalog-api) specification: read endpoints for several ecosystems, the library schema with screenshots, example sites, and runnable demos, library registration, demo hosting, and sign-in through DevCentr's login flow. Specification only; the server is not implemented.

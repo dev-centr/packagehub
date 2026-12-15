@@ -1,0 +1,3395 @@
+{
+  "generatedAt": "2026-12-15T06:58:36.121Z",
+  "site": "https://packagehub.dev",
+  "ecosystems": [
+    {
+      "id": "web",
+      "name": "Web",
+      "summary": "JavaScript and TypeScript libraries for the browser",
+      "sort": 1
+    },
+    {
+      "id": "flutter",
+      "name": "Flutter",
+      "summary": "Dart packages for Flutter apps",
+      "sort": 2
+    },
+    {
+      "id": "qt",
+      "name": "Qt and QML",
+      "summary": "QML component sets for Qt Quick",
+      "sort": 3
+    },
+    {
+      "id": "d",
+      "name": "D",
+      "summary": "GUI libraries for the D programming language",
+      "sort": 4
+    }
+  ],
+  "collections": [
+    {
+      "id": "web-components",
+      "ecosystem": "web",
+      "name": "Web components",
+      "summary": "Framework-free custom elements",
+      "sort": 1
+    },
+    {
+      "id": "solid-ui",
+      "ecosystem": "web",
+      "name": "Solid UI kits",
+      "summary": "Component libraries for SolidJS",
+      "sort": 2
+    },
+    {
+      "id": "react-ui",
+      "ecosystem": "web",
+      "name": "React UI kits",
+      "summary": "Component libraries for React",
+      "sort": 3
+    },
+    {
+      "id": "flutter-ui",
+      "ecosystem": "flutter",
+      "name": "Flutter widget kits",
+      "summary": "Design-system widget sets",
+      "sort": 1
+    },
+    {
+      "id": "qml-components",
+      "ecosystem": "qt",
+      "name": "QML component sets",
+      "summary": "Controls and styles for Qt Quick",
+      "sort": 1
+    },
+    {
+      "id": "d-gui",
+      "ecosystem": "d",
+      "name": "D GUI toolkits",
+      "summary": "Native GUI for D; dew and dui come first",
+      "sort": 1
+    }
+  ],
+  "libraries": [
+    {
+      "id": "shoelace",
+      "name": "Shoelace",
+      "ecosystem": "web",
+      "featured": false,
+      "collections": [
+        "web-components"
+      ],
+      "tags": [
+        "web-components",
+        "lit",
+        "design-system"
+      ],
+      "summary": "A forward-thinking library of web components.",
+      "description": "Shoelace is now Web Awesome. Come see what’s new!",
+      "license": "MIT",
+      "repo": "https://github.com/shoelace-style/shoelace",
+      "homepage": "https://github.com/shoelace-style/shoelace",
+      "registries": [
+        {
+          "registry": "npm",
+          "name": "@shoelace-style/shoelace",
+          "url": "https://www.npmjs.com/package/@shoelace-style/shoelace"
+        }
+      ],
+      "latestVersion": "2.20.1",
+      "latestPublishedAt": "2025-03-11T18:38:36.759Z",
+      "download": {
+        "url": "https://registry.npmjs.org/@shoelace-style/shoelace/-/shoelace-2.20.1.tgz",
+        "kind": "registry-tarball",
+        "label": "Download 2.20.1 (.tgz)"
+      },
+      "versions": [
+        {
+          "version": "2.20.1",
+          "download": "https://registry.npmjs.org/@shoelace-style/shoelace/-/shoelace-2.20.1.tgz",
+          "publishedAt": "2025-03-11T18:38:36.759Z"
+        },
+        {
+          "version": "2.20.0",
+          "download": "https://registry.npmjs.org/@shoelace-style/shoelace/-/shoelace-2.20.0.tgz"
+        },
+        {
+          "version": "2.19.1",
+          "download": "https://registry.npmjs.org/@shoelace-style/shoelace/-/shoelace-2.19.1.tgz"
+        },
+        {
+          "version": "2.19.0",
+          "download": "https://registry.npmjs.org/@shoelace-style/shoelace/-/shoelace-2.19.0.tgz"
+        },
+        {
+          "version": "2.18.0",
+          "download": "https://registry.npmjs.org/@shoelace-style/shoelace/-/shoelace-2.18.0.tgz"
+        },
+        {
+          "version": "2.17.1",
+          "download": "https://registry.npmjs.org/@shoelace-style/shoelace/-/shoelace-2.17.1.tgz"
+        },
+        {
+          "version": "2.17.0",
+          "download": "https://registry.npmjs.org/@shoelace-style/shoelace/-/shoelace-2.17.0.tgz"
+        },
+        {
+          "version": "2.16.0",
+          "download": "https://registry.npmjs.org/@shoelace-style/shoelace/-/shoelace-2.16.0.tgz"
+        },
+        {
+          "version": "2.15.1",
+          "download": "https://registry.npmjs.org/@shoelace-style/shoelace/-/shoelace-2.15.1.tgz"
+        },
+        {
+          "version": "2.15.0",
+          "download": "https://registry.npmjs.org/@shoelace-style/shoelace/-/shoelace-2.15.0.tgz"
+        }
+      ],
+      "install": [
+        {
+          "manager": "npm",
+          "command": "npm install @shoelace-style/shoelace"
+        },
+        {
+          "manager": "pnpm",
+          "command": "pnpm add @shoelace-style/shoelace"
+        },
+        {
+          "manager": "yarn",
+          "command": "yarn add @shoelace-style/shoelace"
+        },
+        {
+          "manager": "bun",
+          "command": "bun add @shoelace-style/shoelace"
+        }
+      ],
+      "facts": {
+        "sources": [
+          "npm",
+          "GitHub"
+        ],
+        "fetchedAt": "2026-12-15T06:58:07.805Z",
+        "archived": true
+      }
+    },
+    {
+      "id": "webawesome",
+      "name": "Web Awesome",
+      "ecosystem": "web",
+      "featured": false,
+      "collections": [
+        "web-components"
+      ],
+      "tags": [
+        "web-components",
+        "lit",
+        "design-system"
+      ],
+      "summary": "A forward-thinking library of web components.",
+      "description": "Build better with Web Awesome, the open source library of web components from Font Awesome. Upgrade to Pro and ship websites faster!",
+      "license": "MIT",
+      "repo": "https://github.com/shoelace-style/webawesome",
+      "homepage": "https://webawesome.com/",
+      "registries": [
+        {
+          "registry": "npm",
+          "name": "@awesome.me/webawesome",
+          "url": "https://www.npmjs.com/package/@awesome.me/webawesome"
+        }
+      ],
+      "latestVersion": "3.16.0",
+      "latestPublishedAt": "2026-12-09T16:51:33.943Z",
+      "download": {
+        "url": "https://registry.npmjs.org/@awesome.me/webawesome/-/webawesome-3.16.0.tgz",
+        "kind": "registry-tarball",
+        "label": "Download 3.16.0 (.tgz)"
+      },
+      "versions": [
+        {
+          "version": "3.16.0",
+          "download": "https://registry.npmjs.org/@awesome.me/webawesome/-/webawesome-3.16.0.tgz",
+          "publishedAt": "2026-12-09T16:51:33.943Z"
+        },
+        {
+          "version": "3.15.0",
+          "download": "https://registry.npmjs.org/@awesome.me/webawesome/-/webawesome-3.15.0.tgz"
+        },
+        {
+          "version": "3.14.0",
+          "download": "https://registry.npmjs.org/@awesome.me/webawesome/-/webawesome-3.14.0.tgz"
+        },
+        {
+          "version": "3.13.0",
+          "download": "https://registry.npmjs.org/@awesome.me/webawesome/-/webawesome-3.13.0.tgz"
+        },
+        {
+          "version": "3.12.0",
+          "download": "https://registry.npmjs.org/@awesome.me/webawesome/-/webawesome-3.12.0.tgz"
+        },
+        {
+          "version": "3.11.0",
+          "download": "https://registry.npmjs.org/@awesome.me/webawesome/-/webawesome-3.11.0.tgz"
+        },
+        {
+          "version": "3.10.0",
+          "download": "https://registry.npmjs.org/@awesome.me/webawesome/-/webawesome-3.10.0.tgz"
+        },
+        {
+          "version": "3.9.0",
+          "download": "https://registry.npmjs.org/@awesome.me/webawesome/-/webawesome-3.9.0.tgz"
+        },
+        {
+          "version": "3.8.0",
+          "download": "https://registry.npmjs.org/@awesome.me/webawesome/-/webawesome-3.8.0.tgz"
+        },
+        {
+          "version": "3.7.0",
+          "download": "https://registry.npmjs.org/@awesome.me/webawesome/-/webawesome-3.7.0.tgz"
+        }
+      ],
+      "install": [
+        {
+          "manager": "npm",
+          "command": "npm install @awesome.me/webawesome"
+        },
+        {
+          "manager": "pnpm",
+          "command": "pnpm add @awesome.me/webawesome"
+        },
+        {
+          "manager": "yarn",
+          "command": "yarn add @awesome.me/webawesome"
+        },
+        {
+          "manager": "bun",
+          "command": "bun add @awesome.me/webawesome"
+        }
+      ],
+      "facts": {
+        "sources": [
+          "npm",
+          "GitHub"
+        ],
+        "fetchedAt": "2026-12-15T06:58:08.980Z",
+        "archived": false
+      }
+    },
+    {
+      "id": "material-web",
+      "name": "Material Web",
+      "ecosystem": "web",
+      "featured": false,
+      "collections": [
+        "web-components"
+      ],
+      "tags": [
+        "web-components",
+        "lit",
+        "material"
+      ],
+      "summary": "Material web components",
+      "description": "Material Design Web Components",
+      "license": "Apache-2.0",
+      "repo": "https://github.com/material-components/material-web",
+      "homepage": "https://github.com/material-components/material-web#readme",
+      "registries": [
+        {
+          "registry": "npm",
+          "name": "@material/web",
+          "url": "https://www.npmjs.com/package/@material/web"
+        }
+      ],
+      "latestVersion": "2.5.0",
+      "latestPublishedAt": "2026-07-15T14:39:18.532Z",
+      "download": {
+        "url": "https://registry.npmjs.org/@material/web/-/web-2.5.0.tgz",
+        "kind": "registry-tarball",
+        "label": "Download 2.5.0 (.tgz)"
+      },
+      "versions": [
+        {
+          "version": "2.5.0",
+          "download": "https://registry.npmjs.org/@material/web/-/web-2.5.0.tgz",
+          "publishedAt": "2026-07-15T14:39:18.532Z"
+        },
+        {
+          "version": "2.4.1",
+          "download": "https://registry.npmjs.org/@material/web/-/web-2.4.1.tgz"
+        },
+        {
+          "version": "2.4.0",
+          "download": "https://registry.npmjs.org/@material/web/-/web-2.4.0.tgz"
+        },
+        {
+          "version": "2.3.0",
+          "download": "https://registry.npmjs.org/@material/web/-/web-2.3.0.tgz"
+        },
+        {
+          "version": "2.2.0",
+          "download": "https://registry.npmjs.org/@material/web/-/web-2.2.0.tgz"
+        },
+        {
+          "version": "2.1.0",
+          "download": "https://registry.npmjs.org/@material/web/-/web-2.1.0.tgz"
+        },
+        {
+          "version": "2.0.0",
+          "download": "https://registry.npmjs.org/@material/web/-/web-2.0.0.tgz"
+        },
+        {
+          "version": "1.5.1",
+          "download": "https://registry.npmjs.org/@material/web/-/web-1.5.1.tgz"
+        },
+        {
+          "version": "1.5.0",
+          "download": "https://registry.npmjs.org/@material/web/-/web-1.5.0.tgz"
+        },
+        {
+          "version": "1.4.1",
+          "download": "https://registry.npmjs.org/@material/web/-/web-1.4.1.tgz"
+        }
+      ],
+      "install": [
+        {
+          "manager": "npm",
+          "command": "npm install @material/web"
+        },
+        {
+          "manager": "pnpm",
+          "command": "pnpm add @material/web"
+        },
+        {
+          "manager": "yarn",
+          "command": "yarn add @material/web"
+        },
+        {
+          "manager": "bun",
+          "command": "bun add @material/web"
+        }
+      ],
+      "facts": {
+        "sources": [
+          "npm",
+          "GitHub"
+        ],
+        "fetchedAt": "2026-12-15T06:58:09.624Z",
+        "archived": false
+      }
+    },
+    {
+      "id": "spectrum-web-components",
+      "name": "Spectrum Web Components",
+      "ecosystem": "web",
+      "featured": false,
+      "collections": [
+        "web-components"
+      ],
+      "tags": [
+        "web-components",
+        "lit",
+        "design-system"
+      ],
+      "summary": "`@spectrum-web-components/bundle` is a master dependency that allows a project to import any and all of the Spectrum Web Components. While it is a great approach to prototyping, the fact that it versions all of the Spectrum Web Components packages collect",
+      "description": "Spectrum Web Components",
+      "license": "Apache-2.0",
+      "repo": "https://github.com/adobe/spectrum-web-components",
+      "homepage": "https://opensource.adobe.com/spectrum-web-components/tools/bundle",
+      "registries": [
+        {
+          "registry": "npm",
+          "name": "@spectrum-web-components/bundle",
+          "url": "https://www.npmjs.com/package/@spectrum-web-components/bundle"
+        }
+      ],
+      "latestVersion": "1.12.6",
+      "latestPublishedAt": "2026-11-09T22:15:46.280Z",
+      "download": {
+        "url": "https://registry.npmjs.org/@spectrum-web-components/bundle/-/bundle-1.12.6.tgz",
+        "kind": "registry-tarball",
+        "label": "Download 1.12.6 (.tgz)"
+      },
+      "versions": [
+        {
+          "version": "1.12.6",
+          "download": "https://registry.npmjs.org/@spectrum-web-components/bundle/-/bundle-1.12.6.tgz",
+          "publishedAt": "2026-11-09T22:15:46.280Z"
+        },
+        {
+          "version": "1.12.5",
+          "download": "https://registry.npmjs.org/@spectrum-web-components/bundle/-/bundle-1.12.5.tgz"
+        },
+        {
+          "version": "1.12.4",
+          "download": "https://registry.npmjs.org/@spectrum-web-components/bundle/-/bundle-1.12.4.tgz"
+        },
+        {
+          "version": "1.12.3",
+          "download": "https://registry.npmjs.org/@spectrum-web-components/bundle/-/bundle-1.12.3.tgz"
+        },
+        {
+          "version": "1.12.2",
+          "download": "https://registry.npmjs.org/@spectrum-web-components/bundle/-/bundle-1.12.2.tgz"
+        },
+        {
+          "version": "1.12.1",
+          "download": "https://registry.npmjs.org/@spectrum-web-components/bundle/-/bundle-1.12.1.tgz"
+        },
+        {
+          "version": "1.12.0",
+          "download": "https://registry.npmjs.org/@spectrum-web-components/bundle/-/bundle-1.12.0.tgz"
+        },
+        {
+          "version": "1.11.2",
+          "download": "https://registry.npmjs.org/@spectrum-web-components/bundle/-/bundle-1.11.2.tgz"
+        },
+        {
+          "version": "1.11.1",
+          "download": "https://registry.npmjs.org/@spectrum-web-components/bundle/-/bundle-1.11.1.tgz"
+        },
+        {
+          "version": "1.11.0",
+          "download": "https://registry.npmjs.org/@spectrum-web-components/bundle/-/bundle-1.11.0.tgz"
+        }
+      ],
+      "install": [
+        {
+          "manager": "npm",
+          "command": "npm install @spectrum-web-components/bundle"
+        },
+        {
+          "manager": "pnpm",
+          "command": "pnpm add @spectrum-web-components/bundle"
+        },
+        {
+          "manager": "yarn",
+          "command": "yarn add @spectrum-web-components/bundle"
+        },
+        {
+          "manager": "bun",
+          "command": "bun add @spectrum-web-components/bundle"
+        }
+      ],
+      "facts": {
+        "sources": [
+          "npm",
+          "GitHub"
+        ],
+        "fetchedAt": "2026-12-15T06:58:10.481Z",
+        "archived": false
+      }
+    },
+    {
+      "id": "ionic-core",
+      "name": "Ionic Core",
+      "ecosystem": "web",
+      "featured": false,
+      "collections": [
+        "web-components"
+      ],
+      "tags": [
+        "web-components",
+        "stencil",
+        "mobile"
+      ],
+      "summary": "Base components for Ionic",
+      "description": "A powerful cross-platform UI toolkit for building native-quality iOS, Android, and Progressive Web Apps with HTML, CSS, and JavaScript.",
+      "license": "MIT",
+      "repo": "https://github.com/ionic-team/ionic-framework",
+      "homepage": "https://ionicframework.com/",
+      "registries": [
+        {
+          "registry": "npm",
+          "name": "@ionic/core",
+          "url": "https://www.npmjs.com/package/@ionic/core"
+        }
+      ],
+      "latestVersion": "9.1.0",
+      "latestPublishedAt": "2026-12-09T19:27:47.880Z",
+      "download": {
+        "url": "https://registry.npmjs.org/@ionic/core/-/core-9.1.0.tgz",
+        "kind": "registry-tarball",
+        "label": "Download 9.1.0 (.tgz)"
+      },
+      "versions": [
+        {
+          "version": "9.1.0",
+          "download": "https://registry.npmjs.org/@ionic/core/-/core-9.1.0.tgz",
+          "publishedAt": "2026-12-09T19:27:47.880Z"
+        },
+        {
+          "version": "9.0.16",
+          "download": "https://registry.npmjs.org/@ionic/core/-/core-9.0.16.tgz"
+        },
+        {
+          "version": "9.0.15",
+          "download": "https://registry.npmjs.org/@ionic/core/-/core-9.0.15.tgz"
+        },
+        {
+          "version": "9.0.14",
+          "download": "https://registry.npmjs.org/@ionic/core/-/core-9.0.14.tgz"
+        },
+        {
+          "version": "9.0.13",
+          "download": "https://registry.npmjs.org/@ionic/core/-/core-9.0.13.tgz"
+        },
+        {
+          "version": "9.0.12",
+          "download": "https://registry.npmjs.org/@ionic/core/-/core-9.0.12.tgz"
+        },
+        {
+          "version": "9.0.11",
+          "download": "https://registry.npmjs.org/@ionic/core/-/core-9.0.11.tgz"
+        },
+        {
+          "version": "9.0.10",
+          "download": "https://registry.npmjs.org/@ionic/core/-/core-9.0.10.tgz"
+        },
+        {
+          "version": "9.0.9",
+          "download": "https://registry.npmjs.org/@ionic/core/-/core-9.0.9.tgz"
+        },
+        {
+          "version": "9.0.8",
+          "download": "https://registry.npmjs.org/@ionic/core/-/core-9.0.8.tgz"
+        }
+      ],
+      "install": [
+        {
+          "manager": "npm",
+          "command": "npm install @ionic/core"
+        },
+        {
+          "manager": "pnpm",
+          "command": "pnpm add @ionic/core"
+        },
+        {
+          "manager": "yarn",
+          "command": "yarn add @ionic/core"
+        },
+        {
+          "manager": "bun",
+          "command": "bun add @ionic/core"
+        }
+      ],
+      "facts": {
+        "sources": [
+          "npm",
+          "GitHub"
+        ],
+        "fetchedAt": "2026-12-15T06:58:11.323Z",
+        "archived": false
+      }
+    },
+    {
+      "id": "fluentui-web-components",
+      "name": "Fluent UI Web Components",
+      "ecosystem": "web",
+      "featured": false,
+      "collections": [
+        "web-components"
+      ],
+      "tags": [
+        "web-components",
+        "fluent",
+        "design-system"
+      ],
+      "summary": "A library of Fluent Web Components",
+      "description": "Fluent UI web represents a collection of utilities, React components, and web components for building web applications.",
+      "license": "MIT",
+      "repo": "https://github.com/microsoft/fluentui",
+      "homepage": "https://github.com/microsoft/fluentui/tree/master#readme",
+      "registries": [
+        {
+          "registry": "npm",
+          "name": "@fluentui/web-components",
+          "url": "https://www.npmjs.com/package/@fluentui/web-components"
+        }
+      ],
+      "latestVersion": "3.2.7",
+      "latestPublishedAt": "2026-12-15T04:13:23.463Z",
+      "download": {
+        "url": "https://registry.npmjs.org/@fluentui/web-components/-/web-components-3.2.7.tgz",
+        "kind": "registry-tarball",
+        "label": "Download 3.2.7 (.tgz)"
+      },
+      "versions": [
+        {
+          "version": "3.2.7",
+          "download": "https://registry.npmjs.org/@fluentui/web-components/-/web-components-3.2.7.tgz",
+          "publishedAt": "2026-12-15T04:13:23.463Z"
+        },
+        {
+          "version": "3.2.6",
+          "download": "https://registry.npmjs.org/@fluentui/web-components/-/web-components-3.2.6.tgz"
+        },
+        {
+          "version": "3.2.5",
+          "download": "https://registry.npmjs.org/@fluentui/web-components/-/web-components-3.2.5.tgz"
+        },
+        {
+          "version": "3.2.4",
+          "download": "https://registry.npmjs.org/@fluentui/web-components/-/web-components-3.2.4.tgz"
+        },
+        {
+          "version": "3.2.3",
+          "download": "https://registry.npmjs.org/@fluentui/web-components/-/web-components-3.2.3.tgz"
+        },
+        {
+          "version": "3.2.2",
+          "download": "https://registry.npmjs.org/@fluentui/web-components/-/web-components-3.2.2.tgz"
+        },
+        {
+          "version": "3.2.1",
+          "download": "https://registry.npmjs.org/@fluentui/web-components/-/web-components-3.2.1.tgz"
+        },
+        {
+          "version": "3.2.0",
+          "download": "https://registry.npmjs.org/@fluentui/web-components/-/web-components-3.2.0.tgz"
+        },
+        {
+          "version": "3.1.4",
+          "download": "https://registry.npmjs.org/@fluentui/web-components/-/web-components-3.1.4.tgz"
+        },
+        {
+          "version": "3.1.3",
+          "download": "https://registry.npmjs.org/@fluentui/web-components/-/web-components-3.1.3.tgz"
+        }
+      ],
+      "install": [
+        {
+          "manager": "npm",
+          "command": "npm install @fluentui/web-components"
+        },
+        {
+          "manager": "pnpm",
+          "command": "pnpm add @fluentui/web-components"
+        },
+        {
+          "manager": "yarn",
+          "command": "yarn add @fluentui/web-components"
+        },
+        {
+          "manager": "bun",
+          "command": "bun add @fluentui/web-components"
+        }
+      ],
+      "facts": {
+        "sources": [
+          "npm",
+          "GitHub"
+        ],
+        "fetchedAt": "2026-12-15T06:58:12.491Z",
+        "archived": false
+      }
+    },
+    {
+      "id": "ui5-webcomponents",
+      "name": "UI5 Web Components",
+      "ecosystem": "web",
+      "featured": false,
+      "collections": [
+        "web-components"
+      ],
+      "tags": [
+        "web-components",
+        "enterprise",
+        "design-system"
+      ],
+      "summary": "UI5 Web Components: webcomponents.main",
+      "description": "UI5 Web Components - the enterprise-flavored sugar on top of native APIs! Build SAP Fiori user interfaces with the technology of your choice.",
+      "license": "Apache-2.0",
+      "repo": "https://github.com/UI5/webcomponents",
+      "homepage": "https://github.com/UI5/webcomponents#readme",
+      "registries": [
+        {
+          "registry": "npm",
+          "name": "@ui5/webcomponents",
+          "url": "https://www.npmjs.com/package/@ui5/webcomponents"
+        }
+      ],
+      "latestVersion": "2.29.0",
+      "latestPublishedAt": "2026-11-18T10:17:38.161Z",
+      "download": {
+        "url": "https://registry.npmjs.org/@ui5/webcomponents/-/webcomponents-2.29.0.tgz",
+        "kind": "registry-tarball",
+        "label": "Download 2.29.0 (.tgz)"
+      },
+      "versions": [
+        {
+          "version": "2.29.0",
+          "download": "https://registry.npmjs.org/@ui5/webcomponents/-/webcomponents-2.29.0.tgz",
+          "publishedAt": "2026-11-18T10:17:38.161Z"
+        },
+        {
+          "version": "2.28.1",
+          "download": "https://registry.npmjs.org/@ui5/webcomponents/-/webcomponents-2.28.1.tgz"
+        },
+        {
+          "version": "2.27.2",
+          "download": "https://registry.npmjs.org/@ui5/webcomponents/-/webcomponents-2.27.2.tgz"
+        },
+        {
+          "version": "2.27.1",
+          "download": "https://registry.npmjs.org/@ui5/webcomponents/-/webcomponents-2.27.1.tgz"
+        },
+        {
+          "version": "2.27.0",
+          "download": "https://registry.npmjs.org/@ui5/webcomponents/-/webcomponents-2.27.0.tgz"
+        },
+        {
+          "version": "2.26.0",
+          "download": "https://registry.npmjs.org/@ui5/webcomponents/-/webcomponents-2.26.0.tgz"
+        },
+        {
+          "version": "2.25.5",
+          "download": "https://registry.npmjs.org/@ui5/webcomponents/-/webcomponents-2.25.5.tgz"
+        },
+        {
+          "version": "2.25.4",
+          "download": "https://registry.npmjs.org/@ui5/webcomponents/-/webcomponents-2.25.4.tgz"
+        },
+        {
+          "version": "2.25.3",
+          "download": "https://registry.npmjs.org/@ui5/webcomponents/-/webcomponents-2.25.3.tgz"
+        },
+        {
+          "version": "2.25.2",
+          "download": "https://registry.npmjs.org/@ui5/webcomponents/-/webcomponents-2.25.2.tgz"
+        }
+      ],
+      "install": [
+        {
+          "manager": "npm",
+          "command": "npm install @ui5/webcomponents"
+        },
+        {
+          "manager": "pnpm",
+          "command": "pnpm add @ui5/webcomponents"
+        },
+        {
+          "manager": "yarn",
+          "command": "yarn add @ui5/webcomponents"
+        },
+        {
+          "manager": "bun",
+          "command": "bun add @ui5/webcomponents"
+        }
+      ],
+      "facts": {
+        "sources": [
+          "npm",
+          "GitHub"
+        ],
+        "fetchedAt": "2026-12-15T06:58:13.183Z",
+        "archived": false
+      }
+    },
+    {
+      "id": "carbon-web-components",
+      "name": "Carbon Web Components",
+      "ecosystem": "web",
+      "featured": false,
+      "collections": [
+        "web-components"
+      ],
+      "tags": [
+        "web-components",
+        "lit",
+        "design-system"
+      ],
+      "summary": "Web components for the Carbon Design System",
+      "description": "A design system built by IBM",
+      "license": "Apache-2.0",
+      "repo": "https://github.com/carbon-design-system/carbon",
+      "homepage": "https://github.com/carbon-design-system/carbon#readme",
+      "registries": [
+        {
+          "registry": "npm",
+          "name": "@carbon/web-components",
+          "url": "https://www.npmjs.com/package/@carbon/web-components"
+        }
+      ],
+      "latestVersion": "2.69.0",
+      "latestPublishedAt": "2026-12-02T13:25:50.026Z",
+      "download": {
+        "url": "https://registry.npmjs.org/@carbon/web-components/-/web-components-2.69.0.tgz",
+        "kind": "registry-tarball",
+        "label": "Download 2.69.0 (.tgz)"
+      },
+      "versions": [
+        {
+          "version": "2.69.0",
+          "download": "https://registry.npmjs.org/@carbon/web-components/-/web-components-2.69.0.tgz",
+          "publishedAt": "2026-12-02T13:25:50.026Z"
+        },
+        {
+          "version": "2.68.0",
+          "download": "https://registry.npmjs.org/@carbon/web-components/-/web-components-2.68.0.tgz"
+        },
+        {
+          "version": "2.67.0",
+          "download": "https://registry.npmjs.org/@carbon/web-components/-/web-components-2.67.0.tgz"
+        },
+        {
+          "version": "2.66.0",
+          "download": "https://registry.npmjs.org/@carbon/web-components/-/web-components-2.66.0.tgz"
+        },
+        {
+          "version": "2.65.0",
+          "download": "https://registry.npmjs.org/@carbon/web-components/-/web-components-2.65.0.tgz"
+        },
+        {
+          "version": "2.64.0",
+          "download": "https://registry.npmjs.org/@carbon/web-components/-/web-components-2.64.0.tgz"
+        },
+        {
+          "version": "2.63.0",
+          "download": "https://registry.npmjs.org/@carbon/web-components/-/web-components-2.63.0.tgz"
+        },
+        {
+          "version": "2.62.0",
+          "download": "https://registry.npmjs.org/@carbon/web-components/-/web-components-2.62.0.tgz"
+        },
+        {
+          "version": "2.61.0",
+          "download": "https://registry.npmjs.org/@carbon/web-components/-/web-components-2.61.0.tgz"
+        },
+        {
+          "version": "2.60.0",
+          "download": "https://registry.npmjs.org/@carbon/web-components/-/web-components-2.60.0.tgz"
+        }
+      ],
+      "install": [
+        {
+          "manager": "npm",
+          "command": "npm install @carbon/web-components"
+        },
+        {
+          "manager": "pnpm",
+          "command": "pnpm add @carbon/web-components"
+        },
+        {
+          "manager": "yarn",
+          "command": "yarn add @carbon/web-components"
+        },
+        {
+          "manager": "bun",
+          "command": "bun add @carbon/web-components"
+        }
+      ],
+      "facts": {
+        "sources": [
+          "npm",
+          "GitHub"
+        ],
+        "fetchedAt": "2026-12-15T06:58:14.045Z",
+        "archived": false
+      }
+    },
+    {
+      "id": "lcars-47",
+      "name": "LCARS-47",
+      "ecosystem": "web",
+      "featured": false,
+      "collections": [
+        "web-components"
+      ],
+      "tags": [
+        "web-components",
+        "themes",
+        "design-tokens"
+      ],
+      "summary": "Modern, accessible LCARS Web Component library and design token system",
+      "description": "",
+      "license": "LGPL-3.0-or-later",
+      "repo": "https://github.com/no42-org/lcars-47",
+      "homepage": "https://lcars-47.no42.org",
+      "registries": [
+        {
+          "registry": "npm",
+          "name": "@no42-org/lcars-47",
+          "url": "https://www.npmjs.com/package/@no42-org/lcars-47"
+        }
+      ],
+      "latestVersion": "0.1.10",
+      "latestPublishedAt": "2026-11-05T15:47:23.203Z",
+      "download": {
+        "url": "https://registry.npmjs.org/@no42-org/lcars-47/-/lcars-47-0.1.10.tgz",
+        "kind": "registry-tarball",
+        "label": "Download 0.1.10 (.tgz)"
+      },
+      "versions": [
+        {
+          "version": "0.1.10",
+          "download": "https://registry.npmjs.org/@no42-org/lcars-47/-/lcars-47-0.1.10.tgz",
+          "publishedAt": "2026-11-05T15:47:23.203Z"
+        },
+        {
+          "version": "0.1.9",
+          "download": "https://registry.npmjs.org/@no42-org/lcars-47/-/lcars-47-0.1.9.tgz"
+        },
+        {
+          "version": "0.1.8",
+          "download": "https://registry.npmjs.org/@no42-org/lcars-47/-/lcars-47-0.1.8.tgz"
+        },
+        {
+          "version": "0.1.7",
+          "download": "https://registry.npmjs.org/@no42-org/lcars-47/-/lcars-47-0.1.7.tgz"
+        },
+        {
+          "version": "0.1.6",
+          "download": "https://registry.npmjs.org/@no42-org/lcars-47/-/lcars-47-0.1.6.tgz"
+        },
+        {
+          "version": "0.1.5",
+          "download": "https://registry.npmjs.org/@no42-org/lcars-47/-/lcars-47-0.1.5.tgz"
+        },
+        {
+          "version": "0.1.4",
+          "download": "https://registry.npmjs.org/@no42-org/lcars-47/-/lcars-47-0.1.4.tgz"
+        },
+        {
+          "version": "0.1.3",
+          "download": "https://registry.npmjs.org/@no42-org/lcars-47/-/lcars-47-0.1.3.tgz"
+        },
+        {
+          "version": "0.1.2",
+          "download": "https://registry.npmjs.org/@no42-org/lcars-47/-/lcars-47-0.1.2.tgz"
+        },
+        {
+          "version": "0.1.1",
+          "download": "https://registry.npmjs.org/@no42-org/lcars-47/-/lcars-47-0.1.1.tgz"
+        }
+      ],
+      "install": [
+        {
+          "manager": "npm",
+          "command": "npm install @no42-org/lcars-47"
+        },
+        {
+          "manager": "pnpm",
+          "command": "pnpm add @no42-org/lcars-47"
+        },
+        {
+          "manager": "yarn",
+          "command": "yarn add @no42-org/lcars-47"
+        },
+        {
+          "manager": "bun",
+          "command": "bun add @no42-org/lcars-47"
+        }
+      ],
+      "facts": {
+        "sources": [
+          "npm",
+          "GitHub"
+        ],
+        "fetchedAt": "2026-12-15T06:58:14.902Z",
+        "archived": false
+      }
+    },
+    {
+      "id": "kobalte",
+      "name": "Kobalte",
+      "ecosystem": "web",
+      "featured": false,
+      "collections": [
+        "solid-ui"
+      ],
+      "tags": [
+        "solid",
+        "headless",
+        "accessible"
+      ],
+      "summary": "Unstyled components and primitives for building accessible web apps and design systems with SolidJS.",
+      "description": "A UI toolkit for building accessible web apps and design systems with SolidJS.",
+      "license": "MIT",
+      "repo": "https://github.com/kobaltedev/kobalte",
+      "homepage": "https://github.com/kobaltedev/kobalte/tree/main/packages/core#readme",
+      "registries": [
+        {
+          "registry": "npm",
+          "name": "@kobalte/core",
+          "url": "https://www.npmjs.com/package/@kobalte/core"
+        }
+      ],
+      "latestVersion": "2.1.1",
+      "latestPublishedAt": "2026-12-14T01:22:38.124Z",
+      "download": {
+        "url": "https://registry.npmjs.org/@kobalte/core/-/core-2.1.1.tgz",
+        "kind": "registry-tarball",
+        "label": "Download 2.1.1 (.tgz)"
+      },
+      "versions": [
+        {
+          "version": "2.1.1",
+          "download": "https://registry.npmjs.org/@kobalte/core/-/core-2.1.1.tgz",
+          "publishedAt": "2026-12-14T01:22:38.124Z"
+        },
+        {
+          "version": "2.1.0",
+          "download": "https://registry.npmjs.org/@kobalte/core/-/core-2.1.0.tgz"
+        },
+        {
+          "version": "2.0.0",
+          "download": "https://registry.npmjs.org/@kobalte/core/-/core-2.0.0.tgz"
+        },
+        {
+          "version": "0.13.15",
+          "download": "https://registry.npmjs.org/@kobalte/core/-/core-0.13.15.tgz"
+        },
+        {
+          "version": "0.13.14",
+          "download": "https://registry.npmjs.org/@kobalte/core/-/core-0.13.14.tgz"
+        },
+        {
+          "version": "0.13.13",
+          "download": "https://registry.npmjs.org/@kobalte/core/-/core-0.13.13.tgz"
+        },
+        {
+          "version": "0.13.12",
+          "download": "https://registry.npmjs.org/@kobalte/core/-/core-0.13.12.tgz"
+        },
+        {
+          "version": "0.13.11",
+          "download": "https://registry.npmjs.org/@kobalte/core/-/core-0.13.11.tgz"
+        },
+        {
+          "version": "0.13.10",
+          "download": "https://registry.npmjs.org/@kobalte/core/-/core-0.13.10.tgz"
+        },
+        {
+          "version": "0.13.9",
+          "download": "https://registry.npmjs.org/@kobalte/core/-/core-0.13.9.tgz"
+        }
+      ],
+      "install": [
+        {
+          "manager": "npm",
+          "command": "npm install @kobalte/core"
+        },
+        {
+          "manager": "pnpm",
+          "command": "pnpm add @kobalte/core"
+        },
+        {
+          "manager": "yarn",
+          "command": "yarn add @kobalte/core"
+        },
+        {
+          "manager": "bun",
+          "command": "bun add @kobalte/core"
+        }
+      ],
+      "facts": {
+        "sources": [
+          "npm",
+          "GitHub"
+        ],
+        "fetchedAt": "2026-12-15T06:58:15.542Z",
+        "archived": false
+      }
+    },
+    {
+      "id": "ark-ui-solid",
+      "name": "Ark UI for Solid",
+      "ecosystem": "web",
+      "featured": false,
+      "collections": [
+        "solid-ui"
+      ],
+      "tags": [
+        "solid",
+        "headless",
+        "accessible"
+      ],
+      "summary": "A collection of unstyled, accessible UI components for Solid, utilizing state machines for seamless interaction.",
+      "description": "Unstyled, accessible UI components for your design System. Works in React, Vue, Solid, and Svelte.",
+      "license": "MIT",
+      "repo": "https://github.com/chakra-ui/ark",
+      "homepage": "https://ark-ui.com",
+      "registries": [
+        {
+          "registry": "npm",
+          "name": "@ark-ui/solid",
+          "url": "https://www.npmjs.com/package/@ark-ui/solid"
+        }
+      ],
+      "latestVersion": "5.40.3",
+      "latestPublishedAt": "2026-12-10T18:19:41.537Z",
+      "download": {
+        "url": "https://registry.npmjs.org/@ark-ui/solid/-/solid-5.40.3.tgz",
+        "kind": "registry-tarball",
+        "label": "Download 5.40.3 (.tgz)"
+      },
+      "versions": [
+        {
+          "version": "5.40.3",
+          "download": "https://registry.npmjs.org/@ark-ui/solid/-/solid-5.40.3.tgz",
+          "publishedAt": "2026-12-10T18:19:41.537Z"
+        },
+        {
+          "version": "5.40.2",
+          "download": "https://registry.npmjs.org/@ark-ui/solid/-/solid-5.40.2.tgz"
+        },
+        {
+          "version": "5.40.1",
+          "download": "https://registry.npmjs.org/@ark-ui/solid/-/solid-5.40.1.tgz"
+        },
+        {
+          "version": "5.40.0",
+          "download": "https://registry.npmjs.org/@ark-ui/solid/-/solid-5.40.0.tgz"
+        },
+        {
+          "version": "5.39.3",
+          "download": "https://registry.npmjs.org/@ark-ui/solid/-/solid-5.39.3.tgz"
+        },
+        {
+          "version": "5.39.2",
+          "download": "https://registry.npmjs.org/@ark-ui/solid/-/solid-5.39.2.tgz"
+        },
+        {
+          "version": "5.39.1",
+          "download": "https://registry.npmjs.org/@ark-ui/solid/-/solid-5.39.1.tgz"
+        },
+        {
+          "version": "5.39.0",
+          "download": "https://registry.npmjs.org/@ark-ui/solid/-/solid-5.39.0.tgz"
+        },
+        {
+          "version": "5.38.2",
+          "download": "https://registry.npmjs.org/@ark-ui/solid/-/solid-5.38.2.tgz"
+        },
+        {
+          "version": "5.38.1",
+          "download": "https://registry.npmjs.org/@ark-ui/solid/-/solid-5.38.1.tgz"
+        }
+      ],
+      "install": [
+        {
+          "manager": "npm",
+          "command": "npm install @ark-ui/solid"
+        },
+        {
+          "manager": "pnpm",
+          "command": "pnpm add @ark-ui/solid"
+        },
+        {
+          "manager": "yarn",
+          "command": "yarn add @ark-ui/solid"
+        },
+        {
+          "manager": "bun",
+          "command": "bun add @ark-ui/solid"
+        }
+      ],
+      "facts": {
+        "sources": [
+          "npm",
+          "GitHub"
+        ],
+        "fetchedAt": "2026-12-15T06:58:16.196Z",
+        "archived": false
+      }
+    },
+    {
+      "id": "corvu",
+      "name": "corvu",
+      "ecosystem": "web",
+      "featured": false,
+      "collections": [
+        "solid-ui"
+      ],
+      "tags": [
+        "solid",
+        "headless",
+        "accessible"
+      ],
+      "summary": "Unstyled, accessible and customizable UI primitives for SolidJS",
+      "description": "🐦‍⬛ Unstyled, accessible and customizable UI primitives for SolidJS",
+      "license": "MIT",
+      "repo": "https://github.com/corvudev/corvu",
+      "homepage": "https://corvu.dev",
+      "registries": [
+        {
+          "registry": "npm",
+          "name": "corvu",
+          "url": "https://www.npmjs.com/package/corvu"
+        }
+      ],
+      "latestVersion": "0.7.2",
+      "latestPublishedAt": "2025-01-24T11:24:20.785Z",
+      "download": {
+        "url": "https://registry.npmjs.org/corvu/-/corvu-0.7.2.tgz",
+        "kind": "registry-tarball",
+        "label": "Download 0.7.2 (.tgz)"
+      },
+      "versions": [
+        {
+          "version": "0.7.2",
+          "download": "https://registry.npmjs.org/corvu/-/corvu-0.7.2.tgz",
+          "publishedAt": "2025-01-24T11:24:20.785Z"
+        },
+        {
+          "version": "0.7.1",
+          "download": "https://registry.npmjs.org/corvu/-/corvu-0.7.1.tgz"
+        },
+        {
+          "version": "0.7.0",
+          "download": "https://registry.npmjs.org/corvu/-/corvu-0.7.0.tgz"
+        },
+        {
+          "version": "0.6.0",
+          "download": "https://registry.npmjs.org/corvu/-/corvu-0.6.0.tgz"
+        },
+        {
+          "version": "0.5.1",
+          "download": "https://registry.npmjs.org/corvu/-/corvu-0.5.1.tgz"
+        },
+        {
+          "version": "0.5.0",
+          "download": "https://registry.npmjs.org/corvu/-/corvu-0.5.0.tgz"
+        },
+        {
+          "version": "0.4.8",
+          "download": "https://registry.npmjs.org/corvu/-/corvu-0.4.8.tgz"
+        },
+        {
+          "version": "0.4.7",
+          "download": "https://registry.npmjs.org/corvu/-/corvu-0.4.7.tgz"
+        },
+        {
+          "version": "0.4.6",
+          "download": "https://registry.npmjs.org/corvu/-/corvu-0.4.6.tgz"
+        },
+        {
+          "version": "0.4.5",
+          "download": "https://registry.npmjs.org/corvu/-/corvu-0.4.5.tgz"
+        }
+      ],
+      "install": [
+        {
+          "manager": "npm",
+          "command": "npm install corvu"
+        },
+        {
+          "manager": "pnpm",
+          "command": "pnpm add corvu"
+        },
+        {
+          "manager": "yarn",
+          "command": "yarn add corvu"
+        },
+        {
+          "manager": "bun",
+          "command": "bun add corvu"
+        }
+      ],
+      "facts": {
+        "sources": [
+          "npm",
+          "GitHub"
+        ],
+        "fetchedAt": "2026-12-15T06:58:16.846Z",
+        "archived": false
+      }
+    },
+    {
+      "id": "suid-material",
+      "name": "SUID Material",
+      "ecosystem": "web",
+      "featured": false,
+      "collections": [
+        "solid-ui"
+      ],
+      "tags": [
+        "solid",
+        "material"
+      ],
+      "summary": "A port of Material-UI (MUI) built with SolidJS.",
+      "description": "",
+      "license": "MIT",
+      "repo": "https://github.com/swordev/suid",
+      "homepage": "https://suid.dev",
+      "registries": [
+        {
+          "registry": "npm",
+          "name": "@suid/material",
+          "url": "https://www.npmjs.com/package/@suid/material"
+        }
+      ],
+      "latestVersion": "0.19.0",
+      "latestPublishedAt": "2025-06-14T17:07:18.788Z",
+      "download": {
+        "url": "https://registry.npmjs.org/@suid/material/-/material-0.19.0.tgz",
+        "kind": "registry-tarball",
+        "label": "Download 0.19.0 (.tgz)"
+      },
+      "versions": [
+        {
+          "version": "0.19.0",
+          "download": "https://registry.npmjs.org/@suid/material/-/material-0.19.0.tgz",
+          "publishedAt": "2025-06-14T17:07:18.788Z"
+        },
+        {
+          "version": "0.18.0",
+          "download": "https://registry.npmjs.org/@suid/material/-/material-0.18.0.tgz"
+        },
+        {
+          "version": "0.17.0",
+          "download": "https://registry.npmjs.org/@suid/material/-/material-0.17.0.tgz"
+        },
+        {
+          "version": "0.16.0",
+          "download": "https://registry.npmjs.org/@suid/material/-/material-0.16.0.tgz"
+        },
+        {
+          "version": "0.15.1",
+          "download": "https://registry.npmjs.org/@suid/material/-/material-0.15.1.tgz"
+        },
+        {
+          "version": "0.15.0",
+          "download": "https://registry.npmjs.org/@suid/material/-/material-0.15.0.tgz"
+        },
+        {
+          "version": "0.14.2",
+          "download": "https://registry.npmjs.org/@suid/material/-/material-0.14.2.tgz"
+        },
+        {
+          "version": "0.14.1",
+          "download": "https://registry.npmjs.org/@suid/material/-/material-0.14.1.tgz"
+        },
+        {
+          "version": "0.14.0",
+          "download": "https://registry.npmjs.org/@suid/material/-/material-0.14.0.tgz"
+        },
+        {
+          "version": "0.13.2",
+          "download": "https://registry.npmjs.org/@suid/material/-/material-0.13.2.tgz"
+        }
+      ],
+      "install": [
+        {
+          "manager": "npm",
+          "command": "npm install @suid/material"
+        },
+        {
+          "manager": "pnpm",
+          "command": "pnpm add @suid/material"
+        },
+        {
+          "manager": "yarn",
+          "command": "yarn add @suid/material"
+        },
+        {
+          "manager": "bun",
+          "command": "bun add @suid/material"
+        }
+      ],
+      "facts": {
+        "sources": [
+          "npm",
+          "GitHub"
+        ],
+        "fetchedAt": "2026-12-15T06:58:17.466Z",
+        "archived": false
+      }
+    },
+    {
+      "id": "mui-material",
+      "name": "Material UI",
+      "ecosystem": "web",
+      "featured": false,
+      "collections": [
+        "react-ui"
+      ],
+      "tags": [
+        "react",
+        "material",
+        "design-system"
+      ],
+      "summary": "Material UI is an open-source React component library that implements Google's Material Design. It's comprehensive and can be used in production out of the box.",
+      "description": "Material UI: Comprehensive React component library that implements Google's Material Design. Free forever.",
+      "license": "MIT",
+      "repo": "https://github.com/mui/material-ui",
+      "homepage": "https://mui.com/material-ui/",
+      "registries": [
+        {
+          "registry": "npm",
+          "name": "@mui/material",
+          "url": "https://www.npmjs.com/package/@mui/material"
+        }
+      ],
+      "latestVersion": "9.6.0",
+      "latestPublishedAt": "2026-11-23T08:54:07.414Z",
+      "download": {
+        "url": "https://registry.npmjs.org/@mui/material/-/material-9.6.0.tgz",
+        "kind": "registry-tarball",
+        "label": "Download 9.6.0 (.tgz)"
+      },
+      "versions": [
+        {
+          "version": "9.6.0",
+          "download": "https://registry.npmjs.org/@mui/material/-/material-9.6.0.tgz",
+          "publishedAt": "2026-11-23T08:54:07.414Z"
+        },
+        {
+          "version": "9.5.0",
+          "download": "https://registry.npmjs.org/@mui/material/-/material-9.5.0.tgz"
+        },
+        {
+          "version": "9.4.0",
+          "download": "https://registry.npmjs.org/@mui/material/-/material-9.4.0.tgz"
+        },
+        {
+          "version": "9.3.1",
+          "download": "https://registry.npmjs.org/@mui/material/-/material-9.3.1.tgz"
+        },
+        {
+          "version": "9.3.0",
+          "download": "https://registry.npmjs.org/@mui/material/-/material-9.3.0.tgz"
+        },
+        {
+          "version": "9.2.0",
+          "download": "https://registry.npmjs.org/@mui/material/-/material-9.2.0.tgz"
+        },
+        {
+          "version": "9.1.2",
+          "download": "https://registry.npmjs.org/@mui/material/-/material-9.1.2.tgz"
+        },
+        {
+          "version": "9.1.1",
+          "download": "https://registry.npmjs.org/@mui/material/-/material-9.1.1.tgz"
+        },
+        {
+          "version": "9.1.0",
+          "download": "https://registry.npmjs.org/@mui/material/-/material-9.1.0.tgz"
+        },
+        {
+          "version": "9.0.1",
+          "download": "https://registry.npmjs.org/@mui/material/-/material-9.0.1.tgz"
+        }
+      ],
+      "install": [
+        {
+          "manager": "npm",
+          "command": "npm install @mui/material"
+        },
+        {
+          "manager": "pnpm",
+          "command": "pnpm add @mui/material"
+        },
+        {
+          "manager": "yarn",
+          "command": "yarn add @mui/material"
+        },
+        {
+          "manager": "bun",
+          "command": "bun add @mui/material"
+        }
+      ],
+      "facts": {
+        "sources": [
+          "npm",
+          "GitHub"
+        ],
+        "fetchedAt": "2026-12-15T06:58:19.264Z",
+        "archived": false
+      }
+    },
+    {
+      "id": "radix-themes",
+      "name": "Radix Themes",
+      "ecosystem": "web",
+      "featured": false,
+      "collections": [
+        "react-ui"
+      ],
+      "tags": [
+        "react",
+        "themes",
+        "accessible"
+      ],
+      "summary": "[![Radix Themes Logo](https://radix-ui.com/social/themes.png)](https://radix-ui.com/themes)",
+      "description": "Radix Themes is an open-source component library optimized for fast development, easy maintenance, and accessibility. Maintained by @workos.",
+      "license": "MIT",
+      "repo": "https://github.com/radix-ui/themes",
+      "homepage": "https://radix-ui.com/themes",
+      "registries": [
+        {
+          "registry": "npm",
+          "name": "@radix-ui/themes",
+          "url": "https://www.npmjs.com/package/@radix-ui/themes"
+        }
+      ],
+      "latestVersion": "3.3.0",
+      "latestPublishedAt": "2026-01-31T01:08:09.331Z",
+      "download": {
+        "url": "https://registry.npmjs.org/@radix-ui/themes/-/themes-3.3.0.tgz",
+        "kind": "registry-tarball",
+        "label": "Download 3.3.0 (.tgz)"
+      },
+      "versions": [
+        {
+          "version": "3.3.0",
+          "download": "https://registry.npmjs.org/@radix-ui/themes/-/themes-3.3.0.tgz",
+          "publishedAt": "2026-01-31T01:08:09.331Z"
+        },
+        {
+          "version": "3.2.1",
+          "download": "https://registry.npmjs.org/@radix-ui/themes/-/themes-3.2.1.tgz"
+        },
+        {
+          "version": "3.2.0",
+          "download": "https://registry.npmjs.org/@radix-ui/themes/-/themes-3.2.0.tgz"
+        },
+        {
+          "version": "3.1.6",
+          "download": "https://registry.npmjs.org/@radix-ui/themes/-/themes-3.1.6.tgz"
+        },
+        {
+          "version": "3.1.5",
+          "download": "https://registry.npmjs.org/@radix-ui/themes/-/themes-3.1.5.tgz"
+        },
+        {
+          "version": "3.1.4",
+          "download": "https://registry.npmjs.org/@radix-ui/themes/-/themes-3.1.4.tgz"
+        },
+        {
+          "version": "3.1.3",
+          "download": "https://registry.npmjs.org/@radix-ui/themes/-/themes-3.1.3.tgz"
+        },
+        {
+          "version": "3.1.2",
+          "download": "https://registry.npmjs.org/@radix-ui/themes/-/themes-3.1.2.tgz"
+        },
+        {
+          "version": "3.1.1",
+          "download": "https://registry.npmjs.org/@radix-ui/themes/-/themes-3.1.1.tgz"
+        },
+        {
+          "version": "3.1.0",
+          "download": "https://registry.npmjs.org/@radix-ui/themes/-/themes-3.1.0.tgz"
+        }
+      ],
+      "install": [
+        {
+          "manager": "npm",
+          "command": "npm install @radix-ui/themes"
+        },
+        {
+          "manager": "pnpm",
+          "command": "pnpm add @radix-ui/themes"
+        },
+        {
+          "manager": "yarn",
+          "command": "yarn add @radix-ui/themes"
+        },
+        {
+          "manager": "bun",
+          "command": "bun add @radix-ui/themes"
+        }
+      ],
+      "facts": {
+        "sources": [
+          "npm",
+          "GitHub"
+        ],
+        "fetchedAt": "2026-12-15T06:58:20.873Z",
+        "archived": false
+      }
+    },
+    {
+      "id": "chakra-ui",
+      "name": "Chakra UI",
+      "ecosystem": "web",
+      "featured": false,
+      "collections": [
+        "react-ui"
+      ],
+      "tags": [
+        "react",
+        "design-system",
+        "accessible"
+      ],
+      "summary": "Responsive and accessible React UI components built with React and Emotion",
+      "description": "Chakra UI is a component system for building SaaS products with speed ⚡️",
+      "license": "MIT",
+      "repo": "https://github.com/chakra-ui/chakra-ui",
+      "homepage": "https://chakra-ui.com/",
+      "registries": [
+        {
+          "registry": "npm",
+          "name": "@chakra-ui/react",
+          "url": "https://www.npmjs.com/package/@chakra-ui/react"
+        }
+      ],
+      "latestVersion": "3.38.0",
+      "latestPublishedAt": "2026-11-03T16:00:24.235Z",
+      "download": {
+        "url": "https://registry.npmjs.org/@chakra-ui/react/-/react-3.38.0.tgz",
+        "kind": "registry-tarball",
+        "label": "Download 3.38.0 (.tgz)"
+      },
+      "versions": [
+        {
+          "version": "3.38.0",
+          "download": "https://registry.npmjs.org/@chakra-ui/react/-/react-3.38.0.tgz",
+          "publishedAt": "2026-11-03T16:00:24.235Z"
+        },
+        {
+          "version": "3.37.0",
+          "download": "https://registry.npmjs.org/@chakra-ui/react/-/react-3.37.0.tgz"
+        },
+        {
+          "version": "3.36.1",
+          "download": "https://registry.npmjs.org/@chakra-ui/react/-/react-3.36.1.tgz"
+        },
+        {
+          "version": "3.36.0",
+          "download": "https://registry.npmjs.org/@chakra-ui/react/-/react-3.36.0.tgz"
+        },
+        {
+          "version": "3.35.0",
+          "download": "https://registry.npmjs.org/@chakra-ui/react/-/react-3.35.0.tgz"
+        },
+        {
+          "version": "3.34.0",
+          "download": "https://registry.npmjs.org/@chakra-ui/react/-/react-3.34.0.tgz"
+        },
+        {
+          "version": "3.33.0",
+          "download": "https://registry.npmjs.org/@chakra-ui/react/-/react-3.33.0.tgz"
+        },
+        {
+          "version": "3.32.0",
+          "download": "https://registry.npmjs.org/@chakra-ui/react/-/react-3.32.0.tgz"
+        },
+        {
+          "version": "3.31.0",
+          "download": "https://registry.npmjs.org/@chakra-ui/react/-/react-3.31.0.tgz"
+        },
+        {
+          "version": "3.30.0",
+          "download": "https://registry.npmjs.org/@chakra-ui/react/-/react-3.30.0.tgz"
+        }
+      ],
+      "install": [
+        {
+          "manager": "npm",
+          "command": "npm install @chakra-ui/react"
+        },
+        {
+          "manager": "pnpm",
+          "command": "pnpm add @chakra-ui/react"
+        },
+        {
+          "manager": "yarn",
+          "command": "yarn add @chakra-ui/react"
+        },
+        {
+          "manager": "bun",
+          "command": "bun add @chakra-ui/react"
+        }
+      ],
+      "facts": {
+        "sources": [
+          "npm",
+          "GitHub"
+        ],
+        "fetchedAt": "2026-12-15T06:58:24.994Z",
+        "archived": false
+      }
+    },
+    {
+      "id": "mantine",
+      "name": "Mantine",
+      "ecosystem": "web",
+      "featured": false,
+      "collections": [
+        "react-ui"
+      ],
+      "tags": [
+        "react",
+        "design-system"
+      ],
+      "summary": "React components library focused on usability, accessibility and developer experience",
+      "description": "A fully featured React components library",
+      "license": "MIT",
+      "repo": "https://github.com/mantinedev/mantine",
+      "homepage": "https://mantine.dev/",
+      "registries": [
+        {
+          "registry": "npm",
+          "name": "@mantine/core",
+          "url": "https://www.npmjs.com/package/@mantine/core"
+        }
+      ],
+      "latestVersion": "9.9.1",
+      "latestPublishedAt": "2026-12-10T14:31:43.258Z",
+      "download": {
+        "url": "https://registry.npmjs.org/@mantine/core/-/core-9.9.1.tgz",
+        "kind": "registry-tarball",
+        "label": "Download 9.9.1 (.tgz)"
+      },
+      "versions": [
+        {
+          "version": "9.9.1",
+          "download": "https://registry.npmjs.org/@mantine/core/-/core-9.9.1.tgz",
+          "publishedAt": "2026-12-10T14:31:43.258Z"
+        },
+        {
+          "version": "9.9.0",
+          "download": "https://registry.npmjs.org/@mantine/core/-/core-9.9.0.tgz"
+        },
+        {
+          "version": "9.8.3",
+          "download": "https://registry.npmjs.org/@mantine/core/-/core-9.8.3.tgz"
+        },
+        {
+          "version": "9.8.2",
+          "download": "https://registry.npmjs.org/@mantine/core/-/core-9.8.2.tgz"
+        },
+        {
+          "version": "9.8.1",
+          "download": "https://registry.npmjs.org/@mantine/core/-/core-9.8.1.tgz"
+        },
+        {
+          "version": "9.8.0",
+          "download": "https://registry.npmjs.org/@mantine/core/-/core-9.8.0.tgz"
+        },
+        {
+          "version": "9.7.5",
+          "download": "https://registry.npmjs.org/@mantine/core/-/core-9.7.5.tgz"
+        },
+        {
+          "version": "9.7.4",
+          "download": "https://registry.npmjs.org/@mantine/core/-/core-9.7.4.tgz"
+        },
+        {
+          "version": "9.7.3",
+          "download": "https://registry.npmjs.org/@mantine/core/-/core-9.7.3.tgz"
+        },
+        {
+          "version": "9.7.2",
+          "download": "https://registry.npmjs.org/@mantine/core/-/core-9.7.2.tgz"
+        }
+      ],
+      "install": [
+        {
+          "manager": "npm",
+          "command": "npm install @mantine/core"
+        },
+        {
+          "manager": "pnpm",
+          "command": "pnpm add @mantine/core"
+        },
+        {
+          "manager": "yarn",
+          "command": "yarn add @mantine/core"
+        },
+        {
+          "manager": "bun",
+          "command": "bun add @mantine/core"
+        }
+      ],
+      "facts": {
+        "sources": [
+          "npm",
+          "GitHub"
+        ],
+        "fetchedAt": "2026-12-15T06:58:25.699Z",
+        "archived": false
+      }
+    },
+    {
+      "id": "antd",
+      "name": "Ant Design",
+      "ecosystem": "web",
+      "featured": false,
+      "collections": [
+        "react-ui"
+      ],
+      "tags": [
+        "react",
+        "enterprise",
+        "design-system"
+      ],
+      "summary": "An enterprise-class UI design language and React components implementation",
+      "description": "An enterprise-class UI design language and React UI library",
+      "license": "MIT",
+      "repo": "https://github.com/ant-design/ant-design",
+      "homepage": "https://ant.design",
+      "registries": [
+        {
+          "registry": "npm",
+          "name": "antd",
+          "url": "https://www.npmjs.com/package/antd"
+        }
+      ],
+      "latestVersion": "6.7.4",
+      "latestPublishedAt": "2026-12-14T05:55:21.949Z",
+      "download": {
+        "url": "https://registry.npmjs.org/antd/-/antd-6.7.4.tgz",
+        "kind": "registry-tarball",
+        "label": "Download 6.7.4 (.tgz)"
+      },
+      "versions": [
+        {
+          "version": "6.7.4",
+          "download": "https://registry.npmjs.org/antd/-/antd-6.7.4.tgz",
+          "publishedAt": "2026-12-14T05:55:21.949Z"
+        },
+        {
+          "version": "6.7.3",
+          "download": "https://registry.npmjs.org/antd/-/antd-6.7.3.tgz"
+        },
+        {
+          "version": "6.7.2",
+          "download": "https://registry.npmjs.org/antd/-/antd-6.7.2.tgz"
+        },
+        {
+          "version": "6.7.1",
+          "download": "https://registry.npmjs.org/antd/-/antd-6.7.1.tgz"
+        },
+        {
+          "version": "6.7.0",
+          "download": "https://registry.npmjs.org/antd/-/antd-6.7.0.tgz"
+        },
+        {
+          "version": "6.6.8",
+          "download": "https://registry.npmjs.org/antd/-/antd-6.6.8.tgz"
+        },
+        {
+          "version": "6.6.7",
+          "download": "https://registry.npmjs.org/antd/-/antd-6.6.7.tgz"
+        },
+        {
+          "version": "6.6.6",
+          "download": "https://registry.npmjs.org/antd/-/antd-6.6.6.tgz"
+        },
+        {
+          "version": "6.6.5",
+          "download": "https://registry.npmjs.org/antd/-/antd-6.6.5.tgz"
+        },
+        {
+          "version": "6.6.4",
+          "download": "https://registry.npmjs.org/antd/-/antd-6.6.4.tgz"
+        }
+      ],
+      "install": [
+        {
+          "manager": "npm",
+          "command": "npm install antd"
+        },
+        {
+          "manager": "pnpm",
+          "command": "pnpm add antd"
+        },
+        {
+          "manager": "yarn",
+          "command": "yarn add antd"
+        },
+        {
+          "manager": "bun",
+          "command": "bun add antd"
+        }
+      ],
+      "facts": {
+        "sources": [
+          "npm",
+          "GitHub"
+        ],
+        "fetchedAt": "2026-12-15T06:58:26.344Z",
+        "archived": false
+      }
+    },
+    {
+      "id": "react-aria-components",
+      "name": "React Aria Components",
+      "ecosystem": "web",
+      "featured": false,
+      "collections": [
+        "react-ui"
+      ],
+      "tags": [
+        "react",
+        "headless",
+        "accessible"
+      ],
+      "summary": "A library of styleable components built using React Aria",
+      "description": "A collection of libraries and tools that help you build adaptive, accessible, and robust user experiences.",
+      "license": "Apache-2.0",
+      "repo": "https://github.com/adobe/react-spectrum",
+      "homepage": "https://github.com/adobe/react-spectrum#readme",
+      "registries": [
+        {
+          "registry": "npm",
+          "name": "react-aria-components",
+          "url": "https://www.npmjs.com/package/react-aria-components"
+        }
+      ],
+      "latestVersion": "1.23.0",
+      "latestPublishedAt": "2026-12-02T17:17:04.513Z",
+      "download": {
+        "url": "https://registry.npmjs.org/react-aria-components/-/react-aria-components-1.23.0.tgz",
+        "kind": "registry-tarball",
+        "label": "Download 1.23.0 (.tgz)"
+      },
+      "versions": [
+        {
+          "version": "1.23.0",
+          "download": "https://registry.npmjs.org/react-aria-components/-/react-aria-components-1.23.0.tgz",
+          "publishedAt": "2026-12-02T17:17:04.513Z"
+        },
+        {
+          "version": "1.22.1",
+          "download": "https://registry.npmjs.org/react-aria-components/-/react-aria-components-1.22.1.tgz"
+        },
+        {
+          "version": "1.22.0",
+          "download": "https://registry.npmjs.org/react-aria-components/-/react-aria-components-1.22.0.tgz"
+        },
+        {
+          "version": "1.21.1",
+          "download": "https://registry.npmjs.org/react-aria-components/-/react-aria-components-1.21.1.tgz"
+        },
+        {
+          "version": "1.21.0",
+          "download": "https://registry.npmjs.org/react-aria-components/-/react-aria-components-1.21.0.tgz"
+        },
+        {
+          "version": "1.20.0",
+          "download": "https://registry.npmjs.org/react-aria-components/-/react-aria-components-1.20.0.tgz"
+        },
+        {
+          "version": "1.19.0",
+          "download": "https://registry.npmjs.org/react-aria-components/-/react-aria-components-1.19.0.tgz"
+        },
+        {
+          "version": "1.18.0",
+          "download": "https://registry.npmjs.org/react-aria-components/-/react-aria-components-1.18.0.tgz"
+        },
+        {
+          "version": "1.17.0",
+          "download": "https://registry.npmjs.org/react-aria-components/-/react-aria-components-1.17.0.tgz"
+        },
+        {
+          "version": "1.16.0",
+          "download": "https://registry.npmjs.org/react-aria-components/-/react-aria-components-1.16.0.tgz"
+        }
+      ],
+      "install": [
+        {
+          "manager": "npm",
+          "command": "npm install react-aria-components"
+        },
+        {
+          "manager": "pnpm",
+          "command": "pnpm add react-aria-components"
+        },
+        {
+          "manager": "yarn",
+          "command": "yarn add react-aria-components"
+        },
+        {
+          "manager": "bun",
+          "command": "bun add react-aria-components"
+        }
+      ],
+      "facts": {
+        "sources": [
+          "npm",
+          "GitHub"
+        ],
+        "fetchedAt": "2026-12-15T06:58:26.872Z",
+        "archived": false
+      }
+    },
+    {
+      "id": "shadcn-ui-flutter",
+      "name": "shadcn_ui",
+      "ecosystem": "flutter",
+      "featured": false,
+      "collections": [
+        "flutter-ui"
+      ],
+      "tags": [
+        "flutter",
+        "design-system"
+      ],
+      "summary": "shadcn/ui ported in Flutter. Awesome UI components for Flutter, fully customizable.",
+      "description": "shadcn-ui ported in Flutter. Awesome UI components for Flutter, fully customizable.",
+      "license": "MIT",
+      "repo": "https://github.com/nank1ro/flutter-shadcn-ui",
+      "homepage": "https://mariuti.com/flutter-shadcn-ui",
+      "registries": [
+        {
+          "registry": "pub.dev",
+          "name": "shadcn_ui",
+          "url": "https://pub.dev/packages/shadcn_ui"
+        }
+      ],
+      "latestVersion": "0.61.2",
+      "latestPublishedAt": "2026-11-20T16:15:09.171Z",
+      "download": {
+        "url": "https://pub.dev/api/archives/shadcn_ui-0.61.2.tar.gz",
+        "kind": "registry-archive",
+        "label": "Download 0.61.2 (.tar.gz)"
+      },
+      "versions": [
+        {
+          "version": "0.61.2",
+          "publishedAt": "2026-11-20T16:15:09.171Z",
+          "download": "https://pub.dev/api/archives/shadcn_ui-0.61.2.tar.gz"
+        },
+        {
+          "version": "0.61.1",
+          "publishedAt": "2026-11-19T11:03:03.067Z",
+          "download": "https://pub.dev/api/archives/shadcn_ui-0.61.1.tar.gz"
+        },
+        {
+          "version": "0.61.0",
+          "publishedAt": "2026-11-18T17:06:17.880Z",
+          "download": "https://pub.dev/api/archives/shadcn_ui-0.61.0.tar.gz"
+        },
+        {
+          "version": "0.60.0",
+          "publishedAt": "2026-11-17T17:01:51.459Z",
+          "download": "https://pub.dev/api/archives/shadcn_ui-0.60.0.tar.gz"
+        },
+        {
+          "version": "0.59.0",
+          "publishedAt": "2026-11-09T10:18:26.035Z",
+          "download": "https://pub.dev/api/archives/shadcn_ui-0.59.0.tar.gz"
+        },
+        {
+          "version": "0.58.0",
+          "publishedAt": "2026-11-07T10:54:07.822Z",
+          "download": "https://pub.dev/api/archives/shadcn_ui-0.58.0.tar.gz"
+        },
+        {
+          "version": "0.57.4",
+          "publishedAt": "2026-10-30T17:20:52.472Z",
+          "download": "https://pub.dev/api/archives/shadcn_ui-0.57.4.tar.gz"
+        },
+        {
+          "version": "0.57.3",
+          "publishedAt": "2026-10-22T13:10:36.729Z",
+          "download": "https://pub.dev/api/archives/shadcn_ui-0.57.3.tar.gz"
+        },
+        {
+          "version": "0.57.2",
+          "publishedAt": "2026-10-15T11:34:46.683Z",
+          "download": "https://pub.dev/api/archives/shadcn_ui-0.57.2.tar.gz"
+        },
+        {
+          "version": "0.57.1",
+          "publishedAt": "2026-09-24T10:58:48.668Z",
+          "download": "https://pub.dev/api/archives/shadcn_ui-0.57.1.tar.gz"
+        }
+      ],
+      "install": [
+        {
+          "manager": "flutter",
+          "command": "flutter pub add shadcn_ui"
+        },
+        {
+          "manager": "pubspec.yaml",
+          "command": "dependencies:\n  shadcn_ui: ^0.61.2"
+        }
+      ],
+      "facts": {
+        "sources": [
+          "pub.dev",
+          "GitHub"
+        ],
+        "fetchedAt": "2026-12-15T06:58:27.386Z",
+        "archived": false
+      }
+    },
+    {
+      "id": "fluent-ui-flutter",
+      "name": "fluent_ui",
+      "ecosystem": "flutter",
+      "featured": false,
+      "collections": [
+        "flutter-ui"
+      ],
+      "tags": [
+        "flutter",
+        "fluent",
+        "windows"
+      ],
+      "summary": "Implements Microsoft's Windows User Interface in Flutter.",
+      "description": "Microsoft's WinUI3 in Flutter.",
+      "license": "BSD-3-Clause",
+      "repo": "https://github.com/bdlukaa/fluent_ui",
+      "homepage": "https://bdlukaa.github.io/fluent_ui/#/",
+      "registries": [
+        {
+          "registry": "pub.dev",
+          "name": "fluent_ui",
+          "url": "https://pub.dev/packages/fluent_ui"
+        }
+      ],
+      "latestVersion": "4.18.1",
+      "latestPublishedAt": "2026-11-25T21:13:01.014Z",
+      "download": {
+        "url": "https://pub.dev/api/archives/fluent_ui-4.18.1.tar.gz",
+        "kind": "registry-archive",
+        "label": "Download 4.18.1 (.tar.gz)"
+      },
+      "versions": [
+        {
+          "version": "4.18.1",
+          "publishedAt": "2026-11-25T21:13:01.014Z",
+          "download": "https://pub.dev/api/archives/fluent_ui-4.18.1.tar.gz"
+        },
+        {
+          "version": "4.18.0",
+          "publishedAt": "2026-11-25T21:10:14.657Z",
+          "download": "https://pub.dev/api/archives/fluent_ui-4.18.0.tar.gz"
+        },
+        {
+          "version": "4.17.0",
+          "publishedAt": "2026-10-19T15:30:17.120Z",
+          "download": "https://pub.dev/api/archives/fluent_ui-4.17.0.tar.gz"
+        },
+        {
+          "version": "4.16.1",
+          "publishedAt": "2026-08-03T11:26:51.186Z",
+          "download": "https://pub.dev/api/archives/fluent_ui-4.16.1.tar.gz"
+        },
+        {
+          "version": "4.16.0",
+          "publishedAt": "2026-06-28T02:59:43.007Z",
+          "download": "https://pub.dev/api/archives/fluent_ui-4.16.0.tar.gz"
+        },
+        {
+          "version": "4.15.1",
+          "publishedAt": "2026-03-27T23:10:20.285Z",
+          "download": "https://pub.dev/api/archives/fluent_ui-4.15.1.tar.gz"
+        },
+        {
+          "version": "4.15.0",
+          "publishedAt": "2026-03-06T11:54:26.048Z",
+          "download": "https://pub.dev/api/archives/fluent_ui-4.15.0.tar.gz"
+        },
+        {
+          "version": "4.14.0",
+          "publishedAt": "2026-02-21T19:26:44.640Z",
+          "download": "https://pub.dev/api/archives/fluent_ui-4.14.0.tar.gz"
+        },
+        {
+          "version": "4.13.0",
+          "publishedAt": "2025-09-23T12:09:52.672Z",
+          "download": "https://pub.dev/api/archives/fluent_ui-4.13.0.tar.gz"
+        },
+        {
+          "version": "4.12.0",
+          "publishedAt": "2025-05-22T17:00:23.223Z",
+          "download": "https://pub.dev/api/archives/fluent_ui-4.12.0.tar.gz"
+        }
+      ],
+      "install": [
+        {
+          "manager": "flutter",
+          "command": "flutter pub add fluent_ui"
+        },
+        {
+          "manager": "pubspec.yaml",
+          "command": "dependencies:\n  fluent_ui: ^4.18.1"
+        }
+      ],
+      "facts": {
+        "sources": [
+          "pub.dev",
+          "GitHub"
+        ],
+        "fetchedAt": "2026-12-15T06:58:27.830Z",
+        "archived": false
+      }
+    },
+    {
+      "id": "macos-ui",
+      "name": "macos_ui",
+      "ecosystem": "flutter",
+      "featured": false,
+      "collections": [
+        "flutter-ui"
+      ],
+      "tags": [
+        "flutter",
+        "macos"
+      ],
+      "summary": "Flutter widgets and themes implementing the current macOS design language.",
+      "description": "",
+      "license": "MIT",
+      "repo": "https://github.com/macosui/macos_ui",
+      "homepage": "https://macosui.dev",
+      "registries": [
+        {
+          "registry": "pub.dev",
+          "name": "macos_ui",
+          "url": "https://pub.dev/packages/macos_ui"
+        }
+      ],
+      "latestVersion": "2.2.2",
+      "latestPublishedAt": "2025-10-19T21:07:21.996Z",
+      "download": {
+        "url": "https://pub.dev/api/archives/macos_ui-2.2.2.tar.gz",
+        "kind": "registry-archive",
+        "label": "Download 2.2.2 (.tar.gz)"
+      },
+      "versions": [
+        {
+          "version": "2.2.2",
+          "publishedAt": "2025-10-19T21:07:21.996Z",
+          "download": "https://pub.dev/api/archives/macos_ui-2.2.2.tar.gz"
+        },
+        {
+          "version": "2.2.0",
+          "publishedAt": "2025-06-17T10:23:28.323Z",
+          "download": "https://pub.dev/api/archives/macos_ui-2.2.0.tar.gz"
+        },
+        {
+          "version": "2.1.10",
+          "publishedAt": "2025-03-03T14:46:49.542Z",
+          "download": "https://pub.dev/api/archives/macos_ui-2.1.10.tar.gz"
+        },
+        {
+          "version": "2.1.9",
+          "publishedAt": "2025-01-28T16:09:23.252Z",
+          "download": "https://pub.dev/api/archives/macos_ui-2.1.9.tar.gz"
+        },
+        {
+          "version": "2.1.8",
+          "publishedAt": "2025-01-27T11:41:43.463Z",
+          "download": "https://pub.dev/api/archives/macos_ui-2.1.8.tar.gz"
+        },
+        {
+          "version": "2.1.7",
+          "publishedAt": "2025-01-16T20:57:33.934Z",
+          "download": "https://pub.dev/api/archives/macos_ui-2.1.7.tar.gz"
+        },
+        {
+          "version": "2.1.6",
+          "publishedAt": "2025-01-14T19:03:48.261Z",
+          "download": "https://pub.dev/api/archives/macos_ui-2.1.6.tar.gz"
+        },
+        {
+          "version": "2.1.5",
+          "publishedAt": "2025-01-08T13:36:49.879Z",
+          "download": "https://pub.dev/api/archives/macos_ui-2.1.5.tar.gz"
+        },
+        {
+          "version": "2.1.4",
+          "publishedAt": "2024-12-28T13:46:48.227Z",
+          "download": "https://pub.dev/api/archives/macos_ui-2.1.4.tar.gz"
+        },
+        {
+          "version": "2.1.3",
+          "publishedAt": "2024-12-27T22:35:15.422Z",
+          "download": "https://pub.dev/api/archives/macos_ui-2.1.3.tar.gz"
+        }
+      ],
+      "install": [
+        {
+          "manager": "flutter",
+          "command": "flutter pub add macos_ui"
+        },
+        {
+          "manager": "pubspec.yaml",
+          "command": "dependencies:\n  macos_ui: ^2.2.2"
+        }
+      ],
+      "facts": {
+        "sources": [
+          "pub.dev",
+          "GitHub"
+        ],
+        "fetchedAt": "2026-12-15T06:58:28.194Z",
+        "archived": false
+      }
+    },
+    {
+      "id": "forui",
+      "name": "Forui",
+      "ecosystem": "flutter",
+      "featured": false,
+      "collections": [
+        "flutter-ui"
+      ],
+      "tags": [
+        "flutter",
+        "design-system"
+      ],
+      "summary": "Beautifully designed, minimalistic Flutter widgets for desktop & touch devices. Designs are heavily inspired by shadcn/ui and are fully customizable.",
+      "description": "Duobase's Flutter UI library",
+      "license": "OFL-1.1 AND MIT",
+      "repo": "https://github.com/duobaseio/forui",
+      "homepage": "https://forui.dev/",
+      "registries": [
+        {
+          "registry": "pub.dev",
+          "name": "forui",
+          "url": "https://pub.dev/packages/forui"
+        }
+      ],
+      "latestVersion": "0.28.1",
+      "latestPublishedAt": "2026-12-04T01:50:30.548Z",
+      "download": {
+        "url": "https://pub.dev/api/archives/forui-0.28.1.tar.gz",
+        "kind": "registry-archive",
+        "label": "Download 0.28.1 (.tar.gz)"
+      },
+      "versions": [
+        {
+          "version": "0.28.1",
+          "publishedAt": "2026-12-04T01:50:30.548Z",
+          "download": "https://pub.dev/api/archives/forui-0.28.1.tar.gz"
+        },
+        {
+          "version": "0.28.0",
+          "publishedAt": "2026-11-15T04:52:01.953Z",
+          "download": "https://pub.dev/api/archives/forui-0.28.0.tar.gz"
+        },
+        {
+          "version": "0.27.7",
+          "publishedAt": "2026-10-26T05:02:22.499Z",
+          "download": "https://pub.dev/api/archives/forui-0.27.7.tar.gz"
+        },
+        {
+          "version": "0.27.6",
+          "publishedAt": "2026-10-14T12:40:23.218Z",
+          "download": "https://pub.dev/api/archives/forui-0.27.6.tar.gz"
+        },
+        {
+          "version": "0.27.5",
+          "publishedAt": "2026-10-11T03:44:25.961Z",
+          "download": "https://pub.dev/api/archives/forui-0.27.5.tar.gz"
+        },
+        {
+          "version": "0.27.4",
+          "publishedAt": "2026-10-04T15:20:49.408Z",
+          "download": "https://pub.dev/api/archives/forui-0.27.4.tar.gz"
+        },
+        {
+          "version": "0.27.3",
+          "publishedAt": "2026-09-29T14:17:37.678Z",
+          "download": "https://pub.dev/api/archives/forui-0.27.3.tar.gz"
+        },
+        {
+          "version": "0.27.2",
+          "publishedAt": "2026-09-25T14:44:12.565Z",
+          "download": "https://pub.dev/api/archives/forui-0.27.2.tar.gz"
+        },
+        {
+          "version": "0.27.1",
+          "publishedAt": "2026-09-24T13:35:05.377Z",
+          "download": "https://pub.dev/api/archives/forui-0.27.1.tar.gz"
+        },
+        {
+          "version": "0.27.0",
+          "publishedAt": "2026-09-21T15:51:46.430Z",
+          "download": "https://pub.dev/api/archives/forui-0.27.0.tar.gz"
+        }
+      ],
+      "install": [
+        {
+          "manager": "flutter",
+          "command": "flutter pub add forui"
+        },
+        {
+          "manager": "pubspec.yaml",
+          "command": "dependencies:\n  forui: ^0.28.1"
+        }
+      ],
+      "facts": {
+        "sources": [
+          "pub.dev",
+          "GitHub"
+        ],
+        "fetchedAt": "2026-12-15T06:58:28.942Z",
+        "archived": false
+      }
+    },
+    {
+      "id": "getwidget",
+      "name": "GetWidget",
+      "ecosystem": "flutter",
+      "featured": false,
+      "collections": [
+        "flutter-ui"
+      ],
+      "tags": [
+        "flutter",
+        "widgets"
+      ],
+      "summary": "GetWidget is an open-source Flutter UI Kit with 1,000+ production-ready widgets (buttons, cards, carousels, forms, and more). Maintained since 2017 by the team at getwidget.dev.",
+      "description": "Most popular and easy to use open source UI library with 1000+ Widgets to build flutter app. ",
+      "license": "MIT",
+      "repo": "https://github.com/ionicfirebaseapp/getwidget",
+      "homepage": "https://github.com/ionicfirebaseapp/getwidget",
+      "registries": [
+        {
+          "registry": "pub.dev",
+          "name": "getwidget",
+          "url": "https://pub.dev/packages/getwidget"
+        }
+      ],
+      "latestVersion": "7.0.2",
+      "latestPublishedAt": "2026-05-24T07:19:34.865Z",
+      "download": {
+        "url": "https://pub.dev/api/archives/getwidget-7.0.2.tar.gz",
+        "kind": "registry-archive",
+        "label": "Download 7.0.2 (.tar.gz)"
+      },
+      "versions": [
+        {
+          "version": "7.0.2",
+          "publishedAt": "2026-05-24T07:19:34.865Z",
+          "download": "https://pub.dev/api/archives/getwidget-7.0.2.tar.gz"
+        },
+        {
+          "version": "7.0.1",
+          "publishedAt": "2026-05-22T06:19:26.336Z",
+          "download": "https://pub.dev/api/archives/getwidget-7.0.1.tar.gz"
+        },
+        {
+          "version": "7.0.0",
+          "publishedAt": "2025-09-09T05:35:23.836Z",
+          "download": "https://pub.dev/api/archives/getwidget-7.0.0.tar.gz"
+        },
+        {
+          "version": "6.0.0",
+          "publishedAt": "2025-02-25T05:07:47.576Z",
+          "download": "https://pub.dev/api/archives/getwidget-6.0.0.tar.gz"
+        },
+        {
+          "version": "5.0.0",
+          "publishedAt": "2024-12-18T06:14:56.981Z",
+          "download": "https://pub.dev/api/archives/getwidget-5.0.0.tar.gz"
+        },
+        {
+          "version": "4.0.0",
+          "publishedAt": "2023-08-24T06:35:37.935Z",
+          "download": "https://pub.dev/api/archives/getwidget-4.0.0.tar.gz"
+        },
+        {
+          "version": "3.1.1",
+          "publishedAt": "2023-04-14T11:02:25.283Z",
+          "download": "https://pub.dev/api/archives/getwidget-3.1.1.tar.gz"
+        },
+        {
+          "version": "3.1.0",
+          "publishedAt": "2023-04-14T10:21:50.295Z",
+          "download": "https://pub.dev/api/archives/getwidget-3.1.0.tar.gz"
+        },
+        {
+          "version": "3.0.1",
+          "publishedAt": "2022-06-03T03:58:01.071Z",
+          "download": "https://pub.dev/api/archives/getwidget-3.0.1.tar.gz"
+        },
+        {
+          "version": "3.0.0",
+          "publishedAt": "2022-06-02T12:15:11.287Z",
+          "download": "https://pub.dev/api/archives/getwidget-3.0.0.tar.gz"
+        }
+      ],
+      "install": [
+        {
+          "manager": "flutter",
+          "command": "flutter pub add getwidget"
+        },
+        {
+          "manager": "pubspec.yaml",
+          "command": "dependencies:\n  getwidget: ^7.0.2"
+        }
+      ],
+      "facts": {
+        "sources": [
+          "pub.dev",
+          "GitHub"
+        ],
+        "fetchedAt": "2026-12-15T06:58:29.413Z",
+        "archived": false
+      }
+    },
+    {
+      "id": "yaru",
+      "name": "Yaru",
+      "ecosystem": "flutter",
+      "featured": false,
+      "collections": [
+        "flutter-ui"
+      ],
+      "tags": [
+        "flutter",
+        "linux",
+        "themes"
+      ],
+      "summary": "Common flutter widgets useful for building desktop and web applications.",
+      "description": "Ubuntu Yaru Flutter widgets and themes for building desktop and web applications",
+      "license": "MPL-2.0",
+      "repo": "https://github.com/ubuntu/yaru.dart",
+      "homepage": "https://github.com/ubuntu/yaru.dart",
+      "registries": [
+        {
+          "registry": "pub.dev",
+          "name": "yaru",
+          "url": "https://pub.dev/packages/yaru"
+        }
+      ],
+      "latestVersion": "12.0.0",
+      "latestPublishedAt": "2026-11-13T07:25:50.171Z",
+      "download": {
+        "url": "https://pub.dev/api/archives/yaru-12.0.0.tar.gz",
+        "kind": "registry-archive",
+        "label": "Download 12.0.0 (.tar.gz)"
+      },
+      "versions": [
+        {
+          "version": "12.0.0",
+          "publishedAt": "2026-11-13T07:25:50.171Z",
+          "download": "https://pub.dev/api/archives/yaru-12.0.0.tar.gz"
+        },
+        {
+          "version": "11.0.0",
+          "publishedAt": "2026-10-05T18:19:55.031Z",
+          "download": "https://pub.dev/api/archives/yaru-11.0.0.tar.gz"
+        },
+        {
+          "version": "10.2.0",
+          "publishedAt": "2026-06-08T20:26:53.300Z",
+          "download": "https://pub.dev/api/archives/yaru-10.2.0.tar.gz"
+        },
+        {
+          "version": "10.1.0",
+          "publishedAt": "2026-04-15T19:46:05.104Z",
+          "download": "https://pub.dev/api/archives/yaru-10.1.0.tar.gz"
+        },
+        {
+          "version": "10.0.0",
+          "publishedAt": "2026-03-11T18:24:34.079Z",
+          "download": "https://pub.dev/api/archives/yaru-10.0.0.tar.gz"
+        },
+        {
+          "version": "9.0.1",
+          "publishedAt": "2026-01-19T18:47:45.679Z",
+          "download": "https://pub.dev/api/archives/yaru-9.0.1.tar.gz"
+        },
+        {
+          "version": "9.0.0",
+          "publishedAt": "2025-11-26T20:42:34.586Z",
+          "download": "https://pub.dev/api/archives/yaru-9.0.0.tar.gz"
+        },
+        {
+          "version": "8.3.0",
+          "publishedAt": "2025-09-06T06:53:16.510Z",
+          "download": "https://pub.dev/api/archives/yaru-8.3.0.tar.gz"
+        },
+        {
+          "version": "8.2.0",
+          "publishedAt": "2025-08-27T19:53:59.061Z",
+          "download": "https://pub.dev/api/archives/yaru-8.2.0.tar.gz"
+        },
+        {
+          "version": "8.1.0",
+          "publishedAt": "2025-07-18T14:53:46.505Z",
+          "download": "https://pub.dev/api/archives/yaru-8.1.0.tar.gz"
+        }
+      ],
+      "install": [
+        {
+          "manager": "flutter",
+          "command": "flutter pub add yaru"
+        },
+        {
+          "manager": "pubspec.yaml",
+          "command": "dependencies:\n  yaru: ^12.0.0"
+        }
+      ],
+      "facts": {
+        "sources": [
+          "pub.dev",
+          "GitHub"
+        ],
+        "fetchedAt": "2026-12-15T06:58:29.847Z",
+        "archived": false
+      }
+    },
+    {
+      "id": "fluentui-qml",
+      "name": "FluentUI for QML",
+      "ecosystem": "qt",
+      "featured": false,
+      "collections": [
+        "qml-components"
+      ],
+      "tags": [
+        "qml",
+        "fluent"
+      ],
+      "summary": "FluentUI for QML",
+      "description": "",
+      "license": "MIT",
+      "repo": "https://github.com/zhuzichu520/FluentUI",
+      "homepage": "",
+      "registries": [],
+      "latestVersion": "1.7.7",
+      "latestPublishedAt": "2024-07-10T04:44:41.000Z",
+      "download": {
+        "url": "https://github.com/zhuzichu520/FluentUI/archive/refs/tags/1.7.7.zip",
+        "kind": "source-archive",
+        "label": "Download 1.7.7 (.zip)"
+      },
+      "versions": [
+        {
+          "version": "1.7.7",
+          "publishedAt": "2024-07-10T04:44:41.000Z",
+          "download": "https://github.com/zhuzichu520/FluentUI/archive/refs/tags/1.7.7.zip"
+        },
+        {
+          "version": "1.7.6",
+          "publishedAt": "2024-06-06T13:09:50.000Z",
+          "download": "https://github.com/zhuzichu520/FluentUI/archive/refs/tags/1.7.6.zip"
+        },
+        {
+          "version": "1.7.5",
+          "publishedAt": "2024-04-24T02:50:07.000Z",
+          "download": "https://github.com/zhuzichu520/FluentUI/archive/refs/tags/1.7.5.zip"
+        },
+        {
+          "version": "1.7.4",
+          "publishedAt": "2024-04-04T09:48:16.000Z",
+          "download": "https://github.com/zhuzichu520/FluentUI/archive/refs/tags/1.7.4.zip"
+        },
+        {
+          "version": "1.7.3",
+          "publishedAt": "2024-03-20T10:44:21.000Z",
+          "download": "https://github.com/zhuzichu520/FluentUI/archive/refs/tags/1.7.3.zip"
+        },
+        {
+          "version": "1.7.2",
+          "publishedAt": "2024-03-15T14:41:18.000Z",
+          "download": "https://github.com/zhuzichu520/FluentUI/archive/refs/tags/1.7.2.zip"
+        },
+        {
+          "version": "1.7.1",
+          "publishedAt": "2024-03-14T02:02:30.000Z",
+          "download": "https://github.com/zhuzichu520/FluentUI/archive/refs/tags/1.7.1.zip"
+        },
+        {
+          "version": "1.7.0",
+          "publishedAt": "2024-03-12T02:38:08.000Z",
+          "download": "https://github.com/zhuzichu520/FluentUI/archive/refs/tags/1.7.0.zip"
+        },
+        {
+          "version": "1.6.9",
+          "publishedAt": "2024-02-24T14:47:06.000Z",
+          "download": "https://github.com/zhuzichu520/FluentUI/archive/refs/tags/1.6.9.zip"
+        },
+        {
+          "version": "1.6.8",
+          "publishedAt": "2024-02-19T09:58:52.000Z",
+          "download": "https://github.com/zhuzichu520/FluentUI/archive/refs/tags/1.6.8.zip"
+        }
+      ],
+      "install": [
+        {
+          "manager": "git",
+          "command": "git clone --branch 1.7.7 --depth 1 https://github.com/zhuzichu520/FluentUI.git"
+        },
+        {
+          "manager": "git submodule",
+          "command": "git submodule add https://github.com/zhuzichu520/FluentUI.git third_party/FluentUI"
+        }
+      ],
+      "facts": {
+        "sources": [
+          "GitHub"
+        ],
+        "fetchedAt": "2026-12-15T06:58:30.308Z",
+        "archived": false
+      }
+    },
+    {
+      "id": "kirigami",
+      "name": "Kirigami",
+      "ecosystem": "qt",
+      "featured": false,
+      "collections": [
+        "qml-components"
+      ],
+      "tags": [
+        "qml",
+        "kde",
+        "convergent"
+      ],
+      "summary": "A QtQuick based components set",
+      "description": "",
+      "license": "",
+      "repo": "https://github.com/KDE/kirigami",
+      "homepage": "https://invent.kde.org/frameworks/kirigami",
+      "registries": [],
+      "latestVersion": "6.33.0",
+      "latestPublishedAt": "2026-12-04T12:38:14.000Z",
+      "download": {
+        "url": "https://github.com/KDE/kirigami/archive/refs/tags/v6.33.0.zip",
+        "kind": "source-archive",
+        "label": "Download v6.33.0 (.zip)"
+      },
+      "versions": [
+        {
+          "version": "6.33.0",
+          "publishedAt": "2026-12-04T12:38:14.000Z",
+          "download": "https://github.com/KDE/kirigami/archive/refs/tags/v6.33.0.zip"
+        },
+        {
+          "version": "6.32.0",
+          "download": "https://github.com/KDE/kirigami/archive/refs/tags/v6.32.0.zip"
+        },
+        {
+          "version": "6.31.0",
+          "download": "https://github.com/KDE/kirigami/archive/refs/tags/v6.31.0.zip"
+        },
+        {
+          "version": "6.30.0",
+          "download": "https://github.com/KDE/kirigami/archive/refs/tags/v6.30.0.zip"
+        },
+        {
+          "version": "6.29.0",
+          "download": "https://github.com/KDE/kirigami/archive/refs/tags/v6.29.0.zip"
+        },
+        {
+          "version": "6.28.0",
+          "download": "https://github.com/KDE/kirigami/archive/refs/tags/v6.28.0.zip"
+        },
+        {
+          "version": "6.27.0",
+          "download": "https://github.com/KDE/kirigami/archive/refs/tags/v6.27.0.zip"
+        },
+        {
+          "version": "6.26.0",
+          "download": "https://github.com/KDE/kirigami/archive/refs/tags/v6.26.0.zip"
+        },
+        {
+          "version": "6.25.0",
+          "download": "https://github.com/KDE/kirigami/archive/refs/tags/v6.25.0.zip"
+        },
+        {
+          "version": "6.24.1",
+          "download": "https://github.com/KDE/kirigami/archive/refs/tags/v6.24.1.zip"
+        }
+      ],
+      "install": [
+        {
+          "manager": "git",
+          "command": "git clone --branch v6.33.0 --depth 1 https://github.com/KDE/kirigami.git"
+        },
+        {
+          "manager": "git submodule",
+          "command": "git submodule add https://github.com/KDE/kirigami.git third_party/kirigami"
+        }
+      ],
+      "facts": {
+        "sources": [
+          "GitHub"
+        ],
+        "fetchedAt": "2026-12-15T06:58:31.074Z",
+        "archived": false
+      }
+    },
+    {
+      "id": "lirios-fluid",
+      "name": "Liri Fluid",
+      "ecosystem": "qt",
+      "featured": false,
+      "collections": [
+        "qml-components"
+      ],
+      "tags": [
+        "qml",
+        "material"
+      ],
+      "summary": "Material Design for QtQuick and Qml",
+      "description": "",
+      "license": "",
+      "repo": "https://github.com/lirios/fluid",
+      "homepage": "https://docs.liri.io/sdk/fluid/develop/",
+      "registries": [],
+      "latestVersion": "1.3.0",
+      "latestPublishedAt": "2023-11-10T06:58:54.000Z",
+      "download": {
+        "url": "https://github.com/lirios/fluid/archive/refs/tags/v1.3.0.zip",
+        "kind": "source-archive",
+        "label": "Download v1.3.0 (.zip)"
+      },
+      "versions": [
+        {
+          "version": "1.3.0",
+          "publishedAt": "2023-11-10T06:58:54.000Z",
+          "download": "https://github.com/lirios/fluid/archive/refs/tags/v1.3.0.zip"
+        },
+        {
+          "version": "1.2.0",
+          "publishedAt": "2019-08-02T23:24:05.000Z",
+          "download": "https://github.com/lirios/fluid/archive/refs/tags/v1.2.0.zip"
+        },
+        {
+          "version": "1.1.0",
+          "publishedAt": "2018-10-28T03:39:38.000Z",
+          "download": "https://github.com/lirios/fluid/archive/refs/tags/v1.1.0.zip"
+        },
+        {
+          "version": "1.0.0",
+          "publishedAt": "2018-03-24T12:13:24.000Z",
+          "download": "https://github.com/lirios/fluid/archive/refs/tags/v1.0.0.zip"
+        },
+        {
+          "version": "0.11.0",
+          "publishedAt": "2017-10-29T12:07:31.000Z",
+          "download": "https://github.com/lirios/fluid/archive/refs/tags/v0.11.0.zip"
+        },
+        {
+          "version": "0.10.0",
+          "publishedAt": "2017-03-11T17:32:00.000Z",
+          "download": "https://github.com/lirios/fluid/archive/refs/tags/v0.10.0.zip"
+        },
+        {
+          "version": "0.9.0",
+          "publishedAt": "2016-12-25T21:41:36.000Z",
+          "download": "https://github.com/lirios/fluid/archive/refs/tags/v0.9.0.zip"
+        }
+      ],
+      "install": [
+        {
+          "manager": "git",
+          "command": "git clone --branch v1.3.0 --depth 1 https://github.com/lirios/fluid.git"
+        },
+        {
+          "manager": "git submodule",
+          "command": "git submodule add https://github.com/lirios/fluid.git third_party/fluid"
+        }
+      ],
+      "facts": {
+        "sources": [
+          "GitHub"
+        ],
+        "fetchedAt": "2026-12-15T06:58:32.078Z",
+        "archived": false
+      }
+    },
+    {
+      "id": "qaterial",
+      "name": "Qaterial",
+      "ecosystem": "qt",
+      "featured": false,
+      "collections": [
+        "qml-components"
+      ],
+      "tags": [
+        "qml",
+        "material"
+      ],
+      "summary": "🧩 Collection of Material Components based on QtQuickControls2.",
+      "description": "",
+      "license": "MIT",
+      "repo": "https://github.com/OlivierLDff/Qaterial",
+      "homepage": "https://olivierldff.github.io/Qaterial/",
+      "registries": [],
+      "latestVersion": "1.5.4",
+      "latestPublishedAt": "2026-12-08T21:29:24.000Z",
+      "download": {
+        "url": "https://github.com/OlivierLDff/Qaterial/archive/refs/tags/v1.5.4.zip",
+        "kind": "source-archive",
+        "label": "Download v1.5.4 (.zip)"
+      },
+      "versions": [
+        {
+          "version": "1.5.4",
+          "publishedAt": "2026-12-08T21:29:24.000Z",
+          "download": "https://github.com/OlivierLDff/Qaterial/archive/refs/tags/v1.5.4.zip"
+        },
+        {
+          "version": "1.5.3",
+          "publishedAt": "2026-01-08T11:31:29.000Z",
+          "download": "https://github.com/OlivierLDff/Qaterial/archive/refs/tags/v1.5.3.zip"
+        },
+        {
+          "version": "1.5.2",
+          "publishedAt": "2025-01-04T17:51:07.000Z",
+          "download": "https://github.com/OlivierLDff/Qaterial/archive/refs/tags/v1.5.2.zip"
+        },
+        {
+          "version": "1.5.1",
+          "publishedAt": "2024-09-12T08:28:26.000Z",
+          "download": "https://github.com/OlivierLDff/Qaterial/archive/refs/tags/v1.5.1.zip"
+        },
+        {
+          "version": "1.5.0",
+          "publishedAt": "2024-08-21T09:58:21.000Z",
+          "download": "https://github.com/OlivierLDff/Qaterial/archive/refs/tags/v1.5.0.zip"
+        },
+        {
+          "version": "1.4.12",
+          "publishedAt": "2024-04-30T00:12:46.000Z",
+          "download": "https://github.com/OlivierLDff/Qaterial/archive/refs/tags/v1.4.12.zip"
+        },
+        {
+          "version": "1.4.11",
+          "publishedAt": "2024-04-28T00:32:20.000Z",
+          "download": "https://github.com/OlivierLDff/Qaterial/archive/refs/tags/v1.4.11.zip"
+        },
+        {
+          "version": "1.4.10",
+          "publishedAt": "2024-03-27T16:21:05.000Z",
+          "download": "https://github.com/OlivierLDff/Qaterial/archive/refs/tags/v1.4.10.zip"
+        },
+        {
+          "version": "1.4.9",
+          "publishedAt": "2023-04-19T16:22:33.000Z",
+          "download": "https://github.com/OlivierLDff/Qaterial/archive/refs/tags/v1.4.9.zip"
+        },
+        {
+          "version": "1.4.8",
+          "publishedAt": "2023-04-19T07:42:01.000Z",
+          "download": "https://github.com/OlivierLDff/Qaterial/archive/refs/tags/v1.4.8.zip"
+        }
+      ],
+      "install": [
+        {
+          "manager": "git",
+          "command": "git clone --branch v1.5.4 --depth 1 https://github.com/OlivierLDff/Qaterial.git"
+        },
+        {
+          "manager": "git submodule",
+          "command": "git submodule add https://github.com/OlivierLDff/Qaterial.git third_party/Qaterial"
+        }
+      ],
+      "facts": {
+        "sources": [
+          "GitHub"
+        ],
+        "fetchedAt": "2026-12-15T06:58:32.800Z",
+        "archived": false
+      }
+    },
+    {
+      "id": "dew",
+      "name": "dew",
+      "ecosystem": "d",
+      "featured": true,
+      "collections": [
+        "d-gui"
+      ],
+      "tags": [
+        "dlang",
+        "retained-mode",
+        "devcentr"
+      ],
+      "summary": "Modern retained-mode GUI for D: typed DSL, CTFE markup, flex layout, Vello 2D + wgpu 3D, tgc-friendly",
+      "description": "Modern retained-mode GUI for D — Dew it! (formerly rmgui; use package dew)",
+      "license": "BSL-1.0",
+      "repo": "https://github.com/dlang-supplemental/dew",
+      "homepage": "https://code.dlang.org/packages/dew",
+      "registries": [
+        {
+          "registry": "DUB",
+          "name": "dew",
+          "url": "https://code.dlang.org/packages/dew"
+        }
+      ],
+      "latestVersion": "0.1.10",
+      "latestPublishedAt": "2026-12-07T12:30:23.000Z",
+      "download": {
+        "url": "https://code.dlang.org/packages/dew/0.1.10.zip",
+        "kind": "registry-archive",
+        "label": "Download 0.1.10 (.zip)"
+      },
+      "versions": [
+        {
+          "version": "0.1.10",
+          "publishedAt": "2026-12-07T12:30:23.000Z",
+          "download": "https://code.dlang.org/packages/dew/0.1.10.zip"
+        },
+        {
+          "version": "0.1.9",
+          "publishedAt": "2026-11-30T06:38:07.000Z",
+          "download": "https://code.dlang.org/packages/dew/0.1.9.zip"
+        },
+        {
+          "version": "0.1.8",
+          "publishedAt": "2026-11-10T21:15:07.000Z",
+          "download": "https://code.dlang.org/packages/dew/0.1.8.zip"
+        },
+        {
+          "version": "0.1.7",
+          "publishedAt": "2026-09-09T06:31:37.000Z",
+          "download": "https://code.dlang.org/packages/dew/0.1.7.zip"
+        },
+        {
+          "version": "0.1.6",
+          "publishedAt": "2026-08-29T09:43:22.000Z",
+          "download": "https://code.dlang.org/packages/dew/0.1.6.zip"
+        },
+        {
+          "version": "0.1.3",
+          "publishedAt": "2026-08-25T04:46:32.000Z",
+          "download": "https://code.dlang.org/packages/dew/0.1.3.zip"
+        },
+        {
+          "version": "0.1.2",
+          "publishedAt": "2026-08-25T04:44:04.000Z",
+          "download": "https://code.dlang.org/packages/dew/0.1.2.zip"
+        },
+        {
+          "version": "0.1.1",
+          "publishedAt": "2026-08-25T04:30:34.000Z",
+          "download": "https://code.dlang.org/packages/dew/0.1.1.zip"
+        },
+        {
+          "version": "0.1.0",
+          "publishedAt": "2026-08-25T04:23:25.000Z",
+          "download": "https://code.dlang.org/packages/dew/0.1.0.zip"
+        }
+      ],
+      "install": [
+        {
+          "manager": "dub",
+          "command": "dub add dew"
+        },
+        {
+          "manager": "dub.sdl",
+          "command": "dependency \"dew\" version=\"~>0.1.10\""
+        },
+        {
+          "manager": "dub.json",
+          "command": "\"dependencies\": { \"dew\": \"~>0.1.10\" }"
+        }
+      ],
+      "facts": {
+        "sources": [
+          "DUB",
+          "GitHub"
+        ],
+        "fetchedAt": "2026-12-15T06:58:33.394Z",
+        "archived": false
+      }
+    },
+    {
+      "id": "dui",
+      "name": "dui",
+      "ecosystem": "d",
+      "featured": true,
+      "collections": [
+        "d-gui"
+      ],
+      "tags": [
+        "dlang",
+        "app-kit",
+        "devcentr"
+      ],
+      "summary": "App-kit on top of dew — state helpers and higher-level UI sugar for D",
+      "description": "App-kit on top of dew — state helpers and UI sugar for D (Dew it!)",
+      "license": "BSL-1.0",
+      "repo": "https://github.com/dlang-supplemental/dui",
+      "homepage": "",
+      "registries": [
+        {
+          "registry": "DUB",
+          "name": "dui",
+          "url": "https://code.dlang.org/packages/dui"
+        }
+      ],
+      "latestVersion": "0.1.8",
+      "latestPublishedAt": "2026-12-08T00:34:08.000Z",
+      "download": {
+        "url": "https://code.dlang.org/packages/dui/0.1.8.zip",
+        "kind": "registry-archive",
+        "label": "Download 0.1.8 (.zip)"
+      },
+      "versions": [
+        {
+          "version": "0.1.8",
+          "publishedAt": "2026-12-08T00:34:08.000Z",
+          "download": "https://code.dlang.org/packages/dui/0.1.8.zip"
+        },
+        {
+          "version": "0.1.7",
+          "publishedAt": "2026-12-07T12:31:47.000Z",
+          "download": "https://code.dlang.org/packages/dui/0.1.7.zip"
+        },
+        {
+          "version": "0.1.6",
+          "publishedAt": "2026-11-30T06:57:07.000Z",
+          "download": "https://code.dlang.org/packages/dui/0.1.6.zip"
+        },
+        {
+          "version": "0.1.5",
+          "publishedAt": "2026-11-10T21:15:24.000Z",
+          "download": "https://code.dlang.org/packages/dui/0.1.5.zip"
+        },
+        {
+          "version": "0.1.4",
+          "publishedAt": "2026-09-09T06:31:37.000Z",
+          "download": "https://code.dlang.org/packages/dui/0.1.4.zip"
+        },
+        {
+          "version": "0.1.3",
+          "publishedAt": "2026-08-29T09:43:22.000Z",
+          "download": "https://code.dlang.org/packages/dui/0.1.3.zip"
+        },
+        {
+          "version": "0.1.1",
+          "publishedAt": "2026-08-25T04:47:20.000Z",
+          "download": "https://code.dlang.org/packages/dui/0.1.1.zip"
+        },
+        {
+          "version": "0.1.0",
+          "publishedAt": "2026-08-25T04:25:15.000Z",
+          "download": "https://code.dlang.org/packages/dui/0.1.0.zip"
+        }
+      ],
+      "install": [
+        {
+          "manager": "dub",
+          "command": "dub add dui"
+        },
+        {
+          "manager": "dub.sdl",
+          "command": "dependency \"dui\" version=\"~>0.1.8\""
+        },
+        {
+          "manager": "dub.json",
+          "command": "\"dependencies\": { \"dui\": \"~>0.1.8\" }"
+        }
+      ],
+      "facts": {
+        "sources": [
+          "DUB",
+          "GitHub"
+        ],
+        "fetchedAt": "2026-12-15T06:58:33.926Z",
+        "archived": false
+      }
+    },
+    {
+      "id": "fluid",
+      "name": "Fluid",
+      "ecosystem": "d",
+      "featured": false,
+      "collections": [
+        "d-gui"
+      ],
+      "tags": [
+        "dlang",
+        "declarative",
+        "raylib"
+      ],
+      "summary": "Fluid: A flexible, declarative library for graphical user interfaces (GUI, UI)",
+      "description": "A declarative cross-platform user interface library for D. Mirrored from Forgejo.",
+      "license": "BSL-1.0",
+      "repo": "https://github.com/Samerion/Fluid",
+      "homepage": "https://git.samerion.com/Samerion/Fluid",
+      "registries": [
+        {
+          "registry": "DUB",
+          "name": "fluid",
+          "url": "https://code.dlang.org/packages/fluid"
+        }
+      ],
+      "latestVersion": "0.9.2",
+      "latestPublishedAt": "2026-11-26T20:45:09.000Z",
+      "download": {
+        "url": "https://code.dlang.org/packages/fluid/0.9.2.zip",
+        "kind": "registry-archive",
+        "label": "Download 0.9.2 (.zip)"
+      },
+      "versions": [
+        {
+          "version": "0.9.2",
+          "publishedAt": "2026-11-26T20:45:09.000Z",
+          "download": "https://code.dlang.org/packages/fluid/0.9.2.zip"
+        },
+        {
+          "version": "0.9.1",
+          "publishedAt": "2026-11-01T07:27:56.000Z",
+          "download": "https://code.dlang.org/packages/fluid/0.9.1.zip"
+        },
+        {
+          "version": "0.9.0",
+          "publishedAt": "2026-10-31T19:30:11.000Z",
+          "download": "https://code.dlang.org/packages/fluid/0.9.0.zip"
+        },
+        {
+          "version": "0.8.7",
+          "publishedAt": "2026-10-15T15:12:26.000Z",
+          "download": "https://code.dlang.org/packages/fluid/0.8.7.zip"
+        },
+        {
+          "version": "0.8.6",
+          "publishedAt": "2026-04-20T08:57:57.000Z",
+          "download": "https://code.dlang.org/packages/fluid/0.8.6.zip"
+        },
+        {
+          "version": "0.8.5",
+          "publishedAt": "2026-04-13T07:14:31.000Z",
+          "download": "https://code.dlang.org/packages/fluid/0.8.5.zip"
+        },
+        {
+          "version": "0.8.4",
+          "publishedAt": "2026-04-05T15:33:43.000Z",
+          "download": "https://code.dlang.org/packages/fluid/0.8.4.zip"
+        },
+        {
+          "version": "0.8.3",
+          "publishedAt": "2026-03-07T19:32:48.000Z",
+          "download": "https://code.dlang.org/packages/fluid/0.8.3.zip"
+        },
+        {
+          "version": "0.8.2",
+          "publishedAt": "2026-02-03T15:06:04.000Z",
+          "download": "https://code.dlang.org/packages/fluid/0.8.2.zip"
+        },
+        {
+          "version": "0.8.1",
+          "publishedAt": "2026-01-26T12:25:14.000Z",
+          "download": "https://code.dlang.org/packages/fluid/0.8.1.zip"
+        }
+      ],
+      "install": [
+        {
+          "manager": "dub",
+          "command": "dub add fluid"
+        },
+        {
+          "manager": "dub.sdl",
+          "command": "dependency \"fluid\" version=\"~>0.9.2\""
+        },
+        {
+          "manager": "dub.json",
+          "command": "\"dependencies\": { \"fluid\": \"~>0.9.2\" }"
+        }
+      ],
+      "facts": {
+        "sources": [
+          "DUB",
+          "GitHub"
+        ],
+        "fetchedAt": "2026-12-15T06:58:34.458Z",
+        "archived": false
+      }
+    },
+    {
+      "id": "dlangui",
+      "name": "DlangUI",
+      "ecosystem": "d",
+      "featured": false,
+      "collections": [
+        "d-gui"
+      ],
+      "tags": [
+        "dlang",
+        "widgets"
+      ],
+      "summary": "Cross platform GUI for D. Layouts, styles, themes, unicode, i18n, OpenGL, widgets. Android support.",
+      "description": "Cross Platform GUI for D programming language",
+      "license": "BSL-1.0",
+      "repo": "https://github.com/buggins/dlangui",
+      "homepage": "https://github.com/buggins/dlangui",
+      "registries": [
+        {
+          "registry": "DUB",
+          "name": "dlangui",
+          "url": "https://code.dlang.org/packages/dlangui"
+        }
+      ],
+      "latestVersion": "0.30.1",
+      "latestPublishedAt": "2026-12-12T21:28:59.000Z",
+      "download": {
+        "url": "https://code.dlang.org/packages/dlangui/0.30.1.zip",
+        "kind": "registry-archive",
+        "label": "Download 0.30.1 (.zip)"
+      },
+      "versions": [
+        {
+          "version": "0.30.1",
+          "publishedAt": "2026-12-12T21:28:59.000Z",
+          "download": "https://code.dlang.org/packages/dlangui/0.30.1.zip"
+        },
+        {
+          "version": "0.30.0",
+          "publishedAt": "2026-12-11T17:41:47.000Z",
+          "download": "https://code.dlang.org/packages/dlangui/0.30.0.zip"
+        },
+        {
+          "version": "0.29.2",
+          "publishedAt": "2026-12-10T21:51:35.000Z",
+          "download": "https://code.dlang.org/packages/dlangui/0.29.2.zip"
+        },
+        {
+          "version": "0.29.1",
+          "publishedAt": "2026-12-10T15:02:37.000Z",
+          "download": "https://code.dlang.org/packages/dlangui/0.29.1.zip"
+        },
+        {
+          "version": "0.29.0",
+          "publishedAt": "2026-12-07T20:18:40.000Z",
+          "download": "https://code.dlang.org/packages/dlangui/0.29.0.zip"
+        },
+        {
+          "version": "0.28.0",
+          "publishedAt": "2026-12-06T02:56:00.000Z",
+          "download": "https://code.dlang.org/packages/dlangui/0.28.0.zip"
+        },
+        {
+          "version": "0.27.0",
+          "publishedAt": "2026-12-05T20:40:43.000Z",
+          "download": "https://code.dlang.org/packages/dlangui/0.27.0.zip"
+        },
+        {
+          "version": "0.26.0",
+          "publishedAt": "2026-12-04T17:56:38.000Z",
+          "download": "https://code.dlang.org/packages/dlangui/0.26.0.zip"
+        },
+        {
+          "version": "0.25.1",
+          "publishedAt": "2026-11-28T15:20:04.000Z",
+          "download": "https://code.dlang.org/packages/dlangui/0.25.1.zip"
+        },
+        {
+          "version": "0.25.0",
+          "publishedAt": "2026-11-27T23:24:56.000Z",
+          "download": "https://code.dlang.org/packages/dlangui/0.25.0.zip"
+        }
+      ],
+      "install": [
+        {
+          "manager": "dub",
+          "command": "dub add dlangui"
+        },
+        {
+          "manager": "dub.sdl",
+          "command": "dependency \"dlangui\" version=\"~>0.30.1\""
+        },
+        {
+          "manager": "dub.json",
+          "command": "\"dependencies\": { \"dlangui\": \"~>0.30.1\" }"
+        }
+      ],
+      "facts": {
+        "sources": [
+          "DUB",
+          "GitHub"
+        ],
+        "fetchedAt": "2026-12-15T06:58:34.968Z",
+        "archived": false
+      }
+    }
+  ]
+}

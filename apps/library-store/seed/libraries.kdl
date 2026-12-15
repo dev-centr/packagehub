@@ -1,0 +1,226 @@
+// PackageHub Library Store seed list.
+// Only curation lives here: which libraries, their display names, shelves and tags.
+// Every fact (summary, license, versions, dates, download URLs) is read from the
+// library's registry and repository by scripts/seed.mjs. Never type a fact into this file.
+//
+// library "<catalog id>" display="<name>" ecosystem="<ecosystem id>" {
+//   npm "<package>" | pub "<package>" | dub "<package>"   (registry source, optional)
+//   github "<owner>/<repo>"                                (repository; the only source for Qt/QML)
+//   collections "<collection id>" ...
+//   tags "<tag>" ...
+//   featured #true                                          (sorts first)
+// }
+
+ecosystem "web" name="Web" summary="JavaScript and TypeScript libraries for the browser" sort=1
+ecosystem "flutter" name="Flutter" summary="Dart packages for Flutter apps" sort=2
+ecosystem "qt" name="Qt and QML" summary="QML component sets for Qt Quick" sort=3
+ecosystem "d" name="D" summary="GUI libraries for the D programming language" sort=4
+
+collection "web-components" ecosystem="web" name="Web components" summary="Framework-free custom elements" sort=1
+collection "solid-ui" ecosystem="web" name="Solid UI kits" summary="Component libraries for SolidJS" sort=2
+collection "react-ui" ecosystem="web" name="React UI kits" summary="Component libraries for React" sort=3
+collection "flutter-ui" ecosystem="flutter" name="Flutter widget kits" summary="Design-system widget sets" sort=1
+collection "qml-components" ecosystem="qt" name="QML component sets" summary="Controls and styles for Qt Quick" sort=1
+collection "d-gui" ecosystem="d" name="D GUI toolkits" summary="Native GUI for D; dew and dui come first" sort=1
+
+// Web components
+library "shoelace" display="Shoelace" ecosystem="web" {
+  npm "@shoelace-style/shoelace"
+  github "shoelace-style/shoelace"
+  collections "web-components"
+  tags "web-components" "lit" "design-system"
+}
+library "webawesome" display="Web Awesome" ecosystem="web" {
+  npm "@awesome.me/webawesome"
+  github "shoelace-style/webawesome"
+  collections "web-components"
+  tags "web-components" "lit" "design-system"
+}
+library "material-web" display="Material Web" ecosystem="web" {
+  npm "@material/web"
+  github "material-components/material-web"
+  collections "web-components"
+  tags "web-components" "lit" "material"
+}
+library "spectrum-web-components" display="Spectrum Web Components" ecosystem="web" {
+  npm "@spectrum-web-components/bundle"
+  github "adobe/spectrum-web-components"
+  collections "web-components"
+  tags "web-components" "lit" "design-system"
+}
+library "ionic-core" display="Ionic Core" ecosystem="web" {
+  npm "@ionic/core"
+  github "ionic-team/ionic-framework"
+  collections "web-components"
+  tags "web-components" "stencil" "mobile"
+}
+library "fluentui-web-components" display="Fluent UI Web Components" ecosystem="web" {
+  npm "@fluentui/web-components"
+  github "microsoft/fluentui"
+  collections "web-components"
+  tags "web-components" "fluent" "design-system"
+}
+library "ui5-webcomponents" display="UI5 Web Components" ecosystem="web" {
+  npm "@ui5/webcomponents"
+  github "UI5/webcomponents"
+  collections "web-components"
+  tags "web-components" "enterprise" "design-system"
+}
+library "carbon-web-components" display="Carbon Web Components" ecosystem="web" {
+  npm "@carbon/web-components"
+  github "carbon-design-system/carbon"
+  collections "web-components"
+  tags "web-components" "lit" "design-system"
+}
+library "lcars-47" display="LCARS-47" ecosystem="web" {
+  npm "@no42-org/lcars-47"
+  github "no42-org/lcars-47"
+  collections "web-components"
+  tags "web-components" "themes" "design-tokens"
+}
+
+// SolidJS
+library "kobalte" display="Kobalte" ecosystem="web" {
+  npm "@kobalte/core"
+  github "kobaltedev/kobalte"
+  collections "solid-ui"
+  tags "solid" "headless" "accessible"
+}
+library "ark-ui-solid" display="Ark UI for Solid" ecosystem="web" {
+  npm "@ark-ui/solid"
+  github "chakra-ui/ark"
+  collections "solid-ui"
+  tags "solid" "headless" "accessible"
+}
+library "corvu" display="corvu" ecosystem="web" {
+  npm "corvu"
+  github "corvudev/corvu"
+  collections "solid-ui"
+  tags "solid" "headless" "accessible"
+}
+library "suid-material" display="SUID Material" ecosystem="web" {
+  npm "@suid/material"
+  github "swordev/suid"
+  collections "solid-ui"
+  tags "solid" "material"
+}
+
+// React
+library "mui-material" display="Material UI" ecosystem="web" {
+  npm "@mui/material"
+  github "mui/material-ui"
+  collections "react-ui"
+  tags "react" "material" "design-system"
+}
+library "radix-themes" display="Radix Themes" ecosystem="web" {
+  npm "@radix-ui/themes"
+  github "radix-ui/themes"
+  collections "react-ui"
+  tags "react" "themes" "accessible"
+}
+library "chakra-ui" display="Chakra UI" ecosystem="web" {
+  npm "@chakra-ui/react"
+  github "chakra-ui/chakra-ui"
+  collections "react-ui"
+  tags "react" "design-system" "accessible"
+}
+library "mantine" display="Mantine" ecosystem="web" {
+  npm "@mantine/core"
+  github "mantinedev/mantine"
+  collections "react-ui"
+  tags "react" "design-system"
+}
+library "antd" display="Ant Design" ecosystem="web" {
+  npm "antd"
+  github "ant-design/ant-design"
+  collections "react-ui"
+  tags "react" "enterprise" "design-system"
+}
+library "react-aria-components" display="React Aria Components" ecosystem="web" {
+  npm "react-aria-components"
+  github "adobe/react-spectrum"
+  collections "react-ui"
+  tags "react" "headless" "accessible"
+}
+
+// Flutter (facts from pub.dev)
+library "shadcn-ui-flutter" display="shadcn_ui" ecosystem="flutter" {
+  pub "shadcn_ui"
+  collections "flutter-ui"
+  tags "flutter" "design-system"
+}
+library "fluent-ui-flutter" display="fluent_ui" ecosystem="flutter" {
+  pub "fluent_ui"
+  collections "flutter-ui"
+  tags "flutter" "fluent" "windows"
+}
+library "macos-ui" display="macos_ui" ecosystem="flutter" {
+  pub "macos_ui"
+  collections "flutter-ui"
+  tags "flutter" "macos"
+}
+library "forui" display="Forui" ecosystem="flutter" {
+  pub "forui"
+  collections "flutter-ui"
+  tags "flutter" "design-system"
+}
+library "getwidget" display="GetWidget" ecosystem="flutter" {
+  pub "getwidget"
+  collections "flutter-ui"
+  tags "flutter" "widgets"
+}
+library "yaru" display="Yaru" ecosystem="flutter" {
+  pub "yaru"
+  collections "flutter-ui"
+  tags "flutter" "linux" "themes"
+}
+
+// Qt and QML (no central registry: facts come from the GitHub repository)
+library "fluentui-qml" display="FluentUI for QML" ecosystem="qt" {
+  github "zhuzichu520/FluentUI"
+  collections "qml-components"
+  tags "qml" "fluent"
+}
+library "kirigami" display="Kirigami" ecosystem="qt" {
+  github "KDE/kirigami"
+  collections "qml-components"
+  tags "qml" "kde" "convergent"
+}
+library "lirios-fluid" display="Liri Fluid" ecosystem="qt" {
+  github "lirios/fluid"
+  collections "qml-components"
+  tags "qml" "material"
+}
+library "qaterial" display="Qaterial" ecosystem="qt" {
+  github "OlivierLDff/Qaterial"
+  collections "qml-components"
+  tags "qml" "material"
+}
+
+// D: dew and dui first (DevCentr's own GUI stack), then the established toolkits
+library "dew" display="dew" ecosystem="d" {
+  dub "dew"
+  github "dlang-supplemental/dew"
+  collections "d-gui"
+  tags "dlang" "retained-mode" "devcentr"
+  featured #true
+}
+library "dui" display="dui" ecosystem="d" {
+  dub "dui"
+  github "dlang-supplemental/dui"
+  collections "d-gui"
+  tags "dlang" "app-kit" "devcentr"
+  featured #true
+}
+library "fluid" display="Fluid" ecosystem="d" {
+  dub "fluid"
+  github "Samerion/fluid"
+  collections "d-gui"
+  tags "dlang" "declarative" "raylib"
+}
+library "dlangui" display="DlangUI" ecosystem="d" {
+  dub "dlangui"
+  github "buggins/dlangui"
+  collections "d-gui"
+  tags "dlang" "widgets"
+}

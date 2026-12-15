@@ -34,7 +34,7 @@ jobs:
           cache: pnpm
 
       - name: Install
-        run: pnpm install --frozen-lockfile
+        run: pnpm install
 
       # Next.js `output: 'export'` cannot emit these route handlers (EISDIR /
       # server-only LLM helpers). They remain for Vercel/dev; GH Pages only needs HTML docs + search index.

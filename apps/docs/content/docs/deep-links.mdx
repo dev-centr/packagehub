@@ -1,0 +1,46 @@
+---
+title: Deep links
+description: URL schemes that open a library from the web in Library Toolbox or the PackageHub desktop app
+---
+
+# Deep links
+
+A Library Store page can hand a library to a desktop app on the same computer. Two URL schemes exist:
+
+| Scheme | App | Status |
+|---|---|---|
+| `libtoolbox://` | Library Toolbox, the offline browser for downloaded libraries | Handled (branch `agent/deep-link` of library-toolbox, not released yet) |
+| `packagehub://` | The PackageHub desktop app | Reserved. Same forms as `libtoolbox://` |
+
+## Forms
+
+```text
+libtoolbox://library/<ecosystem>/<id>
+libtoolbox://library/<ecosystem>/<id>?version=<version>
+packagehub://library/<ecosystem>/<id>
+```
+
+- `<id>` is the catalog id from the [catalog API](/docs/catalog-api): lowercase letters, digits, `.`, `_` and `-`. It is unique across the whole catalog, so the app looks the library up by id alone.
+- `<ecosystem>` is the ecosystem id (`web`, `flutter`, `qt`, `d`). It keeps links readable and lets the app check what it got. When it disagrees with the catalog, the app trusts the catalog and shows the catalog's ecosystem.
+- `version` (optional) preselects a version for download.
+- Anything else (unknown hosts, extra path segments, bad ids) is rejected with a message in the app. It never runs a command.
+
+Each Library Store page carries its links in the API (`deepLinks` on `/libraries/{id}`) and in the page's **Open in Library Toolbox** button.
+
+## What the app does
+
+1. The operating system starts Library Toolbox with the URL, or hands the URL to the window that is already open (one instance only).
+2. Library Toolbox parses the URL and reads `https://packagehub.dev/api/catalog/v1/libraries/{id}`. The catalog host comes from the app's settings, never from the link, so a link cannot point the app at another server.
+3. It shows the library's page: summary, license, versions, install commands, and a download button for the upstream file.
+
+## Registration
+
+| Platform | How the scheme is registered |
+|---|---|
+| Windows | At startup, through the Tauri deep-link plugin's runtime registration under the current user's `HKCU\Software\Classes`. The installer (Ibex) needs no change, and no admin rights are needed |
+| macOS | `CFBundleURLTypes` in the app bundle, generated from `plugins.deep-link` in `tauri.conf.json` |
+| Linux | `x-scheme-handler/libtoolbox` in the `.desktop` file, generated from the same config, plus runtime registration for AppImage |
+
+## Website fallback
+
+The **Open in Library Toolbox** button is a plain link to the `libtoolbox://` URL, so it works without JavaScript. With JavaScript, the page waits about two seconds after the click. If the browser never lost focus (no app took the link), it shows a notice with a **Download Library Toolbox** link and a direct download of the library itself. A short "No Library Toolbox yet? Get it for Windows" line sits under the button at all times.

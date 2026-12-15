@@ -1,0 +1,30 @@
+{
+  // PackageHub Library Store: catalog API + web catalog on packagehub.dev.
+  // Cloudflare free tier only: Workers Free and D1 free. No paid features.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "packagehub-library-store",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  // Ryan's Cloudflare account (rj.amdphreak), which holds the packagehub.dev zone and the broker. Not a secret.
+  "account_id": "1b6eebdcb1b4ca0746c6f1690a30ce94",
+  "workers_dev": true,
+  "routes": [
+    { "pattern": "packagehub.dev", "custom_domain": true },
+    { "pattern": "www.packagehub.dev", "custom_domain": true }
+  ],
+  "observability": { "enabled": true },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "packagehub-catalog",
+      "database_id": "53a5d0af-154c-4b87-8d0a-088f8887d32c",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "vars": {
+    "SITE_URL": "https://packagehub.dev",
+    "LIBTOOLBOX_DOWNLOAD_URL": "https://github.com/dev-centr/library-toolbox/releases/latest",
+    "DOCS_URL": "https://dev-centr.github.io/packagehub/docs",
+    "BROKER_URL": "https://broker.packagehub.dev"
+  }
+}

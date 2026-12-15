@@ -30,6 +30,14 @@ PackageHub is a pnpm workspace monorepo with two applications and shared tooling
 * Source config: `source.config.ts`; Fumadocs loader in `lib/source.ts`.
 * Build: static export (`output: 'export'`) for deployment at packagehub.dev (root-relative).
 
+== Library Store (`apps/library-store»)
+
+* Stack: Cloudflare Worker (TypeScript, no framework), D1 database `packagehub-catalog», server-rendered HTML.
+* Entry: `src/index.ts»; API in `src/api.ts»; pages in `src/pages.ts» and `src/layout.ts».
+* Seed list: `seed/libraries.kdl»; seed script: `scripts/seed.mjs»; facts snapshot: `seed/catalog.json».
+* Hosts: `packagehub.dev» and `www.packagehub.dev» (Worker custom domains).
+* Docs: `apps/docs/content/docs/library-store.mdx», `catalog-api.mdx», `deep-links.mdx».
+
 == CI/CD
 
 * `.github/workflows/` — GitHub Actions:

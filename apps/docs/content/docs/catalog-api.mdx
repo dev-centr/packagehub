@@ -1,34 +1,50 @@
 ---
 title: Catalog API
-description: Specification for the PackageHub catalog API that serves libraries to Library Toolbox and the Library Store
+description: The PackageHub catalog API that serves libraries to Library Toolbox and the Library Store
 ---
 
 # Catalog API
 
-Status: specification, written 2026-12-14. The server is not implemented yet.
+Status: the read endpoints are live at `https://packagehub.dev/api/catalog/v1` (since 2026-12-15). Registration, demo hosting and sign-in are still a specification.
 
-The catalog API serves the library catalog to **Library Toolbox** (the desktop browser for libraries) and the **Library Store** on `https://packagehub.dev`. It covers several ecosystems, such as Web (JS/TS) and D (DUB). It also lets library authors register their libraries and host demos.
+The catalog API serves the library catalog to **Library Toolbox** (the desktop browser for libraries) and the **Library Store** on `https://packagehub.dev`. It covers several ecosystems: Web (JS/TS), Flutter, Qt and QML, and D (DUB). It will also let library authors register their libraries and host demos.
 
 Finished apps are out of scope. They belong to a future, separate App Store that links to and from the Library Store.
 
-Base URL: `https://packagehub.dev/api/catalog/v1`.
+Base URL: `https://packagehub.dev/api/catalog/v1`. The server is the `apps/library-store` Cloudflare Worker with a D1 database (free tier). See [Library Store](/docs/library-store).
 
 ## Read endpoints
 
-All read endpoints are public `GET` requests that return JSON. Responses carry an `ETag`; clients send `If-None-Match` and get `304` when nothing changed. Clients cache the last good response so they still open offline.
+All read endpoints are public `GET` (or `HEAD`) requests that return JSON and need no sign-in. Responses carry an `ETag`; clients send `If-None-Match` and get `304` when nothing changed. Clients cache the last good response so they still open offline. Every response allows any origin (CORS `*`), so desktop webviews and other sites can read it.
 
 | Path | Returns |
 |---|---|
+| `/` | API name, catalog `revision` and the endpoint list |
 | `/ecosystems` | Ecosystems: `[{id, name, summary, libraries}]` |
 | `/collections?ecosystem=` | Shelves, optionally within one ecosystem: `[{id, ecosystem, name, summary, libraries}]` |
-| `/libraries?ecosystem=&collection=&tag=&q=&cursor=&limit=` | Library cards, paginated with `cursor` |
+| `/tags?ecosystem=` | Tags with counts: `[{tag, libraries}]` |
+| `/libraries?ecosystem=&collection=&tag=&q=&cursor=&limit=` | `{items, total, nextCursor, revision}`. `items` are library cards. `limit` is 1 to 100 (default 24). Pass `nextCursor` back as `cursor` for the next page; it is `null` on the last page |
 | `/libraries/{id}` | One library's details |
 | `/libraries/{id}/related` | Related libraries with relation and note |
 | `/libraries/{id}/demo` | The runnable demo declaration, or `404` |
+| `/libraries/{id}/download?version=` | `302` redirect to the upstream file for the latest version, or for `version` |
 | `/snapshot` | The whole published catalog in one document, for offline caches and mirrors |
-| `/changes?since=<revision>` | Ids changed after a revision, so clients can refresh incrementally |
+| `/changes?since=<revision>` | `{since, revision, changed, removed}`: ids changed or removed after a revision, so clients can refresh incrementally |
 
-Errors use one shape: `{"error": {"code": "not-found", "message": "..."}}`.
+`q` matches every word against the id, name, summary, description, tags, shelves and package names. Results list featured libraries first, then by name.
+
+Errors use one shape: `{"error": {"code": "not-found", "message": "..."}}`. Codes in use: `not-found`, `bad-request`, `method-not-allowed`.
+
+## Downloads
+
+PackageHub does not rehost library files. Every download URL points at the upstream source:
+
+| Source | Download |
+|---|---|
+| npm | The registry tarball (`registry.npmjs.org/.../-/name-x.y.z.tgz`) |
+| pub.dev | The registry archive (`pub.dev/api/archives/name-x.y.z.tar.gz`) |
+| DUB | The registry zip (`code.dlang.org/packages/name/x.y.z.zip`, which redirects to the tagged source) |
+| GitHub only (Qt and QML) | The tag's source archive (`github.com/owner/repo/archive/refs/tags/<tag>.zip`) |
 
 ## Schema
 
@@ -38,16 +54,21 @@ The JSON schema mirrors the SDL catalog that Library Toolbox already reads (`cat
 
 ```json
 {
-  "id": "react-scrollama",
-  "name": "react-scrollama",
-  "summary": "A lightweight scrollytelling interface for React using the IntersectionObserver.",
-  "ecosystem": "web",
-  "collections": ["scrollytelling"],
-  "tags": ["scrollytelling", "react"],
+  "id": "dew",
+  "name": "dew",
+  "summary": "Modern retained-mode GUI for D: typed DSL, CTFE markup, flex layout, Vello 2D + wgpu 3D, tgc-friendly",
+  "ecosystem": "d",
+  "collections": ["d-gui"],
+  "tags": ["dlang", "retained-mode", "devcentr"],
   "icon": "",
-  "registries": [{ "registry": "npm", "name": "react-scrollama" }]
+  "registries": [{ "registry": "DUB", "name": "dew", "url": "https://code.dlang.org/packages/dew" }],
+  "latestVersion": "0.1.10",
+  "license": "BSL-1.0",
+  "featured": true
 }
 ```
+
+Ids are lowercase letters, digits, `.`, `_` and `-`, unique across the whole catalog.
 
 ### Library details
 
@@ -55,16 +76,22 @@ Card fields plus:
 
 | Field | Type | Meaning |
 |---|---|---|
-| `description` | string | Longer text |
-| `repo`, `homepage`, `license` | string | Links and license |
+| `description` | string | Longer text (the repository description when it differs from the summary) |
+| `repo`, `homepage`, `license` | string | Links and license (SPDX where the source gives one; empty when no source states it) |
 | `packagehubUrl` | string | The library's Library Store page on `packagehub.dev` |
+| `latestPublishedAt` | string | ISO time the latest version was published, when the source says |
+| `download` | `{url, kind, label}` or null | Latest download. `kind` is `registry-tarball`, `registry-archive` or `source-archive` |
+| `versions` | `[{version, publishedAt?, download?}]` | Up to 10 recent stable versions, newest first |
+| `install` | `[{manager, command}]` | Install commands or manifest lines per package manager (npm, pnpm, yarn, bun, flutter, pubspec.yaml, dub, dub.sdl, dub.json, git) |
+| `deepLinks` | `{libtoolbox, packagehub}` | Links that open the library in the desktop apps. See [Deep links](/docs/deep-links) |
+| `facts` | `{sources, fetchedAt, archived}` | Which registries the facts came from and when they were read |
 | `screenshots` | `[{label, url, width, height, alt}]` | Images shown in the details gallery. Only images the author or a curator supplied, or official images from the library's repo or docs |
 | `demos` | `[{label, url}]` | Hosted or external demos |
 | `examples` | `[{label, url}]` | Example sites |
 | `related` | `[{id, relation, note}]` | `relation` is wraps, wrapped-by, alternative, companion, or successor |
 | `demoRun` | object or null | How to run the demo locally (below) |
 | `kind` | string | `component`. Libraries only |
-| `revision`, `updatedAt` | string | For caching |
+| `revision`, `updatedAt` | string | For caching. `revision` only moves when the library's facts change |
 
 ### Runnable demo (`demoRun`)
 
@@ -86,9 +113,13 @@ Card fields plus:
 - `serve` names a folder of plain files when no dev server is needed.
 - Only `kind: "component"` demos run in Library Toolbox.
 
-## Library registration
+## Seeding
 
-Authors list their own work. Registration needs a signed-in DevCentr account.
+Until registration opens, the catalog is seeded by `apps/library-store/scripts/seed.mjs` from the curated list `apps/library-store/seed/libraries.kdl`. The list only names libraries, shelves and tags. Every fact (summary, license, versions, dates, download URLs) is read from npm, pub.dev, the DUB registry or GitHub when the script runs. See [Library Store](/docs/library-store).
+
+## Library registration (specification)
+
+Authors list their own work. Registration needs a signed-in DevCentr account. Write endpoints answer `405` until this ships.
 
 | Method | Path | Purpose |
 |---|---|---|
@@ -107,7 +138,7 @@ Flow:
 4. The submission is `draft`, then `in-review`, then `published` or `rejected` with a reason. Whether review is required for every submission is an open question.
 5. Published entries appear in the read endpoints and in the Library Store.
 
-## Demo hosting
+## Demo hosting (specification)
 
 | Method | Path | Purpose |
 |---|---|---|
@@ -117,9 +148,9 @@ Flow:
 
 Hosted demos are served from `https://packagehub.dev/demos/{library}/{demo}/` as static files, on a separate path so demo scripts cannot read Library Store cookies. Authors can also declare a `demoRun` so users can run the demo locally in Library Toolbox and compare it with the catalog's description and screenshots.
 
-## Sign-in: DevCentr accounts
+## Sign-in: DevCentr accounts (specification)
 
-PackageHub reuses DevCentr accounts. It has no accounts of its own.
+PackageHub reuses DevCentr accounts. It has no accounts of its own. Browsing and downloading never need sign-in.
 
 1. A write endpoint called without a session answers `401` with a sign-in URL.
 2. The client sends the user to DevCentr's login flow, with a return URL on `packagehub.dev`.
@@ -130,9 +161,10 @@ Which protocol DevCentr's login flow offers (OIDC or another) is an open questio
 
 ## Clients
 
-- **Library Toolbox** adds a `packagehub` catalog provider that reads the read endpoints and caches them.
-- **Library Store** renders the same catalog on the web.
-- **`libtoolbox` CLI** registers a repository on disk through the registration endpoints.
+- **Library Toolbox** opens `libtoolbox://library/<ecosystem>/<id>` links and reads `/libraries/{id}` to show the library ready to download. A full `packagehub` catalog provider that caches `/snapshot` and `/changes` is planned.
+- **Library Store** renders the same catalog on the web at `https://packagehub.dev`.
+- **PackageHub desktop app** reads the same endpoints and owns the `packagehub://` scheme.
+- **`libtoolbox` CLI** registers a repository on disk through the registration endpoints (once they exist).
 - **Package Publish** and `pkgpub` manage publishing, which is separate from catalog registration.
 
 ## Open questions

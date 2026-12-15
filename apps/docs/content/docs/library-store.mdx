@@ -1,0 +1,46 @@
+---
+title: Library Store
+description: The web catalog and catalog API on packagehub.dev, and how its catalog is seeded and deployed
+---
+
+# Library Store
+
+The Library Store is the web catalog at [packagehub.dev](https://packagehub.dev). Anyone can browse, search and download component libraries there without signing in, then open a library in Library Toolbox with one click ([deep links](/docs/deep-links)).
+
+It is one Cloudflare Worker, `apps/library-store`, on the free plan:
+
+- **Pages**: server-rendered HTML, so every page reads without JavaScript and crawlers see the content. `/` is the catalog with search and filters (ecosystem, shelf, tag); `/libraries/{id}` is a library page with install commands, versions, downloads and Schema.org `SoftwareSourceCode` data. `/sitemap.xml` and `/robots.txt` are generated from the catalog.
+- **API**: the [catalog API](/docs/catalog-api) under `/api/catalog/v1`.
+- **Data**: the D1 database `packagehub-catalog` on the rj-amdphreak Cloudflare account, which also holds the `packagehub.dev` zone and the release broker.
+- **Hosts**: `packagehub.dev` and `www.packagehub.dev` are Worker custom domains. `www` redirects to the apex.
+- Light and dark themes follow the system, with a header toggle. A manual choice is cleared when the system theme changes.
+- Agents get WebMCP tools (`get_site_entrypoints`, `search_libraries`, `get_library`, `open_library_page`) when the browser offers `document.modelContext`, and the search form is a declarative WebMCP form.
+
+## Seeding the catalog
+
+The curated list is `apps/library-store/seed/libraries.kdl`. It only names each library, its shelf and tags, and where its facts live (`npm`, `pub`, `dub` and/or `github`). Never type facts into it.
+
+```text
+cd apps/library-store
+node scripts/seed.mjs                  # read facts, write seed/catalog.json and seed/out/seed.sql
+node scripts/seed.mjs --apply local    # also load them into the local wrangler dev database
+node scripts/seed.mjs --apply remote   # also load them into the deployed database
+node scripts/seed.mjs --offline --apply remote   # reapply seed/catalog.json without fetching
+```
+
+The script reads summaries, licenses, versions, publish dates and download URLs from npm, pub.dev, the DUB registry and GitHub (GitHub requests use `GITHUB_TOKEN` or `gh auth token`). `seed/catalog.json` is committed as the record of what was read and when. Running the script again is safe: rows are upserted, a library's `revision` only moves when its facts change, and libraries dropped from the list are reported by `/changes` as removed.
+
+## Develop and deploy
+
+```text
+cd apps/library-store
+npm install
+npm test                       # vitest in the Workers runtime
+npm run db:migrate:local
+node scripts/seed.mjs --apply local
+npm run dev                    # through Rundock on this machine (see running.adoc)
+npm run db:migrate:remote      # before deploying a new migration
+npm run deploy
+```
+
+`wrangler.jsonc` pins `account_id` to the rj-amdphreak account, so Wrangler never asks which account to use.
