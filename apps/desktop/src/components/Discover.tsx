@@ -44,9 +44,19 @@ const LibraryTile: Component<{ lib: LibraryCard }> = (props) => (
 
 /** The card grid for the chosen ecosystem and shelf, narrowed by the search box. */
 export const Shelf: Component = () => {
+  const eco = createMemo(() => {
+    version();
+    return api.ecosystems();
+  });
   const libs = createMemo(() => {
     version();
-    return api.libraries({ ecosystem: ecosystem(), collection: collection(), q: query() });
+    // A search looks through the whole catalog; otherwise the shelf is the chosen ecosystem (the first one until a choice is made).
+    const searching = query().trim() !== "";
+    return api.libraries({
+      ecosystem: searching ? "" : ecosystem() || eco().ecosystems[0]?.id || "",
+      collection: searching ? "" : collection(),
+      q: query(),
+    });
   });
   return (
     <Loading fallback={<p class="text-muted-foreground">Loading libraries...</p>}>
@@ -303,4 +313,5 @@ export const LibraryDetails: Component<{ id: string }> = (props) => {
     </div>
   );
 };
+
 

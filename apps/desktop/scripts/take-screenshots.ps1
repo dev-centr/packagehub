@@ -10,7 +10,11 @@
 [CmdletBinding()]
 param(
   [string]$Exe = "$env:LOCALAPPDATA\Programs\PackageHub\PackageHub.exe",
-  [string]$OutDir = (Join-Path (Split-Path -Parent $PSScriptRoot) "screenshots-out")
+  [string]$OutDir = (Join-Path (Split-Path -Parent $PSScriptRoot) "screenshots-out"),
+  # Empty reads the live catalog on packagehub.dev; a URL (for example the fixture broker's /catalog) overrides it.
+  [string]$CatalogUrl = "",
+  # Also test packagehub:// links: one sent to the running app, and one that starts the app.
+  [switch]$DeepLinks
 )
 $ErrorActionPreference = "Stop"
 $app = Split-Path -Parent $PSScriptRoot
@@ -20,7 +24,7 @@ Remove-Item -Recurse -Force $env:PKGHUB_STATE_DIR -ErrorAction SilentlyContinue
 $port = 17396
 $env:PKGHUB_HTTP_PORT = "$port"
 $env:PKGHUB_BROKER_URL = "http://127.0.0.1:17399"
-$env:PKGHUB_CATALOG_URL = "http://127.0.0.1:17399/catalog"
+if ($CatalogUrl) { $env:PKGHUB_CATALOG_URL = $CatalogUrl } else { Remove-Item Env:PKGHUB_CATALOG_URL -ErrorAction SilentlyContinue }
 
 Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes, System.Drawing, System.Windows.Forms
 Add-Type @"
@@ -108,8 +112,8 @@ try {
   }
   function Run-Views([string]$theme) {
     Press "PackageHub"; Shoot "$theme-01-library-store"
-    try { Press "D (DUB)*" "Like"; Shoot "$theme-02-d-shelf" } catch { Write-Host "D shelf skipped: $_" }
-    try { Press "*luid*" "Like"; Shoot "$theme-03-library-detail" } catch { Write-Host "library detail skipped: $_" }
+    try { Press "D*" "Like"; Shoot "$theme-02-d-shelf" } catch { Write-Host "D shelf skipped: $_" }
+    try { Press "dew*" "Like"; Shoot "$theme-03-library-detail" } catch { Write-Host "library detail skipped: $_" }
     Press "Release feed"; Shoot "$theme-04-release-feed"
     Press "Publishers"; Shoot "$theme-05-publishers"
     Press "My subscriptions"; Shoot "$theme-06-my-subscriptions"
@@ -128,10 +132,34 @@ try {
   Run-Views $first
   Press $toggle
   Run-Views $second
+  if ($DeepLinks) {
+    Write-Host ("packagehub:// registered: " + (Test-Path "HKCU:\Software\Classes\packagehub"))
+    Press "Release feed"
+    Start-Process "packagehub://library/d/dui"
+    Start-Sleep 4
+    Shoot "deeplink-1-running-app-dui"
+    # Cold start: close the window (the engine keeps running) and let a link start the app.
+    Stop-Process -Id $proc.Id -Force
+    Start-Sleep 2
+    Start-Process "packagehub://library/d/dew"
+    $proc = $null
+    for ($i = 0; $i -lt 30 -and -not $proc; $i++) { Start-Sleep 1; $proc = Get-Process PackageHub -ErrorAction SilentlyContinue | Select-Object -First 1 }
+    if (-not $proc) { throw "The link did not start PackageHub" }
+    $win = $null
+    for ($i = 0; $i -lt 30 -and -not $win; $i++) {
+      Start-Sleep 1
+      $win = $AE::RootElement.FindFirst("Children", (New-Object Windows.Automation.PropertyCondition($AE::ProcessIdProperty, $proc.Id)))
+    }
+    $hwnd = [IntPtr]$win.Current.NativeWindowHandle
+    Start-Sleep 6
+    Shoot "deeplink-2-cold-start-dew"
+  }
 } finally {
   try { Invoke-RestMethod -Method Post -Uri "http://127.0.0.1:$port/v1/engine/stop" -Headers $hdr -Body "{}" | Out-Null } catch { }
   if ($proc -and -not $proc.HasExited) { Stop-Process -Id $proc.Id -Force }
   if ($broker -and -not $broker.HasExited) { Stop-Process -Id $broker.Id -Force }
 }
+
+
 
 
