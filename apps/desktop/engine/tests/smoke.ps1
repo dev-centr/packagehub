@@ -29,7 +29,7 @@ try {
 
   $out = Run @("sync")
   Check "sync reads the fixture broker" ($out -match "Read the broker")
-  Check "catalog falls back to the sample" ($out -match "Catalog source: mock")
+  Check "catalog is read live" ($out -match "Catalog source: packagehub")
 
   $out = Run @("broker")
   Check "broker counts" (($out -match "publishers\s+4") -and ($out -match "failedDeliveries\s+1"))
@@ -55,9 +55,11 @@ try {
   Check "inbox --all marks read" ($out -match "0 unread")
 
   $out = Run @("catalog", "-q", "scroll")
-  Check "catalog search" (($out -match "scrollama") -and ($out -match "react-scrollama") -and ($out -match "Sample data"))
-  $out = Run @("catalog", "show", "scrollama")
-  Check "catalog show points at Library Toolbox" ($out -match "libtoolbox show scrollama")
+  Check "catalog search is empty for a library that is not there" (-not ($out -match "scrollama"))
+  $out = Run @("catalog", "-q", "dew")
+  Check "catalog search finds dew first" (($out -match "(?m)^dew\s") -and ($out.IndexOf("dew") -lt $out.IndexOf("dui")))
+  $out = Run @("catalog", "show", "dew")
+  Check "catalog show points at Library Toolbox" (($out -match "libtoolbox show dew") -and ($out -match "libtoolbox://library/d/dew"))
   $out = Run @("catalog", "show", "no-such-library")
   Check "unknown library is a clear error" ($out -match "no library with id")
 
@@ -76,6 +78,8 @@ try {
   $out = Run @("sync")
   $out = Run @("broker")
   Check "offline keeps the last copy" (($out -match "older copy") -and ($out -match "publishers\s+4"))
+  $out = Run @("catalog", "-q", "dew")
+  Check "offline keeps the saved catalog" (($out -match "(?m)^dew\s") -and ($out -match "saved copy"))
 
   if ($Live) {
     $out = Run @("engine", "stop")
@@ -97,3 +101,4 @@ finally {
 }
 if ($failed) { Write-Host "$failed check(s) failed"; exit 1 }
 Write-Host "smoke passed"
+

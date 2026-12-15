@@ -69,7 +69,7 @@ command "pkghub" {
 
         section "catalog" {
             summary "List or show libraries in the Library Store catalog"
-            content "pkghub catalog [list] [--ecosystem E] [--collection C] [-q TEXT] [-json]\npkghub catalog show <id> [-json]\n\nThe catalog API is specified but not live, so this shows sample data and says so. Libraries you have downloaded open in Library Toolbox: `libtoolbox show <id>`."
+            content "pkghub catalog [list] [--ecosystem E] [--collection C] [-q TEXT] [-json]\npkghub catalog show <id> [-json]\n\nThe catalog is read from https://packagehub.dev/api/catalog/v1. When that does not answer, it shows the last saved copy, or a small bundled sample on a first run with no network, and says so. A library opens in Library Toolbox with the libtoolbox://library/<ecosystem>/<id> link that `catalog show` prints."
         }
     }
 
@@ -78,3 +78,4 @@ command "pkghub" {
         content "PKGHUB_BROKER_URL  release broker address (default https://broker.packagehub.dev)\nPKGHUB_CATALOG_URL  catalog API address (default https://packagehub.dev/api/catalog/v1)\nPKGHUB_STATE_DIR  where settings, follows, notifications, and the offline cache live\nPKGHUB_HTTP_PORT  engine port on 127.0.0.1 (default 17390)\nPKGHUB_POLL_MINUTES  minutes between background reads (default 15; overrides the setting)\nPKGHUB_ALLOWED_ORIGINS  extra browser origins allowed to call the API (comma-separated)"
     }
 }
+

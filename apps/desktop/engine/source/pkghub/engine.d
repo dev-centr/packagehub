@@ -304,6 +304,7 @@ final class Engine
 			j["name"] = l.text("name");
 			j["target"] = "Library Toolbox";
 			j["command"] = "libtoolbox show " ~ l.text("id");
+			j["url"] = libtoolboxLink(l.text("ecosystem"), l.text("id"));
 			j["note"] = "Library Toolbox shows downloaded libraries offline, including demos. This app opens it; it does not copy the library or run its demo.";
 			return ok(j);
 		}
@@ -627,6 +628,7 @@ unittest
 	// catalog, hand-off, sign-in stub, and unknown routes
 	assert(jget(e, "/v1/catalog/libraries?q=scroll")["libraries"].array.length == 2);
 	assert(jget(e, "/v1/handoff/scrollama").text("command") == "libtoolbox show scrollama");
+	assert(jget(e, "/v1/handoff/scrollama").text("url") == "libtoolbox://library/web/scrollama");
 	assert(dispatch(e, mkReq("GET", "/v1/handoff/nope")).status == 404);
 	assert(dispatch(e, mkReq("POST", "/v1/account/sign-in", "{}")).status == 501);
 	assert(jget(e, "/v1/account")["signedIn"].boolean == false);
@@ -718,3 +720,4 @@ unittest
 			assert(a.startsWith("HTTP/1.1 200"), paths[i % paths.length] ~ " in round " ~ round.to!string ~ " answered: " ~ a);
 	}
 }
+

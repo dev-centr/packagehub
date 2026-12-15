@@ -1,0 +1,501 @@
+{
+  "revision": "1797317916",
+  "ecosystems": [
+    {
+      "id": "web",
+      "name": "Web",
+      "summary": "JavaScript and TypeScript libraries for the browser",
+      "libraries": 19
+    },
+    {
+      "id": "d",
+      "name": "D",
+      "summary": "GUI libraries for the D programming language",
+      "libraries": 4
+    }
+  ],
+  "collections": [
+    {
+      "id": "d-gui",
+      "ecosystem": "d",
+      "name": "D GUI toolkits",
+      "summary": "Native GUI for D; dew and dui come first",
+      "libraries": 4
+    },
+    {
+      "id": "solid-ui",
+      "ecosystem": "web",
+      "name": "Solid UI kits",
+      "summary": "Component libraries for SolidJS",
+      "libraries": 4
+    },
+    {
+      "id": "react-ui",
+      "ecosystem": "web",
+      "name": "React UI kits",
+      "summary": "Component libraries for React",
+      "libraries": 6
+    }
+  ],
+  "libraries": [
+    {
+      "id": "dew",
+      "name": "dew",
+      "summary": "Modern retained-mode GUI for D: typed DSL, CTFE markup, flex layout, Vello 2D + wgpu 3D, tgc-friendly",
+      "ecosystem": "d",
+      "collections": [
+        "d-gui"
+      ],
+      "tags": [
+        "dlang",
+        "retained-mode",
+        "devcentr"
+      ],
+      "icon": "",
+      "registries": [
+        {
+          "registry": "DUB",
+          "name": "dew",
+          "url": "https://code.dlang.org/packages/dew"
+        }
+      ],
+      "latestVersion": "0.1.10",
+      "license": "BSL-1.0",
+      "featured": true,
+      "description": "Modern retained-mode GUI for D — Dew it! (formerly rmgui; use package dew)",
+      "repo": "https://github.com/dlang-supplemental/dew",
+      "homepage": "https://code.dlang.org/packages/dew",
+      "packagehubUrl": "https://packagehub.dev/libraries/dew",
+      "screenshots": [],
+      "demos": [],
+      "examples": [],
+      "related": [],
+      "demoRun": null,
+      "kind": "component",
+      "latestPublishedAt": "2026-12-07T12:30:23.000Z",
+      "download": {
+        "url": "https://code.dlang.org/packages/dew/0.1.10.zip",
+        "kind": "registry-archive",
+        "label": "Download 0.1.10 (.zip)"
+      },
+      "versions": [
+        {
+          "version": "0.1.10",
+          "publishedAt": "2026-12-07T12:30:23.000Z",
+          "download": "https://code.dlang.org/packages/dew/0.1.10.zip"
+        },
+        {
+          "version": "0.1.9",
+          "publishedAt": "2026-11-30T06:38:07.000Z",
+          "download": "https://code.dlang.org/packages/dew/0.1.9.zip"
+        },
+        {
+          "version": "0.1.8",
+          "publishedAt": "2026-11-10T21:15:07.000Z",
+          "download": "https://code.dlang.org/packages/dew/0.1.8.zip"
+        },
+        {
+          "version": "0.1.7",
+          "publishedAt": "2026-09-09T06:31:37.000Z",
+          "download": "https://code.dlang.org/packages/dew/0.1.7.zip"
+        },
+        {
+          "version": "0.1.6",
+          "publishedAt": "2026-08-29T09:43:22.000Z",
+          "download": "https://code.dlang.org/packages/dew/0.1.6.zip"
+        },
+        {
+          "version": "0.1.3",
+          "publishedAt": "2026-08-25T04:46:32.000Z",
+          "download": "https://code.dlang.org/packages/dew/0.1.3.zip"
+        },
+        {
+          "version": "0.1.2",
+          "publishedAt": "2026-08-25T04:44:04.000Z",
+          "download": "https://code.dlang.org/packages/dew/0.1.2.zip"
+        },
+        {
+          "version": "0.1.1",
+          "publishedAt": "2026-08-25T04:30:34.000Z",
+          "download": "https://code.dlang.org/packages/dew/0.1.1.zip"
+        },
+        {
+          "version": "0.1.0",
+          "publishedAt": "2026-08-25T04:23:25.000Z",
+          "download": "https://code.dlang.org/packages/dew/0.1.0.zip"
+        }
+      ],
+      "install": [
+        {
+          "manager": "dub",
+          "command": "dub add dew"
+        },
+        {
+          "manager": "dub.sdl",
+          "command": "dependency \"dew\" version=\"~>0.1.10\""
+        },
+        {
+          "manager": "dub.json",
+          "command": "\"dependencies\": { \"dew\": \"~>0.1.10\" }"
+        }
+      ],
+      "deepLinks": {
+        "libtoolbox": "libtoolbox://library/d/dew",
+        "packagehub": "packagehub://library/d/dew"
+      },
+      "facts": {
+        "sources": [
+          "DUB",
+          "GitHub"
+        ],
+        "fetchedAt": "2026-12-15T06:58:33.394Z",
+        "archived": false
+      },
+      "revision": "1797317916",
+      "updatedAt": "2026-12-15T06:58:36.121Z"
+    },
+    {
+      "id": "dui",
+      "name": "dui",
+      "summary": "App-kit on top of dew — state helpers and higher-level UI sugar for D",
+      "ecosystem": "d",
+      "collections": [
+        "d-gui"
+      ],
+      "tags": [
+        "dlang",
+        "app-kit",
+        "devcentr"
+      ],
+      "icon": "",
+      "registries": [
+        {
+          "registry": "DUB",
+          "name": "dui",
+          "url": "https://code.dlang.org/packages/dui"
+        }
+      ],
+      "latestVersion": "0.1.8",
+      "license": "BSL-1.0",
+      "featured": true,
+      "description": "App-kit on top of dew — state helpers and UI sugar for D (Dew it!)",
+      "repo": "https://github.com/dlang-supplemental/dui",
+      "homepage": "",
+      "packagehubUrl": "https://packagehub.dev/libraries/dui",
+      "screenshots": [],
+      "demos": [],
+      "examples": [],
+      "related": [],
+      "demoRun": null,
+      "kind": "component",
+      "latestPublishedAt": "2026-12-08T00:34:08.000Z",
+      "download": {
+        "url": "https://code.dlang.org/packages/dui/0.1.8.zip",
+        "kind": "registry-archive",
+        "label": "Download 0.1.8 (.zip)"
+      },
+      "versions": [
+        {
+          "version": "0.1.8",
+          "publishedAt": "2026-12-08T00:34:08.000Z",
+          "download": "https://code.dlang.org/packages/dui/0.1.8.zip"
+        },
+        {
+          "version": "0.1.7",
+          "publishedAt": "2026-12-07T12:31:47.000Z",
+          "download": "https://code.dlang.org/packages/dui/0.1.7.zip"
+        },
+        {
+          "version": "0.1.6",
+          "publishedAt": "2026-11-30T06:57:07.000Z",
+          "download": "https://code.dlang.org/packages/dui/0.1.6.zip"
+        },
+        {
+          "version": "0.1.5",
+          "publishedAt": "2026-11-10T21:15:24.000Z",
+          "download": "https://code.dlang.org/packages/dui/0.1.5.zip"
+        },
+        {
+          "version": "0.1.4",
+          "publishedAt": "2026-09-09T06:31:37.000Z",
+          "download": "https://code.dlang.org/packages/dui/0.1.4.zip"
+        },
+        {
+          "version": "0.1.3",
+          "publishedAt": "2026-08-29T09:43:22.000Z",
+          "download": "https://code.dlang.org/packages/dui/0.1.3.zip"
+        },
+        {
+          "version": "0.1.1",
+          "publishedAt": "2026-08-25T04:47:20.000Z",
+          "download": "https://code.dlang.org/packages/dui/0.1.1.zip"
+        },
+        {
+          "version": "0.1.0",
+          "publishedAt": "2026-08-25T04:25:15.000Z",
+          "download": "https://code.dlang.org/packages/dui/0.1.0.zip"
+        }
+      ],
+      "install": [
+        {
+          "manager": "dub",
+          "command": "dub add dui"
+        },
+        {
+          "manager": "dub.sdl",
+          "command": "dependency \"dui\" version=\"~>0.1.8\""
+        },
+        {
+          "manager": "dub.json",
+          "command": "\"dependencies\": { \"dui\": \"~>0.1.8\" }"
+        }
+      ],
+      "deepLinks": {
+        "libtoolbox": "libtoolbox://library/d/dui",
+        "packagehub": "packagehub://library/d/dui"
+      },
+      "facts": {
+        "sources": [
+          "DUB",
+          "GitHub"
+        ],
+        "fetchedAt": "2026-12-15T06:58:33.926Z",
+        "archived": false
+      },
+      "revision": "1797317916",
+      "updatedAt": "2026-12-15T06:58:36.121Z"
+    },
+    {
+      "id": "antd",
+      "name": "Ant Design",
+      "summary": "An enterprise-class UI design language and React components implementation",
+      "ecosystem": "web",
+      "collections": [
+        "react-ui"
+      ],
+      "tags": [
+        "react",
+        "enterprise",
+        "design-system"
+      ],
+      "icon": "",
+      "registries": [
+        {
+          "registry": "npm",
+          "name": "antd",
+          "url": "https://www.npmjs.com/package/antd"
+        }
+      ],
+      "latestVersion": "6.7.4",
+      "license": "MIT",
+      "featured": false,
+      "description": "An enterprise-class UI design language and React UI library",
+      "repo": "https://github.com/ant-design/ant-design",
+      "homepage": "https://ant.design",
+      "packagehubUrl": "https://packagehub.dev/libraries/antd",
+      "screenshots": [],
+      "demos": [],
+      "examples": [],
+      "related": [],
+      "demoRun": null,
+      "kind": "component",
+      "latestPublishedAt": "2026-12-14T05:55:21.949Z",
+      "download": {
+        "url": "https://registry.npmjs.org/antd/-/antd-6.7.4.tgz",
+        "kind": "registry-tarball",
+        "label": "Download 6.7.4 (.tgz)"
+      },
+      "versions": [
+        {
+          "version": "6.7.4",
+          "download": "https://registry.npmjs.org/antd/-/antd-6.7.4.tgz",
+          "publishedAt": "2026-12-14T05:55:21.949Z"
+        },
+        {
+          "version": "6.7.3",
+          "download": "https://registry.npmjs.org/antd/-/antd-6.7.3.tgz"
+        },
+        {
+          "version": "6.7.2",
+          "download": "https://registry.npmjs.org/antd/-/antd-6.7.2.tgz"
+        },
+        {
+          "version": "6.7.1",
+          "download": "https://registry.npmjs.org/antd/-/antd-6.7.1.tgz"
+        },
+        {
+          "version": "6.7.0",
+          "download": "https://registry.npmjs.org/antd/-/antd-6.7.0.tgz"
+        },
+        {
+          "version": "6.6.8",
+          "download": "https://registry.npmjs.org/antd/-/antd-6.6.8.tgz"
+        },
+        {
+          "version": "6.6.7",
+          "download": "https://registry.npmjs.org/antd/-/antd-6.6.7.tgz"
+        },
+        {
+          "version": "6.6.6",
+          "download": "https://registry.npmjs.org/antd/-/antd-6.6.6.tgz"
+        },
+        {
+          "version": "6.6.5",
+          "download": "https://registry.npmjs.org/antd/-/antd-6.6.5.tgz"
+        },
+        {
+          "version": "6.6.4",
+          "download": "https://registry.npmjs.org/antd/-/antd-6.6.4.tgz"
+        }
+      ],
+      "install": [
+        {
+          "manager": "npm",
+          "command": "npm install antd"
+        },
+        {
+          "manager": "pnpm",
+          "command": "pnpm add antd"
+        },
+        {
+          "manager": "yarn",
+          "command": "yarn add antd"
+        },
+        {
+          "manager": "bun",
+          "command": "bun add antd"
+        }
+      ],
+      "deepLinks": {
+        "libtoolbox": "libtoolbox://library/web/antd",
+        "packagehub": "packagehub://library/web/antd"
+      },
+      "facts": {
+        "sources": [
+          "npm",
+          "GitHub"
+        ],
+        "fetchedAt": "2026-12-15T06:58:26.344Z",
+        "archived": false
+      },
+      "revision": "1797317916",
+      "updatedAt": "2026-12-15T06:58:36.121Z"
+    },
+    {
+      "id": "ark-ui-solid",
+      "name": "Ark UI for Solid",
+      "summary": "A collection of unstyled, accessible UI components for Solid, utilizing state machines for seamless interaction.",
+      "ecosystem": "web",
+      "collections": [
+        "solid-ui"
+      ],
+      "tags": [
+        "solid",
+        "headless",
+        "accessible"
+      ],
+      "icon": "",
+      "registries": [
+        {
+          "registry": "npm",
+          "name": "@ark-ui/solid",
+          "url": "https://www.npmjs.com/package/@ark-ui/solid"
+        }
+      ],
+      "latestVersion": "5.40.3",
+      "license": "MIT",
+      "featured": false,
+      "description": "Unstyled, accessible UI components for your design System. Works in React, Vue, Solid, and Svelte.",
+      "repo": "https://github.com/chakra-ui/ark",
+      "homepage": "https://ark-ui.com",
+      "packagehubUrl": "https://packagehub.dev/libraries/ark-ui-solid",
+      "screenshots": [],
+      "demos": [],
+      "examples": [],
+      "related": [],
+      "demoRun": null,
+      "kind": "component",
+      "latestPublishedAt": "2026-12-10T18:19:41.537Z",
+      "download": {
+        "url": "https://registry.npmjs.org/@ark-ui/solid/-/solid-5.40.3.tgz",
+        "kind": "registry-tarball",
+        "label": "Download 5.40.3 (.tgz)"
+      },
+      "versions": [
+        {
+          "version": "5.40.3",
+          "download": "https://registry.npmjs.org/@ark-ui/solid/-/solid-5.40.3.tgz",
+          "publishedAt": "2026-12-10T18:19:41.537Z"
+        },
+        {
+          "version": "5.40.2",
+          "download": "https://registry.npmjs.org/@ark-ui/solid/-/solid-5.40.2.tgz"
+        },
+        {
+          "version": "5.40.1",
+          "download": "https://registry.npmjs.org/@ark-ui/solid/-/solid-5.40.1.tgz"
+        },
+        {
+          "version": "5.40.0",
+          "download": "https://registry.npmjs.org/@ark-ui/solid/-/solid-5.40.0.tgz"
+        },
+        {
+          "version": "5.39.3",
+          "download": "https://registry.npmjs.org/@ark-ui/solid/-/solid-5.39.3.tgz"
+        },
+        {
+          "version": "5.39.2",
+          "download": "https://registry.npmjs.org/@ark-ui/solid/-/solid-5.39.2.tgz"
+        },
+        {
+          "version": "5.39.1",
+          "download": "https://registry.npmjs.org/@ark-ui/solid/-/solid-5.39.1.tgz"
+        },
+        {
+          "version": "5.39.0",
+          "download": "https://registry.npmjs.org/@ark-ui/solid/-/solid-5.39.0.tgz"
+        },
+        {
+          "version": "5.38.2",
+          "download": "https://registry.npmjs.org/@ark-ui/solid/-/solid-5.38.2.tgz"
+        },
+        {
+          "version": "5.38.1",
+          "download": "https://registry.npmjs.org/@ark-ui/solid/-/solid-5.38.1.tgz"
+        }
+      ],
+      "install": [
+        {
+          "manager": "npm",
+          "command": "npm install @ark-ui/solid"
+        },
+        {
+          "manager": "pnpm",
+          "command": "pnpm add @ark-ui/solid"
+        },
+        {
+          "manager": "yarn",
+          "command": "yarn add @ark-ui/solid"
+        },
+        {
+          "manager": "bun",
+          "command": "bun add @ark-ui/solid"
+        }
+      ],
+      "deepLinks": {
+        "libtoolbox": "libtoolbox://library/web/ark-ui-solid",
+        "packagehub": "packagehub://library/web/ark-ui-solid"
+      },
+      "facts": {
+        "sources": [
+          "npm",
+          "GitHub"
+        ],
+        "fetchedAt": "2026-12-15T06:58:16.196Z",
+        "archived": false
+      },
+      "revision": "1797317916",
+      "updatedAt": "2026-12-15T06:58:36.121Z"
+    }
+  ]
+}

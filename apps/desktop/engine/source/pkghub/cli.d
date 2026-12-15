@@ -236,7 +236,7 @@ private int engineCmd(Opts o)
 		{
 			writefln("%s %s is running (pid %s) on 127.0.0.1:%s.", j["name"].str, j["version"].str, j["pid"], j["port"]);
 			writeln("Broker: ", j.text("brokerUrl"), j.flag("brokerStale") ? " (last read failed; showing an older copy)" : "");
-			writeln("Catalog: ", j.text("catalogSource"), j.text("catalogSource") == "mock" ? " (sample data; the catalog API is not live yet)" : "");
+			writeln("Catalog: ", j.text("catalogSource"), catalogSourceNote(j.text("catalogSource")));
 		}
 		return 0;
 	case "stop":
@@ -428,7 +428,12 @@ private int catalog(Opts o)
 		foreach (k; ["repo", "homepage", "license"])
 			if (j.text(k).length)
 				writeln(k.leftJustify(10), j.text(k));
+		if (j.text("latestVersion").length)
+			writeln("version".leftJustify(10), j.text("latestVersion"));
+		foreach (i; j.arr("install"))
+			writeln(("install " ~ i.text("manager")).leftJustify(18), i.text("command"));
 		writeln("\nDownloaded libraries open in Library Toolbox: libtoolbox show ", j.text("id"));
+		writeln("Link: ", api("GET", "/v1/handoff/" ~ enc(j.text("id"))).text("url"));
 		return 0;
 	}
 	if (sub != "list")
@@ -441,7 +446,19 @@ private int catalog(Opts o)
 	}
 	foreach (l; j.arr("libraries"))
 		writeln(l.text("id").leftJustify(18), "  ", l.text("summary"));
-	if (j.obj("catalog").text("source") == "mock" || j.text("source") == "mock")
-		writeln("\nSample data: the Library Store catalog API is not live yet.");
+	auto note = catalogSourceNote(j.text("source"));
+	if (note.length)
+		writeln("\nCatalog:", note);
 	return 0;
 }
+
+/// A short remark on where the catalog came from; empty for live data.
+private string catalogSourceNote(string source)
+{
+	if (source == "mock")
+		return " bundled sample data (packagehub.dev did not answer and there is no saved copy yet)";
+	if (source == "cache")
+		return " saved copy (packagehub.dev did not answer)";
+	return "";
+}
+
