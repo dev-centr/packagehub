@@ -4,7 +4,7 @@ This repository uses link:apps/docs/content/docs/changelog.mdx[Fumadocs-based ch
 
 == 2026-12-15
 
-* The Library Store and the catalog API read endpoints are live on https://packagehub.dev (`apps/library-store», a Cloudflare Worker with D1), seeded with 33 component libraries and linking into Library Toolbox with `libtoolbox://» deep links.
+* The Library Store and the catalog API read endpoints are live on https://packagehub.dev (`apps/library-store`, a Cloudflare Worker with D1), seeded with 33 component libraries and linking into Library Toolbox with `libtoolbox://` deep links.
 
 == 2026-11-15
 

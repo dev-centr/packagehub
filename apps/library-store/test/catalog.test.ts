@@ -110,6 +110,8 @@ describe("catalog API", () => {
     expect(etag).toMatch(/^".+"$/);
     const again = await get("/api/catalog/v1/libraries/shoelace", { headers: { "If-None-Match": etag } });
     expect(again.status).toBe(304);
+    const weak = await get("/api/catalog/v1/libraries/shoelace", { headers: { "If-None-Match": `W/${etag}` } });
+    expect(weak.status).toBe(304);
   });
 
   it("uses one error shape for unknown libraries and endpoints", async () => {

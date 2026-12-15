@@ -45,8 +45,9 @@ export async function jsonResponse(req: Request, data: unknown, maxAge = 300): P
     "Cache-Control": `public, max-age=${maxAge}`,
     ...CORS,
   };
+  // Cloudflare weakens the ETag (W/"...") when it compresses the body, so compare without the W/ prefix.
   const inm = req.headers.get("If-None-Match");
-  if (inm && inm.split(",").map((s) => s.trim()).includes(etag)) return new Response(null, { status: 304, headers });
+  if (inm && inm.split(",").map((s) => s.trim().replace(/^W\//, "")).includes(etag)) return new Response(null, { status: 304, headers });
   return new Response(req.method === "HEAD" ? null : body, { status: 200, headers });
 }
 
