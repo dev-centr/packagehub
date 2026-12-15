@@ -59,14 +59,14 @@ export const BrokerBanner: Component<{ meta: BrokerMeta }> = (props) => (
   </div>
 );
 
-/** Tells the reader when the catalog is the bundled sample rather than the live Library Store. */
+/** Silent for live data. Says so when the catalog is a saved copy or the bundled sample instead of the live Library Store. */
 export const CatalogBanner: Component<{ meta: CatalogMeta }> = (props) => (
   <Show when={props.meta.source !== "packagehub"}>
     <div class="mb-4 rounded-md border bg-muted px-3 py-2 text-sm" role="status">
       <strong>{props.meta.source === "mock" ? "Sample catalog." : "Saved copy of the catalog."}</strong>{" "}
       {props.meta.source === "mock"
-        ? "The Library Store catalog API is not live yet, so these are sample libraries bundled with the app."
-        : "The catalog API did not answer, so this is the last copy it returned."}
+        ? "packagehub.dev did not answer and there is no saved copy yet, so these are sample libraries bundled with the app. Connect to the internet and choose Read now."
+        : "packagehub.dev did not answer, so this is the last copy it returned."}
     </div>
   </Show>
 );
@@ -121,3 +121,4 @@ export const RepoLink: Component<{ keyName: string; source?: string; label?: str
 export const Empty: Component<{ children: any }> = (props) => (
   <p class="max-w-2xl text-muted-foreground">{props.children}</p>
 );
+

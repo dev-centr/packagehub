@@ -102,7 +102,7 @@ const HandOff: Component<{ id: string; name: string }> = (props) => {
   const open = async () => {
     setError("");
     try {
-      await api.openToolbox();
+      await api.openToolbox(hand().url);
     } catch (e) {
       setError(String(e));
     }
@@ -120,11 +120,18 @@ const HandOff: Component<{ id: string; name: string }> = (props) => {
         <Loading fallback={<p class="text-muted-foreground">Looking for Library Toolbox...</p>}>
           <Show
             when={toolbox().installed}
-            fallback={<p class="text-muted-foreground">Library Toolbox is not installed on this computer.</p>}
+            fallback={
+              <div class="flex flex-wrap items-center gap-2">
+                <p class="text-muted-foreground">Library Toolbox is not installed on this computer.</p>
+                <ExternalLink url="https://github.com/dev-centr/library-toolbox/releases/latest" label="Get Library Toolbox" />
+              </div>
+            }
           >
             <div class="flex flex-wrap items-center gap-2">
-              <Button onClick={open}>Open Library Toolbox</Button>
-              <span class="text-sm text-muted-foreground">It opens to its own shelf; use the command below to find {props.name}.</span>
+              <Button onClick={open}>Open {props.name} in Library Toolbox</Button>
+              <span class="text-sm text-muted-foreground">
+                Follows <code class="font-mono">{hand().url}</code>. If nothing opens, find it with the command below.
+              </span>
             </div>
           </Show>
           <CopyLine text={hand().command} />
@@ -145,6 +152,9 @@ const Body: Component<{ lib: LibraryDetail }> = (props) => (
       <p class="mt-1 text-base text-muted-foreground">{props.lib.summary}</p>
       <div class="mt-3 flex flex-wrap gap-1.5">
         <For each={props.lib.tags}>{(t) => <Badge variant="outline">{t}</Badge>}</For>
+        <Show when={props.lib.latestVersion}>
+          <Badge variant="subtle">v{props.lib.latestVersion}</Badge>
+        </Show>
         <Show when={props.lib.license}>
           <Badge variant="subtle">{props.lib.license}</Badge>
         </Show>
@@ -170,7 +180,7 @@ const Body: Component<{ lib: LibraryDetail }> = (props) => (
     <Card>
       <CardHeader>
         <CardTitle>Registries</CardTitle>
-        <CardDescription>Where the library is published. Install commands are in Library Toolbox and on the library's own page.</CardDescription>
+        <CardDescription>Where the library is published.</CardDescription>
       </CardHeader>
       <CardContent class="flex flex-wrap gap-2">
         <Show when={props.lib.registries.length > 0} fallback={<Empty>No registry is listed for this library.</Empty>}>
@@ -184,6 +194,51 @@ const Body: Component<{ lib: LibraryDetail }> = (props) => (
         </Show>
       </CardContent>
     </Card>
+
+    <Show when={(props.lib.install ?? []).length > 0}>
+      <Card>
+        <CardHeader>
+          <CardTitle>Install</CardTitle>
+          <CardDescription>
+            Commands for the latest version{props.lib.latestVersion ? ` (${props.lib.latestVersion})` : ""}. PackageHub does not run them.
+          </CardDescription>
+        </CardHeader>
+        <CardContent class="flex flex-col gap-2">
+          <For each={props.lib.install}>
+            {(i) => (
+              <div class="flex flex-col gap-1">
+                <span class="text-sm text-muted-foreground">{i.manager}</span>
+                <CopyLine text={i.command} />
+              </div>
+            )}
+          </For>
+        </CardContent>
+      </Card>
+    </Show>
+
+    <Show when={(props.lib.versions ?? []).length > 0}>
+      <Card>
+        <CardHeader>
+          <CardTitle>Versions</CardTitle>
+          <CardDescription>Recent releases. Downloads come from the library's own registry, not from PackageHub.</CardDescription>
+        </CardHeader>
+        <CardContent class="flex flex-col gap-1">
+          <For each={props.lib.versions}>
+            {(v) => (
+              <div class="flex flex-wrap items-center gap-2 text-sm">
+                <code class="font-mono">{v.version}</code>
+                <Show when={v.publishedAt}>
+                  <span class="text-muted-foreground">{new Date(v.publishedAt as string).toLocaleDateString()}</span>
+                </Show>
+                <Show when={v.download}>
+                  <Button variant="link" onClick={() => api.openUrl(v.download as string)}>Download</Button>
+                </Show>
+              </div>
+            )}
+          </For>
+        </CardContent>
+      </Card>
+    </Show>
 
     <HandOff id={props.lib.id} name={props.lib.name} />
 
@@ -248,3 +303,4 @@ export const LibraryDetails: Component<{ id: string }> = (props) => {
     </div>
   );
 };
+

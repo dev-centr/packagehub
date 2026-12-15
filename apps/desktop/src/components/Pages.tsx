@@ -16,8 +16,8 @@ export const Help: Component = () => (
     </p>
     <ul class="flex list-disc flex-col gap-2 pl-5">
       <li>
-        <strong>Library Store</strong>: browse and search the catalog by ecosystem and shelf. Until the catalog API is live, it shows a small
-        sample and says so.
+        <strong>Library Store</strong>: browse and search the catalog on packagehub.dev by ecosystem and shelf. Offline it shows the last saved
+        copy and says so. A library's page opens it in Library Toolbox, and a packagehub://library/ecosystem/id link opens it here.
       </li>
       <li>
         <strong>Releases</strong>: the broker's recent releases. Follow a publisher to be notified of its next release.
@@ -92,3 +92,4 @@ export const About: Component = () => {
     </div>
   );
 };
+

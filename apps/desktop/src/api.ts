@@ -120,6 +120,26 @@ export interface LibraryCard {
   collections: string[];
   tags: string[];
   registries: RegistryCard[];
+  latestVersion?: string;
+  license?: string;
+  featured?: boolean;
+}
+
+export interface InstallCommand {
+  manager: string;
+  command: string;
+}
+
+export interface LibraryVersion {
+  version: string;
+  publishedAt?: string;
+  download?: string;
+}
+
+export interface Download {
+  url: string;
+  kind: string;
+  label: string;
 }
 
 export interface Link {
@@ -145,6 +165,10 @@ export interface LibraryDetail extends LibraryCard {
   screenshots: Link[];
   examples: Link[];
   related: RelatedLibrary[];
+  install?: InstallCommand[];
+  versions?: LibraryVersion[];
+  download?: Download | null;
+  latestPublishedAt?: string;
   catalog: CatalogMeta;
 }
 
@@ -212,11 +236,14 @@ export interface Handoff {
   name: string;
   target: string;
   command: string;
+  /** The libtoolbox://library/<ecosystem>/<id> link that opens the library in Library Toolbox. */
+  url: string;
   note: string;
 }
 
 export interface ToolboxStatus {
   installed: boolean;
+  registered: boolean;
   path: string | null;
 }
 
@@ -266,9 +293,11 @@ export const api = {
   library: (id: string) => call<LibraryDetail>("GET", `/v1/catalog/libraries/${q(id)}`),
   handoff: (id: string) => call<Handoff>("GET", `/v1/handoff/${q(id)}`),
   toolboxStatus: () => invoke<ToolboxStatus>("library_toolbox_status"),
-  openToolbox: () => invoke<void>("open_library_toolbox"),
+  openToolbox: (url: string) => invoke<void>("open_library_toolbox", { url }),
+  takePendingLibrary: () => invoke<string | null>("take_pending_library"),
   openUrl: (url: string) => invoke<void>("open_url", { url }),
   appInfo: () => invoke<AppInfo>("app_info"),
   checkUpdate: () => invoke<UpdateStatus>("update_check"),
 };
+
 

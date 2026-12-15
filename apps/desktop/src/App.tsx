@@ -1,6 +1,8 @@
 import { createMemo, createSignal, Errored, For, Loading, Match, onSettled, Show, Switch } from "solid-js";
 import type { Component } from "solid-js";
 
+import { listen } from "@tauri-apps/api/event";
+
 import { api, type EngineStatus } from "./api";
 import { BrokerStatus } from "./components/BrokerStatus";
 import { Inbox } from "./components/Inbox";
@@ -253,6 +255,12 @@ const Main: Component = () => (
 const App: Component = () => {
   const [engine, setEngine] = createSignal<EngineStatus | null>(null);
   onSettled(() => {
+    // A packagehub://library/<ecosystem>/<id> link opens that library: live while the window runs, and as a pending link
+    // when the link is what started the app.
+    void listen<string>("open-library", (e) => go({ kind: "library", id: e.payload }));
+    void api.takePendingLibrary().then((id) => {
+      if (id) go({ kind: "library", id });
+    });
     api.ensureEngine().then(
       (s) => {
         setEngine(s);
@@ -291,3 +299,4 @@ const App: Component = () => {
 };
 
 export default App;
+

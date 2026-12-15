@@ -8,10 +8,13 @@ mod engine;
 mod handoff;
 mod update;
 
+use std::sync::Mutex;
 use std::time::Duration;
 
 use serde::Serialize;
 use serde_json::{json, Value};
+use tauri::{AppHandle, Emitter, Manager};
+use tauri_plugin_deep_link::DeepLinkExt;
 use tauri_plugin_opener::OpenerExt;
 
 pub(crate) const CLIENT: &str = "packagehub-desktop";
@@ -101,11 +104,59 @@ fn app_info() -> AppInfo {
     }
 }
 
+/// The library a `packagehub://library/<ecosystem>/<id>` link named, until the window has picked it up.
+static PENDING_LIBRARY: Mutex<Option<String>> = Mutex::new(None);
+
+/// The window asks once it is ready; a link that started the app arrives before the window can listen.
+#[tauri::command]
+fn take_pending_library() -> Option<String> {
+    PENDING_LIBRARY.lock().ok().and_then(|mut p| p.take())
+}
+
+fn show_main_window(app: &AppHandle) {
+    if let Some(w) = app.get_webview_window("main") {
+        let _ = w.unminimize();
+        let _ = w.show();
+        let _ = w.set_focus();
+    }
+}
+
+/// A `packagehub://` link arrived (from the web, or as an argument of a second launch). Only a well-formed library link
+/// does anything: the window opens that library. The link never runs a command.
+fn handle_link(app: &AppHandle, url: &str) {
+    let Some(id) = handoff::packagehub_link_id(url) else { return };
+    if let Ok(mut p) = PENDING_LIBRARY.lock() {
+        *p = Some(id.clone());
+    }
+    let _ = app.emit("open-library", id);
+    show_main_window(app);
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
+        // One window only: a second launch (including a packagehub:// link) is handed to the first. Registered first so
+        // the deep-link plugin gets the link too.
+        .plugin(tauri_plugin_single_instance::init(|app, _argv, _cwd| show_main_window(app)))
+        .plugin(tauri_plugin_deep_link::init())
         .plugin(tauri_plugin_opener::init())
         .setup(|app| {
+            // Register packagehub:// for this user at startup (HKCU, no administrator rights).
+            #[cfg(any(windows, target_os = "linux"))]
+            {
+                let _ = app.deep_link().register("packagehub");
+            }
+            let handle = app.handle().clone();
+            app.deep_link().on_open_url(move |event| {
+                for url in event.urls() {
+                    handle_link(&handle, url.as_str());
+                }
+            });
+            if let Ok(Some(urls)) = app.deep_link().get_current() {
+                for url in urls {
+                    handle_link(app.handle(), url.as_str());
+                }
+            }
             app_essentials::tauri_commands::setup_app_essentials(
                 app.handle(),
                 app_essentials::AppEssentialsConfig {
@@ -145,6 +196,7 @@ pub fn run() {
             api,
             open_url,
             app_info,
+            take_pending_library,
             engine::engine_ensure,
             update::update_check,
             handoff::library_toolbox_status,
@@ -183,3 +235,4 @@ mod tests {
         assert!(api_blocking("DELETE", "/v1/x", None).is_err());
     }
 }
+
