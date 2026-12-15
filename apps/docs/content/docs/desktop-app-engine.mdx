@@ -1,0 +1,100 @@
+---
+title: "Desktop app: engine, API and CLI"
+description: The PackageHub engine's loopback API, the pkghub command, its state files, and its environment variables.
+---
+
+# Desktop app: engine, API and CLI
+
+The engine is a headless D program. It owns follows, notifications, the offline cache, and a background refresh that reads the release broker and the catalog. The window, the `pkghub` command, and agents are clients of it. Closing a client stops nothing.
+
+## Data sources
+
+| Source | Address | Used for |
+|---|---|---|
+| Release broker | `https://broker.packagehub.dev` | `GET /api/health`, `/api/publishers`, `/api/subscribers`, `/api/subscriptions`, `/api/deliveries?limit=200`, `/api/graph`. Read-only. The engine sends no credentials. |
+| Catalog API | `https://packagehub.dev/api/catalog/v1` | `GET /snapshot`. The specification is on the `agent/catalog-api` branch and the server does not exist yet. |
+
+The catalog comes from the API when it answers, else from the last good copy on disk, else from the bundled sample (`source` is `packagehub`, `cache`, or `mock`). The spec does not say what `/snapshot` looks like. The engine expects `{revision, ecosystems, collections, libraries}` with the same fields as the spec's library details. Confirm that shape when the API exists.
+
+When a broker read fails, the engine keeps the last good copy, marks it stale, and says why.
+
+## Loopback API (v1)
+
+Base: `http://127.0.0.1:17390/v1`. Requests must carry a `Host` of `127.0.0.1` or `localhost` and no foreign `Origin`. A `POST` needs the `X-PackageHub-Client` header and `Content-Type: application/json`. Errors use `{"error": {"code", "message"}}`.
+
+| Method and path | Returns or does |
+|---|---|
+| `GET /engine` | Version, pid, port, state folder, sources, last read, unread count. |
+| `POST /sync` | Reads the broker and the catalog now, then looks for new notifications. |
+| `GET /broker` | Broker address, health, counts, and freshness. |
+| `GET /broker/publishers` | Publishers with `followed` and `mine` flags. |
+| `GET /broker/subscriptions` | The broker's subscription rows. |
+| `GET /broker/graph` | Update-signal edges with state and last delivery. |
+| `GET /broker/deliveries?status=` | Recent deliveries. |
+| `GET /feed` | Releases, newest first. |
+| `GET /mine` | For the saved owners: `subscribesTo`, `subscribedBy`, `publishes`, `deliveries`. |
+| `GET /follows`, `POST /follows/add`, `POST /follows/remove` | Followed publishers. Body: `{"key": "owner/repo"}`. |
+| `GET /inbox`, `POST /inbox/read` | Notifications. Body of read: `{"id": "..."}`, or `{}` for all. |
+| `GET /settings`, `POST /settings` | `owners` and `pollMinutes` (1 to 1440). |
+| `GET /catalog`, `/catalog/ecosystems`, `/catalog/libraries?ecosystem=&collection=&tag=&q=`, `/catalog/libraries/{id}` | The Library Store catalog, each with its `source`. |
+| `GET /handoff/{id}` | The `libtoolbox show` command for a library. |
+| `GET /account`, `POST /account/sign-in` | The sign-in stub: `501` with the documented flow. |
+| `POST /engine/stop` | Stops the engine. |
+
+### What "mine" means
+
+`mine` reads the broker's graph. An edge whose subscriber (`to`) is owned by one of the saved owners is something the user's repositories subscribe to. An edge whose publisher (`from`) is theirs is a subscriber to their work. Topic subscriptions are already resolved by the broker.
+
+### Notifications
+
+On each read the engine compares every publisher's latest tag with the one it saw before. The first time it sees a publisher it only records a baseline, so opening the app never fills the inbox. A new tag notifies when the publisher is followed or one of the user's repositories subscribes to it. A failed delivery to one of the user's repositories always notifies. Each notification has a stable id, so a repeated read never repeats it.
+
+## The pkghub command
+
+`pkghub -help` renders `engine/help.sdl`. Commands: `engine run|status|stop`, `sync`, `broker`, `publishers`, `feed`, `owners`, `mine`, `follow`, `unfollow`, `inbox`, `catalog`. `--json` prints the engine's JSON. Exit codes: 0 success, 1 failure, 2 bad command line, 3 engine could not start. Any command other than `engine run` starts the engine in the background when it is not running.
+
+When the command runs through the installer's shim, the engine it starts ends when the shim exits (a limit of the shim's job object, shared with Library Toolbox). The window starts the engine directly, so it keeps running there.
+
+## State files
+
+All files are in the state folder (`%LOCALAPPDATA%\DevCentr\PackageHub` on Windows), outside the install, so an upgrade or uninstall never touches them.
+
+| File | Holds |
+|---|---|
+| `settings.json` | Owners and the poll interval. |
+| `follows.json` | Followed publishers. |
+| `seen.json` | The last tag seen per publisher. |
+| `inbox.json` | Notifications, newest first, at most 200. |
+| `cache/broker.json`, `cache/catalog.json` | The last good reads, so the app opens offline. |
+| `engine.json` | Running pid, port, and version. |
+
+## Environment variables
+
+Names only; none holds a secret.
+
+| Variable | Purpose | Required | If unset | Source |
+|---|---|---|---|---|
+| `PKGHUB_BROKER_URL` | Release broker address. | No | `https://broker.packagehub.dev` | Set for tests or a self-hosted broker. |
+| `PKGHUB_CATALOG_URL` | Catalog API address. | No | `https://packagehub.dev/api/catalog/v1` | Set for tests. |
+| `PKGHUB_HTTP_PORT` | Engine port on 127.0.0.1. | No | `17390` | Local shell. |
+| `PKGHUB_STATE_DIR` | State folder. | No | The per-user default above. | Local shell. |
+| `PKGHUB_POLL_MINUTES` | Minutes between background reads; overrides the saved setting. | No | The saved setting, 15 by default. | Local shell. |
+| `PKGHUB_ALLOWED_ORIGINS` | Extra browser origins allowed to call the API. | No | The app's own origins only. | Local shell. |
+| `PKGHUB_ENGINE` | Path to `pkghub.exe` for the window to start. | No | The install folder, then PATH. | Local shell. |
+| `PKGHUB_LIBRARY_TOOLBOX` | Path to the Library Toolbox app for hand-off. | No | The per-user install folder. | Local shell. |
+| `PKGHUB_UPDATE_POLICY` | `disabled` turns the update check off. | No | The check runs. | Local shell. |
+| `PKGHUB_BUILD_ID`, `PKGHUB_COMMIT_SHA` | Stamped at build time for About and the debug dump. | No | `dev` | Set by `scripts/build-payload.ps1`. |
+
+## Concurrent requests
+
+Each connection is handled on its own thread, and the window sends several requests at once when it opens. The first version shared one socket variable between those threads (a D delegate captures the enclosing frame, not the loop iteration), so a burst closed each other's sockets: the window showed "connection was forcibly closed (os error 10054)" and the other requests hung. The socket is now a parameter of `startConnection`, so every thread owns its connection.
+
+## Tests
+
+- `dub test --compiler=ldc2` in `apps/desktop/engine`: unit tests for the fetcher, broker client, feed, notifications, store, catalog, and the whole router with a mock broker. One test starts the real server and sends bursts of 32 simultaneous requests; it guards against the startup reset described below.
+- `engine/tests/smoke.ps1`: end to end against a fixture broker (`tests/fake-broker.mjs`), including the offline case. `-Live` also reads the real broker.
+- `cargo test` in `apps/desktop/src-tauri`: update comparison, hand-off paths, and URL checks.
+- `pnpm typecheck` and `pnpm build` in `apps/desktop`: the interface.
+
+The live broker has no installations yet and answers empty lists. The fixtures under `engine/tests/fixtures` are invented data in the broker's real shapes.
+

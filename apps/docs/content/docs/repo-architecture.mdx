@@ -5,7 +5,7 @@ description: Monorepo layout, apps, and CI/CD for PackageHub.
 
 # Repository architecture
 
-PackageHub is a pnpm workspace monorepo with two applications and shared tooling.
+PackageHub is a pnpm workspace monorepo with two applications, a standalone desktop app, and shared tooling.
 
 ## Top-level layout
 
@@ -13,6 +13,7 @@ PackageHub is a pnpm workspace monorepo with two applications and shared tooling
 | ----------- | ----------------------------------------------------------------------- |
 | `apps/web`  | SolidStart app — main product (dashboard, GitHub/registry connections)  |
 | `apps/docs` | Fumadocs (Next.js) — documentation site (MDX in `content/docs/`)         |
+| `apps/desktop` | Desktop app — D engine and `pkghub` command, Tauri and SolidJS window, Ibex installer; not in the pnpm workspace |
 | `scripts/`  | One-off scripts (e.g. create-docs scaffold)                             |
 | `README.adoc` | Project overview and quick links                                      |
 | `install.adoc` | Installation steps                                                    |
@@ -33,12 +34,21 @@ PackageHub is a pnpm workspace monorepo with two applications and shared tooling
 - **Source config:** `source.config.ts`; Fumadocs loader in `lib/source.ts`.
 - **CI:** GitHub Actions build and deploy the docs (e.g. GitHub Pages).
 
+## Desktop app (`apps/desktop`)
+
+- **Engine and CLI:** `engine/` (D, DUB). **Window:** `src/` (SolidJS) and `src-tauri/` (Tauri v2). **Installer:** `packaging/` (Ibex).
+- It has its own `pnpm-workspace.yaml` and no committed lockfile, so the root workspace never installs it.
+- See [Desktop app](/docs/desktop-app).
+
 ## CI/CD
 
 - **`.github/workflows/`** — GitHub Actions:
   - `docs.yml` — build and deploy the Fumadocs site (e.g. to GitHub Pages).
+  - `desktop-ci.yml` — engine tests, the Windows smoke test, the window's typecheck and build, and Rust tests.
+  - `desktop-release.yml` — Windows installer with Ibex; publishes only for a `desktop-vX.Y.Z` tag.
 
 ## Dependencies
 
 - Root `package.json`: workspace scripts only.
 - Each app has its own `package.json`; lockfile is at repo root (`pnpm-lock.yaml`).
+

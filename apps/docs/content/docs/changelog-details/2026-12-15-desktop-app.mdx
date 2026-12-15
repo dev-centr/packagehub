@@ -1,0 +1,28 @@
+---
+title: 2026-12-15 - Desktop app (first version)
+description: The PackageHub desktop app: what it owns, how it is built, and what it leaves out.
+---
+
+# Desktop app, first version (2026-12-15)
+
+## Why
+
+The services behind packagehub.dev (the release broker and the catalog) had a web face and a command line for Library Toolbox, but no place to follow releases or browse libraries from the desktop. Library Toolbox is for libraries the user has already downloaded, offline; this app is for finding and following.
+
+## What changed
+
+- `apps/desktop`: a Tauri and SolidJS window, a D engine with the `pkghub` command, an Ibex installer project, and scripts to build, version, and write the update feed.
+- `.github/workflows/desktop-ci.yml` and `desktop-release.yml`.
+- `.devcentr/file-ownership.sdl`: ownership of the files the app writes.
+- Docs: [Desktop app](/docs/desktop-app), [engine, API and CLI](/docs/desktop-app-engine), [build, installer and release](/docs/desktop-app-release); the README and repo architecture list the new app.
+
+## Not changed
+
+- `apps/web`, the broker, and the catalog API specification. The app only reads.
+- Nothing was tagged, released or published.
+
+## Open
+
+The decisions awaiting the owner are listed at the end of [Desktop app](/docs/desktop-app).
+
+Saved brief and notes: [history](/docs/changelog-details/history/2026-12-15-desktop-app-brief).

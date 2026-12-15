@@ -1,0 +1,50 @@
+---
+title: "Desktop app: build, installer and release"
+description: How the PackageHub desktop app is built, versioned, packaged with Ibex, and released.
+---
+
+# Desktop app: build, installer and release
+
+Nothing here has been tagged or published. Releasing needs the owner's go-ahead.
+
+## Build
+
+In `apps/desktop`:
+
+```text
+scripts/build-installer.ps1 -Plugin nsis
+```
+
+That script runs `scripts/build-payload.ps1`, which builds the engine (`dub build --build=release --compiler=ldc2` in `engine/`) and the window (`pnpm install --no-frozen-lockfile`, then `cargo tauri build --no-bundle`), stages `dist/payload/`, and then runs `ibex build`. The result is `dist/PackageHub-windows-x64-setup.exe`. `-Plugin portable-zip` makes a zip without NSIS. Requirements: LDC and DUB, Node and pnpm, Rust with `cargo tauri`, `makensis`, and `ibex`.
+
+No lockfile is committed; every install resolves current versions.
+
+Build output can be sent to another drive: set `CARGO_TARGET_DIR` before the script and it finds the executable there. The installer is staged in `dist/payload`, and the interface build empties `dist/`, so the script creates the payload after the builds.
+
+## Version
+
+The primary source is `apps/desktop/VERSION`. The engine reads it at compile time, so `pkghub --version` and the engine's API report it. The window reads `Cargo.toml`. `scripts/stamp-version.ps1 -Version 1.2.3` writes `VERSION`, `package.json`, `tauri.conf.json`, `Cargo.toml`, and both Ibex files. The release workflow runs it from the tag and fails if the tag and `VERSION` disagree.
+
+## Installer
+
+`packaging/installer.kdl` is the Ibex project and `packaging/contract.kdl` is the install contract (`org.devcentr.PackageHub`, compat 1). The installer:
+
+- installs per user to `%LOCALAPPDATA%\Programs\PackageHub` with no administrator prompt;
+- adds a Start menu shortcut, because the project sets `app-kind "gui"` and `start-menu-shortcut true`. Both keys need Ibex at or after commit a2df212 (on main); an older Ibex ignores them and silently makes no shortcut and no Installed apps entry, so build with a current Ibex;
+- registers the `pkghub` command through the shared shim folder, not by editing PATH;
+- writes an Installed apps entry and an `uninstall.exe`;
+- keeps user data in the state folder, so an upgrade or uninstall never touches it.
+
+## Updates
+
+`scripts/make-feed.ps1` writes `latest.json` and `SHA256SUMS.txt` for a built installer. The app's check reads `https://github.com/dev-centr/packagehub/releases/download/desktop-latest/latest.json`. It compares versions and links the release notes. Applying an update is not built yet. Installs through winget or for all users are never replaced in place.
+
+## CI
+
+- `desktop-ci.yml`: engine tests on Ubuntu, Windows and macOS; the Windows smoke test; the interface typecheck and build; Rust tests. No artifacts.
+- `desktop-release.yml`: on a tag `desktop-vX.Y.Z` or a manual run, stamps the version, tests, builds the installer with Ibex, and writes the feed. A tag also publishes a GitHub Release and refreshes `latest.json` on the moving `desktop-latest` release; a manual run only keeps run artifacts for 14 days. Ibex is built from the commit pinned in the workflow.
+
+Targets: Windows x64 first. Windows arm64, macOS and Linux follow after the first release; they are not dropped.
+
+
+

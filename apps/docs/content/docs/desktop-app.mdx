@@ -1,0 +1,93 @@
+---
+title: Desktop app
+description: What the PackageHub desktop app owns, what it leaves to Library Toolbox, and the decisions still open.
+---
+
+# PackageHub desktop app
+
+The PackageHub desktop app (`apps/desktop`) is the Windows front for the services behind packagehub.dev. It finds libraries in the Library Store, and it follows releases through the release broker. It is a separate app from the DevCentr desktop app and from Library Toolbox.
+
+Status: first version, built 2026-12-15. It reads public data and changes nothing on the services it reads.
+
+## What it owns
+
+| Area | What the app does today |
+|---|---|
+| **Library Store** | Browse and search the online catalog by ecosystem and shelf, open a library page, and follow its links. The catalog API is specified but not live, so the app shows a small bundled sample and says so on every screen that uses it. |
+| **Release feed** | The broker's recent releases, newest first, with a Follow button on each publisher. |
+| **Publishers** | Every publisher the broker lists: how the broker learns of its releases (webhook or poll), its latest release, and how many repositories subscribe. |
+| **My subscriptions** | The user names the GitHub owners whose repositories are theirs. The app then shows what those repositories subscribe to, who subscribes to them, their publishers, and whether the last delivery worked. |
+| **Notifications** | A new release of a publisher the user follows or one of their repositories subscribes to, and a failed delivery to one of their repositories. The engine collects them in the background. |
+| **Broker status** | The broker's address, health, counts, last read, and failed deliveries. |
+| **Account sign-in** | A stub that documents the DevCentr login flow (see below). |
+| **Hand-off** | A library page opens Library Toolbox and shows the command that finds the library there. |
+
+## What it leaves to others
+
+| Product | Owns | Why it is not in this app |
+|---|---|---|
+| **Library Toolbox** | Libraries the user has downloaded: full details, screenshots, and demos that run inside the app, all offline. The `libtoolbox` CLI installs, scripts, and registers a local repository. | A user looking closely at a downloaded library wants one place that works with no network. Demos run there, not here. |
+| **Library Store** (packagehub.dev) | The public web catalog and the pages authors register. | This app is a client of it, as Library Toolbox is. |
+| **Package Publish** and `pkgpub` (later) | Configuring and shipping packages to registries. | Publishing is a different job from finding and following. |
+| **App Store** (later) | Finished apps, linked with the Library Store. | The Library Store lists libraries only. |
+| **DevCentr desktop app** | The DevCentr workspace. | PackageHub is its own product with its own installer. |
+
+The app does not download libraries, run demos, install packages, or publish anything. It never sends a command to a package manager.
+
+## Hand-off to Library Toolbox
+
+Library Toolbox registers no deep link yet, so the first version does two things on a library page:
+
+1. Finds the installed Library Toolbox (the per-user folder its installer uses, or the path in `PKGHUB_LIBRARY_TOOLBOX`) and opens it.
+2. Shows `libtoolbox show <id>` with a Copy button.
+
+Proposed next step, which needs a change in Library Toolbox: register a `librarytoolbox://library/<id>` address so the library page opens straight to that library. Until Library Toolbox supports it, this app does not guess at one.
+
+## Sign-in: a documented stub
+
+PackageHub has no accounts of its own; it reuses DevCentr accounts through DevCentr's login flow. Nothing in the app needs an account yet, because everything it reads is public. The Sign in screen explains the flow and its button calls the engine's real sign-in route, which answers `501 not-implemented`. The flow, from the catalog API specification:
+
+1. A call that changes something on PackageHub, such as registering a library, is sent without a session.
+2. PackageHub answers `401` with a sign-in URL.
+3. The app opens that URL in the browser: DevCentr's login flow, with a return URL on packagehub.dev.
+4. DevCentr signs the user in and returns to PackageHub with proof of identity.
+5. PackageHub creates its own session for that DevCentr account, and the app keeps the session in the operating system's credential store.
+
+Not settled: which protocol DevCentr's login flow offers to other sites, and how a desktop app receives the result (a loopback redirect or a custom URL scheme).
+
+Because the app cannot yet ask who the user is, "mine" is set by naming GitHub owners in My subscriptions. The broker's read API shows public repositories only, so private repositories do not appear.
+
+## How it is built
+
+The stack is the one Library Toolbox uses, so the two share tooling and can share code later.
+
+| Part | Choice |
+|---|---|
+| Engine and `pkghub` command | D, built with DUB and LDC. Owns follows, notifications, the offline cache, and the background refresh. Serves a loopback HTTP API. |
+| Window | Tauri v2 with a SolidJS 2 interface and Tailwind. A thin client: it relays the engine's API and owns no data. |
+| Installer | Ibex with the NSIS plugin, per user, with a Start menu shortcut (`start-menu-shortcut true`), a `pkghub` shim, and an Installed apps entry. |
+| Updates and diagnostics | The shared `app-essentials` panel in Settings: version, update check, redacted debug info, logs. |
+
+Closing the window stops nothing: the engine keeps reading and collecting notifications. See [Engine, API and CLI](/docs/desktop-app-engine) and [Build, installer and release](/docs/desktop-app-release).
+
+## Software Product Essentials
+
+| Essential | Where |
+|---|---|
+| About with version and build id | About screen; the engine and `--version` report the same version from `apps/desktop/VERSION`. |
+| Help | Help screen, and `pkghub -help` from `engine/help.sdl`. |
+| Debug dump (redacted), logs | Settings, Updates and Diagnostics. |
+| Update path | The update check reads a feed; applying an update is not built yet. |
+| Installer and shortcut | Ibex NSIS installer. |
+| CI | `desktop-ci.yml`. The release workflow exists but needs the owner to run it. |
+
+## Decisions for the owner
+
+1. **Names.** The app is PackageHub and the command is `pkghub`, which pairs with `pkgpub` and `libtoolbox`. Renaming the repository to pkghub is not decided, and none of this depends on it.
+2. **Overlap with Library Toolbox's online catalog.** The catalog API spec gives Library Toolbox a `packagehub` provider that reads the same endpoints. Recommendation: Library Toolbox keeps catalog data only for libraries the user downloaded, and online browsing lives here.
+3. **Update feed and release tags.** The monorepo also ships a website. The app uses tags named `desktop-vX.Y.Z` and a feed at a moving release named `desktop-latest`. The alternative is a feed hosted on packagehub.dev.
+4. **Who "mine" is until sign-in works.** Typed GitHub owners are public and unverified. The alternative is to wait for DevCentr sign-in.
+5. **Notifications outside the window.** Today they are in the app. Operating system toasts and starting the engine at sign-in to Windows are not built; both change what runs on the user's machine, so they need a yes.
+6. **Hand-off address.** Approve the `librarytoolbox://` proposal above, or say what Library Toolbox should expose instead.
+7. **Catalog sample.** The sample is the same five libraries Library Toolbox bundles. Dew/DUI is not in it because no verified registry metadata was checked; it belongs in the catalog when the API exists or the seed is updated.
+8. **Reading HTTPS from D.** The engine runs `curl` (included with Windows 10 and later) so TLS comes from the operating system. The alternative is a small WinHTTP binding inside the engine.

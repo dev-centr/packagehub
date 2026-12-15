@@ -89,6 +89,7 @@ Because most registries only trust a fixed set of OIDC issuers (e.g. GitHub Acti
 
 * *Web app* (`apps/web`): SolidStart — today includes dashboard flows that will split toward **pkgpublish.dev**; browse/marketing faces **packagehub.dev**.
 * *Docs* (`apps/docs`): Fumadocs (Next.js) — user and contributor docs; deployed via GitHub Actions.
+* *Desktop app* (`apps/desktop`): Windows app to browse the Library Store, follow releases, and see your subscriptions; a D engine and `pkghub` command with a Tauri window. See the "Desktop app" docs page.
 
 *Canonical path in code hive:* `Z:\code\github.com\dev-centr\PackageHub` — clone or work from there to match the FOLDER_SCHEMA.
 
@@ -170,3 +171,4 @@ DevCentr.org — support@devcentr.org
 ++++
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 ++++
+

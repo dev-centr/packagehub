@@ -1,0 +1,39 @@
+---
+title: 2026-12-15 - Desktop app brief and report
+description: The request that started the desktop app, and what the first version decided.
+---
+
+# Desktop app: brief and report (2026-12-15)
+
+## Request
+
+The owner approved a PackageHub desktop app: "You can build packagehub app. Not sure if I want it separate app or part of devcentr app. I guess you'll suggest separate app. fine." He added: "Demos should open in the app. The Lib toolbox is made for seeing everything you want to know about a given downloaded lib, offline."
+
+The brief to the build agent:
+
+1. Decide what the app owns so it does not duplicate Library Toolbox, and write that scope into these docs.
+2. Scaffold `apps/desktop` on a worktree from main, reusing Library Toolbox's desktop stack and the Ibex installer, with the Software Product Essentials where cheap.
+3. Build working screens against the real broker API (read-only) and the catalog API specification, with mock data where the catalog API does not exist. Sign-in may be a stub that documents the DevCentr login flow.
+4. Add tests, a built installer with a Start menu shortcut, and screenshots.
+
+Constraints: local commits only (no push, merge, tag or release), no frozen lockfiles, no style-enforcement checks, free tiers only, broker vocabulary of publisher and subscriber.
+
+## Decisions made
+
+- **Separate app.** It has its own installer and identifier (`org.devcentr.PackageHub`), shares no runtime with DevCentr, and hands off to Library Toolbox for downloaded libraries.
+- **Engine plus window.** As in Library Toolbox, the engine owns state and background work; the window is a thin client.
+- **Public data only.** Everything read is public, so sign-in is a documented stub and "mine" is a list of GitHub owners typed by the user.
+- **Catalog.** The API is specified but not built, so the app reads it when it answers and falls back to the last copy, then to a bundled sample.
+
+## Found while verifying
+
+The installed app showed "connection was forcibly closed (os error 10054)" on its first screen. The engine's accept loop shared one socket variable between its connection threads, so simultaneous requests closed each other's sockets. Fixed in `startConnection`, with a test that sends bursts of 32 simultaneous requests to the real server. Library Toolbox's engine uses the same server code and may carry the same defect.
+
+## Left out on purpose
+
+Operating system toasts, starting at Windows sign-in, applying updates in place, a `librarytoolbox://` address, macOS and Linux builds, and a Dew/DUI entry in the sample catalog (its metadata was not verified).
+
+## Questions for the owner
+
+See the end of [Desktop app](/docs/desktop-app).
+

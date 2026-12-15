@@ -15,6 +15,17 @@ Notable changes to PackageHub.
 * Library pages open in Library Toolbox through `libtoolbox://library/<ecosystem>/<id>` [deep links](/docs/deep-links), with a download fallback when the app is missing. `packagehub://` is reserved for the PackageHub desktop app.
 * The docs workflow no longer installs with a frozen lockfile.
 
+
+---
+
+## 2026-12-15 - Desktop app (first version)
+
+* Added `apps/desktop`, the PackageHub desktop app for Windows: the Library Store catalog, the release feed, publishers, "my subscriptions", notifications, and broker status. It reads the release broker's public API and the catalog API specification, and it changes nothing on either.
+* A background engine (`pkghub`) owns follows, notifications and the offline cache; the window and the command are its clients.
+* Library pages hand off to Library Toolbox, which owns downloaded libraries and runs demos offline. Sign-in is a documented stub.
+* Per-user installer built with Ibex, with a Start menu shortcut.
+* Details: [Desktop app](/docs/desktop-app), [engine, API and CLI](/docs/desktop-app-engine), [build, installer and release](/docs/desktop-app-release), [change record](/docs/changelog-details/2026-12-15-desktop-app).
+
 ---
 
 ## 2026-12-14 - Catalog API specification
@@ -56,3 +67,5 @@ Notable changes to PackageHub.
 [View Detailed Changelog (2026-03-15)](file:///Z:/code/github.com/dev-centr/packagehub/apps/docs/content/docs/changelog-details/2026-03-15-gitignore-updates.mdx)
 
 [View Detailed Changelog (2026-03-12)](file:///Z:/code/github.com/dev-centr/packagehub/apps/docs/content/docs/changelog-details/2026-03-12-vercel-fixes.mdx)
+
+

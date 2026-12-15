@@ -1,6 +1,6 @@
 = Repository architecture
 
-PackageHub is a pnpm workspace monorepo with two applications and shared tooling.
+PackageHub is a pnpm workspace monorepo with two applications, a standalone desktop app, and shared tooling.
 
 == Top-level layout
 
@@ -9,6 +9,7 @@ PackageHub is a pnpm workspace monorepo with two applications and shared tooling
 | Path | Purpose
 | `apps/web` | SolidStart app — main product (dashboard, GitHub/registry connections, publish UI)
 | `apps/docs` | Fumadocs (Next.js) — documentation site (MDX in `content/docs/`), built for packagehub.dev
+| `apps/desktop` | Desktop app — D engine and `pkghub` command, Tauri and SolidJS window, Ibex installer; not part of the pnpm workspace
 | `scripts/` | One-off scripts (optional)
 | `README.adoc` | Project overview and quick links
 | `install.adoc` | Installation steps
@@ -38,12 +39,22 @@ PackageHub is a pnpm workspace monorepo with two applications and shared tooling
 * Hosts: `packagehub.dev` and `www.packagehub.dev` (Worker custom domains).
 * Docs: `apps/docs/content/docs/library-store.mdx`, `catalog-api.mdx`, `deep-links.mdx`.
 
+== Desktop app (`apps/desktop`)
+
+* Engine and CLI: `engine/` (D, DUB). Window: `src/` (SolidJS) and `src-tauri/` (Tauri v2). Installer: `packaging/` (Ibex).
+* It has its own `pnpm-workspace.yaml` and no committed lockfile, so the root workspace (`apps/web`, `apps/docs`) never installs it.
+* See the docs pages Desktop app, Desktop app: engine, API and CLI, and Desktop app: build, installer and release.
+
 == CI/CD
 
 * `.github/workflows/` — GitHub Actions:
 ** `docs.yml` — build the Fumadocs site; deploy the `apps/docs/out` artifact to your host (e.g. packagehub.dev).
+** `desktop-ci.yml` — engine tests, the Windows smoke test, the window's typecheck and build, and Rust tests.
+** `desktop-release.yml` — Windows installer with Ibex; publishes only for a `desktop-vX.Y.Z` tag.
 
 == Dependencies
 
 * Root `package.json`: workspace scripts only (scaffolding dependency removed).
 * Each app has its own `package.json`; lockfile is at repo root (`pnpm-lock.yaml`).
+
+

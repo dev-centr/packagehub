@@ -1,0 +1,45 @@
+catalog "file-ownership" version "1" {
+  owner "org.devcentr.PackageHub" {
+    repository "https://github.com/dev-centr/packagehub"
+    file "apps/desktop/engine/help.sdl" {
+      scope sole
+      role "ProHelp text for the pkghub command; the only help source."
+    }
+    file "apps/desktop/engine/catalog/mock-catalog.json" {
+      scope sole
+      role "Bundled sample catalog compiled into the engine, used until the catalog API exists."
+    }
+    file "apps/desktop/VERSION" {
+      scope sole
+      role "Primary version source for the desktop app; scripts/stamp-version.ps1 copies it into the manifests."
+    }
+    file "apps/desktop/packaging/installer.kdl" {
+      scope sole
+      role "Ibex installer project for the Windows installer."
+    }
+    file "apps/desktop/packaging/contract.kdl" {
+      scope sole
+      role "Ibex install contract: interface generation and folder policy."
+    }
+    file "settings.json" {
+      scope sole
+      role "Owners and poll interval, written by the engine into the state folder (PKGHUB_STATE_DIR), not committed."
+    }
+    file "follows.json" {
+      scope sole
+      role "Followed publishers, written by the engine into the state folder, not committed."
+    }
+    file "seen.json" {
+      scope sole
+      role "Last release tag seen per publisher, written by the engine into the state folder, not committed."
+    }
+    file "inbox.json" {
+      scope sole
+      role "Notifications, written by the engine into the state folder, not committed."
+    }
+    file "engine.json" {
+      scope sole
+      role "Running engine pid, port, and version, written into the state folder, not committed."
+    }
+  }
+}

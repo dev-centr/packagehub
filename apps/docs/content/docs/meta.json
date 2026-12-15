@@ -1,4 +1,6 @@
 {
   "title": "Docs",
-  "pages": ["index", "install", "running", "repo-architecture", "---Guides---", "getting-started", "registries", "oidc-trusted-publishing", "adapters", "catalog-api", "library-store", "deep-links", "unified-binaries", "changelog"]
+  "pages": ["index", "install", "running", "repo-architecture", "---Guides---", "getting-started", "registries", "oidc-trusted-publishing", "adapters", "catalog-api", "library-store", "deep-links", "unified-binaries", "---Desktop app---", "desktop-app", "desktop-app-engine", "desktop-app-release", "changelog"]
 }
+
+
