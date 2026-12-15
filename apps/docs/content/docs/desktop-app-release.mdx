@@ -32,6 +32,7 @@ The primary source is `apps/desktop/VERSION`. The engine reads it at compile tim
 - installs per user to `%LOCALAPPDATA%\Programs\PackageHub` with no administrator prompt;
 - adds a Start menu shortcut, because the project sets `app-kind "gui"` and `start-menu-shortcut true`. Both keys need Ibex at or after commit a2df212 (on main); an older Ibex ignores them and silently makes no shortcut and no Installed apps entry, so build with a current Ibex;
 - registers the `pkghub` command through the shared shim folder, not by editing PATH;
+- does not register `packagehub://`; the app does that itself for the current user each time it starts (see [Desktop app](/docs/desktop-app));
 - writes an Installed apps entry and an `uninstall.exe`;
 - keeps user data in the state folder, so an upgrade or uninstall never touches it.
 
@@ -45,6 +46,7 @@ The primary source is `apps/desktop/VERSION`. The engine reads it at compile tim
 - `desktop-release.yml`: on a tag `desktop-vX.Y.Z` or a manual run, stamps the version, tests, builds the installer with Ibex, and writes the feed. A tag also publishes a GitHub Release and refreshes `latest.json` on the moving `desktop-latest` release; a manual run only keeps run artifacts for 14 days. Ibex is built from the commit pinned in the workflow.
 
 Targets: Windows x64 first. Windows arm64, macOS and Linux follow after the first release; they are not dropped.
+
 
 
 

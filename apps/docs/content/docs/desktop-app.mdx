@@ -13,14 +13,14 @@ Status: first version, built 2026-12-15. It reads public data and changes nothin
 
 | Area | What the app does today |
 |---|---|
-| **Library Store** | Browse and search the online catalog by ecosystem and shelf, open a library page, and follow its links. The catalog API is specified but not live, so the app shows a small bundled sample and says so on every screen that uses it. |
+| **Library Store** | Browse and search the online catalog by ecosystem and shelf, open a library page, and follow its links. The catalog is read from the live [Catalog API](/docs/catalog-api) on packagehub.dev (33 libraries across Web, Flutter, Qt and QML, and D, including dew and dui). Offline the app shows the last saved copy, and a small bundled sample only on a first run with no network; either way it says so, and says nothing when the data is live. |
 | **Release feed** | The broker's recent releases, newest first, with a Follow button on each publisher. |
 | **Publishers** | Every publisher the broker lists: how the broker learns of its releases (webhook or poll), its latest release, and how many repositories subscribe. |
 | **My subscriptions** | The user names the GitHub owners whose repositories are theirs. The app then shows what those repositories subscribe to, who subscribes to them, their publishers, and whether the last delivery worked. |
 | **Notifications** | A new release of a publisher the user follows or one of their repositories subscribes to, and a failed delivery to one of their repositories. The engine collects them in the background. |
 | **Broker status** | The broker's address, health, counts, last read, and failed deliveries. |
 | **Account sign-in** | A stub that documents the DevCentr login flow (see below). |
-| **Hand-off** | A library page opens Library Toolbox and shows the command that finds the library there. |
+| **Hand-off** | A library page opens that library in Library Toolbox through its `libtoolbox://` link, and shows the command that finds it there. |
 
 ## What it leaves to others
 
@@ -34,14 +34,19 @@ Status: first version, built 2026-12-15. It reads public data and changes nothin
 
 The app does not download libraries, run demos, install packages, or publish anything. It never sends a command to a package manager.
 
-## Hand-off to Library Toolbox
+## Deep links
 
-Library Toolbox registers no deep link yet, so the first version does two things on a library page:
+The [Deep links](/docs/deep-links) page defines two schemes. This app uses both.
 
-1. Finds the installed Library Toolbox (the per-user folder its installer uses, or the path in `PKGHUB_LIBRARY_TOOLBOX`) and opens it.
-2. Shows `libtoolbox show <id>` with a Copy button.
+**Out: `libtoolbox://library/<ecosystem>/<id>[?version=...]`.** A library page has an **Open in Library Toolbox** button. It checks that the link is well formed (lowercase ids, no extra path, only a `version` query) and then:
 
-Proposed next step, which needs a change in Library Toolbox: register a `librarytoolbox://library/<id>` address so the library page opens straight to that library. Until Library Toolbox supports it, this app does not guess at one.
+1. If Library Toolbox has registered the scheme (it does on its first run), asks the operating system to open the link.
+2. Otherwise, if the app is installed, starts it with the link as its argument.
+3. Otherwise says Library Toolbox is not installed and links to its releases.
+
+The page also shows `libtoolbox show <id>` with a Copy button, for when the link opens nothing.
+
+**In: `packagehub://library/<ecosystem>/<id>`.** Registered for the current user (`HKCU\Software\Classes\packagehub`, no administrator rights) each time the app starts, through the Tauri deep-link plugin. A link from the website starts the app, or goes to the window that is already open (one instance only), and shows that library. Only the id is used: the library is looked up in the catalog, so a link cannot point the app at another server or run anything. Links with any other shape are ignored. The installer does not remove the registration when the app is uninstalled; it points at a program that no longer exists, so the link then does nothing.
 
 ## Sign-in: a documented stub
 
@@ -84,10 +89,10 @@ Closing the window stops nothing: the engine keeps reading and collecting notifi
 ## Decisions for the owner
 
 1. **Names.** The app is PackageHub and the command is `pkghub`, which pairs with `pkgpub` and `libtoolbox`. Renaming the repository to pkghub is not decided, and none of this depends on it.
-2. **Overlap with Library Toolbox's online catalog.** The catalog API spec gives Library Toolbox a `packagehub` provider that reads the same endpoints. Recommendation: Library Toolbox keeps catalog data only for libraries the user downloaded, and online browsing lives here.
+2. **Overlap with Library Toolbox's online catalog.** The catalog API spec plans a `packagehub` provider in Library Toolbox that reads the same endpoints. Recommendation: Library Toolbox keeps catalog data only for libraries the user downloaded, and online browsing lives here.
 3. **Update feed and release tags.** The monorepo also ships a website. The app uses tags named `desktop-vX.Y.Z` and a feed at a moving release named `desktop-latest`. The alternative is a feed hosted on packagehub.dev.
 4. **Who "mine" is until sign-in works.** Typed GitHub owners are public and unverified. The alternative is to wait for DevCentr sign-in.
 5. **Notifications outside the window.** Today they are in the app. Operating system toasts and starting the engine at sign-in to Windows are not built; both change what runs on the user's machine, so they need a yes.
-6. **Hand-off address.** Approve the `librarytoolbox://` proposal above, or say what Library Toolbox should expose instead.
-7. **Catalog sample.** The sample is the same five libraries Library Toolbox bundles. Dew/DUI is not in it because no verified registry metadata was checked; it belongs in the catalog when the API exists or the seed is updated.
+6. **Uninstall and the `packagehub://` registration.** The installer cannot remove the per-user registration the app writes at startup. Either Ibex learns a custom uninstall step, or the app gets a "remove link registration" setting.
 8. **Reading HTTPS from D.** The engine runs `curl` (included with Windows 10 and later) so TLS comes from the operating system. The alternative is a small WinHTTP binding inside the engine.
+

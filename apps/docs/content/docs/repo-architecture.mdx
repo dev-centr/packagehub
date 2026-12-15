@@ -5,7 +5,7 @@ description: Monorepo layout, apps, and CI/CD for PackageHub.
 
 # Repository architecture
 
-PackageHub is a pnpm workspace monorepo with two applications, a standalone desktop app, and shared tooling.
+PackageHub is a pnpm workspace monorepo with three applications, a standalone desktop app, and shared tooling.
 
 ## Top-level layout
 
@@ -13,6 +13,7 @@ PackageHub is a pnpm workspace monorepo with two applications, a standalone desk
 | ----------- | ----------------------------------------------------------------------- |
 | `apps/web`  | SolidStart app — main product (dashboard, GitHub/registry connections)  |
 | `apps/docs` | Fumadocs (Next.js) — documentation site (MDX in `content/docs/`)         |
+| `apps/library-store` | Cloudflare Worker — the Library Store and catalog API on packagehub.dev (D1 database) |
 | `apps/desktop` | Desktop app — D engine and `pkghub` command, Tauri and SolidJS window, Ibex installer; not in the pnpm workspace |
 | `scripts/`  | One-off scripts (e.g. create-docs scaffold)                             |
 | `README.adoc` | Project overview and quick links                                      |
@@ -34,6 +35,11 @@ PackageHub is a pnpm workspace monorepo with two applications, a standalone desk
 - **Source config:** `source.config.ts`; Fumadocs loader in `lib/source.ts`.
 - **CI:** GitHub Actions build and deploy the docs (e.g. GitHub Pages).
 
+## Library Store (`apps/library-store`)
+
+- **Stack:** Cloudflare Worker (TypeScript, no framework), D1 database `packagehub-catalog`, server-rendered HTML.
+- **Docs:** [Library Store](/docs/library-store), [Catalog API](/docs/catalog-api), [Deep links](/docs/deep-links).
+
 ## Desktop app (`apps/desktop`)
 
 - **Engine and CLI:** `engine/` (D, DUB). **Window:** `src/` (SolidJS) and `src-tauri/` (Tauri v2). **Installer:** `packaging/` (Ibex).
@@ -51,4 +57,6 @@ PackageHub is a pnpm workspace monorepo with two applications, a standalone desk
 
 - Root `package.json`: workspace scripts only.
 - Each app has its own `package.json`; lockfile is at repo root (`pnpm-lock.yaml`).
+
+
 

@@ -18,6 +18,15 @@ Notable changes to PackageHub.
 
 ---
 
+## 2026-12-15 - Desktop app reads the live catalog
+
+* The desktop app now reads the live [Catalog API](/docs/catalog-api): 33 libraries with versions, install commands and downloads, searched offline from the last saved copy. The "sample catalog" notice appears only when packagehub.dev cannot be reached and nothing is saved.
+* **Open in Library Toolbox** uses the `libtoolbox://library/<ecosystem>/<id>` [deep link](/docs/deep-links).
+* The app registers and handles `packagehub://library/<ecosystem>/<id>` links, with one window only.
+* Fixed: the engine's startup answered simultaneous requests with connection resets; see [Desktop app: engine](/docs/desktop-app-engine).
+
+---
+
 ## 2026-12-15 - Desktop app (first version)
 
 * Added `apps/desktop`, the PackageHub desktop app for Windows: the Library Store catalog, the release feed, publishers, "my subscriptions", notifications, and broker status. It reads the release broker's public API and the catalog API specification, and it changes nothing on either.
@@ -67,5 +76,6 @@ Notable changes to PackageHub.
 [View Detailed Changelog (2026-03-15)](file:///Z:/code/github.com/dev-centr/packagehub/apps/docs/content/docs/changelog-details/2026-03-15-gitignore-updates.mdx)
 
 [View Detailed Changelog (2026-03-12)](file:///Z:/code/github.com/dev-centr/packagehub/apps/docs/content/docs/changelog-details/2026-03-12-vercel-fixes.mdx)
+
 
 

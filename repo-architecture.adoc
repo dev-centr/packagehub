@@ -1,6 +1,6 @@
 = Repository architecture
 
-PackageHub is a pnpm workspace monorepo with two applications, a standalone desktop app, and shared tooling.
+PackageHub is a pnpm workspace monorepo with three applications, a standalone desktop app, and shared tooling.
 
 == Top-level layout
 
@@ -9,6 +9,7 @@ PackageHub is a pnpm workspace monorepo with two applications, a standalone desk
 | Path | Purpose
 | `apps/web` | SolidStart app — main product (dashboard, GitHub/registry connections, publish UI)
 | `apps/docs` | Fumadocs (Next.js) — documentation site (MDX in `content/docs/`), built for packagehub.dev
+| `apps/library-store` | Cloudflare Worker — the Library Store and catalog API on packagehub.dev (D1 database)
 | `apps/desktop` | Desktop app — D engine and `pkghub` command, Tauri and SolidJS window, Ibex installer; not part of the pnpm workspace
 | `scripts/` | One-off scripts (optional)
 | `README.adoc` | Project overview and quick links
@@ -56,5 +57,7 @@ PackageHub is a pnpm workspace monorepo with two applications, a standalone desk
 
 * Root `package.json`: workspace scripts only (scaffolding dependency removed).
 * Each app has its own `package.json`; lockfile is at repo root (`pnpm-lock.yaml`).
+
+
 
 

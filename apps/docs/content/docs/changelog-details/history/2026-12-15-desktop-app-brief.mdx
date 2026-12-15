@@ -29,6 +29,10 @@ Constraints: local commits only (no push, merge, tag or release), no frozen lock
 
 The installed app showed "connection was forcibly closed (os error 10054)" on its first screen. The engine's accept loop shared one socket variable between its connection threads, so simultaneous requests closed each other's sockets. Fixed in `startConnection`, with a test that sends bursts of 32 simultaneous requests to the real server. Library Toolbox's engine uses the same server code and may carry the same defect.
 
+## Follow-up
+
+The online catalog went live the same day (33 libraries, including dew and dui), so the app now reads it instead of the bundled sample, which remains only as the offline fallback. The Library Toolbox link scheme is `libtoolbox://library/<ecosystem>/<id>`, and `packagehub://` is this app's. Both are in [Deep links](/docs/deep-links). The Dew/DUI request is answered by the live catalog.
+
 ## Left out on purpose
 
 Operating system toasts, starting at Windows sign-in, applying updates in place, a `librarytoolbox://` address, macOS and Linux builds, and a Dew/DUI entry in the sample catalog (its metadata was not verified).
@@ -36,4 +40,5 @@ Operating system toasts, starting at Windows sign-in, applying updates in place,
 ## Questions for the owner
 
 See the end of [Desktop app](/docs/desktop-app).
+
 

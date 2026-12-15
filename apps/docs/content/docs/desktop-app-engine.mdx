@@ -12,9 +12,9 @@ The engine is a headless D program. It owns follows, notifications, the offline 
 | Source | Address | Used for |
 |---|---|---|
 | Release broker | `https://broker.packagehub.dev` | `GET /api/health`, `/api/publishers`, `/api/subscribers`, `/api/subscriptions`, `/api/deliveries?limit=200`, `/api/graph`. Read-only. The engine sends no credentials. |
-| Catalog API | `https://packagehub.dev/api/catalog/v1` | `GET /snapshot`. The specification is on the `agent/catalog-api` branch and the server does not exist yet. |
+| Catalog API | `https://packagehub.dev/api/catalog/v1` | `GET /snapshot`: the whole catalog in one document. Live since 2026-12-15. |
 
-The catalog comes from the API when it answers, else from the last good copy on disk, else from the bundled sample (`source` is `packagehub`, `cache`, or `mock`). The spec does not say what `/snapshot` looks like. The engine expects `{revision, ecosystems, collections, libraries}` with the same fields as the spec's library details. Confirm that shape when the API exists.
+The catalog comes from the API when it answers, else from the last good copy on disk, else from the bundled sample (`source` is `packagehub`, `cache`, or `mock`). `/snapshot` returns `{revision, ecosystems, collections, libraries}`, where each library carries the full details the [Catalog API](/docs/catalog-api) describes (versions, install commands, downloads, deep links). The engine searches that copy itself, so browsing works offline. A query matches every word against the id, name, summary, description, tags, shelves and package names, and featured libraries come first, as in the API. The bundled sample exists only so a first run with no network shows something.
 
 When a broker read fails, the engine keeps the last good copy, marks it stale, and says why.
 
@@ -37,7 +37,7 @@ Base: `http://127.0.0.1:17390/v1`. Requests must carry a `Host` of `127.0.0.1` o
 | `GET /inbox`, `POST /inbox/read` | Notifications. Body of read: `{"id": "..."}`, or `{}` for all. |
 | `GET /settings`, `POST /settings` | `owners` and `pollMinutes` (1 to 1440). |
 | `GET /catalog`, `/catalog/ecosystems`, `/catalog/libraries?ecosystem=&collection=&tag=&q=`, `/catalog/libraries/{id}` | The Library Store catalog, each with its `source`. |
-| `GET /handoff/{id}` | The `libtoolbox show` command for a library. |
+| `GET /handoff/{id}` | The `libtoolbox show <id>` command and the `libtoolbox://library/<ecosystem>/<id>` link for a library. |
 | `GET /account`, `POST /account/sign-in` | The sign-in stub: `501` with the documented flow. |
 | `POST /engine/stop` | Stops the engine. |
 
@@ -93,8 +93,9 @@ Each connection is handled on its own thread, and the window sends several reque
 
 - `dub test --compiler=ldc2` in `apps/desktop/engine`: unit tests for the fetcher, broker client, feed, notifications, store, catalog, and the whole router with a mock broker. One test starts the real server and sends bursts of 32 simultaneous requests; it guards against the startup reset described below.
 - `engine/tests/smoke.ps1`: end to end against a fixture broker (`tests/fake-broker.mjs`), including the offline case. `-Live` also reads the real broker.
-- `cargo test` in `apps/desktop/src-tauri`: update comparison, hand-off paths, and URL checks.
+- `cargo test` in `apps/desktop/src-tauri`: update comparison, hand-off paths, and the checks on `libtoolbox://` and `packagehub://` links.
 - `pnpm typecheck` and `pnpm build` in `apps/desktop`: the interface.
 
 The live broker has no installations yet and answers empty lists. The fixtures under `engine/tests/fixtures` are invented data in the broker's real shapes.
+
 
