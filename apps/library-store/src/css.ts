@@ -105,6 +105,31 @@ th { font-size: 0.88rem; color: var(--muted); }
 .library-facts dt { font-size: 0.85rem; color: var(--muted); }
 .library-facts dd { margin: 2px 0 0; overflow-wrap: anywhere; }
 
+.readme-section { margin-top: 24px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 20px; }
+.readme-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--border); margin-bottom: 16px; }
+.readme-head h2 { margin: 0; font-size: 1.2rem; }
+.readme-title-row { display: flex; flex-direction: column; gap: 4px; }
+.readme-meta { margin: 0; font-size: 0.88rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.readme-langs-compact { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+.readme-lang-select { font: inherit; font-size: 0.92rem; padding: 6px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text); min-height: 36px; }
+.readme-lang-all { font-size: 0.88rem; color: var(--muted); max-width: 100%; }
+.readme-lang-all summary { cursor: pointer; text-align: right; }
+.readme-lang-all .pills { margin-top: 8px; justify-content: flex-end; }
+.readme-fallback-note { margin: 0 0 12px; padding: 8px 12px; border: 1px solid var(--warn-border); background: var(--warn-bg); border-radius: 8px; font-size: 0.92rem; }
+.readme-body { overflow-wrap: anywhere; }
+.readme-body[dir="rtl"] { text-align: right; }
+.readme-body h3 { font-size: 1.25rem; margin: 16px 0 8px; }
+.readme-body h4 { font-size: 1.08rem; margin: 14px 0 6px; }
+.readme-body h5 { font-size: 0.98rem; margin: 12px 0 6px; }
+.readme-body h3:first-child, .readme-body h4:first-child { margin-top: 0; }
+.readme-body p { margin: 8px 0; }
+.readme-body ul, .readme-body ol { margin: 8px 0; padding-inline-start: 22px; }
+.readme-body pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; overflow-x: auto; }
+.readme-body blockquote { margin: 10px 0; padding: 4px 14px; border-inline-start: 3px solid var(--accent); color: var(--muted); }
+.readme-body img { max-width: 100%; height: auto; border-radius: 6px; }
+.readme-body hr { border: 0; border-top: 1px solid var(--border); margin: 16px 0; }
+.readme-plain { white-space: pre-wrap; }
+
 .site-footer { border-top: 1px solid var(--border); background: var(--surface); }
 .footer-cols { max-width: 1200px; margin: 0 auto; padding: 28px 16px 8px; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 20px; }
 .footer-head { font-size: 0.85rem; color: var(--muted); margin: 0 0 8px; }

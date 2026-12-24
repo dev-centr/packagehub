@@ -2,6 +2,10 @@
 
 This repository uses link:apps/docs/content/docs/changelog.mdx[Fumadocs-based changelogs] in its documentation.
 
+== 2026-12-24
+
+* Added `README.<locale>.<ext>` internationalization support to the Library Store (`apps/library-store`): D1 migration `0002_readmes.sql`, `GET /api/catalog/v1/libraries/{id}/readme?lang=`, `Accept-Language` negotiation with `Vary: Accept-Language`, XSS-safe Markdown/AsciiDoc rendering with RTL (`dir="rtl"`), `readme/` relative URL resolution, manual link-bar deduplication, no-JS language switcher, WebMCP `get_library_readme` tool, and seeder discovery.
+
 == 2026-12-15
 
 * The Library Store and the catalog API read endpoints are live on https://packagehub.dev (`apps/library-store`, a Cloudflare Worker with D1), seeded with 33 component libraries and linking into Library Toolbox with `libtoolbox://` deep links.

@@ -37,6 +37,63 @@ beforeAll(async () => {
     db.prepare("INSERT INTO meta (key, value) VALUES ('revision', '200')"),
     db.prepare("INSERT INTO removed (id, revision) VALUES ('gone-lib', '150')"),
   ]);
+  const argusReadmes = [
+    {
+      locale: "",
+      declaredLocale: "zh-CN",
+      isDefault: true,
+      path: "README.md",
+      format: "md",
+      displayName: "简体中文 (Default)",
+      rtl: false,
+      sourceUrl: "https://github.com/Ray-lea/Argus/blob/main/README.md",
+      content: "<!-- readme-locale: zh-CN -->\n# Argus\n<!-- languages:start -->\nbar\n<!-- languages:end -->\n默认中文说明\n",
+    },
+    {
+      locale: "en",
+      declaredLocale: "",
+      isDefault: false,
+      path: "readme/README.en.md",
+      format: "md",
+      displayName: "English",
+      rtl: false,
+      sourceUrl: "https://github.com/Ray-lea/Argus/blob/main/readme/README.en.md",
+      content: "# Argus\n<!-- languages:start -->\nbar\n<!-- languages:end -->\n\n![Logo](../resources/logo.svg)\n\nHello English.\n",
+    },
+    {
+      locale: "ja",
+      declaredLocale: "",
+      isDefault: false,
+      path: "readme/README.ja.md",
+      format: "md",
+      displayName: "日本語",
+      rtl: false,
+      sourceUrl: "https://github.com/Ray-lea/Argus/blob/main/readme/README.ja.md",
+      content: "# Argus\n\nこんにちは世界。\n",
+    },
+    {
+      locale: "pt-BR",
+      declaredLocale: "",
+      isDefault: false,
+      path: "readme/README.pt-BR.md",
+      format: "md",
+      displayName: "Português (Brasil)",
+      rtl: false,
+      sourceUrl: "https://github.com/Ray-lea/Argus/blob/main/readme/README.pt-BR.md",
+      content: "# Argus\n\nOlá Brasil.\n",
+    },
+    {
+      locale: "ar",
+      declaredLocale: "",
+      isDefault: false,
+      path: "readme/README.ar.md",
+      format: "md",
+      displayName: "العربية",
+      rtl: true,
+      sourceUrl: "https://github.com/Ray-lea/Argus/blob/main/readme/README.ar.md",
+      content: "# أرغوس\n\nمرحبا <script>alert(1)</script>\n",
+    },
+  ];
   const rows = [
     lib("shoelace", { name: "Shoelace", summary: "A forward-thinking library of web components" }),
     lib("material-web", { tags_json: JSON.stringify(["lit", "material"]) }),
@@ -49,6 +106,12 @@ beforeAll(async () => {
       revision: "200",
       summary: "Modern retained-mode GUI for D <b>bold</b>",
     }),
+    lib("argus-demo", {
+      name: "Argus Demo",
+      repo: "https://github.com/Ray-lea/Argus",
+      readmes_json: JSON.stringify(argusReadmes.map(({ content, ...meta }) => meta)),
+      facts_json: JSON.stringify({ sources: ["GitHub"], fetchedAt: "2026-12-24T00:00:00.000Z", defaultBranch: "main" }),
+    }),
   ];
   for (const r of rows) {
     const search = [r.id, r.name, r.summary, r.ecosystem, r.tags_json].join(" ").toLowerCase();
@@ -56,6 +119,15 @@ beforeAll(async () => {
     await db
       .prepare(`INSERT INTO libraries (${cols.join(", ")}, search_text, updated_at) VALUES (${cols.map(() => "?").join(", ")}, ?, ?)`)
       .bind(...cols.map((c) => (r as Record<string, unknown>)[c]), search, "2026-12-15T06:00:00.000Z")
+      .run();
+  }
+  for (const rm of argusReadmes) {
+    await db
+      .prepare(
+        `INSERT INTO library_readmes (library_id, locale, declared_locale, is_default, path, format, display_name, rtl, content, source_url, updated_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      )
+      .bind("argus-demo", rm.locale, rm.declaredLocale, rm.isDefault ? 1 : 0, rm.path, rm.format, rm.displayName, rm.rtl ? 1 : 0, rm.content, rm.sourceUrl, "2026-12-24T00:00:00.000Z")
       .run();
   }
 });
@@ -66,19 +138,19 @@ describe("catalog API", () => {
     expect(res.status).toBe(200);
     expect(res.headers.get("Access-Control-Allow-Origin")).toBe("*");
     const body = (await res.json()) as { id: string; libraries: number }[];
-    expect(body).toEqual([expect.objectContaining({ id: "web", libraries: 2 }), expect.objectContaining({ id: "d", libraries: 1 })]);
+    expect(body).toEqual([expect.objectContaining({ id: "web", libraries: 3 }), expect.objectContaining({ id: "d", libraries: 1 })]);
   });
 
   it("filters libraries by ecosystem, tag, collection and query, featured first", async () => {
     const all = (await (await get("/api/catalog/v1/libraries")).json()) as { items: { id: string }[]; total: number };
-    expect(all.total).toBe(3);
+    expect(all.total).toBe(4);
     expect(all.items[0].id).toBe("dew");
     const byTag = (await (await get("/api/catalog/v1/libraries?tag=material")).json()) as { items: { id: string }[] };
     expect(byTag.items.map((i) => i.id)).toEqual(["material-web"]);
     const byEco = (await (await get("/api/catalog/v1/libraries?ecosystem=d")).json()) as { items: { id: string }[] };
     expect(byEco.items.map((i) => i.id)).toEqual(["dew"]);
     const byCol = (await (await get("/api/catalog/v1/libraries?collection=web-components")).json()) as { total: number };
-    expect(byCol.total).toBe(2);
+    expect(byCol.total).toBe(3);
     const byQ = (await (await get("/api/catalog/v1/libraries?q=forward%20thinking")).json()) as { items: { id: string }[] };
     expect(byQ.items.map((i) => i.id)).toEqual(["shoelace"]);
   });
@@ -91,7 +163,7 @@ describe("catalog API", () => {
       items: unknown[];
       nextCursor: string | null;
     };
-    expect(second.items).toHaveLength(1);
+    expect(second.items).toHaveLength(2);
     expect(second.nextCursor).toBeNull();
   });
 
@@ -137,8 +209,35 @@ describe("catalog API", () => {
     expect(ch).toMatchObject({ changed: ["dew"], removed: ["gone-lib"], revision: "200" });
     expect((await get("/api/catalog/v1/changes?since=abc")).status).toBe(400);
     const snap = (await (await get("/api/catalog/v1/snapshot")).json()) as { libraries: unknown[]; ecosystems: unknown[] };
-    expect(snap.libraries).toHaveLength(3);
+    expect(snap.libraries).toHaveLength(4);
     expect(snap.ecosystems).toHaveLength(2);
+  });
+
+  it("serves localized README metadata and negotiated content via /libraries/{id}/readme", async () => {
+    const details = (await (await get("/api/catalog/v1/libraries/argus-demo")).json()) as Record<string, any>;
+    expect(details.readmes).toHaveLength(5);
+    expect(details.readmes[0]).not.toHaveProperty("content");
+
+    const jaRes = await get("/api/catalog/v1/libraries/argus-demo/readme", {
+      headers: { "Accept-Language": "ja-JP,en;q=0.8" },
+    });
+    expect(jaRes.status).toBe(200);
+    expect(jaRes.headers.get("Vary")).toBe("Accept-Language");
+    const ja = (await jaRes.json()) as Record<string, any>;
+    expect(ja.resolved.path).toBe("readme/README.ja.md");
+    expect(ja.content).toContain("こんにちは世界。");
+
+    const ptRes = await get("/api/catalog/v1/libraries/argus-demo/readme?lang=pt-BR");
+    const pt = (await ptRes.json()) as Record<string, any>;
+    expect(pt.resolved.locale).toBe("pt-BR");
+    expect(pt.matchedRequested).toBe(true);
+
+    const defRes = await get("/api/catalog/v1/libraries/argus-demo/readme?lang=default");
+    const def = (await defRes.json()) as Record<string, any>;
+    expect(def.resolved.isDefault).toBe(true);
+
+    expect((await get("/api/catalog/v1/libraries/shoelace/readme")).status).toBe(404);
+    expect((await get("/api/catalog/v1/libraries/nope/readme")).status).toBe(404);
   });
 });
 
@@ -194,6 +293,31 @@ describe("Library Store pages", () => {
     expect((await get("/assets/site.css")).headers.get("Content-Type")).toContain("text/css");
     const js = await (await get("/assets/site.js")).text();
     expect(js).toContain("document.modelContext");
+    expect(js).toContain("get_library_readme");
     expect(js).toContain('localStorage.removeItem("ph-theme")');
+  });
+
+  it("renders localized README HTML with switcher, Vary header, RTL, link-bar stripping, and XSS escaping", async () => {
+    const enRes = await get("/libraries/argus-demo", { headers: { "Accept-Language": "en-US,ja;q=0.8" } });
+    expect(enRes.status).toBe(200);
+    expect(enRes.headers.get("Vary")).toBe("Accept-Language");
+    const enHtml = await enRes.text();
+    expect(enHtml).toContain('lang="en"');
+    expect(enHtml).toContain("Hello English.");
+    expect(enHtml).not.toContain("languages:start");
+    expect(enHtml).toContain("https://raw.githubusercontent.com/Ray-lea/Argus/main/resources/logo.svg");
+    expect(enHtml).toContain('aria-label="README languages"');
+
+    const arRes = await get("/libraries/argus-demo?lang=ar");
+    const arHtml = await arRes.text();
+    expect(arHtml).toContain('lang="ar" dir="rtl"');
+    expect(arHtml).toContain("مرحبا");
+    expect(arHtml).toContain("&lt;script&gt;alert(1)&lt;/script&gt;");
+    expect(arHtml).not.toContain("<script>alert(1)</script>");
+
+    const missRes = await get("/libraries/argus-demo?lang=xx");
+    const missHtml = await missRes.text();
+    expect(missHtml).toContain('class="readme-fallback-note"');
+    expect(missHtml).toContain("默认中文说明");
   });
 });

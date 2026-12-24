@@ -29,7 +29,7 @@ export default {
     if (path === "/assets/theme-boot.js") return asset(THEME_BOOT_JS, "text/javascript; charset=utf-8");
     if (path === "/favicon.svg" || path === "/favicon.ico") return asset(FAVICON_SVG, "image/svg+xml");
     const m = /^\/libraries\/([^/]+)\/?$/.exec(path);
-    if (m) return libraryPage(env, decodeURIComponent(m[1]));
+    if (m) return libraryPage(env, decodeURIComponent(m[1]), req, url);
     return notFoundPage(env);
   },
 } satisfies ExportedHandler<Env>;

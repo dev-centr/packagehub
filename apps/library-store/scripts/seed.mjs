@@ -97,6 +97,183 @@ const gh = (path) =>
     ...(ghToken ? { Authorization: `Bearer ${ghToken}` } : {}),
   });
 
+async function ghRaw(path) {
+  for (let attempt = 1; ; attempt++) {
+    const res = await fetch(`https://api.github.com/${path}`, {
+      headers: {
+        ...UA,
+        Accept: "application/vnd.github.raw",
+        ...(ghToken ? { Authorization: `Bearer ${ghToken}` } : {}),
+      },
+    });
+    if (res.ok) return res.text();
+    if (res.status === 404) return null;
+    if (attempt >= 3) throw new Error(`${res.status} for raw ${path}`);
+    await new Promise((r) => setTimeout(r, 1000 * attempt));
+  }
+}
+
+// ---------- README i18n discovery (mirrors src/readme-i18n.ts) ----------
+const README_EXTENSIONS = ["md", "markdown", "adoc", "asciidoc", "cmk", "rst", "txt"];
+const EXT_TO_FORMAT = { md: "md", markdown: "md", adoc: "adoc", asciidoc: "adoc", cmk: "cmk", rst: "rst", txt: "txt" };
+const ISO_639_1 = new Set([
+  "aa","ab","ae","af","ak","am","an","ar","as","av","ay","az",
+  "ba","be","bg","bh","bi","bm","bn","bo","br","bs",
+  "ca","ce","ch","co","cr","cs","cu","cv","cy",
+  "da","de","dv","dz","ee","el","en","eo","es","et","eu",
+  "fa","ff","fi","fj","fo","fr","fy","ga","gd","gl","gn","gu","gv",
+  "ha","he","hi","ho","hr","ht","hu","hy","hz",
+  "ia","id","ie","ig","ii","ik","io","is","it","iu","ja","jv",
+  "ka","kg","ki","kj","kk","kl","km","kn","ko","ks","ku","kv","kw","ky",
+  "la","lb","lg","li","ln","lo","lt","lu","lv",
+  "mg","mh","mi","mk","ml","mn","mr","ms","mt","my",
+  "na","nb","nd","ne","ng","nl","nn","no","nr","nv","ny",
+  "oc","oj","om","or","os","pa","pi","pl","ps","pt","qu",
+  "rm","rn","ro","ru","rw",
+  "sa","sc","sd","se","sg","si","sk","sl","sm","sn","so","sq","sr","ss","st","su","sv","sw",
+  "ta","te","tg","th","ti","tk","tl","tn","to","tr","ts","tt","tw","ty",
+  "ug","uk","ur","uz","ve","vi","vo","wa","wo","xh","yi","yo","za","zh","zu",
+]);
+const ISO_639_3 = new Set(["ast","ceb","ckb","fil","haw","jbo","kab","kok","mai","mni","nds","pap","scn","tok","wuu","yue"]);
+const RTL_PRIMARY = new Set(["ar","ckb","dv","fa","he","iw","ps","sd","ug","ur","yi"]);
+const RTL_SCRIPTS = new Set(["Arab","Hebr","Syrc","Thaa"]);
+const ENDONYMS = {
+  ar: "العربية", de: "Deutsch", en: "English", "en-GB": "English (UK)", "en-US": "English (US)",
+  es: "Español", "es-419": "Español (Latinoamérica)", fr: "Français", he: "עברית", hi: "हिन्दी",
+  id: "Bahasa Indonesia", it: "Italiano", ja: "日本語", ko: "한국어", nl: "Nederlands", pl: "Polski",
+  pt: "Português", "pt-BR": "Português (Brasil)", "pt-PT": "Português (Portugal)",
+  ru: "Русский", sv: "Svenska", th: "ไทย", tr: "Türkçe", uk: "Українська", vi: "Tiếng Việt",
+  zh: "中文", "zh-CN": "简体中文", "zh-HK": "繁體中文 (香港)", "zh-Hans": "简体中文",
+  "zh-Hans-CN": "简体中文", "zh-Hant": "繁體中文", "zh-Hant-TW": "繁體中文", "zh-TW": "繁體中文",
+};
+const MAX_README_BYTES = 256 * 1024;
+const MAX_README_VARIANTS = 30;
+
+function normalizeLocale(raw) {
+  const m = /^([a-zA-Z]{2,3})(?:-([a-zA-Z]{4}))?(?:-([a-zA-Z]{2}|[0-9]{3}))?$/.exec(String(raw ?? "").trim());
+  if (!m) return null;
+  const lang = m[1].toLowerCase();
+  if (lang.length === 2 ? !ISO_639_1.has(lang) : !ISO_639_3.has(lang)) return null;
+  const script = m[2] ? m[2][0].toUpperCase() + m[2].slice(1).toLowerCase() : "";
+  const region = m[3] ? (/^[0-9]+$/.test(m[3]) ? m[3] : m[3].toUpperCase()) : "";
+  return [lang, script, region].filter(Boolean).join("-");
+}
+
+function isRtlLocale(locale) {
+  if (!locale) return false;
+  const parts = locale.split("-");
+  if (RTL_PRIMARY.has(parts[0].toLowerCase())) return true;
+  return parts.slice(1).some((p) => p.length === 4 && RTL_SCRIPTS.has(p[0].toUpperCase() + p.slice(1).toLowerCase()));
+}
+
+function parseReadmeName(fileName, fromRoot) {
+  const lastDot = fileName.lastIndexOf(".");
+  if (lastDot <= 0 || lastDot + 1 >= fileName.length) return null;
+  const ext = fileName.slice(lastDot + 1).toLowerCase();
+  const priority = README_EXTENSIONS.indexOf(ext);
+  if (priority < 0) return null;
+  const stem = fileName.slice(0, lastDot);
+  if (stem.toLowerCase() === "readme") {
+    if (!fromRoot) return null;
+    return { isDefault: true, locale: "", ext, format: EXT_TO_FORMAT[ext], priority };
+  }
+  const firstDot = stem.indexOf(".");
+  if (firstDot <= 0 || firstDot + 1 >= stem.length) return null;
+  if (stem.slice(0, firstDot).toLowerCase() !== "readme") return null;
+  const rawLocale = stem.slice(firstDot + 1);
+  if (rawLocale.includes(".")) return null;
+  const locale = normalizeLocale(rawLocale);
+  if (!locale) return null;
+  return { isDefault: false, locale, ext, format: EXT_TO_FORMAT[ext], priority };
+}
+
+function detectDeclaredLocale(content, format) {
+  for (const raw of content.split(/\r?\n/).slice(0, 25)) {
+    const line = raw.trim();
+    const htmlMatch = /^<!--\s*readme-locale\s*:\s*([a-zA-Z0-9-]+)\s*-->$/i.exec(line);
+    if (htmlMatch) {
+      const n = normalizeLocale(htmlMatch[1]);
+      if (n) return n;
+    }
+    if (format === "adoc") {
+      const a = /^:lang:\s*(\S+)\s*$/i.exec(line) || /^\/\/\s*readme-locale\s*:\s*(\S+)\s*$/i.exec(line);
+      if (a) {
+        const n = normalizeLocale(a[1]);
+        if (n) return n;
+      }
+    }
+  }
+  return "";
+}
+
+async function readGithubReadmes(full, defaultBranch) {
+  const rootEntries = await gh(`repos/${full}/contents`);
+  if (!Array.isArray(rootEntries)) return [];
+  const candidates = new Map();
+  let defaultCand = null;
+  let readmeDir = null;
+
+  for (const e of rootEntries) {
+    if (e.type === "dir" && e.name.toLowerCase() === "readme") {
+      if (!readmeDir || e.name === "readme") readmeDir = e.name;
+      continue;
+    }
+    if (e.type !== "file" || (e.size ?? 0) > MAX_README_BYTES) continue;
+    const parsed = parseReadmeName(e.name, true);
+    if (!parsed) continue;
+    const item = { ...parsed, path: e.name, fromRoot: true, sha: e.sha, htmlUrl: e.html_url || `https://github.com/${full}/blob/${defaultBranch}/${e.name}` };
+    if (parsed.isDefault) {
+      if (!defaultCand || parsed.priority < defaultCand.priority) defaultCand = item;
+    } else {
+      const k = parsed.locale.toLowerCase();
+      const prev = candidates.get(k);
+      if (!prev || parsed.priority < prev.priority) candidates.set(k, item);
+    }
+  }
+
+  if (readmeDir) {
+    const subEntries = await gh(`repos/${full}/contents/${encodeURIComponent(readmeDir)}`);
+    if (Array.isArray(subEntries)) {
+      for (const e of subEntries) {
+        if (e.type !== "file" || (e.size ?? 0) > MAX_README_BYTES) continue;
+        const parsed = parseReadmeName(e.name, false);
+        if (!parsed || parsed.isDefault) continue;
+        const k = parsed.locale.toLowerCase();
+        const prev = candidates.get(k);
+        if (prev && (prev.fromRoot || parsed.priority >= prev.priority)) continue;
+        const rel = `${readmeDir}/${e.name}`;
+        candidates.set(k, { ...parsed, path: rel, fromRoot: false, sha: e.sha, htmlUrl: e.html_url || `https://github.com/${full}/blob/${defaultBranch}/${rel}` });
+      }
+    }
+  }
+
+  const chosen = [];
+  if (defaultCand) chosen.push(defaultCand);
+  const locs = [...candidates.values()].sort((a, b) => a.locale.toLowerCase().localeCompare(b.locale.toLowerCase()));
+  chosen.push(...locs.slice(0, MAX_README_VARIANTS - chosen.length));
+
+  const out = [];
+  for (const c of chosen) {
+    const content = await ghRaw(`repos/${full}/contents/${c.path.split("/").map(encodeURIComponent).join("/")}?ref=${encodeURIComponent(defaultBranch)}`);
+    if (content === null || Buffer.byteLength(content, "utf8") > MAX_README_BYTES) continue;
+    const declaredLocale = c.isDefault ? detectDeclaredLocale(content, c.format) : "";
+    const eff = c.locale || declaredLocale;
+    const endonym = eff ? (ENDONYMS[eff] ?? eff) : "";
+    out.push({
+      locale: c.locale,
+      declaredLocale,
+      isDefault: c.isDefault,
+      path: c.path,
+      format: c.format,
+      displayName: c.isDefault ? (endonym ? `${endonym} (Default)` : "Default") : endonym,
+      rtl: isRtlLocale(eff),
+      sourceUrl: c.htmlUrl,
+      content,
+    });
+  }
+  return out;
+}
+
 function semverKey(v) {
   const m = /^v?(\d+)\.(\d+)(?:\.(\d+))?/.exec(v);
   return m ? [Number(m[1]), Number(m[2]), Number(m[3] ?? 0)] : [-1, -1, -1];
@@ -227,6 +404,7 @@ async function readGithubRepo(full) {
     description: repo.description ?? "",
     license: cleanLicense(repo.license?.spdx_id),
     homepage: repo.homepage ?? "",
+    defaultBranch: repo.default_branch ?? "main",
     archived: repo.archived,
   };
 }
@@ -266,6 +444,7 @@ async function readLibrary(lib) {
   const ghFull = lib.github ?? reg?.github;
   const repo = ghFull ? await readGithubRepo(ghFull) : undefined;
   if (repo) sources.push("GitHub");
+  const readmes = repo ? await readGithubReadmes(repo.full, repo.defaultBranch) : [];
 
   let versions = reg?.versions ?? [];
   let latestVersion = reg?.latestVersion ?? "";
@@ -308,7 +487,8 @@ async function readLibrary(lib) {
     download,
     versions,
     install,
-    facts: { sources, fetchedAt, archived: repo?.archived ?? false },
+    readmes,
+    facts: { sources, fetchedAt, archived: repo?.archived ?? false, defaultBranch: repo?.defaultBranch ?? "main" },
   };
 }
 
@@ -332,20 +512,21 @@ function buildSql(catalog) {
   const cols = [
     "id", "name", "summary", "description", "ecosystem", "kind", "featured", "license", "repo", "homepage", "icon",
     "latest_version", "latest_published_at", "download_json", "registries_json", "collections_json", "tags_json",
-    "install_json", "versions_json", "facts_json", "search_text", "content_hash", "source", "revision", "updated_at",
+    "install_json", "versions_json", "readmes_json", "facts_json", "search_text", "content_hash", "source", "revision", "updated_at",
   ];
   const updates = cols
     .filter((c) => !["id", "revision", "updated_at"].includes(c))
     .map((c) => `${c} = excluded.${c}`)
     .join(", ");
   for (const l of catalog.libraries) {
+    const readmeMeta = (l.readmes ?? []).map(({ content, ...meta }) => meta);
     const search = [l.id, l.name, l.summary, l.description, l.ecosystem, ...l.tags, ...l.collections, ...l.registries.map((r) => r.name)]
       .join(" ")
       .toLowerCase();
     const values = [
       l.id, l.name, l.summary, l.description, l.ecosystem, "component", l.featured ? 1 : 0, l.license, l.repo, l.homepage, "",
       l.latestVersion, l.latestPublishedAt, JSON.stringify(l.download), JSON.stringify(l.registries), JSON.stringify(l.collections),
-      JSON.stringify(l.tags), JSON.stringify(l.install), JSON.stringify(l.versions), JSON.stringify(l.facts), search, contentHash(l),
+      JSON.stringify(l.tags), JSON.stringify(l.install), JSON.stringify(l.versions), JSON.stringify(readmeMeta), JSON.stringify(l.facts), search, contentHash(l),
       "seed", revision, now,
     ];
     lines.push(
@@ -354,8 +535,17 @@ function buildSql(catalog) {
         `updated_at = CASE WHEN libraries.content_hash = excluded.content_hash THEN libraries.updated_at ELSE excluded.updated_at END, ` +
         `${updates};`,
     );
+    lines.push(`DELETE FROM library_readmes WHERE library_id = ${q(l.id)};`);
+    for (const r of l.readmes ?? []) {
+      lines.push(
+        `INSERT OR REPLACE INTO library_readmes (library_id, locale, declared_locale, is_default, path, format, display_name, rtl, content, source_url, updated_at) VALUES (${[
+          l.id, r.locale, r.declaredLocale ?? "", r.isDefault ? 1 : 0, r.path, r.format, r.displayName, r.rtl ? 1 : 0, r.content ?? "", r.sourceUrl ?? "", now,
+        ].map(q).join(", ")});`,
+      );
+    }
   }
   const ids = catalog.libraries.map((l) => q(l.id)).join(", ");
+  lines.push(`DELETE FROM library_readmes WHERE library_id NOT IN (${ids});`);
   lines.push(`INSERT OR REPLACE INTO removed (id, revision) SELECT id, ${q(revision)} FROM libraries WHERE source = 'seed' AND id NOT IN (${ids});`);
   lines.push(`DELETE FROM libraries WHERE source = 'seed' AND id NOT IN (${ids});`);
   lines.push(`DELETE FROM removed WHERE id IN (${ids});`);

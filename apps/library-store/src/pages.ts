@@ -1,9 +1,10 @@
-import { allLibraries, getLibrary, listCollections, listEcosystems, listTags, searchLibraries } from "./db";
+import { allLibraries, getLibrary, getLibraryReadme, listCollections, listEcosystems, listTags, searchLibraries } from "./db";
 import { ID_PATTERN } from "./deeplink";
 import type { Env } from "./env";
 import { esc, htmlResponse, qs } from "./html";
 import { layout } from "./layout";
-import type { Ecosystem, LibraryCard, LibraryDetails } from "./model";
+import type { Ecosystem, LibraryCard, LibraryDetails, ReadmeVariantContent, ReadmeVariantMeta } from "./model";
+import { effectiveLocale, parseAcceptLanguage, renderReadmeHtml, resolveReadmeVariant } from "./readme-i18n";
 
 const PAGE_SIZE = 48;
 
@@ -158,10 +159,102 @@ function versionsBlock(lib: LibraryDetails): string {
 <div class="table-wrap"><table><thead><tr><th scope="col">Version</th><th scope="col">Published</th><th scope="col">File</th></tr></thead><tbody>${rows}</tbody></table></div></section>`;
 }
 
-export async function libraryPage(env: Env, id: string): Promise<Response> {
+function langQueryParam(v: ReadmeVariantMeta): string {
+  const eff = effectiveLocale(v);
+  return eff || (v.isDefault ? "default" : v.path);
+}
+
+function readmeBlock(
+  lib: LibraryDetails,
+  readme: ReadmeVariantContent,
+  requested: string | null,
+  matchedRequested: boolean,
+): string {
+  const eff = effectiveLocale(readme);
+  const langAttr = eff || "en";
+  const dirAttr = readme.rtl ? ' dir="rtl"' : "";
+  const isSelected = (v: ReadmeVariantMeta) => v.path === readme.path;
+
+  let switcher = "";
+  if (lib.readmes.length > 1) {
+    const pills = lib.readmes
+      .map((v) => {
+        const param = langQueryParam(v);
+        const vEff = effectiveLocale(v);
+        const cur = isSelected(v);
+        const href = `/libraries/${encodeURIComponent(lib.id)}?lang=${encodeURIComponent(param)}`;
+        const hreflang = vEff ? ` hreflang="${esc(vEff)}"` : "";
+        return `<li><a class="pill${cur ? " is-current" : ""}" href="${esc(href)}"${hreflang}${cur ? ' aria-current="true"' : ""}>${esc(v.displayName)}</a></li>`;
+      })
+      .join("");
+    if (lib.readmes.length <= 6) {
+      switcher = `<nav class="readme-langs" aria-label="README languages"><ul class="pills">${pills}</ul></nav>`;
+    } else {
+      const options = lib.readmes
+        .map((v) => {
+          const param = langQueryParam(v);
+          const cur = isSelected(v);
+          const href = `/libraries/${encodeURIComponent(lib.id)}?lang=${encodeURIComponent(param)}`;
+          const vEff = effectiveLocale(v);
+          const label = vEff ? `${v.displayName} (${vEff})` : v.displayName;
+          return `<option value="${esc(href)}"${cur ? " selected" : ""}>${esc(label)}</option>`;
+        })
+        .join("");
+      switcher = `<div class="readme-langs-compact">
+        <label class="sr-only" for="readme-lang-select">README language</label>
+        <select id="readme-lang-select" class="readme-lang-select">${options}</select>
+        <details class="readme-lang-all"><summary>All languages (${lib.readmes.length})</summary><nav aria-label="README languages"><ul class="pills">${pills}</ul></nav></details>
+      </div>`;
+    }
+  }
+
+  const fallbackNote =
+    requested && !matchedRequested
+      ? `<p class="readme-fallback-note" role="status">No README is available for <code>${esc(requested)}</code>; showing <strong>${esc(readme.displayName)}</strong>.</p>`
+      : "";
+  const sourceLink = readme.sourceUrl
+    ? ` &middot; <a href="${esc(readme.sourceUrl)}" rel="noopener noreferrer">Source</a>`
+    : "";
+  const facts = lib.facts as { defaultBranch?: string };
+  const html = renderReadmeHtml(readme.content, readme.format, {
+    repoUrl: lib.repo,
+    readmePath: readme.path,
+    defaultBranch: facts.defaultBranch || "main",
+    stripLangBar: lib.readmes.length > 1,
+  });
+
+  return `<section class="readme-section" aria-labelledby="readme-h">
+  <div class="readme-head">
+    <div class="readme-title-row">
+      <h2 id="readme-h">README</h2>
+      <p class="readme-meta"><code>${esc(readme.path)}</code>${eff ? ` &middot; <span class="badge">${esc(eff)}</span>` : ""}${readme.rtl ? ' <span class="badge">RTL</span>' : ""}${sourceLink}</p>
+    </div>
+    ${switcher}
+  </div>
+  ${fallbackNote}
+  <div class="readme-body" lang="${esc(langAttr)}"${dirAttr}>${html}</div>
+</section>`;
+}
+
+export async function libraryPage(env: Env, id: string, req?: Request, url?: URL): Promise<Response> {
   if (!ID_PATTERN.test(id)) return notFoundPage(env);
   const [lib, ecos] = await Promise.all([getLibrary(env.DB, id, env.SITE_URL), listEcosystems(env.DB)]);
   if (!lib) return notFoundPage(env);
+  const requestedLang = url?.searchParams.get("lang")?.trim().slice(0, 64) || null;
+  let readmeSection = "";
+  let varyAcceptLanguage = false;
+  if (lib.readmes.length > 0) {
+    const acceptLang = req?.headers.get("Accept-Language") ?? null;
+    const prefs = [...(requestedLang ? [requestedLang] : []), ...parseAcceptLanguage(acceptLang)];
+    const resolved = resolveReadmeVariant(lib.readmes, prefs);
+    if (resolved) {
+      const content = await getLibraryReadme(env.DB, lib.id, resolved.variant.path);
+      if (content) {
+        readmeSection = readmeBlock(lib, content, requestedLang, resolved.matchedRequested);
+        if (!requestedLang && lib.readmes.length > 1) varyAcceptLanguage = true;
+      }
+    }
+  }
   const eco = ecoName(ecos, lib.ecosystem);
   const facts = lib.facts as { sources?: string[]; fetchedAt?: string };
   const factRows: [string, string][] = [
@@ -200,6 +293,7 @@ export async function libraryPage(env: Env, id: string): Promise<Response> {
     <div class="library-main">
       ${lib.description && lib.description !== lib.summary ? `<section aria-labelledby="about-h"><h2 id="about-h">About</h2><p>${esc(lib.description)}</p></section>` : ""}
       ${installBlock(lib)}
+      ${readmeSection}
       ${versionsBlock(lib)}
     </div>
     <aside class="library-facts" aria-label="Facts">
@@ -243,6 +337,9 @@ export async function libraryPage(env: Env, id: string): Promise<Response> {
       },
       body,
     ),
+    200,
+    300,
+    varyAcceptLanguage ? { Vary: "Accept-Language" } : undefined,
   );
 }
 

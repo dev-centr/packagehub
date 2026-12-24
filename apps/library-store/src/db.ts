@@ -1,5 +1,5 @@
 import { libtoolboxLink, packagehubLink } from "./deeplink";
-import type { Collection, Ecosystem, LibraryCard, LibraryDetails } from "./model";
+import type { Collection, Ecosystem, LibraryCard, LibraryDetails, ReadmeFormat, ReadmeVariantContent, ReadmeVariantMeta } from "./model";
 
 type Row = Record<string, unknown>;
 
@@ -50,6 +50,7 @@ export function toDetails(r: Row, siteUrl: string): LibraryDetails {
     versions: json(r.versions_json, []),
     install: json(r.install_json, []),
     deepLinks: { libtoolbox: libtoolboxLink(card.ecosystem, card.id), packagehub: packagehubLink(card.ecosystem, card.id) },
+    readmes: json<ReadmeVariantMeta[]>(r.readmes_json, []),
     facts: json(r.facts_json, {}),
     revision: String(r.revision),
     updatedAt: String(r.updated_at),
@@ -158,4 +159,44 @@ export async function changesSince(db: D1Database, since: string): Promise<{ cha
     .bind(since)
     .all<{ id: string }>();
   return { changed: changed.results.map((r) => r.id), removed: removed.results.map((r) => r.id) };
+}
+
+function toReadmeMeta(r: Row): ReadmeVariantMeta {
+  return {
+    locale: String(r.locale ?? ""),
+    declaredLocale: String(r.declared_locale ?? ""),
+    isDefault: Number(r.is_default ?? 0) === 1,
+    path: String(r.path),
+    format: String(r.format) as ReadmeFormat,
+    displayName: String(r.display_name ?? ""),
+    rtl: Number(r.rtl ?? 0) === 1,
+    sourceUrl: String(r.source_url ?? ""),
+  };
+}
+
+export async function listLibraryReadmes(db: D1Database, libraryId: string): Promise<ReadmeVariantMeta[]> {
+  const { results } = await db
+    .prepare(
+      `SELECT locale, declared_locale, is_default, path, format, display_name, rtl, source_url
+       FROM library_readmes WHERE library_id = ?1 ORDER BY is_default DESC, lower(locale) ASC`,
+    )
+    .bind(libraryId)
+    .all<Row>();
+  return results.map(toReadmeMeta);
+}
+
+export async function getLibraryReadme(db: D1Database, libraryId: string, path: string): Promise<ReadmeVariantContent | null> {
+  const row = await db
+    .prepare(
+      `SELECT locale, declared_locale, is_default, path, format, display_name, rtl, source_url, content, updated_at
+       FROM library_readmes WHERE library_id = ?1 AND path = ?2`,
+    )
+    .bind(libraryId, path)
+    .first<Row>();
+  if (!row) return null;
+  return {
+    ...toReadmeMeta(row),
+    content: String(row.content ?? ""),
+    updatedAt: String(row.updated_at ?? ""),
+  };
 }

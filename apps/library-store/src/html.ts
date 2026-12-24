@@ -20,7 +20,7 @@ export function qs(params: Record<string, string | undefined>): string {
   return s ? `?${s}` : "";
 }
 
-export function htmlResponse(body: string, status = 200, maxAge = 300): Response {
+export function htmlResponse(body: string, status = 200, maxAge = 300, extraHeaders?: Record<string, string>): Response {
   return new Response(body, {
     status,
     headers: {
@@ -30,6 +30,7 @@ export function htmlResponse(body: string, status = 200, maxAge = 300): Response
       "Referrer-Policy": "strict-origin-when-cross-origin",
       "Content-Security-Policy":
         "default-src 'self'; img-src 'self' https: data:; style-src 'self'; script-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'",
+      ...extraHeaders,
     },
   });
 }

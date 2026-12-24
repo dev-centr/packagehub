@@ -9,12 +9,13 @@ The Library Store is the web catalog at [packagehub.dev](https://packagehub.dev)
 
 It is one Cloudflare Worker, `apps/library-store`, on the free plan:
 
-- **Pages**: server-rendered HTML, so every page reads without JavaScript and crawlers see the content. `/` is the catalog with search and filters (ecosystem, shelf, tag); `/libraries/{id}` is a library page with install commands, versions, downloads and Schema.org `SoftwareSourceCode` data. `/sitemap.xml` and `/robots.txt` are generated from the catalog.
-- **API**: the [catalog API](/docs/catalog-api) under `/api/catalog/v1`.
+- **Pages**: server-rendered HTML, so every page reads without JavaScript and crawlers see the content. `/` is the catalog with search and filters (ecosystem, shelf, tag); `/libraries/{id}` is a library page with install commands, localized README (`README.<locale>.<ext>` standard), versions, downloads and Schema.org `SoftwareSourceCode` data. `/sitemap.xml` and `/robots.txt` are generated from the catalog.
+- **Localized READMEs**: follows the [README internationalization](https://docs.devcentr.org/general-knowledge/reference/readme-internationalization/) standard. Reads root `README.<ext>`, root `README.<locale>.<ext>`, and `readme/README.<locale>.<ext>` into D1 (`library_readmes`), negotiates `Accept-Language` with `Vary: Accept-Language`, renders XSS-safe HTML with `lang`/`dir="rtl"`, resolves relative `readme/` asset links, strips manual language-bar comment blocks, and renders an accessible switcher (`?lang=`).
+- **API**: the [catalog API](/docs/catalog-api) under `/api/catalog/v1`, including `/api/catalog/v1/libraries/{id}/readme?lang=`.
 - **Data**: the D1 database `packagehub-catalog` on the rj-amdphreak Cloudflare account, which also holds the `packagehub.dev` zone and the release broker.
 - **Hosts**: `packagehub.dev` and `www.packagehub.dev` are Worker custom domains. `www` redirects to the apex.
 - Light and dark themes follow the system, with a header toggle. A manual choice is cleared when the system theme changes.
-- Agents get WebMCP tools (`get_site_entrypoints`, `search_libraries`, `get_library`, `open_library_page`) when the browser offers `document.modelContext`, and the search form is a declarative WebMCP form.
+- Agents get WebMCP tools (`get_site_entrypoints`, `search_libraries`, `get_library`, `get_library_readme`, `open_library_page`) when the browser offers `document.modelContext`, and the search form is a declarative WebMCP form.
 
 ## Seeding the catalog
 

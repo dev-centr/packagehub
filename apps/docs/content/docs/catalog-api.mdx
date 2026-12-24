@@ -24,7 +24,8 @@ All read endpoints are public `GET` (or `HEAD`) requests that return JSON and ne
 | `/collections?ecosystem=` | Shelves, optionally within one ecosystem: `[{id, ecosystem, name, summary, libraries}]` |
 | `/tags?ecosystem=` | Tags with counts: `[{tag, libraries}]` |
 | `/libraries?ecosystem=&collection=&tag=&q=&cursor=&limit=` | `{items, total, nextCursor, revision}`. `items` are library cards. `limit` is 1 to 100 (default 24). Pass `nextCursor` back as `cursor` for the next page; it is `null` on the last page |
-| `/libraries/{id}` | One library's details |
+| `/libraries/{id}` | One library's details (including lightweight `readmes` variant metadata) |
+| `/libraries/{id}/readme?lang=` | Resolved README content (`{libraryId, requested, resolved, matchedRequested, content, available}`). Negotiates `Accept-Language` with `Vary: Accept-Language` when `lang` is omitted |
 | `/libraries/{id}/related` | Related libraries with relation and note |
 | `/libraries/{id}/demo` | The runnable demo declaration, or `404` |
 | `/libraries/{id}/download?version=` | `302` redirect to the upstream file for the latest version, or for `version` |
@@ -84,6 +85,7 @@ Card fields plus:
 | `versions` | `[{version, publishedAt?, download?}]` | Up to 10 recent stable versions, newest first |
 | `install` | `[{manager, command}]` | Install commands or manifest lines per package manager (npm, pnpm, yarn, bun, flutter, pubspec.yaml, dub, dub.sdl, dub.json, git) |
 | `deepLinks` | `{libtoolbox, packagehub}` | Links that open the library in the desktop apps. See [Deep links](/docs/deep-links) |
+| `readmes` | `[{locale, declaredLocale, isDefault, path, format, displayName, rtl, sourceUrl}]` | Discovered README variants per the [README internationalization](https://docs.devcentr.org/general-knowledge/reference/readme-internationalization/) standard (`README.<locale>.<ext>` at root or `readme/`). Full text is served separately by `/libraries/{id}/readme` so `/snapshot` stays small |
 | `facts` | `{sources, fetchedAt, archived}` | Which registries the facts came from and when they were read |
 | `screenshots` | `[{label, url, width, height, alt}]` | Images shown in the details gallery. Only images the author or a curator supplied, or official images from the library's repo or docs |
 | `demos` | `[{label, url}]` | Hosted or external demos |

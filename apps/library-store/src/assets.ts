@@ -45,6 +45,14 @@ export const SITE_JS = `(function () {
     });
   });
 
+  // README language dropdown navigation (progressive enhancement over <details> links).
+  var readmeSelect = document.getElementById("readme-lang-select");
+  if (readmeSelect) {
+    readmeSelect.addEventListener("change", function () {
+      if (readmeSelect.value) window.location.href = readmeSelect.value;
+    });
+  }
+
   // "Open in Library Toolbox": try the deep link, then offer the download when nothing took it.
   var open = document.getElementById("open-in-app");
   var fallback = document.getElementById("open-fallback");
@@ -96,6 +104,18 @@ export const SITE_JS = `(function () {
         inputSchema: { type: "object", properties: { id: { type: "string" } }, required: ["id"] },
         execute: function (input) {
           return fetch(api + "/libraries/" + encodeURIComponent(input.id)).then(function (r) { return r.json(); }).then(text);
+        }
+      });
+      mc.registerTool({
+        name: "get_library_readme",
+        description: "Read a library's README in the requested BCP 47 locale (or best match / default) plus available translations.",
+        inputSchema: { type: "object", properties: {
+          id: { type: "string" },
+          lang: { type: "string", description: "Optional BCP 47 locale tag, e.g. en, ja, pt-BR, zh-CN, or default" }
+        }, required: ["id"] },
+        execute: function (input) {
+          var q = input && input.lang ? "?lang=" + encodeURIComponent(input.lang) : "";
+          return fetch(api + "/libraries/" + encodeURIComponent(input.id) + "/readme" + q).then(function (r) { return r.json(); }).then(text);
         }
       });
       mc.registerTool({

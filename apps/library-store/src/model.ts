@@ -1,3 +1,7 @@
+import type { ReadmeVariantMeta } from "./readme-i18n";
+
+export type { ReadmeFormat, ReadmeVariantContent, ReadmeVariantMeta } from "./readme-i18n";
+
 export interface Registry {
   registry: string;
   name: string;
@@ -46,9 +50,18 @@ export interface LibraryDetails extends LibraryCard {
   versions: Version[];
   install: InstallSnippet[];
   deepLinks: { libtoolbox: string; packagehub: string };
+  readmes: ReadmeVariantMeta[];
   facts: Record<string, unknown>;
   revision: string;
   updatedAt: string;
+}
+export interface ReadmeResponse {
+  libraryId: string;
+  requested: string | null;
+  resolved: ReadmeVariantMeta;
+  matchedRequested: boolean;
+  content: string;
+  available: ReadmeVariantMeta[];
 }
 export interface Ecosystem {
   id: string;

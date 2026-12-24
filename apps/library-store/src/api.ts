@@ -3,6 +3,7 @@ import {
   catalogRevision,
   changesSince,
   getLibrary,
+  getLibraryReadme,
   listCollections,
   listEcosystems,
   listTags,
@@ -10,6 +11,7 @@ import {
 } from "./db";
 import { ID_PATTERN } from "./deeplink";
 import type { Env } from "./env";
+import { parseAcceptLanguage, resolveReadmeVariant } from "./readme-i18n";
 
 export const API_BASE = "/api/catalog/v1";
 const MAX_LIMIT = 100;
@@ -36,7 +38,7 @@ async function etagFor(body: string): Promise<string> {
   return `"${hex}"`;
 }
 
-export async function jsonResponse(req: Request, data: unknown, maxAge = 300): Promise<Response> {
+export async function jsonResponse(req: Request, data: unknown, maxAge = 300, extraHeaders?: Record<string, string>): Promise<Response> {
   const body = JSON.stringify(data);
   const etag = await etagFor(body);
   const headers: Record<string, string> = {
@@ -44,6 +46,7 @@ export async function jsonResponse(req: Request, data: unknown, maxAge = 300): P
     ETag: etag,
     "Cache-Control": `public, max-age=${maxAge}`,
     ...CORS,
+    ...extraHeaders,
   };
   // Cloudflare weakens the ETag (W/"...") when it compresses the body, so compare without the W/ prefix.
   const inm = req.headers.get("If-None-Match");
@@ -84,7 +87,7 @@ export async function handleApi(req: Request, env: Env, url: URL): Promise<Respo
       version: 1,
       revision: await catalogRevision(db),
       docs: `${env.DOCS_URL}/catalog-api/`,
-      endpoints: ["/ecosystems", "/collections", "/tags", "/libraries", "/libraries/{id}", "/libraries/{id}/related", "/libraries/{id}/demo", "/libraries/{id}/download", "/snapshot", "/changes?since="],
+      endpoints: ["/ecosystems", "/collections", "/tags", "/libraries", "/libraries/{id}", "/libraries/{id}/readme", "/libraries/{id}/related", "/libraries/{id}/demo", "/libraries/{id}/download", "/snapshot", "/changes?since="],
     });
   }
   if (path === "/ecosystems") return jsonResponse(req, await listEcosystems(db));
@@ -119,7 +122,7 @@ export async function handleApi(req: Request, env: Env, url: URL): Promise<Respo
     return jsonResponse(req, { since, revision: await catalogRevision(db), ...(await changesSince(db, since)) }, 60);
   }
 
-  const m = /^\/libraries\/([^/]+)(?:\/(related|demo|download))?$/.exec(path);
+  const m = /^\/libraries\/([^/]+)(?:\/(related|demo|download|readme))?$/.exec(path);
   if (m) {
     const id = decodeURIComponent(m[1]);
     if (!ID_PATTERN.test(id)) return apiError(404, "not-found", `No library with id "${id}".`);
@@ -127,6 +130,29 @@ export async function handleApi(req: Request, env: Env, url: URL): Promise<Respo
     if (!lib) return apiError(404, "not-found", `No library with id "${id}".`);
     if (!m[2]) return jsonResponse(req, lib);
     if (m[2] === "related") return jsonResponse(req, lib.related);
+    if (m[2] === "readme") {
+      if (!lib.readmes.length) return apiError(404, "not-found", `${lib.name} has no README indexed.`);
+      const requested = param(url, "lang") ?? null;
+      const prefs = [...(requested ? [requested] : []), ...parseAcceptLanguage(req.headers.get("Accept-Language"))];
+      const match = resolveReadmeVariant(lib.readmes, prefs);
+      if (!match) return apiError(404, "not-found", `${lib.name} has no README indexed.`);
+      const row = await getLibraryReadme(db, lib.id, match.variant.path);
+      if (!row) return apiError(404, "not-found", `README file "${match.variant.path}" is missing for ${lib.name}.`);
+      const extra = !requested && lib.readmes.length > 1 ? { Vary: "Accept-Language" } : undefined;
+      return jsonResponse(
+        req,
+        {
+          libraryId: lib.id,
+          requested,
+          resolved: match.variant,
+          matchedRequested: requested ? match.matchedRequested : true,
+          content: row.content,
+          available: lib.readmes,
+        },
+        300,
+        extra,
+      );
+    }
     if (m[2] === "demo") {
       return lib.demoRun ? jsonResponse(req, lib.demoRun) : apiError(404, "not-found", `${lib.name} declares no runnable demo.`);
     }
