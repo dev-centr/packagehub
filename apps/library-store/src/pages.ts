@@ -91,7 +91,23 @@ function cardRatingRow(lib: LibraryCard): string {
 }
 
 function card(lib: LibraryCard, ecos: Ecosystem[]): string {
-  const tags = lib.tags.slice(0, 4).map((t) => `<li><a href="/${qs({ tag: t })}">${esc(t)}</a></li>`).join("");
+  const tags = lib.tags
+    .slice(0, 4)
+    .map((t) =>
+      t === "oss"
+        ? `<li><a class="tag-oss" href="/${qs({ tag: t })}" title="Open-source software">OSS</a></li>`
+        : `<li><a href="/${qs({ tag: t })}">${esc(t)}</a></li>`,
+    )
+    .join("");
+  const metaParts = [
+    `<span class="meta-item meta-eco">${esc(ecoName(ecos, lib.ecosystem))}</span>`,
+    lib.latestVersion ? `<span class="meta-item meta-ver">v${esc(lib.latestVersion)}</span>` : "",
+    lib.license
+      ? `<span class="meta-item meta-license" title="${esc(lib.license)}"><span class="meta-license-text${lib.license.length > 10 ? " is-faded" : ""}">${esc(lib.license)}</span></span>`
+      : "",
+  ]
+    .filter(Boolean)
+    .join("");
   const showPreview = isVisualKind(lib.kind) && Boolean(lib.preview?.url);
   const isWide = Boolean(lib.preview && lib.preview.width / Math.max(1, lib.preview.height) > 1.85);
   const bodyHtml =
@@ -104,15 +120,17 @@ function card(lib: LibraryCard, ecos: Ecosystem[]): string {
     <div class="card-head-body">
       <div class="card-top">
         <h3><a href="/libraries/${esc(lib.id)}">${esc(lib.name)}</a></h3>
+        ${orgBadge(lib.publisher)}
       </div>
-      <p class="card-meta"><span>${esc(ecoName(ecos, lib.ecosystem))}</span>${lib.latestVersion ? `<span>v${esc(lib.latestVersion)}</span>` : ""}${lib.license ? `<span>${esc(lib.license)}</span>` : ""}</p>
+      <p class="card-meta">${metaParts}</p>
     </div>
-    ${orgBadge(lib.publisher)}
   </div>
   ${cardRatingRow(lib)}
   ${bodyHtml}
   <div class="card-foot">
-    ${tags ? `<ul class="tags" aria-label="Tags">${tags}</ul>` : "<span></span>"}
+    <div class="card-tags-wrap">
+      ${tags ? `<ul class="tags" aria-label="Tags">${tags}</ul>` : ""}
+    </div>
     ${lib.featured ? '<span class="badge badge-accent">Featured</span>' : ""}
   </div>
 </li>`;

@@ -162,7 +162,8 @@ beforeAll(async () => {
     }),
     lib("material-web", {
       kind: "utility",
-      tags_json: JSON.stringify(["lit", "material"]),
+      license: "LGPL-3.0-or-later",
+      tags_json: JSON.stringify(["lit", "material", "oss"]),
       rating_overall: 3.9,
       latest_published_at: "2026-07-15T00:00:00.000Z",
       summary: "Material utility summary text",
@@ -507,9 +508,16 @@ describe("Library Store pages", () => {
     expect(html).toContain('class="stars-svg stars-sm"');
     expect(html).toContain('tier-rising');
     expect(html).toContain('tier-solid');
-    // Top-right org badges
+    // Top-right org badges inside .card-top (so they don't narrow .card-meta)
     expect(html).toContain('src="/media/org-icon/dlang-supplemental"');
     expect(html).toContain('class="org-badge is-verified"');
+    expect(html).toMatch(/<div class="card-top">[\s\S]*?<a class="org-badge is-verified"/);
+    // Long license fades at trailing edge; two-line tag quota wrapper & OSS badge
+    expect(html).toContain('class="meta-license-text is-faded">LGPL-3.0-or-later');
+    expect(html).toContain('class="meta-license-text">MIT');
+    expect(html).toContain('class="card-tags-wrap"');
+    expect(html).toContain('class="tag-oss"');
+    expect(html).toContain('>OSS</a>');
     // Sort bar
     expect(html).toContain('aria-label="Sort libraries"');
     expect(html).toContain("New &amp; Rising");

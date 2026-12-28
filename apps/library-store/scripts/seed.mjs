@@ -764,6 +764,24 @@ function cleanLicense(v) {
   return ["NOASSERTION", "UNLICENSED", "SEE LICENSE IN LICENSE", "OTHER"].includes(v) ? "" : v;
 }
 const PUB_LICENSES = { mit: "MIT", "bsd-3-clause": "BSD-3-Clause", "bsd-2-clause": "BSD-2-Clause", "apache-2.0": "Apache-2.0", "mpl-2.0": "MPL-2.0", "lgpl-3.0": "LGPL-3.0", "gpl-3.0": "GPL-3.0", "bsl-1.0": "BSL-1.0", isc: "ISC", "ofl-1.1": "OFL-1.1" };
+const OSS_SPDX = new Set([
+  "MIT", "Apache-2.0", "BSD-2-Clause", "BSD-3-Clause", "BSL-1.0", "ISC", "MPL-2.0",
+  "LGPL-2.0-only", "LGPL-2.0-or-later", "LGPL-2.1-only", "LGPL-2.1-or-later",
+  "LGPL-3.0-only", "LGPL-3.0-or-later", "LGPL-3.0",
+  "GPL-2.0-only", "GPL-2.0-or-later", "GPL-3.0-only", "GPL-3.0-or-later", "GPL-3.0",
+  "AGPL-3.0-only", "AGPL-3.0-or-later", "Zlib", "Unlicense", "CC0-1.0", "0BSD",
+  "EUPL-1.2", "Artistic-2.0", "EPL-2.0", "OFL-1.1",
+]);
+function isOssLicense(license) {
+  if (!license) return false;
+  const parts = String(license).split(/\s+(?:AND|OR)\s+/i).map((p) => p.trim().replace(/^\(|\)$/g, "")).filter(Boolean);
+  return parts.length > 0 && parts.every((p) => OSS_SPDX.has(p));
+}
+function withOssTag(tags, license) {
+  const list = Array.isArray(tags) ? [...tags] : [];
+  if (isOssLicense(license) && !list.includes("oss")) list.push("oss");
+  return list;
+}
 const isoDate = (d) => (d ? new Date(/Z|[+-]\d\d:?\d\d$/.test(d) ? d : d + "Z").toISOString() : "");
 
 // ---------- per-source readers ----------
@@ -941,6 +959,7 @@ async function readLibrary(lib, mirroredIcons = {}) {
   const kind = lib.kind || "component";
   const ratingInfo = computeRating(lib.rating, kind);
   const publisherId = inferPublisherId(lib, repo?.url ?? "");
+  const license = (reg?.source === "DUB" && repo?.license) || reg?.license || repo?.license || "";
   return {
     id: lib.id,
     name: lib.name,
@@ -952,10 +971,10 @@ async function readLibrary(lib, mirroredIcons = {}) {
     cardThumb: buildCardThumb(lib.id, captured, mergedShots, lib.name),
     featured: lib.featured,
     collections: lib.collections,
-    tags: lib.tags,
+    tags: withOssTag(lib.tags, license),
     summary,
     description: repo?.description && repo.description !== summary ? repo.description : "",
-    license: (reg?.source === "DUB" && repo?.license) || reg?.license || repo?.license || "",
+    license,
     repo: repo?.url ?? "",
     homepage: reg?.homepage || repo?.homepage || "",
     icon,
@@ -1101,7 +1120,7 @@ if (offline) {
       cardThumb: buildCardThumb(old.id, captured, mergedShots, c.name),
       featured: c.featured,
       collections: c.collections,
-      tags: c.tags,
+      tags: withOssTag(c.tags, old.license),
       icon: mirroredIcons[old.id]?.url || c.icon || "",
       demos: c.demos ?? [],
       examples: c.examples ?? [],
@@ -1153,6 +1172,7 @@ if (offline) {
         examples: lib.examples ?? old.examples ?? [],
         related: lib.related ?? old.related ?? [],
         demoRun: lib.demoRun ?? old.demoRun ?? null,
+        tags: withOssTag(lib.tags ?? old.tags, old.license),
         screenshots: mergedShots,
       });
       console.warn(`kept  ${lib.id}: ${err.message}; reusing facts from ${old.facts.fetchedAt}`);
