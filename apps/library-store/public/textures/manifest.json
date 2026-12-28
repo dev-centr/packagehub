@@ -1,0 +1,38 @@
+{
+  "version": "c21b774f",
+  "size": 192,
+  "files": [
+    {
+      "name": "granite-r0.webp",
+      "bytes": 20534
+    },
+    {
+      "name": "granite-r90.webp",
+      "bytes": 20534
+    },
+    {
+      "name": "granite-r180.webp",
+      "bytes": 20550
+    },
+    {
+      "name": "granite-r270.webp",
+      "bytes": 20532
+    },
+    {
+      "name": "granite-fx.webp",
+      "bytes": 20554
+    },
+    {
+      "name": "granite-fx-r90.webp",
+      "bytes": 20544
+    },
+    {
+      "name": "granite-fx-r180.webp",
+      "bytes": 20556
+    },
+    {
+      "name": "granite-fx-r270.webp",
+      "bytes": 20538
+    }
+  ]
+}

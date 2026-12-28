@@ -16,3 +16,7 @@
 /screenshots/:id/card-thumb*.webp
   Cache-Control: public, max-age=31536000, immutable
   X-Content-Type-Options: nosniff
+
+/textures/*
+  Cache-Control: public, max-age=31536000, immutable
+  X-Content-Type-Options: nosniff

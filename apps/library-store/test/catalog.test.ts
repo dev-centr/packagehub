@@ -654,6 +654,9 @@ describe("Library Store pages", () => {
     expect(cssText).toContain('font-family: "Inter Variable"');
     expect(cssText).toContain('font-family: "DM Sans Variable"');
     expect(cssText).toContain(`/assets/grain.svg?v=${GRAIN_HASH}`);
+    expect(cssText).toContain("/textures/granite-r0.webp?v=");
+    expect(cssText).toContain("/textures/granite-fx-r270.webp?v=");
+    expect(cssText).not.toContain(".card.card-featured .card-foot");
     expect(cssText).not.toContain("fonts.googleapis.com");
     const grain = await get(`/assets/grain.svg?v=${GRAIN_HASH}`);
     expect(grain.status).toBe(200);
