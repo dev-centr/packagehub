@@ -41,6 +41,8 @@ ${meta.noindex ? '<meta name="robots" content="noindex">' : ""}
 <meta property="og:url" content="${esc(canonical)}">
 <meta property="og:site_name" content="PackageHub Library Store">
 <link rel="icon" href="/favicon.svg?v=${FAVICON_HASH}" type="image/svg+xml">
+<link rel="preload" as="font" type="font/woff2" href="/fonts/inter-latin-opsz-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/fonts/dm-sans-latin-opsz-normal.woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css?v=${SITE_CSS_HASH}">
 <script src="/assets/theme-boot.js?v=${THEME_BOOT_HASH}"></script>
 ${meta.jsonLd.map((d) => `<script type="application/ld+json">${ldJson(d)}</script>`).join("\n")}

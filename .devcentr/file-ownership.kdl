@@ -1,0 +1,22 @@
+// Who is responsible for config and spec files this repo maintains.
+// Schemas stay in their own catalogs. Switchyard reads this file plus agent-rules catalogs/file-roles.kdl.
+
+catalog "file-ownership" version "1" {
+  owner "dev-centr/config-file-ownership" {
+    repository "https://github.com/dev-centr/agent-rules"
+    glyph agents
+    file ".devcentr/file-ownership.kdl" {
+      scope sole
+      role "Ownership claims for config and spec files this repo maintains."
+    }
+  }
+
+  owner "dev-centr/font-project-lock" {
+    repository "https://github.com/dev-centr/agent-rules"
+    glyph agents
+    file ".devcentr/fonts.kdl" {
+      scope sole
+      role "Pinned project typeface lockfile for PackageHub."
+    }
+  }
+}

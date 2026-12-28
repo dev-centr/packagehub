@@ -523,6 +523,10 @@ describe("Library Store pages", () => {
     expect(html).toContain("New &amp; Rising");
     expect(html).toContain("Solid Picks");
     expect(html).toContain('href="/icons"');
+    expect(html).toContain('<link rel="preload" as="font" type="font/woff2" href="/fonts/inter-latin-opsz-normal.woff2" crossorigin>');
+    expect(html).toContain('<link rel="preload" as="font" type="font/woff2" href="/fonts/dm-sans-latin-opsz-normal.woff2" crossorigin>');
+    expect(html).not.toContain("fonts.googleapis.com");
+    expect(html).not.toContain("fonts.gstatic.com");
     expect(html).toContain('class="select-wrap"');
     expect(html).toContain('class="select-caret"');
     expect(html).not.toContain('>PH<');
@@ -628,6 +632,10 @@ describe("Library Store pages", () => {
     const verCss = await get(`/assets/site.css?v=${SITE_CSS_HASH}`);
     expect(verCss.headers.get("Content-Type")).toContain("text/css");
     expect(verCss.headers.get("Cache-Control")).toContain("immutable");
+    const cssText = await verCss.text();
+    expect(cssText).toContain('font-family: "Inter Variable"');
+    expect(cssText).toContain('font-family: "DM Sans Variable"');
+    expect(cssText).not.toContain("fonts.googleapis.com");
     const unvCss = await get("/assets/site.css");
     expect(unvCss.headers.get("Cache-Control")).toContain("max-age=300");
     const svg = await (await get("/assets/brand-mark.svg")).text();

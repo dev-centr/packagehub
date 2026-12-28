@@ -1,0 +1,5 @@
+fonts {
+  preference oss
+  role ui_sans face "inter" tier oss install web
+  role display face "dm-sans" tier oss install web
+}
