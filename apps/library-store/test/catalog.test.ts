@@ -658,6 +658,7 @@ describe("Library Store pages", () => {
     expect(cssText).toContain("/textures/granite-fx-r270.webp?v=");
     expect(cssText).toContain("--hero-bg:");
     expect(cssText).toContain("--hero-edge:");
+    expect(cssText).toContain("--footer-fade-angle:");
     expect(cssText).not.toContain(".card.card-featured .card-foot");
     expect(cssText).not.toContain("fonts.googleapis.com");
     const grain = await get(`/assets/grain.svg?v=${GRAIN_HASH}`);
@@ -677,6 +678,7 @@ describe("Library Store pages", () => {
     expect(js).toContain("get_library_readme");
     expect(js).toContain("syncThemePictures");
     expect(js).toContain("--hero-edge");
+    expect(js).toContain("--footer-fade-angle");
     expect(js).toContain('localStorage.removeItem("ph-theme")');
   });
 

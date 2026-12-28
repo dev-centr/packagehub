@@ -90,6 +90,8 @@ export const SITE_JS = `(function () {
   label();
   syncThemePictures();
   applyHeroEdge();
+  var footerEl = document.querySelector(".site-footer");
+  if (footerEl) footerEl.style.setProperty("--footer-fade-angle", Math.floor(Math.random() * 360) + "deg");
   if (toggle) toggle.addEventListener("click", function () {
     var next = root.dataset.theme === "dark" ? "light" : "dark";
     root.dataset.theme = next;
