@@ -419,9 +419,22 @@ describe("combined status page", () => {
     expect(html).toContain('aria-label="GitHub"');
     expect(html).toContain("st-delivered");
     expect(html).not.toContain("<script");
-    // The original page keeps its tables, with the plain labels.
+    // The original page keeps its tables, with the plain labels and human-readable flow guide.
     const v1 = await (await get(env, "/")).text();
     expect(v1).toContain("Subscribed via");
     expect(v1).toContain("Releases followed");
+    expect(v1).toContain('class="flow-svg"');
+    expect(v1).toContain("Connect a repository in 3 steps");
+    expect(v1).not.toContain("<script");
+
+    const fav = await get(env, "/favicon.svg");
+    expect(fav.status).toBe(200);
+    expect(fav.headers.get("content-type")).toMatch(/image\/svg\+xml/);
+    const robots = await get(env, "/robots.txt");
+    expect(robots.status).toBe(200);
+    expect(await robots.text()).toContain("Sitemap: https://broker.packagehub.dev/sitemap.xml");
+    const sitemap = await get(env, "/sitemap.xml");
+    expect(sitemap.status).toBe(200);
+    expect(await sitemap.text()).toContain("https://broker.packagehub.dev/v2");
   });
 });

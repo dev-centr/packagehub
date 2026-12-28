@@ -4,6 +4,7 @@ import type { Env } from "./env";
 import { processDueDeliveries } from "./fanout";
 import { GitHubClient } from "./github";
 import { indexPending, reindexAll } from "./indexer";
+import { BRAND_MARK_SVG } from "./icons";
 import { pollPublishers } from "./poller";
 import { statusPage, statusPageCombined } from "./status-page";
 import { json, nowIso } from "./util";
@@ -20,6 +21,22 @@ export default {
     if (req.method !== "GET" && req.method !== "HEAD") return json({ error: "method not allowed" }, 405, { allow: "GET, HEAD" });
     if (path === "/") return statusPage(req, env);
     if (path === "/v2") return statusPageCombined(req, env);
+    if (path === "/favicon.svg") {
+      return new Response(BRAND_MARK_SVG, {
+        headers: { "content-type": "image/svg+xml; charset=utf-8", "cache-control": "public, max-age=86400" },
+      });
+    }
+    if (path === "/robots.txt") {
+      return new Response("User-agent: *\nAllow: /\nSitemap: https://broker.packagehub.dev/sitemap.xml\n", {
+        headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "public, max-age=86400" },
+      });
+    }
+    if (path === "/sitemap.xml") {
+      const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>https://broker.packagehub.dev/</loc></url>\n  <url><loc>https://broker.packagehub.dev/v2</loc></url>\n</urlset>\n`;
+      return new Response(xml, {
+        headers: { "content-type": "application/xml; charset=utf-8", "cache-control": "public, max-age=86400" },
+      });
+    }
     if (path.startsWith("/api/")) return handleApi(req, env, path);
     return json({ error: "not found" }, 404);
   },
