@@ -18,6 +18,7 @@ export function layout(env: Env, meta: PageMeta, body: string): string {
   const canonical = `${env.SITE_URL}${meta.path}`;
   const nav = [
     ["Libraries", "/"],
+    ["Icon guide", "/icons"],
     ["Catalog API", "/api/catalog/v1"],
     ["Docs", `${env.DOCS_URL}/`],
     ["Release broker", env.BROKER_URL],
@@ -73,6 +74,7 @@ ${body}
     <div>
       <p class="footer-head">Developers</p>
       <ul>
+        <li><a href="/icons">Icon guide</a></li>
         <li><a href="${esc(env.DOCS_URL)}/catalog-api/">Catalog API</a></li>
         <li><a href="${esc(env.DOCS_URL)}/deep-links/">Deep links</a></li>
         <li><a href="${esc(env.BROKER_URL)}">Release broker</a></li>

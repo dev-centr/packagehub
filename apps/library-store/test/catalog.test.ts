@@ -110,6 +110,7 @@ beforeAll(async () => {
     lib("shoelace", {
       name: "Shoelace",
       summary: "A forward-thinking library of web components",
+      icon: "/library-icons/shoelace.svg",
       demos_json: JSON.stringify([{ label: "Official Demo", url: "https://shoelace.style/" }]),
       examples_json: JSON.stringify([{ label: "Guide", url: "https://shoelace.style/getting-started/overview" }]),
       screenshots_json: JSON.stringify([
@@ -294,6 +295,11 @@ describe("Library Store pages", () => {
     expect(html).toContain('toolname="search_libraries"');
     expect(html).toContain('id="theme-toggle"');
     expect(html).toContain('"@type":"WebSite"');
+    expect(html).toContain('class="lib-icon lib-icon-card lib-icon-img"');
+    expect(html).toContain('src="/library-icons/shoelace.svg"');
+    expect(html).toContain('class="lib-icon lib-icon-card lib-icon-empty"');
+    expect(html).toContain('href="/icons"');
+    expect(html).not.toMatch(/\sstyle="/i);
   });
 
   it("filters the HTML catalog with query parameters", async () => {
@@ -311,6 +317,9 @@ describe("Library Store pages", () => {
     expect(html).toContain('id="shot-lightbox"');
     expect(html).toContain('href="https://shoelace.style/getting-started/overview"');
     expect(html).toContain("https://packagehub.dev/screenshots/shoelace/showcase.png");
+    expect(html).toContain('class="lib-icon lib-icon-detail lib-icon-img"');
+    expect(html).toContain('"image":"https://packagehub.dev/library-icons/shoelace.svg"');
+    expect(html).not.toContain("None yet —");
 
     const dewHtml = await (await get("/libraries/dew")).text();
     expect(dewHtml).toContain('href="libtoolbox://library/d/dew"');
@@ -319,8 +328,36 @@ describe("Library Store pages", () => {
     expect(dewHtml).toContain("Download 1.2.3 (.tgz)");
     expect(dewHtml).toContain('"@type":"SoftwareSourceCode"');
     expect(dewHtml).toContain('"@type":"BreadcrumbList"');
+    expect(dewHtml).toContain('class="lib-icon lib-icon-detail lib-icon-empty"');
+    expect(dewHtml).toContain('None yet — <a href="/icons">how to add or create one</a>');
     expect(dewHtml).toContain("&lt;b&gt;bold&lt;/b&gt;");
     expect(dewHtml).not.toContain("<b>bold</b>");
+    expect(dewHtml).not.toMatch(/\sstyle="/i);
+  });
+
+  it("renders the /icons guide page with resources, prompt copy, live missing list, and no inline styles", async () => {
+    const res = await get("/icons");
+    expect(res.status).toBe(200);
+    const html = await res.text();
+    expect(html).toContain('"@type":"CollectionPage"');
+    expect(html).toContain('id="free-icons"');
+    expect(html).toContain('id="free-ai"');
+    expect(html).toContain('id="paid-services"');
+    expect(html).toContain('id="meta-resources"');
+    expect(html).toContain('id="talent-stores"');
+    expect(html).toContain("https://lucide.dev");
+    expect(html).toContain("https://www.recraft.ai");
+    expect(html).toContain("https://thenounproject.com");
+    expect(html).toContain("https://nonprofit-resources.org");
+    expect(html).toContain("https://www.fiverr.com/categories/graphics-design/creative-logo-design");
+    expect(html).toContain('data-copy="Minimalist flat geometric app icon');
+    expect(html).toContain("1 of 4");
+    expect(html).toContain("3 libraries currently showing the placeholder");
+    expect(html).toContain('href="/libraries/dew"');
+    const missingPart = html.slice(html.indexOf('id="missing-icons"'));
+    expect(missingPart).toContain('href="/libraries/dew"');
+    expect(missingPart).not.toContain('href="/libraries/shoelace"');
+    expect(html).not.toMatch(/\sstyle="/i);
   });
 
   it("returns 404 pages for unknown libraries", async () => {
@@ -332,6 +369,7 @@ describe("Library Store pages", () => {
     expect(await (await get("/robots.txt")).text()).toContain("Sitemap: https://packagehub.dev/sitemap.xml");
     const xml = await (await get("/sitemap.xml")).text();
     expect(xml).toContain("<loc>https://packagehub.dev/libraries/dew</loc>");
+    expect(xml).toContain("<loc>https://packagehub.dev/icons</loc>");
     expect(xml).toContain("<loc>https://packagehub.dev/</loc>");
   });
 
@@ -345,6 +383,7 @@ describe("Library Store pages", () => {
     expect((await get("/assets/site.css")).headers.get("Content-Type")).toContain("text/css");
     const js = await (await get("/assets/site.js")).text();
     expect(js).toContain("document.modelContext");
+    expect(js).toContain("iconsGuide");
     expect(js).toContain("get_library_readme");
     expect(js).toContain("syncThemePictures");
     expect(js).toContain('localStorage.removeItem("ph-theme")');

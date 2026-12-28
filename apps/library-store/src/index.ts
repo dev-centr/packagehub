@@ -2,6 +2,7 @@ import { API_BASE, handleApi } from "./api";
 import { FAVICON_SVG, SITE_JS, THEME_BOOT_JS } from "./assets";
 import { SITE_CSS } from "./css";
 import type { Env } from "./env";
+import { iconGuidePage } from "./icon-guide";
 import { handleMediaImage } from "./media";
 import { homePage, libraryPage, notFoundPage, robotsTxt, sitemapXml } from "./pages";
 
@@ -23,6 +24,7 @@ export default {
 
     const path = url.pathname;
     if (path === "/") return homePage(env, url);
+    if (path === "/icons" || path === "/icons/") return iconGuidePage(env);
     if (path === "/robots.txt") return robotsTxt(env);
     if (path === "/sitemap.xml") return sitemapXml(env);
     if (path === "/assets/site.css") return asset(SITE_CSS, "text/css; charset=utf-8");

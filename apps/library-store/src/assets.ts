@@ -148,7 +148,7 @@ export const SITE_JS = `(function () {
         description: "List the main routes of the PackageHub Library Store and its catalog API.",
         inputSchema: { type: "object", properties: {} },
         execute: function () {
-          return text({ browse: "/", library: "/libraries/{id}", api: api, docs: document.body.getAttribute("data-docs") || "", deepLink: "libtoolbox://library/{ecosystem}/{id}" });
+          return text({ browse: "/", iconsGuide: "/icons", library: "/libraries/{id}", api: api, docs: document.body.getAttribute("data-docs") || "", deepLink: "libtoolbox://library/{ecosystem}/{id}" });
         }
       });
       mc.registerTool({

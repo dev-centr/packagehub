@@ -22,6 +22,7 @@ const appDir = join(here, "..");
 const seedDir = join(appDir, "seed");
 const outDir = join(seedDir, "out");
 const publicShotsDir = join(appDir, "public", "screenshots");
+const publicIconsManifest = join(appDir, "public", "library-icons", "manifest.json");
 const DB_NAME = "packagehub-catalog";
 const SITE_URL = "https://packagehub.dev";
 const MAX_VERSIONS = 10;
@@ -58,6 +59,7 @@ function readCuration() {
         related: [],
         demoRun: null,
         screenshotCapture: null,
+        icon: "",
         featured: false,
       };
       for (const c of n.children) {
@@ -68,6 +70,7 @@ function readCuration() {
         else if (c.name === "collections") lib.collections = c.args;
         else if (c.name === "tags") lib.tags = c.args;
         else if (c.name === "featured") lib.featured = c.args[0] === true;
+        else if (c.name === "icon") lib.icon = String(c.args[0] ?? "");
         else if (c.name === "demo") {
           const [label, url] = c.args.length >= 2 ? [c.args[0], c.args[1]] : ["Official Demo", c.args[0]];
           if (url) lib.demos.push({ label: String(label), url: String(url) });
@@ -143,6 +146,16 @@ function loadCapturedScreenshots(libId) {
     return Array.isArray(raw) ? raw : [];
   } catch {
     return [];
+  }
+}
+
+function loadMirroredIcons() {
+  if (!existsSync(publicIconsManifest)) return {};
+  try {
+    const raw = JSON.parse(readFileSync(publicIconsManifest, "utf8"));
+    return raw && typeof raw === "object" ? raw : {};
+  } catch {
+    return {};
   }
 }
 
@@ -741,7 +754,7 @@ async function readGithubReleases(full) {
   }));
 }
 
-async function readLibrary(lib) {
+async function readLibrary(lib, mirroredIcons = {}) {
   const fetchedAt = new Date().toISOString();
   const sources = [];
   let reg;
@@ -777,6 +790,7 @@ async function readLibrary(lib) {
   }
   const summary = reg?.summary || repo?.description || "";
   const captured = loadCapturedScreenshots(lib.id);
+  const icon = mirroredIcons[lib.id]?.url || lib.icon || "";
   return {
     id: lib.id,
     name: lib.name,
@@ -789,6 +803,7 @@ async function readLibrary(lib) {
     license: (reg?.source === "DUB" && repo?.license) || reg?.license || repo?.license || "",
     repo: repo?.url ?? "",
     homepage: reg?.homepage || repo?.homepage || "",
+    icon,
     registries: reg ? [reg.registry] : [],
     latestVersion,
     latestPublishedAt,
@@ -838,7 +853,7 @@ function buildSql(catalog) {
       .join(" ")
       .toLowerCase();
     const values = [
-      l.id, l.name, l.summary, l.description, l.ecosystem, "component", l.featured ? 1 : 0, l.license, l.repo, l.homepage, "",
+      l.id, l.name, l.summary, l.description, l.ecosystem, "component", l.featured ? 1 : 0, l.license, l.repo, l.homepage, l.icon ?? "",
       l.latestVersion, l.latestPublishedAt, JSON.stringify(l.download), JSON.stringify(l.registries), JSON.stringify(l.collections),
       JSON.stringify(l.tags), JSON.stringify(l.install), JSON.stringify(l.versions),
       JSON.stringify(l.screenshots ?? []), JSON.stringify(l.demos ?? []), JSON.stringify(l.examples ?? []),
@@ -881,6 +896,7 @@ function buildSql(catalog) {
 const catalogPath = join(seedDir, "catalog.json");
 let catalog;
 const cur = readCuration();
+const mirroredIcons = loadMirroredIcons();
 if (offline) {
   if (!existsSync(catalogPath)) throw new Error("seed/catalog.json is missing; run without --offline first");
   const prev = JSON.parse(readFileSync(catalogPath, "utf8"));
@@ -895,6 +911,7 @@ if (offline) {
       featured: c.featured,
       collections: c.collections,
       tags: c.tags,
+      icon: mirroredIcons[old.id]?.url || c.icon || "",
       demos: c.demos ?? [],
       examples: c.examples ?? [],
       related: c.related ?? [],
@@ -919,7 +936,7 @@ if (offline) {
   const failed = [];
   for (const lib of cur.libraries) {
     try {
-      const l = await readLibrary(lib);
+      const l = await readLibrary(lib, mirroredIcons);
       libraries.push(l);
       console.log(`ok    ${lib.id.padEnd(26)} ${l.latestVersion.padEnd(10)} ${(l.license || "-").padEnd(18)} ${l.facts.sources.join("+")}`);
     } catch (err) {
@@ -929,6 +946,7 @@ if (offline) {
       const captured = loadCapturedScreenshots(lib.id);
       libraries.push({
         ...old,
+        icon: mirroredIcons[lib.id]?.url || lib.icon || old.icon || "",
         demos: lib.demos ?? old.demos ?? [],
         examples: lib.examples ?? old.examples ?? [],
         related: lib.related ?? old.related ?? [],

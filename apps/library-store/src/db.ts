@@ -201,6 +201,27 @@ export async function getLibraryReadme(db: D1Database, libraryId: string, path: 
   };
 }
 
+export interface IconCoverageRow {
+  id: string;
+  name: string;
+  ecosystem: string;
+  repo: string;
+  icon: string;
+}
+
+export async function listIconCoverage(db: D1Database): Promise<IconCoverageRow[]> {
+  const { results } = await db
+    .prepare("SELECT id, name, ecosystem, repo, icon FROM libraries ORDER BY featured DESC, lower(name) ASC")
+    .all<Row>();
+  return results.map((r) => ({
+    id: String(r.id),
+    name: String(r.name),
+    ecosystem: String(r.ecosystem),
+    repo: String(r.repo ?? ""),
+    icon: String(r.icon ?? ""),
+  }));
+}
+
 /** Return the subset of image hashes that exist in D1 `readme_images`. */
 export async function listIndexedImageHashes(db: D1Database, hashes: string[]): Promise<Set<string>> {
   const unique = [...new Set(hashes.filter((h) => /^[0-9a-f]{24}$/.test(h)))];

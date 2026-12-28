@@ -48,14 +48,29 @@ function forgeIconSvg(forge: ForgeKind): string {
   }
 }
 
+function libraryIcon(icon: string, size: "card" | "detail"): string {
+  const px = size === "detail" ? 56 : 40;
+  const safe = icon && (icon.startsWith("/") || /^https?:\/\//i.test(icon));
+  if (safe) {
+    const lazy = size === "card" ? ' loading="lazy"' : "";
+    return `<span class="lib-icon lib-icon-${size} lib-icon-img"><img src="${esc(icon)}" alt="" width="${px}" height="${px}"${lazy} decoding="async"></span>`;
+  }
+  return `<span class="lib-icon lib-icon-${size} lib-icon-empty" aria-hidden="true" title="No icon yet"></span>`;
+}
+
 function card(lib: LibraryCard, ecos: Ecosystem[]): string {
   const tags = lib.tags.slice(0, 4).map((t) => `<li><a href="/${qs({ tag: t })}">${esc(t)}</a></li>`).join("");
   return `<li class="card">
-  <div class="card-top">
-    <h3><a href="/libraries/${esc(lib.id)}">${esc(lib.name)}</a></h3>
-    ${lib.featured ? '<span class="badge badge-accent">Featured</span>' : ""}
+  <div class="card-head">
+    ${libraryIcon(lib.icon, "card")}
+    <div class="card-head-body">
+      <div class="card-top">
+        <h3><a href="/libraries/${esc(lib.id)}">${esc(lib.name)}</a></h3>
+        ${lib.featured ? '<span class="badge badge-accent">Featured</span>' : ""}
+      </div>
+      <p class="card-meta"><span>${esc(ecoName(ecos, lib.ecosystem))}</span>${lib.latestVersion ? `<span>v${esc(lib.latestVersion)}</span>` : ""}${lib.license ? `<span>${esc(lib.license)}</span>` : ""}</p>
+    </div>
   </div>
-  <p class="card-meta"><span>${esc(ecoName(ecos, lib.ecosystem))}</span>${lib.latestVersion ? `<span>v${esc(lib.latestVersion)}</span>` : ""}${lib.license ? `<span>${esc(lib.license)}</span>` : ""}</p>
   <p class="card-summary">${esc(lib.summary)}</p>
   ${tags ? `<ul class="tags" aria-label="Tags">${tags}</ul>` : ""}
 </li>`;
@@ -127,6 +142,7 @@ export async function homePage(env: Env, url: URL): Promise<Response> {
     </details>
     ${colPills ? `<details class="filter-group" open><summary>Shelves</summary><ul class="pills">${colPills}</ul></details>` : ""}
     ${tagPills ? `<details class="filter-group" open><summary>Tags</summary><ul class="pills">${tagPills}</ul></details>` : ""}
+    <p class="icon-nudge">Maintaining a library without an icon? <a href="/icons">See the icon guide</a>.</p>
   </aside>
   <section class="results" aria-labelledby="results-heading">
     <div class="results-head">
@@ -389,6 +405,7 @@ export async function libraryPage(env: Env, id: string, req?: Request, url?: URL
     ]);
   }
   if (lib.tags.length) factRows.push(["Tags", lib.tags.map((t) => `<a href="/${qs({ tag: t })}">${esc(t)}</a>`).join(", ")]);
+  if (!lib.icon) factRows.push(["Icon", 'None yet — <a href="/icons">how to add or create one</a>']);
   if (facts.fetchedAt) factRows.push(["Facts read", `${esc(String(facts.fetchedAt).slice(0, 10))} from ${esc((facts.sources ?? []).join(", "))}`]);
 
   const demoBtn = lib.demos.length
@@ -400,8 +417,13 @@ export async function libraryPage(env: Env, id: string, req?: Request, url?: URL
   const body = `<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Library Store</a></li><li><a href="/${qs({ ecosystem: lib.ecosystem })}">${esc(eco)}</a></li><li aria-current="page">${esc(lib.name)}</li></ol></nav>
 <article class="library" data-library-id="${esc(lib.id)}" data-ecosystem="${esc(lib.ecosystem)}">
   <header class="library-head">
-    <h1>${esc(lib.name)}</h1>
-    <p class="card-meta"><span>${esc(eco)}</span>${lib.latestVersion ? `<span>v${esc(lib.latestVersion)}</span>` : ""}${lib.license ? `<span>${esc(lib.license)}</span>` : ""}</p>
+    <div class="library-title-row">
+      ${libraryIcon(lib.icon, "detail")}
+      <div class="library-title-text">
+        <h1>${esc(lib.name)}</h1>
+        <p class="card-meta"><span>${esc(eco)}</span>${lib.latestVersion ? `<span>v${esc(lib.latestVersion)}</span>` : ""}${lib.license ? `<span>${esc(lib.license)}</span>` : ""}</p>
+      </div>
+    </div>
     <p class="lede">${esc(lib.summary)}</p>
     <div class="actions">
       <a class="btn btn-primary" id="open-in-app" href="${esc(lib.deepLinks.libtoolbox)}" data-deeplink="${esc(lib.deepLinks.libtoolbox)}">Open in Library Toolbox</a>
@@ -430,6 +452,7 @@ export async function libraryPage(env: Env, id: string, req?: Request, url?: URL
 </article>`;
 
   const absShots = lib.screenshots.map((s) => (s.url.startsWith("http") ? s.url : `${env.SITE_URL}${s.url}`));
+  const absIcon = lib.icon ? (lib.icon.startsWith("http") ? lib.icon : `${env.SITE_URL}${lib.icon}`) : undefined;
   const jsonLd = [
     {
       "@context": "https://schema.org",
@@ -442,6 +465,7 @@ export async function libraryPage(env: Env, id: string, req?: Request, url?: URL
       version: lib.latestVersion || undefined,
       programmingLanguage: ({ web: "JavaScript", flutter: "Dart", qt: "QML", d: "D" } as Record<string, string>)[lib.ecosystem],
       keywords: lib.tags.join(", "),
+      image: absIcon,
       screenshot: absShots.length ? absShots : undefined,
       sameAs: lib.demos.length ? lib.demos.map((d) => d.url) : undefined,
     },
@@ -495,6 +519,7 @@ export async function sitemapXml(env: Env): Promise<Response> {
   const [libs, ecos] = await Promise.all([allLibraries(env.DB, env.SITE_URL), listEcosystems(env.DB)]);
   const urls = [
     `<url><loc>${esc(env.SITE_URL)}/</loc></url>`,
+    `<url><loc>${esc(env.SITE_URL)}/icons</loc></url>`,
     ...ecos.filter((e) => e.libraries > 0).map((e) => `<url><loc>${esc(env.SITE_URL)}/?ecosystem=${esc(e.id)}</loc></url>`),
     ...libs.map((l) => `<url><loc>${esc(l.packagehubUrl)}</loc><lastmod>${esc(l.updatedAt.slice(0, 10))}</lastmod></url>`),
   ];

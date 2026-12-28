@@ -1,0 +1,156 @@
+{
+  "antd": {
+    "url": "/library-icons/antd.png",
+    "sourceUrl": "https://gw.alipayobjects.com/zos/rmsportal/rlpTLlbMzTNYuZGGCVYM.png",
+    "ext": "png",
+    "width": 200,
+    "height": 200
+  },
+  "ark-ui-solid": {
+    "url": "/library-icons/ark-ui-solid.svg",
+    "sourceUrl": "https://ark-ui.com/icon.svg?3e91f991fe6d39a3",
+    "ext": "svg",
+    "width": 512,
+    "height": 512
+  },
+  "chakra-ui": {
+    "url": "/library-icons/chakra-ui.ico",
+    "sourceUrl": "https://chakra-ui.com/favicon.ico?favicon.3r3cm3ezx_ick.ico",
+    "ext": "ico",
+    "width": 48,
+    "height": 48
+  },
+  "corvu": {
+    "url": "/library-icons/corvu.svg",
+    "sourceUrl": "https://corvu.dev/favicon.svg",
+    "ext": "svg",
+    "width": 690,
+    "height": 690
+  },
+  "fluent-ui-flutter": {
+    "url": "/library-icons/fluent-ui-flutter.png",
+    "sourceUrl": "https://bdlukaa.github.io/fluent_ui/icons/Icon-192.png",
+    "ext": "png",
+    "width": 192,
+    "height": 192
+  },
+  "fluid": {
+    "url": "/library-icons/fluid.svg",
+    "sourceUrl": "https://raw.githubusercontent.com/Samerion/fluid/main/icon.svg",
+    "ext": "svg",
+    "width": 73,
+    "height": 73
+  },
+  "forui": {
+    "url": "/library-icons/forui.ico",
+    "sourceUrl": "https://forui.dev/favicon.ico?favicon.2l1ljxxr73yk2.ico",
+    "ext": "ico",
+    "width": 16,
+    "height": 16
+  },
+  "ionic-core": {
+    "url": "/library-icons/ionic-core.png",
+    "sourceUrl": "https://ionicframework.com/android-icon-192x192.png",
+    "ext": "png",
+    "width": 192,
+    "height": 192
+  },
+  "kirigami": {
+    "url": "/library-icons/kirigami.png",
+    "sourceUrl": "https://raw.githubusercontent.com/KDE/kirigami/master/logo.png",
+    "ext": "png",
+    "width": 1080,
+    "height": 1080
+  },
+  "kobalte": {
+    "url": "/library-icons/kobalte.png",
+    "sourceUrl": "https://kobalte.dev/apple-touch-icon.png",
+    "ext": "png",
+    "width": 180,
+    "height": 180
+  },
+  "macos-ui": {
+    "url": "/library-icons/macos-ui.ico",
+    "sourceUrl": "https://macosui.dev/img/favicon.ico",
+    "ext": "ico",
+    "width": 48,
+    "height": 48
+  },
+  "mantine": {
+    "url": "/library-icons/mantine.svg",
+    "sourceUrl": "https://mantine.dev/favicon.svg",
+    "ext": "svg",
+    "width": 500,
+    "height": 500
+  },
+  "material-web": {
+    "url": "/library-icons/material-web.svg",
+    "sourceUrl": "https://material-web.dev/images/favicon.svg",
+    "ext": "svg",
+    "width": 70,
+    "height": 70
+  },
+  "mui-material": {
+    "url": "/library-icons/mui-material.svg",
+    "sourceUrl": "https://mui.com/static/favicon.svg",
+    "ext": "svg",
+    "width": 36,
+    "height": 36
+  },
+  "qaterial": {
+    "url": "/library-icons/qaterial.ico",
+    "sourceUrl": "https://olivierldff.github.io/Qaterial/assets/img/favicon.ico",
+    "ext": "ico",
+    "width": 16,
+    "height": 16
+  },
+  "radix-themes": {
+    "url": "/library-icons/radix-themes.svg",
+    "sourceUrl": "https://www.radix-ui.com/favicon-black.svg",
+    "ext": "svg",
+    "width": 35,
+    "height": 35
+  },
+  "react-aria-components": {
+    "url": "/library-icons/react-aria-components.svg",
+    "sourceUrl": "https://react-aria.adobe.com/server/react-aria-favicon.0d52b4c6.svg",
+    "ext": "svg",
+    "width": 800,
+    "height": 790
+  },
+  "shadcn-ui-flutter": {
+    "url": "/library-icons/shadcn-ui-flutter.svg",
+    "sourceUrl": "https://mariuti.com/flutter-shadcn-ui/favicon.svg",
+    "ext": "svg",
+    "width": 256,
+    "height": 256
+  },
+  "shoelace": {
+    "url": "/library-icons/shoelace.svg",
+    "sourceUrl": "https://shoelace.style/assets/images/logo.svg",
+    "ext": "svg",
+    "width": 127,
+    "height": 141
+  },
+  "ui5-webcomponents": {
+    "url": "/library-icons/ui5-webcomponents.png",
+    "sourceUrl": "https://ui5.github.io/webcomponents/img/favicon.ico",
+    "ext": "png",
+    "width": 16,
+    "height": 16
+  },
+  "webawesome": {
+    "url": "/library-icons/webawesome.svg",
+    "sourceUrl": "https://webawesome.com/assets/images/app-icons/icon.svg",
+    "ext": "svg",
+    "width": 32,
+    "height": 32
+  },
+  "yaru": {
+    "url": "/library-icons/yaru.svg",
+    "sourceUrl": "https://ubuntu.github.io/yaru.dart/icons/icon.svg",
+    "ext": "svg",
+    "width": 16,
+    "height": 16
+  }
+}

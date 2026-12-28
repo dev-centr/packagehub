@@ -69,6 +69,8 @@ The JSON schema mirrors the SDL catalog that Library Toolbox already reads (`cat
 }
 ```
 
+`icon` is a root-relative mirrored path (`/library-icons/<id>.<ext>`) or HTTPS URL when a dedicated square icon has been discovered or pinned in `seed/libraries.kdl`, and `""` when missing (the web UI renders a flat grey rounded-square outline and links to `/icons`).
+
 Ids are lowercase letters, digits, `.`, `_` and `-`, unique across the whole catalog.
 
 ### Library details

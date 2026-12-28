@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T07:27:53.077Z",
+  "generatedAt": "2026-12-28T21:09:51.569Z",
   "site": "https://packagehub.dev",
   "ecosystems": [
     {
@@ -1490,7 +1490,8 @@
           "height": 800,
           "alt": "Shoelace official demo page preview"
         }
-      ]
+      ],
+      "icon": "/library-icons/shoelace.svg"
     },
     {
       "id": "webawesome",
@@ -1624,7 +1625,8 @@
           "height": 800,
           "alt": "Web Awesome official demo page preview"
         }
-      ]
+      ],
+      "icon": "/library-icons/webawesome.svg"
     },
     {
       "id": "material-web",
@@ -1763,7 +1765,8 @@
           "height": 340,
           "alt": "Animated showcase of Material Web components"
         }
-      ]
+      ],
+      "icon": "/library-icons/material-web.svg"
     },
     {
       "id": "spectrum-web-components",
@@ -1897,7 +1900,8 @@
           "height": 800,
           "alt": "Spectrum Web Components official demo page preview"
         }
-      ]
+      ],
+      "icon": ""
     },
     {
       "id": "ionic-core",
@@ -2031,7 +2035,8 @@
           "height": 800,
           "alt": "Ionic Core official demo page preview"
         }
-      ]
+      ],
+      "icon": "/library-icons/ionic-core.png"
     },
     {
       "id": "fluentui-web-components",
@@ -2170,7 +2175,8 @@
           "height": 800,
           "alt": "Fluent UI Web Components official demo page preview"
         }
-      ]
+      ],
+      "icon": ""
     },
     {
       "id": "ui5-webcomponents",
@@ -2304,7 +2310,8 @@
           "height": 800,
           "alt": "UI5 Web Components official demo page preview"
         }
-      ]
+      ],
+      "icon": "/library-icons/ui5-webcomponents.png"
     },
     {
       "id": "carbon-web-components",
@@ -2438,7 +2445,8 @@
           "height": 800,
           "alt": "Carbon Web Components official demo page preview"
         }
-      ]
+      ],
+      "icon": ""
     },
     {
       "id": "lcars-47",
@@ -2572,7 +2580,8 @@
           "height": 900,
           "alt": "Animated preview of the LCARS-47 component workbench"
         }
-      ]
+      ],
+      "icon": ""
     },
     {
       "id": "kobalte",
@@ -2706,7 +2715,8 @@
           "height": 800,
           "alt": "Kobalte official demo page preview"
         }
-      ]
+      ],
+      "icon": "/library-icons/kobalte.png"
     },
     {
       "id": "ark-ui-solid",
@@ -2840,7 +2850,8 @@
           "height": 800,
           "alt": "Ark UI for Solid official demo page preview"
         }
-      ]
+      ],
+      "icon": "/library-icons/ark-ui-solid.svg"
     },
     {
       "id": "corvu",
@@ -2974,7 +2985,8 @@
           "height": 376,
           "alt": "corvu unstyled UI primitives for SolidJS"
         }
-      ]
+      ],
+      "icon": "/library-icons/corvu.svg"
     },
     {
       "id": "suid-material",
@@ -3107,7 +3119,8 @@
           "height": 800,
           "alt": "SUID Material official demo page preview"
         }
-      ]
+      ],
+      "icon": ""
     },
     {
       "id": "mui-material",
@@ -3241,7 +3254,8 @@
           "height": 800,
           "alt": "Material UI official demo page preview"
         }
-      ]
+      ],
+      "icon": "/library-icons/mui-material.svg"
     },
     {
       "id": "radix-themes",
@@ -3380,7 +3394,8 @@
           "height": 800,
           "alt": "Radix Themes official demo page preview"
         }
-      ]
+      ],
+      "icon": "/library-icons/radix-themes.svg"
     },
     {
       "id": "chakra-ui",
@@ -3514,7 +3529,8 @@
           "height": 800,
           "alt": "Chakra UI official demo page preview"
         }
-      ]
+      ],
+      "icon": "/library-icons/chakra-ui.ico"
     },
     {
       "id": "mantine",
@@ -3647,7 +3663,8 @@
           "height": 800,
           "alt": "Mantine official demo page preview"
         }
-      ]
+      ],
+      "icon": "/library-icons/mantine.svg"
     },
     {
       "id": "antd",
@@ -3786,7 +3803,8 @@
           "height": 800,
           "alt": "Ant Design official demo page preview"
         }
-      ]
+      ],
+      "icon": "/library-icons/antd.png"
     },
     {
       "id": "react-aria-components",
@@ -3920,7 +3938,8 @@
           "height": 800,
           "alt": "React Aria Components official demo page preview"
         }
-      ]
+      ],
+      "icon": "/library-icons/react-aria-components.svg"
     },
     {
       "id": "shadcn-ui-flutter",
@@ -4054,7 +4073,8 @@
           "height": 800,
           "alt": "shadcn_ui official demo page preview"
         }
-      ]
+      ],
+      "icon": "/library-icons/shadcn-ui-flutter.svg"
     },
     {
       "id": "fluent-ui-flutter",
@@ -4189,7 +4209,8 @@
           "height": 1720,
           "alt": "Fluent UI for Flutter example app showcase"
         }
-      ]
+      ],
+      "icon": "/library-icons/fluent-ui-flutter.png"
     },
     {
       "id": "macos-ui",
@@ -4323,7 +4344,8 @@
           "height": 800,
           "alt": "macos_ui official demo page preview"
         }
-      ]
+      ],
+      "icon": "/library-icons/macos-ui.ico"
     },
     {
       "id": "forui",
@@ -4457,7 +4479,8 @@
           "height": 1920,
           "alt": "Forui minimalist Flutter UI library showcase"
         }
-      ]
+      ],
+      "icon": "/library-icons/forui.ico"
     },
     {
       "id": "getwidget",
@@ -4601,7 +4624,8 @@
           "url": "https://ik.imagekit.io/h9hq9qdx8/getwidget/GitHub_Image.webp",
           "alt": "GetWidget Flutter UI widgets showcase"
         }
-      ]
+      ],
+      "icon": ""
     },
     {
       "id": "yaru",
@@ -4736,7 +4760,8 @@
           "height": 1540,
           "alt": "Yaru Ubuntu-style Flutter widgets"
         }
-      ]
+      ],
+      "icon": "/library-icons/yaru.svg"
     },
     {
       "id": "fluentui-qml",
@@ -4863,7 +4888,8 @@
           "height": 668,
           "alt": "FluentUI for QML demo application"
         }
-      ]
+      ],
+      "icon": ""
     },
     {
       "id": "kirigami",
@@ -4987,7 +5013,8 @@
           "height": 800,
           "alt": "Kirigami official demo page preview"
         }
-      ]
+      ],
+      "icon": "/library-icons/kirigami.png"
     },
     {
       "id": "lirios-fluid",
@@ -5099,7 +5126,8 @@
           "height": 836,
           "alt": "Liri Fluid Material Design QML components demo"
         }
-      ]
+      ],
+      "icon": ""
     },
     {
       "id": "qaterial",
@@ -5226,7 +5254,8 @@
           "height": 800,
           "alt": "Qaterial official demo page preview"
         }
-      ]
+      ],
+      "icon": "/library-icons/qaterial.ico"
     },
     {
       "id": "dew",
@@ -5370,7 +5399,8 @@
           "height": 290,
           "alt": "dew rendered via headless SoftwareBackend"
         }
-      ]
+      ],
+      "icon": ""
     },
     {
       "id": "dui",
@@ -5514,7 +5544,8 @@
           "height": 290,
           "alt": "dui rendered via headless SoftwareBackend"
         }
-      ]
+      ],
+      "icon": ""
     },
     {
       "id": "fluid",
@@ -5658,7 +5689,8 @@
           "height": 503,
           "alt": "Hello Fluid declarative D GUI showcase"
         }
-      ]
+      ],
+      "icon": "/library-icons/fluid.svg"
     },
     {
       "id": "dlangui",
@@ -5796,7 +5828,8 @@
           "height": 1111,
           "alt": "DlangUI widget showcase on Windows"
         }
-      ]
+      ],
+      "icon": ""
     }
   ]
 }
