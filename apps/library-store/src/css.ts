@@ -36,12 +36,12 @@ export const SITE_CSS = `
 }
 :root {
   color-scheme: light;
-  --bg: #f3f1ec; --surface: #ffffff; --surface-2: #eef1f6; --text: #16191f; --muted: #545c6b;
-  --paper: #f7f5f0; --surface-featured: #fbf9f4; --footer-bg: #efece6;
-  --border: #d5dae3; --border-strong: #c2c8d4; --accent: #2f5bd3; --accent-text: #ffffff; --accent-soft: #e4ebfc; --link: #234bb8;
+  --bg: #ebf2f3; --surface: #ffffff; --surface-2: #eef1f6; --text: #16191f; --muted: #545c6b;
+  --paper: #f3f8f8; --surface-featured: #f6fafa; --footer-bg: #e4eeef;
+  --border: #d5dae3; --border-strong: #bcc8ce; --accent: #2f5bd3; --accent-text: #ffffff; --accent-soft: #e4ebfc; --link: #234bb8;
   --code-bg: #f0f2f6; --focus: #1d4ed8; --warn-bg: #fff6e0; --warn-border: #e0b347;
   --icon-empty-border: #c4cad4; --icon-bg: #ffffff;
-  --dot-grid: rgb(47 91 211 / 0.09); --hatch-line: rgb(22 25 31 / 0.045); --granite-opacity: 0.14;
+  --dot-grid: rgb(47 91 211 / 0.09); --hatch-line: rgb(15 56 64 / 0.05); --granite-opacity: 0.14;
   --shadow-offset: rgb(22 25 31 / 0.08); --shadow-offset-accent: rgb(47 91 211 / 0.16); --grain-opacity: 0.07;
   --star-fill: #e09f1f; --star-track: #cfd5e0; --verified: #0f766e; --verified-soft: #e0f5f2;
   --rising: #2f5bd3; --rising-soft: #e4ebfc; --solid: #166534; --solid-soft: #e6f4ea;
@@ -51,12 +51,12 @@ export const SITE_CSS = `
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #0e1117; --surface: #171b23; --surface-2: #1f2530; --text: #e8ebf1; --muted: #a3abba;
-  --paper: #141922; --surface-featured: #191e27; --footer-bg: #12161e;
+  --bg: #0c1316; --surface: #171b23; --surface-2: #1f2530; --text: #e8ebf1; --muted: #a3abba;
+  --paper: #121b20; --surface-featured: #162026; --footer-bg: #10181c;
   --border: #2e3544; --border-strong: #3e4758; --accent: #6d93f2; --accent-text: #0b1020; --accent-soft: #1f2b4a; --link: #8fb0ff;
   --code-bg: #121620; --focus: #9db8ff; --warn-bg: #2b2414; --warn-border: #8a6d22;
   --icon-empty-border: #3a4354; --icon-bg: #1f2530;
-  --dot-grid: rgb(143 176 255 / 0.1); --hatch-line: rgb(232 235 241 / 0.04); --granite-opacity: 0.12;
+  --dot-grid: rgb(143 176 255 / 0.1); --hatch-line: rgb(186 226 232 / 0.045); --granite-opacity: 0.12;
   --shadow-offset: rgb(0 0 0 / 0.42); --shadow-offset-accent: rgb(109 147 242 / 0.24); --grain-opacity: 0.055;
   --star-fill: #f0b429; --star-track: #353e4f; --verified: #5eead4; --verified-soft: #132f2d;
   --rising: #8fb0ff; --rising-soft: #1f2b4a; --solid: #7ee787; --solid-soft: #162b1c;
