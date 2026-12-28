@@ -160,7 +160,7 @@ body[data-ui-check-page="directory"] .hero .search { margin-bottom: 2px; }
 .cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
 .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .card-visual { padding-bottom: 12px; }
-.card.card-featured { border-color: var(--border-strong); border-left: 3px solid var(--accent); border-radius: 14px 6px 12px 8px; box-shadow: 3px 3px 0 var(--shadow-offset-accent); }
+.card.card-featured { border-color: var(--border-strong); border-radius: 14px 6px 12px 8px; box-shadow: 3px 3px 0 var(--shadow-offset-accent); }
 .card-head { display: flex; align-items: flex-start; gap: 10px; min-width: 0; }
 .card-head-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 .card-top { display: flex; align-items: flex-start; gap: 8px; justify-content: space-between; min-width: 0; }

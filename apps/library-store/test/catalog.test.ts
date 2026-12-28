@@ -660,6 +660,9 @@ describe("Library Store pages", () => {
     expect(cssText).toContain("--hero-edge:");
     expect(cssText).toContain("--footer-fade-angle:");
     expect(cssText).not.toContain(".card.card-featured .card-foot");
+    expect(cssText).toContain(
+      ".card.card-featured { border-color: var(--border-strong); border-radius: 14px 6px 12px 8px; box-shadow: 3px 3px 0 var(--shadow-offset-accent); }",
+    );
     expect(cssText).not.toContain("fonts.googleapis.com");
     const grain = await get(`/assets/grain.svg?v=${GRAIN_HASH}`);
     expect(grain.status).toBe(200);
