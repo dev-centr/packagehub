@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import { Provider } from '@/components/provider';
 import './global.css';
 import { Inter } from 'next/font/google';
@@ -5,6 +6,12 @@ import { Inter } from 'next/font/google';
 const inter = Inter({
   subsets: ['latin'],
 });
+
+export const metadata: Metadata = {
+  icons: {
+    icon: '/favicon.svg',
+  },
+};
 
 export default function Layout({ children }: LayoutProps<'/'>) {
   return (

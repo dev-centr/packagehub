@@ -13,6 +13,7 @@ ifdef::env-github[]
 <a href="https://github.com/dev-centr/packagehub/stargazers"><img src="https://img.shields.io/github/stars/dev-centr/packagehub.svg?style=for-the-badge" alt="Stars"></a>
 <a href="https://github.com/dev-centr/packagehub/issues"><img src="https://img.shields.io/github/issues/dev-centr/packagehub.svg?style=for-the-badge" alt="Issues"></a>
 <br />
+<img src="assets/icons/packagehub-mark.svg" alt="PackageHub logo" width="80" height="80" />
 <h3 align="center">PackageHub</h3>
 <p align="center">
 <strong>Find packages. Publish packages.</strong> PackageHub is the public storefront for discovery; <strong>pkgpublish</strong> is the publisher console for configuration and shipping.<br />

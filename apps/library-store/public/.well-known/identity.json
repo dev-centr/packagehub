@@ -1,0 +1,55 @@
+{
+  "spec": "1",
+  "name": "PackageHub",
+  "url": "https://packagehub.dev",
+  "use": {
+    "default": "mark"
+  },
+  "resources": [
+    {
+      "id": "mark",
+      "role": "mark",
+      "colorway": "full",
+      "variants": [
+        {
+          "id": "mark",
+          "tag": "1",
+          "mediaType": "image/svg+xml",
+          "url": "https://packagehub.dev/.well-known/identity/mark/1.svg",
+          "sha256": "fe6ea9784e0a21a02572accac138c7c9fb30a2565d15011e723dcacd5e811d8d",
+          "default": true
+        }
+      ]
+    },
+    {
+      "id": "mark-mono",
+      "role": "mark",
+      "colorway": "mono",
+      "variants": [
+        {
+          "id": "mark-mono",
+          "tag": "1",
+          "mediaType": "image/svg+xml",
+          "url": "https://packagehub.dev/.well-known/identity/mark-mono/1.svg",
+          "sha256": "b6adcf5d722640101ff28e8c924dc2a68eb1546156082aabd7739f1040ec5834",
+          "default": true
+        }
+      ]
+    },
+    {
+      "id": "app-icon",
+      "role": "app-icon",
+      "colorway": "full",
+      "variants": [
+        {
+          "id": "app-icon",
+          "tag": "1",
+          "mediaType": "image/svg+xml",
+          "url": "https://packagehub.dev/.well-known/identity/app-icon/1.svg",
+          "sha256": "8cfdc4f1f69364c720f350127009d33f0ddf92365f7b5f1c2fef1a62549db0ce",
+          "default": true
+        }
+      ]
+    }
+  ]
+}

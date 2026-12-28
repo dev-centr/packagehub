@@ -1,3 +1,4 @@
+import { BRAND_MARK_SVG } from "./assets";
 import type { Env } from "./env";
 import { esc, ldJson } from "./html";
 
@@ -47,7 +48,7 @@ ${meta.jsonLd.map((d) => `<script type="application/ld+json">${ldJson(d)}</scrip
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="bar">
-    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">PH</span><span class="brand-text">PackageHub <span class="brand-sub">Library Store</span></span></a>
+    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">${BRAND_MARK_SVG}</span><span class="brand-text">PackageHub <span class="brand-sub">Library Store</span></span></a>
     <nav class="nav-inline" aria-label="Main">${navLinks}</nav>
     <details class="menu">
       <summary aria-label="Menu">Menu</summary>

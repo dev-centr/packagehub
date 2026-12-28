@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="phGlyphTitle phGlyphDesc">
+  <title id="phGlyphTitle">PackageHub</title>
+  <desc id="phGlyphDesc">PackageHub isolated glyph: three interlocking cobalt and indigo isometric package plates converging around a faceted central hub keystone.</desc>
+  <defs>
+    <linearGradient id="phgTop" x1="22" y1="8" x2="106" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#89ADFA"/>
+      <stop offset="1" stop-color="#6D93F2"/>
+    </linearGradient>
+    <linearGradient id="phgRight" x1="68" y1="38" x2="114" y2="118" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3E6CE3"/>
+      <stop offset="1" stop-color="#2F5BD3"/>
+    </linearGradient>
+    <linearGradient id="phgLeft" x1="14" y1="42" x2="60" y2="118" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#264CB9"/>
+      <stop offset="1" stop-color="#1E3FA8"/>
+    </linearGradient>
+    <clipPath id="phgCoreClip">
+      <path d="M 62.4 46.72 A 3.2 3.2 0 0 1 65.6 46.72 L 78.16 53.98 A 3.2 3.2 0 0 1 79.76 56.75 L 79.76 71.25 A 3.2 3.2 0 0 1 78.16 74.02 L 65.6 81.28 A 3.2 3.2 0 0 1 62.4 81.28 L 49.84 74.02 A 3.2 3.2 0 0 1 48.24 71.25 L 48.24 56.75 A 3.2 3.2 0 0 1 49.84 53.98 L 62.4 46.72 Z"/>
+    </clipPath>
+  </defs>
+  <path d="M 60.25 8.17 A 7.5 7.5 0 0 1 67.75 8.17 L 103.53 28.82 A 4.6 4.6 0 0 1 103.53 36.79 L 85.36 47.28 A 3.6 3.6 0 0 1 81.76 47.28 L 65.8 38.06 A 3.6 3.6 0 0 0 62.2 38.06 L 46.24 47.28 A 3.6 3.6 0 0 1 42.64 47.28 L 24.47 36.79 A 4.6 4.6 0 0 1 24.47 28.82 L 60.25 8.17 Z" fill="url(#phgTop)"/>
+  <path d="M 114.23 88.67 A 7.5 7.5 0 0 1 110.48 95.17 L 74.7 115.82 A 4.6 4.6 0 0 1 67.8 111.84 L 67.8 90.86 A 3.6 3.6 0 0 1 69.6 87.74 L 85.56 78.53 A 3.6 3.6 0 0 0 87.36 75.41 L 87.36 56.98 A 3.6 3.6 0 0 1 89.16 53.86 L 107.33 43.37 A 4.6 4.6 0 0 1 114.23 47.36 L 114.23 88.67 Z" fill="url(#phgRight)"/>
+  <path d="M 17.52 95.17 A 7.5 7.5 0 0 1 13.77 88.67 L 13.77 47.36 A 4.6 4.6 0 0 1 20.67 43.37 L 38.84 53.86 A 3.6 3.6 0 0 1 40.64 56.98 L 40.64 75.41 A 3.6 3.6 0 0 0 42.44 78.53 L 58.4 87.74 A 3.6 3.6 0 0 1 60.2 90.86 L 60.2 111.84 A 4.6 4.6 0 0 1 53.3 115.82 L 17.52 95.17 Z" fill="url(#phgLeft)"/>
+  <g clip-path="url(#phgCoreClip)">
+    <path d="M 64 64 L 47.37 54.4 L 64 44.8 L 80.63 54.4 Z" fill="#B9D0FE"/>
+    <path d="M 64 64 L 80.63 54.4 L 80.63 73.6 L 64 83.2 Z" fill="#6D93F2"/>
+    <path d="M 64 64 L 64 83.2 L 47.37 73.6 L 47.37 54.4 Z" fill="#2F5BD3"/>
+  </g>
+</svg>
