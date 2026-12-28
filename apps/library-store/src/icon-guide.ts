@@ -1,3 +1,4 @@
+import { EMPTY_ICON_X_SVG } from "./assets";
 import { listEcosystems, listIconCoverage, listPublishers } from "./db";
 import type { Env } from "./env";
 import { esc, htmlResponse } from "./html";
@@ -308,7 +309,7 @@ export async function iconGuidePage(env: Env): Promise<Response> {
     ? `<ul class="publisher-grid">${publishers
         .map(
           (p) => `<li class="publisher-item${p.identityVerified ? " is-verified" : ""}">
-        ${p.iconUrl ? `<img class="publisher-item-icon" src="${esc(p.iconUrl)}" alt="" width="32" height="32" loading="lazy" decoding="async">` : '<span class="lib-icon lib-icon-mini lib-icon-empty" aria-hidden="true"></span>'}
+        ${p.iconUrl ? `<img class="publisher-item-icon" src="${esc(p.iconUrl)}" alt="" width="32" height="32" loading="lazy" decoding="async">` : `<span class="lib-icon lib-icon-mini lib-icon-empty" aria-hidden="true">${EMPTY_ICON_X_SVG}</span>`}
         <div class="publisher-item-body">
           <a class="publisher-item-name" href="/?publisher=${encodeURIComponent(p.id)}">${esc(p.name)}</a>
           <span class="publisher-item-meta">${p.libraries} ${p.libraries === 1 ? "library" : "libraries"}</span>
@@ -325,7 +326,7 @@ export async function iconGuidePage(env: Env): Promise<Response> {
       <ul class="missing-list">${missing
         .map(
           (lib) => `<li>
-        <span class="lib-icon lib-icon-mini lib-icon-empty" aria-hidden="true"></span>
+        <span class="lib-icon lib-icon-mini lib-icon-empty" aria-hidden="true">${EMPTY_ICON_X_SVG}</span>
         <a href="/libraries/${esc(lib.id)}">${esc(lib.name)}</a>
         <span class="missing-meta">${esc(ecoName(ecos, lib.ecosystem))}</span>
         ${lib.repo ? `<a class="missing-repo" href="${esc(lib.repo)}" rel="noopener noreferrer">Repo ↗</a>` : ""}
@@ -352,16 +353,16 @@ export async function iconGuidePage(env: Env): Promise<Response> {
 <article class="icon-guide">
   <header class="hero">
     <h1>Icons for your library</h1>
-    <p class="lede">Every listing in the PackageHub Library Store has an icon slot. When a repository doesn’t have an icon yet, we show a quiet flat grey rounded-square outline so developers can tell at a glance and add one when ready.</p>
+    <p class="lede">Every listing in the PackageHub Library Store has an icon slot. When a repository doesn’t have an icon yet, we show a quiet light-grey rounded-square X placeholder so developers can tell at a glance and add one when ready.</p>
     <p class="icon-coverage-line"><strong>${withIcon} of ${total}</strong> libraries in the catalog currently have an icon.${missing.length ? ` <a href="#missing-icons">See the ${missing.length} missing icons</a>.` : ""}</p>
   </header>
 
   <section class="icon-legend" aria-label="Icon slot comparison">
     <div class="icon-legend-item">
-      <span class="lib-icon lib-icon-detail lib-icon-empty" aria-hidden="true"></span>
+      <span class="lib-icon lib-icon-detail lib-icon-empty" aria-hidden="true">${EMPTY_ICON_X_SVG}</span>
       <div>
         <p class="icon-legend-title">No icon yet</p>
-        <p class="icon-legend-desc">Flat grey rounded-square outline used when no dedicated square icon is detected for the repository.</p>
+        <p class="icon-legend-desc">Quiet light-grey rounded-square X placeholder used when no dedicated square icon is detected for the repository.</p>
       </div>
     </div>
     <div class="icon-legend-item">
@@ -474,7 +475,7 @@ export async function iconGuidePage(env: Env): Promise<Response> {
 
   <section class="res-section" id="missing-icons" aria-labelledby="missing-icons-h">
     <h2 id="missing-icons-h">Libraries without an icon yet</h2>
-    <p class="res-intro">These catalog entries currently display the flat grey outline placeholder. Open a pull request adding an icon to any of their repositories or to <code>seed/libraries.kdl</code>.</p>
+    <p class="res-intro">These catalog entries currently display the light-grey X placeholder. Open a pull request adding an icon to any of their repositories or to <code>seed/libraries.kdl</code>.</p>
     ${missingSection}
   </section>
 </article>`;

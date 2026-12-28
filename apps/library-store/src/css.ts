@@ -146,7 +146,8 @@ main { max-width: 1200px; margin: 0 auto; padding: 24px 16px 48px; }
 .lib-icon-mini { width: 22px; height: 22px; border-radius: 6px; }
 .lib-icon-img { border: 1px solid var(--border); background: var(--icon-bg); padding: 4px; }
 .lib-icon-img img { width: 100%; height: 100%; object-fit: contain; display: block; }
-.lib-icon-empty { border: 1.5px solid var(--icon-empty-border); background: transparent; }
+.lib-icon-empty { border: 1.5px solid var(--icon-empty-border); background: var(--bg); }
+.lib-icon-x { width: 58%; height: 58%; fill: none; stroke: var(--icon-empty-border); stroke-width: 1.75; stroke-linecap: round; display: block; }
 .icon-nudge { margin: 16px 0 0; font-size: 0.88rem; color: var(--muted); line-height: 1.45; }
 .library-title-row { display: flex; align-items: center; gap: 14px; margin-bottom: 6px; }
 .library-title-text { min-width: 0; flex: 1; }

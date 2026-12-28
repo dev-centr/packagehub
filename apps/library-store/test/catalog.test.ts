@@ -493,6 +493,7 @@ describe("Library Store pages", () => {
     expect(html).toContain('class="lib-icon lib-icon-card lib-icon-img"');
     expect(html).toContain('src="/library-icons/shoelace.svg"');
     expect(html).toContain('class="lib-icon lib-icon-card lib-icon-empty"');
+    expect(html).toContain('class="lib-icon-x"');
     // Visual cards show screenshot preview instead of textual summary
     expect(html).toContain('src="/screenshots/shoelace/card-thumb.webp"');
     expect(html).toContain('src="/screenshots/dew/card-thumb.webp"');
@@ -558,6 +559,7 @@ describe("Library Store pages", () => {
     expect(dewHtml).toContain('"@type":"SoftwareSourceCode"');
     expect(dewHtml).toContain('"@type":"BreadcrumbList"');
     expect(dewHtml).toContain('class="lib-icon lib-icon-detail lib-icon-empty"');
+    expect(dewHtml).toContain('class="lib-icon-x"');
     expect(dewHtml).toContain("Toolkit &amp; Widgets");
     expect(dewHtml).toContain('badge-verified" href="/icons#org-icons"');
     expect(dewHtml).toContain('None yet — <a href="/icons">how to add or create one</a>');

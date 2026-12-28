@@ -11,6 +11,7 @@ import {
   searchLibraries,
   type SortMode,
 } from "./db";
+import { EMPTY_ICON_X_SVG } from "./assets";
 import { ID_PATTERN } from "./deeplink";
 import type { Env } from "./env";
 import { esc, htmlResponse, qs } from "./html";
@@ -67,7 +68,7 @@ function libraryIcon(icon: string, size: "card" | "detail"): string {
     const lazy = size === "card" ? ' loading="lazy"' : "";
     return `<span class="lib-icon lib-icon-${size} lib-icon-img"><img src="${esc(icon)}" alt="" width="${px}" height="${px}"${lazy} decoding="async"></span>`;
   }
-  return `<span class="lib-icon lib-icon-${size} lib-icon-empty" aria-hidden="true" title="No icon yet"></span>`;
+  return `<span class="lib-icon lib-icon-${size} lib-icon-empty" aria-hidden="true" title="No icon yet">${EMPTY_ICON_X_SVG}</span>`;
 }
 
 function orgBadge(pub: PublisherSummary | null): string {
