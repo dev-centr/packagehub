@@ -46,7 +46,7 @@ const LibraryTile: Component<{ lib: LibraryCard; ecoLabel: string }> = (props) =
   return (
     <article
       class={cn(
-        "flex h-full flex-col gap-2.5 rounded-lg border bg-card p-3.5 transition-shadow hover:shadow-lift",
+        "flex flex-col gap-2.5 rounded-lg border bg-card p-3.5 transition-shadow hover:shadow-lift",
         props.lib.featured && "border-primary/40",
       )}
     >
@@ -94,7 +94,7 @@ const LibraryTile: Component<{ lib: LibraryCard; ecoLabel: string }> = (props) =
       >
         <button
           type="button"
-          class="group block w-full overflow-hidden rounded-md border bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          class="group block aspect-[16/10] w-full overflow-hidden rounded-md border bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           aria-label={`${props.lib.name} screenshot preview`}
           onClick={() => go({ kind: "library", id: props.lib.id })}
         >
@@ -107,12 +107,12 @@ const LibraryTile: Component<{ lib: LibraryCard; ecoLabel: string }> = (props) =
             height={props.lib.preview?.height}
             loading="lazy"
             decoding="async"
-            class="h-32 w-full object-cover object-top transition-transform group-hover:scale-[1.02]"
+            class="size-full object-cover object-top transition-transform group-hover:scale-[1.02]"
           />
         </button>
       </Show>
 
-      <div class="mt-auto flex items-end justify-between gap-2 pt-1">
+      <div class="mt-auto flex min-h-11 items-end justify-between gap-2 pt-1">
         <div class="flex min-w-0 flex-wrap gap-1">
           <For each={props.lib.tags.slice(0, 4)}>
             {(t) =>
@@ -262,10 +262,10 @@ export const Shelf: Component = () => {
         when={libs().libraries.length > 0}
         fallback={<Empty>No libraries match. Clear filters or pick another shelf.</Empty>}
       >
-        <ul class="grid grid-cols-[repeat(auto-fill,minmax(18.5rem,1fr))] gap-4">
+        <ul class="grid grid-cols-[repeat(auto-fill,minmax(18.5rem,1fr))] items-stretch gap-4">
           <For each={libs().libraries}>
             {(lib) => (
-              <li class="flex flex-col">
+              <li class="grid">
                 <LibraryTile lib={lib} ecoLabel={formatEcosystemName(lib.ecosystem, eco().ecosystems)} />
               </li>
             )}
