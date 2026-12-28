@@ -10,6 +10,45 @@
     "thumbUrl": "/screenshots/corvu/card-thumb.webp",
     "thumbWidth": 640,
     "thumbHeight": 128,
-    "thumbHash": "78574248"
+    "thumbHash": "d957d35a",
+    "thumbPipelineVersion": 2,
+    "thumbVariants": [
+      {
+        "staticPath": "/screenshots/corvu/card-thumb-264.webp",
+        "width": 264,
+        "height": 53,
+        "hash": "8da8820d"
+      },
+      {
+        "staticPath": "/screenshots/corvu/card-thumb-320.webp",
+        "width": 320,
+        "height": 64,
+        "hash": "cec1cc6e"
+      },
+      {
+        "staticPath": "/screenshots/corvu/card-thumb-400.webp",
+        "width": 400,
+        "height": 80,
+        "hash": "b5c386a3"
+      },
+      {
+        "staticPath": "/screenshots/corvu/card-thumb-520.webp",
+        "width": 520,
+        "height": 104,
+        "hash": "b42d5690"
+      },
+      {
+        "staticPath": "/screenshots/corvu/card-thumb.webp",
+        "width": 640,
+        "height": 128,
+        "hash": "d957d35a"
+      },
+      {
+        "staticPath": "/screenshots/corvu/card-thumb-960.webp",
+        "width": 960,
+        "height": 192,
+        "hash": "9a5e4af7"
+      }
+    ]
   }
 ]

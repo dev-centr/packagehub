@@ -31,6 +31,7 @@ import {
 } from "./readme-i18n";
 
 const PAGE_SIZE = 48;
+const CARD_PREVIEW_SIZES = "(max-width: 607px) calc(100vw - 66px), (max-width: 860px) calc(50vw - 50px), (max-width: 1191px) calc(50vw - 182px), 256px";
 
 const ORG = { "@type": "Organization", name: "DevCentr", url: "https://devcentr.org" };
 
@@ -110,9 +111,13 @@ function card(lib: LibraryCard, ecos: Ecosystem[]): string {
     .join("");
   const showPreview = isVisualKind(lib.kind) && Boolean(lib.preview?.url);
   const isWide = Boolean(lib.preview && lib.preview.width / Math.max(1, lib.preview.height) > 1.85);
+  const srcsetAttr =
+    showPreview && lib.preview?.variants && lib.preview.variants.length > 0
+      ? ` srcset="${esc(lib.preview.variants.map((v) => `${v.url} ${v.width}w`).join(", "))}" sizes="${CARD_PREVIEW_SIZES}"`
+      : "";
   const bodyHtml =
     showPreview && lib.preview
-      ? `<a class="card-preview${isWide ? " is-wide" : ""}" href="/libraries/${esc(lib.id)}" aria-label="${esc(lib.name)} screenshot preview"><img src="${esc(lib.preview.url)}" alt="${esc(lib.preview.alt)}" width="${lib.preview.width}" height="${lib.preview.height}" loading="lazy" decoding="async"></a>`
+      ? `<a class="card-preview${isWide ? " is-wide" : ""}" href="/libraries/${esc(lib.id)}" aria-label="${esc(lib.name)} screenshot preview"><img src="${esc(lib.preview.url)}"${srcsetAttr} alt="${esc(lib.preview.alt)}" width="${lib.preview.width}" height="${lib.preview.height}" loading="lazy" decoding="async"></a>`
       : `<p class="card-summary">${esc(lib.summary)}</p>`;
   return `<li class="card${showPreview ? " card-visual" : ""}${lib.featured ? " card-featured" : ""}">
   <div class="card-head">

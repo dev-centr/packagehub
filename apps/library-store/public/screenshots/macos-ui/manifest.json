@@ -10,6 +10,45 @@
     "thumbUrl": "/screenshots/macos-ui/card-thumb.webp",
     "thumbWidth": 640,
     "thumbHeight": 400,
-    "thumbHash": "130d0e16"
+    "thumbHash": "ea3d6d05",
+    "thumbPipelineVersion": 2,
+    "thumbVariants": [
+      {
+        "staticPath": "/screenshots/macos-ui/card-thumb-264.webp",
+        "width": 264,
+        "height": 165,
+        "hash": "e52a2dbc"
+      },
+      {
+        "staticPath": "/screenshots/macos-ui/card-thumb-320.webp",
+        "width": 320,
+        "height": 200,
+        "hash": "128d4da2"
+      },
+      {
+        "staticPath": "/screenshots/macos-ui/card-thumb-400.webp",
+        "width": 400,
+        "height": 250,
+        "hash": "f40cb728"
+      },
+      {
+        "staticPath": "/screenshots/macos-ui/card-thumb-520.webp",
+        "width": 520,
+        "height": 325,
+        "hash": "a3e439fc"
+      },
+      {
+        "staticPath": "/screenshots/macos-ui/card-thumb.webp",
+        "width": 640,
+        "height": 400,
+        "hash": "ea3d6d05"
+      },
+      {
+        "staticPath": "/screenshots/macos-ui/card-thumb-960.webp",
+        "width": 960,
+        "height": 600,
+        "hash": "6ef0784d"
+      }
+    ]
   }
 ]

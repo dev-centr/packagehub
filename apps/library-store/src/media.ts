@@ -366,10 +366,22 @@ function toUint8Array(raw: PreviewCacheRow["bytes"]): Uint8Array | null {
   return null;
 }
 
+const PREVIEW_TIERS = [264, 320, 400, 520, 640, 960];
+
+function resolvePreviewTier(rawW: string | null): number {
+  const n = Number(rawW);
+  if (!Number.isFinite(n) || n <= 0) return 640;
+  for (const tier of PREVIEW_TIERS) {
+    if (n <= tier) return tier;
+  }
+  return PREVIEW_TIERS[PREVIEW_TIERS.length - 1];
+}
+
 /**
  * Serve and automatically cache downsized card preview thumbnails (`/media/preview/:id`).
- * Checks Cloudflare Edge Cache -> D1 `preview_cache` (BLOB or static redirect) -> upstream screenshot
- * (SSRF-checked, fetched with Cloudflare image resize hints, and persisted in D1 `preview_cache`).
+ * Supports `?w=` snapped to resting-lanczos tiers (`264, 320, 400, 520, 640, 960`).
+ * Checks Cloudflare Edge Cache -> D1 `preview_cache` (for default 640w BLOB or static redirect) ->
+ * upstream screenshot (SSRF-checked, fetched with Cloudflare image resize hints, and persisted in D1 for 640w).
  */
 export async function handleCardPreview(
   req: Request,
@@ -381,10 +393,16 @@ export async function handleCardPreview(
     return new Response("Not found", { status: 404 });
   }
 
+  const reqUrl = new URL(req.url);
+  const tierW = resolvePreviewTier(reqUrl.searchParams.get("w"));
+  const tierH = Math.max(1, Math.round((tierW * 440) / 640));
+  const isDefaultTier = tierW === 640;
+
   const cache = typeof caches !== "undefined" ? (caches as unknown as { default?: Cache }).default : undefined;
-  const cacheKey = new Request(`https://packagehub.dev/media/preview/${encodeURIComponent(libraryId)}`, {
-    method: "GET",
-  });
+  const cacheKeyUrl = isDefaultTier
+    ? `https://packagehub.dev/media/preview/${encodeURIComponent(libraryId)}`
+    : `https://packagehub.dev/media/preview/${encodeURIComponent(libraryId)}?w=${tierW}`;
+  const cacheKey = new Request(cacheKeyUrl, { method: "GET" });
   if (cache && req.method === "GET") {
     const hit = await cache.match(cacheKey);
     if (hit) return hit;
@@ -397,26 +415,28 @@ export async function handleCardPreview(
     .first<PreviewCacheRow>();
 
   if (cached) {
-    const blob = toUint8Array(cached.bytes);
-    if (blob) {
-      const bodyCopy = new Uint8Array(blob.byteLength);
-      bodyCopy.set(blob);
-      const res = new Response(req.method === "HEAD" ? null : bodyCopy, {
-        status: 200,
-        headers: {
-          "Content-Type": cached.content_type || "image/webp",
-          "Cache-Control": PREVIEW_CACHE_CONTROL,
-          "X-Content-Type-Options": "nosniff",
-          "Access-Control-Allow-Origin": "*",
-          "X-Preview-Cache": "d1",
-        },
-      });
-      if (cache && req.method === "GET") {
-        const cacheable = res.clone();
-        if (ctx && typeof ctx.waitUntil === "function") ctx.waitUntil(cache.put(cacheKey, cacheable));
-        else await cache.put(cacheKey, cacheable);
+    if (isDefaultTier) {
+      const blob = toUint8Array(cached.bytes);
+      if (blob) {
+        const bodyCopy = new Uint8Array(blob.byteLength);
+        bodyCopy.set(blob);
+        const res = new Response(req.method === "HEAD" ? null : bodyCopy, {
+          status: 200,
+          headers: {
+            "Content-Type": cached.content_type || "image/webp",
+            "Cache-Control": PREVIEW_CACHE_CONTROL,
+            "X-Content-Type-Options": "nosniff",
+            "Access-Control-Allow-Origin": "*",
+            "X-Preview-Cache": "d1",
+          },
+        });
+        if (cache && req.method === "GET") {
+          const cacheable = res.clone();
+          if (ctx && typeof ctx.waitUntil === "function") ctx.waitUntil(cache.put(cacheKey, cacheable));
+          else await cache.put(cacheKey, cacheable);
+        }
+        return res;
       }
-      return res;
     }
     if (cached.static_path && cached.static_path.startsWith("/")) {
       return new Response(null, {
@@ -465,7 +485,7 @@ export async function handleCardPreview(
         Accept: "image/webp,image/avif,image/png,image/*,*/*;q=0.5",
       },
       cf: {
-        image: { width: 640, height: 400, fit: "cover", gravity: "top", format: "webp", quality: 82 },
+        image: { width: tierW, height: tierH, fit: "cover", gravity: "top", format: "webp", quality: 88 },
       },
     };
     upstream = await fetch(target.toString(), init);
@@ -489,7 +509,7 @@ export async function handleCardPreview(
   if (!contentType && sniffSvg(body)) contentType = "image/svg+xml";
   if (!contentType) return new Response("Unsupported preview media type", { status: 415 });
 
-  if (body.byteLength <= MAX_PREVIEW_D1_BYTES) {
+  if (isDefaultTier && body.byteLength <= MAX_PREVIEW_D1_BYTES) {
     const sourceHash = (await sha256Hex(target.toString().length ? new TextEncoder().encode(target.toString()) : body)).slice(0, 24);
     const bytes = new Uint8Array(body);
     await env.DB.prepare(
@@ -512,7 +532,7 @@ export async function handleCardPreview(
   const res = new Response(req.method === "HEAD" ? null : body, {
     status: 200,
     headers: {
-      ...imageHeaders(contentType, { "X-Preview-Cache": "auto-cached" }),
+      ...imageHeaders(contentType, { "X-Preview-Cache": isDefaultTier ? "auto-cached" : `tier-${tierW}` }),
       "Cache-Control": PREVIEW_CACHE_CONTROL,
     },
   });

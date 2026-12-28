@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T21:54:22.639Z",
+  "generatedAt": "2026-12-28T22:08:16.440Z",
   "site": "https://packagehub.dev",
   "ecosystems": [
     {
@@ -1802,13 +1802,45 @@
         ]
       },
       "cardThumb": {
-        "url": "/screenshots/shoelace/card-thumb.webp?v=4482732e",
+        "url": "/screenshots/shoelace/card-thumb.webp?v=fdd5a364",
         "staticPath": "/screenshots/shoelace/card-thumb.webp",
         "width": 640,
         "height": 400,
         "alt": "Shoelace official demo page preview",
         "sourceUrl": "https://shoelace.style/",
-        "sourceHash": "7a667d5ad779b5c450c166fc"
+        "sourceHash": "7a667d5ad779b5c450c166fc",
+        "variants": [
+          {
+            "url": "/screenshots/shoelace/card-thumb-264.webp?v=f7863a5d",
+            "width": 264,
+            "height": 165
+          },
+          {
+            "url": "/screenshots/shoelace/card-thumb-320.webp?v=7b20d6a9",
+            "width": 320,
+            "height": 200
+          },
+          {
+            "url": "/screenshots/shoelace/card-thumb-400.webp?v=029a2a05",
+            "width": 400,
+            "height": 250
+          },
+          {
+            "url": "/screenshots/shoelace/card-thumb-520.webp?v=a3232872",
+            "width": 520,
+            "height": 325
+          },
+          {
+            "url": "/screenshots/shoelace/card-thumb.webp?v=fdd5a364",
+            "width": 640,
+            "height": 400
+          },
+          {
+            "url": "/screenshots/shoelace/card-thumb-960.webp?v=3471537d",
+            "width": 960,
+            "height": 600
+          }
+        ]
       }
     },
     {
@@ -1977,13 +2009,45 @@
         ]
       },
       "cardThumb": {
-        "url": "/screenshots/webawesome/card-thumb.webp?v=01d7bd20",
+        "url": "/screenshots/webawesome/card-thumb.webp?v=3fc29b87",
         "staticPath": "/screenshots/webawesome/card-thumb.webp",
         "width": 640,
         "height": 400,
         "alt": "Web Awesome official demo page preview",
         "sourceUrl": "https://webawesome.com/",
-        "sourceHash": "2e7bfcb1094920c0eef1fe26"
+        "sourceHash": "2e7bfcb1094920c0eef1fe26",
+        "variants": [
+          {
+            "url": "/screenshots/webawesome/card-thumb-264.webp?v=a1fe89eb",
+            "width": 264,
+            "height": 165
+          },
+          {
+            "url": "/screenshots/webawesome/card-thumb-320.webp?v=7227e80c",
+            "width": 320,
+            "height": 200
+          },
+          {
+            "url": "/screenshots/webawesome/card-thumb-400.webp?v=713e3496",
+            "width": 400,
+            "height": 250
+          },
+          {
+            "url": "/screenshots/webawesome/card-thumb-520.webp?v=9269f9fd",
+            "width": 520,
+            "height": 325
+          },
+          {
+            "url": "/screenshots/webawesome/card-thumb.webp?v=3fc29b87",
+            "width": 640,
+            "height": 400
+          },
+          {
+            "url": "/screenshots/webawesome/card-thumb-960.webp?v=3ceb6971",
+            "width": 960,
+            "height": 600
+          }
+        ]
       }
     },
     {
@@ -2157,13 +2221,35 @@
         ]
       },
       "cardThumb": {
-        "url": "/screenshots/material-web/card-thumb.webp?v=32c037fc",
+        "url": "/screenshots/material-web/card-thumb.webp?v=e4edbc56",
         "staticPath": "/screenshots/material-web/card-thumb.webp",
         "width": 520,
         "height": 340,
         "alt": "Animated showcase of Material Web components",
         "sourceUrl": "https://raw.githubusercontent.com/material-components/material-web/main/docs/images/material-web.gif",
-        "sourceHash": "698048ec627d6dcc5c48907f"
+        "sourceHash": "698048ec627d6dcc5c48907f",
+        "variants": [
+          {
+            "url": "/screenshots/material-web/card-thumb-264.webp?v=a4c2a2e4",
+            "width": 264,
+            "height": 173
+          },
+          {
+            "url": "/screenshots/material-web/card-thumb-320.webp?v=2be77d5b",
+            "width": 320,
+            "height": 209
+          },
+          {
+            "url": "/screenshots/material-web/card-thumb-400.webp?v=519d7405",
+            "width": 400,
+            "height": 262
+          },
+          {
+            "url": "/screenshots/material-web/card-thumb.webp?v=e4edbc56",
+            "width": 520,
+            "height": 340
+          }
+        ]
       }
     },
     {
@@ -2332,13 +2418,45 @@
         ]
       },
       "cardThumb": {
-        "url": "/screenshots/spectrum-web-components/card-thumb.webp?v=ef673ca6",
+        "url": "/screenshots/spectrum-web-components/card-thumb.webp?v=0f50b160",
         "staticPath": "/screenshots/spectrum-web-components/card-thumb.webp",
         "width": 640,
         "height": 400,
         "alt": "Spectrum Web Components official demo page preview",
         "sourceUrl": "https://opensource.adobe.com/spectrum-web-components/",
-        "sourceHash": "76cf7bbb6e97d5104122e378"
+        "sourceHash": "76cf7bbb6e97d5104122e378",
+        "variants": [
+          {
+            "url": "/screenshots/spectrum-web-components/card-thumb-264.webp?v=05359f91",
+            "width": 264,
+            "height": 165
+          },
+          {
+            "url": "/screenshots/spectrum-web-components/card-thumb-320.webp?v=9dea2d0f",
+            "width": 320,
+            "height": 200
+          },
+          {
+            "url": "/screenshots/spectrum-web-components/card-thumb-400.webp?v=bbd588db",
+            "width": 400,
+            "height": 250
+          },
+          {
+            "url": "/screenshots/spectrum-web-components/card-thumb-520.webp?v=c036dffb",
+            "width": 520,
+            "height": 325
+          },
+          {
+            "url": "/screenshots/spectrum-web-components/card-thumb.webp?v=0f50b160",
+            "width": 640,
+            "height": 400
+          },
+          {
+            "url": "/screenshots/spectrum-web-components/card-thumb-960.webp?v=e4225f56",
+            "width": 960,
+            "height": 600
+          }
+        ]
       }
     },
     {
@@ -2507,13 +2625,45 @@
         ]
       },
       "cardThumb": {
-        "url": "/screenshots/ionic-core/card-thumb.webp?v=d7c5a945",
+        "url": "/screenshots/ionic-core/card-thumb.webp?v=8ee07106",
         "staticPath": "/screenshots/ionic-core/card-thumb.webp",
         "width": 640,
         "height": 400,
         "alt": "Ionic Core official demo page preview",
         "sourceUrl": "https://ionicframework.com/docs/components",
-        "sourceHash": "40d73dc4a4cf81eff770d536"
+        "sourceHash": "40d73dc4a4cf81eff770d536",
+        "variants": [
+          {
+            "url": "/screenshots/ionic-core/card-thumb-264.webp?v=0c28679d",
+            "width": 264,
+            "height": 165
+          },
+          {
+            "url": "/screenshots/ionic-core/card-thumb-320.webp?v=40f9c147",
+            "width": 320,
+            "height": 200
+          },
+          {
+            "url": "/screenshots/ionic-core/card-thumb-400.webp?v=591b4a26",
+            "width": 400,
+            "height": 250
+          },
+          {
+            "url": "/screenshots/ionic-core/card-thumb-520.webp?v=aeafabc6",
+            "width": 520,
+            "height": 325
+          },
+          {
+            "url": "/screenshots/ionic-core/card-thumb.webp?v=8ee07106",
+            "width": 640,
+            "height": 400
+          },
+          {
+            "url": "/screenshots/ionic-core/card-thumb-960.webp?v=b7a481ee",
+            "width": 960,
+            "height": 600
+          }
+        ]
       }
     },
     {
@@ -2687,13 +2837,45 @@
         ]
       },
       "cardThumb": {
-        "url": "/screenshots/fluentui-web-components/card-thumb.webp?v=41a79b3f",
+        "url": "/screenshots/fluentui-web-components/card-thumb.webp?v=b0d9139b",
         "staticPath": "/screenshots/fluentui-web-components/card-thumb.webp",
         "width": 640,
         "height": 400,
         "alt": "Fluent UI Web Components official demo page preview",
         "sourceUrl": "https://learn.microsoft.com/en-us/fluent-ui/web-components/",
-        "sourceHash": "9c00b4774e74174e6800ebfe"
+        "sourceHash": "9c00b4774e74174e6800ebfe",
+        "variants": [
+          {
+            "url": "/screenshots/fluentui-web-components/card-thumb-264.webp?v=3c7a107c",
+            "width": 264,
+            "height": 165
+          },
+          {
+            "url": "/screenshots/fluentui-web-components/card-thumb-320.webp?v=e5fb45b8",
+            "width": 320,
+            "height": 200
+          },
+          {
+            "url": "/screenshots/fluentui-web-components/card-thumb-400.webp?v=0ca95c71",
+            "width": 400,
+            "height": 250
+          },
+          {
+            "url": "/screenshots/fluentui-web-components/card-thumb-520.webp?v=59af42f6",
+            "width": 520,
+            "height": 325
+          },
+          {
+            "url": "/screenshots/fluentui-web-components/card-thumb.webp?v=b0d9139b",
+            "width": 640,
+            "height": 400
+          },
+          {
+            "url": "/screenshots/fluentui-web-components/card-thumb-960.webp?v=21eeb825",
+            "width": 960,
+            "height": 600
+          }
+        ]
       }
     },
     {
@@ -2862,13 +3044,45 @@
         ]
       },
       "cardThumb": {
-        "url": "/screenshots/ui5-webcomponents/card-thumb.webp?v=61fddba8",
+        "url": "/screenshots/ui5-webcomponents/card-thumb.webp?v=f6117e1e",
         "staticPath": "/screenshots/ui5-webcomponents/card-thumb.webp",
         "width": 640,
         "height": 400,
         "alt": "UI5 Web Components official demo page preview",
         "sourceUrl": "https://ui5.github.io/webcomponents/",
-        "sourceHash": "d282f40c0ae6c9c622f6b6db"
+        "sourceHash": "d282f40c0ae6c9c622f6b6db",
+        "variants": [
+          {
+            "url": "/screenshots/ui5-webcomponents/card-thumb-264.webp?v=30c3b28c",
+            "width": 264,
+            "height": 165
+          },
+          {
+            "url": "/screenshots/ui5-webcomponents/card-thumb-320.webp?v=16bf84d5",
+            "width": 320,
+            "height": 200
+          },
+          {
+            "url": "/screenshots/ui5-webcomponents/card-thumb-400.webp?v=80f34735",
+            "width": 400,
+            "height": 250
+          },
+          {
+            "url": "/screenshots/ui5-webcomponents/card-thumb-520.webp?v=d8f55f85",
+            "width": 520,
+            "height": 325
+          },
+          {
+            "url": "/screenshots/ui5-webcomponents/card-thumb.webp?v=f6117e1e",
+            "width": 640,
+            "height": 400
+          },
+          {
+            "url": "/screenshots/ui5-webcomponents/card-thumb-960.webp?v=9703391b",
+            "width": 960,
+            "height": 600
+          }
+        ]
       }
     },
     {
@@ -3037,13 +3251,45 @@
         ]
       },
       "cardThumb": {
-        "url": "/screenshots/carbon-web-components/card-thumb.webp?v=6c5ba40f",
+        "url": "/screenshots/carbon-web-components/card-thumb.webp?v=7e5b9e74",
         "staticPath": "/screenshots/carbon-web-components/card-thumb.webp",
         "width": 640,
         "height": 400,
         "alt": "Carbon Web Components official demo page preview",
         "sourceUrl": "https://web-components.carbondesignsystem.com/",
-        "sourceHash": "dd1287b423bd43468ae3e457"
+        "sourceHash": "dd1287b423bd43468ae3e457",
+        "variants": [
+          {
+            "url": "/screenshots/carbon-web-components/card-thumb-264.webp?v=19ac4a7c",
+            "width": 264,
+            "height": 165
+          },
+          {
+            "url": "/screenshots/carbon-web-components/card-thumb-320.webp?v=9f8ad087",
+            "width": 320,
+            "height": 200
+          },
+          {
+            "url": "/screenshots/carbon-web-components/card-thumb-400.webp?v=52c0012a",
+            "width": 400,
+            "height": 250
+          },
+          {
+            "url": "/screenshots/carbon-web-components/card-thumb-520.webp?v=0832edfe",
+            "width": 520,
+            "height": 325
+          },
+          {
+            "url": "/screenshots/carbon-web-components/card-thumb.webp?v=7e5b9e74",
+            "width": 640,
+            "height": 400
+          },
+          {
+            "url": "/screenshots/carbon-web-components/card-thumb-960.webp?v=b65afada",
+            "width": 960,
+            "height": 600
+          }
+        ]
       }
     },
     {
@@ -3212,13 +3458,45 @@
         ]
       },
       "cardThumb": {
-        "url": "/screenshots/lcars-47/card-thumb.webp?v=671cd6bb",
+        "url": "/screenshots/lcars-47/card-thumb.webp?v=664be4b7",
         "staticPath": "/screenshots/lcars-47/card-thumb.webp",
         "width": 640,
         "height": 400,
         "alt": "Animated preview of the LCARS-47 component workbench",
         "sourceUrl": "https://raw.githubusercontent.com/no42-org/lcars-47/main/docs/workbench.gif",
-        "sourceHash": "8baf6c6dfeba79012665a053"
+        "sourceHash": "8baf6c6dfeba79012665a053",
+        "variants": [
+          {
+            "url": "/screenshots/lcars-47/card-thumb-264.webp?v=e6f339ef",
+            "width": 264,
+            "height": 165
+          },
+          {
+            "url": "/screenshots/lcars-47/card-thumb-320.webp?v=0fd3bf78",
+            "width": 320,
+            "height": 200
+          },
+          {
+            "url": "/screenshots/lcars-47/card-thumb-400.webp?v=29a755d7",
+            "width": 400,
+            "height": 250
+          },
+          {
+            "url": "/screenshots/lcars-47/card-thumb-520.webp?v=1339d909",
+            "width": 520,
+            "height": 325
+          },
+          {
+            "url": "/screenshots/lcars-47/card-thumb.webp?v=664be4b7",
+            "width": 640,
+            "height": 400
+          },
+          {
+            "url": "/screenshots/lcars-47/card-thumb-960.webp?v=6bb57021",
+            "width": 960,
+            "height": 600
+          }
+        ]
       }
     },
     {
@@ -3387,13 +3665,45 @@
         ]
       },
       "cardThumb": {
-        "url": "/screenshots/kobalte/card-thumb.webp?v=b70f7963",
+        "url": "/screenshots/kobalte/card-thumb.webp?v=81c2ba67",
         "staticPath": "/screenshots/kobalte/card-thumb.webp",
         "width": 640,
         "height": 400,
         "alt": "Kobalte official demo page preview",
         "sourceUrl": "https://kobalte.dev/docs/core/overview/introduction",
-        "sourceHash": "1023077a271fba4ef66b7281"
+        "sourceHash": "1023077a271fba4ef66b7281",
+        "variants": [
+          {
+            "url": "/screenshots/kobalte/card-thumb-264.webp?v=3af5c7bb",
+            "width": 264,
+            "height": 165
+          },
+          {
+            "url": "/screenshots/kobalte/card-thumb-320.webp?v=605f2318",
+            "width": 320,
+            "height": 200
+          },
+          {
+            "url": "/screenshots/kobalte/card-thumb-400.webp?v=9de8d15f",
+            "width": 400,
+            "height": 250
+          },
+          {
+            "url": "/screenshots/kobalte/card-thumb-520.webp?v=371932ae",
+            "width": 520,
+            "height": 325
+          },
+          {
+            "url": "/screenshots/kobalte/card-thumb.webp?v=81c2ba67",
+            "width": 640,
+            "height": 400
+          },
+          {
+            "url": "/screenshots/kobalte/card-thumb-960.webp?v=69144835",
+            "width": 960,
+            "height": 600
+          }
+        ]
       }
     },
     {
@@ -3562,13 +3872,45 @@
         ]
       },
       "cardThumb": {
-        "url": "/screenshots/ark-ui-solid/card-thumb.webp?v=84afa979",
+        "url": "/screenshots/ark-ui-solid/card-thumb.webp?v=e2f52945",
         "staticPath": "/screenshots/ark-ui-solid/card-thumb.webp",
         "width": 640,
         "height": 400,
         "alt": "Ark UI for Solid official demo page preview",
         "sourceUrl": "https://ark-ui.com/",
-        "sourceHash": "e3b4173db3f509301c14f0e1"
+        "sourceHash": "e3b4173db3f509301c14f0e1",
+        "variants": [
+          {
+            "url": "/screenshots/ark-ui-solid/card-thumb-264.webp?v=bdf48d37",
+            "width": 264,
+            "height": 165
+          },
+          {
+            "url": "/screenshots/ark-ui-solid/card-thumb-320.webp?v=7e7b05de",
+            "width": 320,
+            "height": 200
+          },
+          {
+            "url": "/screenshots/ark-ui-solid/card-thumb-400.webp?v=20ed533f",
+            "width": 400,
+            "height": 250
+          },
+          {
+            "url": "/screenshots/ark-ui-solid/card-thumb-520.webp?v=8e787ccb",
+            "width": 520,
+            "height": 325
+          },
+          {
+            "url": "/screenshots/ark-ui-solid/card-thumb.webp?v=e2f52945",
+            "width": 640,
+            "height": 400
+          },
+          {
+            "url": "/screenshots/ark-ui-solid/card-thumb-960.webp?v=c3a4daf6",
+            "width": 960,
+            "height": 600
+          }
+        ]
       }
     },
     {
@@ -3737,13 +4079,45 @@
         ]
       },
       "cardThumb": {
-        "url": "/screenshots/corvu/card-thumb.webp?v=78574248",
+        "url": "/screenshots/corvu/card-thumb.webp?v=d957d35a",
         "staticPath": "/screenshots/corvu/card-thumb.webp",
         "width": 640,
         "height": 128,
         "alt": "corvu unstyled UI primitives for SolidJS",
         "sourceUrl": "https://corvu.dev/readme/corvu.png",
-        "sourceHash": "863bd63b32c8425ed1239695"
+        "sourceHash": "863bd63b32c8425ed1239695",
+        "variants": [
+          {
+            "url": "/screenshots/corvu/card-thumb-264.webp?v=8da8820d",
+            "width": 264,
+            "height": 53
+          },
+          {
+            "url": "/screenshots/corvu/card-thumb-320.webp?v=cec1cc6e",
+            "width": 320,
+            "height": 64
+          },
+          {
+            "url": "/screenshots/corvu/card-thumb-400.webp?v=b5c386a3",
+            "width": 400,
+            "height": 80
+          },
+          {
+            "url": "/screenshots/corvu/card-thumb-520.webp?v=b42d5690",
+            "width": 520,
+            "height": 104
+          },
+          {
+            "url": "/screenshots/corvu/card-thumb.webp?v=d957d35a",
+            "width": 640,
+            "height": 128
+          },
+          {
+            "url": "/screenshots/corvu/card-thumb-960.webp?v=9a5e4af7",
+            "width": 960,
+            "height": 192
+          }
+        ]
       }
     },
     {
@@ -3911,13 +4285,45 @@
         ]
       },
       "cardThumb": {
-        "url": "/screenshots/suid-material/card-thumb.webp?v=7866fa9a",
+        "url": "/screenshots/suid-material/card-thumb.webp?v=b9216b52",
         "staticPath": "/screenshots/suid-material/card-thumb.webp",
         "width": 640,
         "height": 400,
         "alt": "SUID Material official demo page preview",
         "sourceUrl": "https://suid.dev/",
-        "sourceHash": "428f972d40bb09191e4ba6c0"
+        "sourceHash": "428f972d40bb09191e4ba6c0",
+        "variants": [
+          {
+            "url": "/screenshots/suid-material/card-thumb-264.webp?v=058bd3a1",
+            "width": 264,
+            "height": 165
+          },
+          {
+            "url": "/screenshots/suid-material/card-thumb-320.webp?v=fb3b65c7",
+            "width": 320,
+            "height": 200
+          },
+          {
+            "url": "/screenshots/suid-material/card-thumb-400.webp?v=0a2186bf",
+            "width": 400,
+            "height": 250
+          },
+          {
+            "url": "/screenshots/suid-material/card-thumb-520.webp?v=0d4b4d43",
+            "width": 520,
+            "height": 325
+          },
+          {
+            "url": "/screenshots/suid-material/card-thumb.webp?v=b9216b52",
+            "width": 640,
+            "height": 400
+          },
+          {
+            "url": "/screenshots/suid-material/card-thumb-960.webp?v=5d3b6328",
+            "width": 960,
+            "height": 600
+          }
+        ]
       }
     },
     {
@@ -4086,13 +4492,45 @@
         ]
       },
       "cardThumb": {
-        "url": "/screenshots/mui-material/card-thumb.webp?v=988968b0",
+        "url": "/screenshots/mui-material/card-thumb.webp?v=377d51f9",
         "staticPath": "/screenshots/mui-material/card-thumb.webp",
         "width": 640,
         "height": 400,
         "alt": "Material UI official demo page preview",
         "sourceUrl": "https://mui.com/material-ui/all-components/",
-        "sourceHash": "1e1123183c2ea936cc26e3c8"
+        "sourceHash": "1e1123183c2ea936cc26e3c8",
+        "variants": [
+          {
+            "url": "/screenshots/mui-material/card-thumb-264.webp?v=12da494b",
+            "width": 264,
+            "height": 165
+          },
+          {
+            "url": "/screenshots/mui-material/card-thumb-320.webp?v=6e112b9b",
+            "width": 320,
+            "height": 200
+          },
+          {
+            "url": "/screenshots/mui-material/card-thumb-400.webp?v=a78f4826",
+            "width": 400,
+            "height": 250
+          },
+          {
+            "url": "/screenshots/mui-material/card-thumb-520.webp?v=c592748c",
+            "width": 520,
+            "height": 325
+          },
+          {
+            "url": "/screenshots/mui-material/card-thumb.webp?v=377d51f9",
+            "width": 640,
+            "height": 400
+          },
+          {
+            "url": "/screenshots/mui-material/card-thumb-960.webp?v=c32caf55",
+            "width": 960,
+            "height": 600
+          }
+        ]
       }
     },
     {
@@ -4266,13 +4704,45 @@
         ]
       },
       "cardThumb": {
-        "url": "/screenshots/radix-themes/card-thumb.webp?v=72a2560b",
+        "url": "/screenshots/radix-themes/card-thumb.webp?v=db96deb4",
         "staticPath": "/screenshots/radix-themes/card-thumb.webp",
         "width": 640,
         "height": 400,
         "alt": "Radix Themes official demo page preview",
         "sourceUrl": "https://www.radix-ui.com/themes/playground",
-        "sourceHash": "35ab3b8d7417f9597e6ee8a2"
+        "sourceHash": "35ab3b8d7417f9597e6ee8a2",
+        "variants": [
+          {
+            "url": "/screenshots/radix-themes/card-thumb-264.webp?v=16ab97f5",
+            "width": 264,
+            "height": 165
+          },
+          {
+            "url": "/screenshots/radix-themes/card-thumb-320.webp?v=7ae959f4",
+            "width": 320,
+            "height": 200
+          },
+          {
+            "url": "/screenshots/radix-themes/card-thumb-400.webp?v=0955dee7",
+            "width": 400,
+            "height": 250
+          },
+          {
+            "url": "/screenshots/radix-themes/card-thumb-520.webp?v=cec459a4",
+            "width": 520,
+            "height": 325
+          },
+          {
+            "url": "/screenshots/radix-themes/card-thumb.webp?v=db96deb4",
+            "width": 640,
+            "height": 400
+          },
+          {
+            "url": "/screenshots/radix-themes/card-thumb-960.webp?v=bf7b65d6",
+            "width": 960,
+            "height": 600
+          }
+        ]
       }
     },
     {
@@ -4441,13 +4911,45 @@
         ]
       },
       "cardThumb": {
-        "url": "/screenshots/chakra-ui/card-thumb.webp?v=9dca1837",
+        "url": "/screenshots/chakra-ui/card-thumb.webp?v=0bf12517",
         "staticPath": "/screenshots/chakra-ui/card-thumb.webp",
         "width": 640,
         "height": 400,
         "alt": "Chakra UI official demo page preview",
         "sourceUrl": "https://chakra-ui.com/",
-        "sourceHash": "6a427fa28ed655e248594a36"
+        "sourceHash": "6a427fa28ed655e248594a36",
+        "variants": [
+          {
+            "url": "/screenshots/chakra-ui/card-thumb-264.webp?v=8f31c2cc",
+            "width": 264,
+            "height": 165
+          },
+          {
+            "url": "/screenshots/chakra-ui/card-thumb-320.webp?v=e4589d10",
+            "width": 320,
+            "height": 200
+          },
+          {
+            "url": "/screenshots/chakra-ui/card-thumb-400.webp?v=320a6ae3",
+            "width": 400,
+            "height": 250
+          },
+          {
+            "url": "/screenshots/chakra-ui/card-thumb-520.webp?v=c578cb03",
+            "width": 520,
+            "height": 325
+          },
+          {
+            "url": "/screenshots/chakra-ui/card-thumb.webp?v=0bf12517",
+            "width": 640,
+            "height": 400
+          },
+          {
+            "url": "/screenshots/chakra-ui/card-thumb-960.webp?v=aa374944",
+            "width": 960,
+            "height": 600
+          }
+        ]
       }
     },
     {
@@ -4615,13 +5117,45 @@
         ]
       },
       "cardThumb": {
-        "url": "/screenshots/mantine/card-thumb.webp?v=37be99da",
+        "url": "/screenshots/mantine/card-thumb.webp?v=53b366ed",
         "staticPath": "/screenshots/mantine/card-thumb.webp",
         "width": 640,
         "height": 400,
         "alt": "Mantine official demo page preview",
         "sourceUrl": "https://mantine.dev/",
-        "sourceHash": "8e37b20aaf2c91d3fde58919"
+        "sourceHash": "8e37b20aaf2c91d3fde58919",
+        "variants": [
+          {
+            "url": "/screenshots/mantine/card-thumb-264.webp?v=86c80eb3",
+            "width": 264,
+            "height": 165
+          },
+          {
+            "url": "/screenshots/mantine/card-thumb-320.webp?v=34440286",
+            "width": 320,
+            "height": 200
+          },
+          {
+            "url": "/screenshots/mantine/card-thumb-400.webp?v=96777802",
+            "width": 400,
+            "height": 250
+          },
+          {
+            "url": "/screenshots/mantine/card-thumb-520.webp?v=66728f54",
+            "width": 520,
+            "height": 325
+          },
+          {
+            "url": "/screenshots/mantine/card-thumb.webp?v=53b366ed",
+            "width": 640,
+            "height": 400
+          },
+          {
+            "url": "/screenshots/mantine/card-thumb-960.webp?v=d180ff0e",
+            "width": 960,
+            "height": 600
+          }
+        ]
       }
     },
     {
@@ -4795,13 +5329,45 @@
         ]
       },
       "cardThumb": {
-        "url": "/screenshots/antd/card-thumb.webp?v=c2c3f7f0",
+        "url": "/screenshots/antd/card-thumb.webp?v=37990125",
         "staticPath": "/screenshots/antd/card-thumb.webp",
         "width": 640,
         "height": 400,
         "alt": "Ant Design official demo page preview",
         "sourceUrl": "https://ant.design/components/overview/",
-        "sourceHash": "e6c0475868ff9e683f165553"
+        "sourceHash": "e6c0475868ff9e683f165553",
+        "variants": [
+          {
+            "url": "/screenshots/antd/card-thumb-264.webp?v=ec5ef080",
+            "width": 264,
+            "height": 165
+          },
+          {
+            "url": "/screenshots/antd/card-thumb-320.webp?v=32368863",
+            "width": 320,
+            "height": 200
+          },
+          {
+            "url": "/screenshots/antd/card-thumb-400.webp?v=a787190e",
+            "width": 400,
+            "height": 250
+          },
+          {
+            "url": "/screenshots/antd/card-thumb-520.webp?v=cbef02e6",
+            "width": 520,
+            "height": 325
+          },
+          {
+            "url": "/screenshots/antd/card-thumb.webp?v=37990125",
+            "width": 640,
+            "height": 400
+          },
+          {
+            "url": "/screenshots/antd/card-thumb-960.webp?v=3f524cef",
+            "width": 960,
+            "height": 600
+          }
+        ]
       }
     },
     {
@@ -4970,13 +5536,45 @@
         ]
       },
       "cardThumb": {
-        "url": "/screenshots/react-aria-components/card-thumb.webp?v=3af84324",
+        "url": "/screenshots/react-aria-components/card-thumb.webp?v=547db59f",
         "staticPath": "/screenshots/react-aria-components/card-thumb.webp",
         "width": 640,
         "height": 400,
         "alt": "React Aria Components official demo page preview",
         "sourceUrl": "https://react-aria.adobe.com/",
-        "sourceHash": "d8aafdfaba572a6e08e8e9d8"
+        "sourceHash": "d8aafdfaba572a6e08e8e9d8",
+        "variants": [
+          {
+            "url": "/screenshots/react-aria-components/card-thumb-264.webp?v=9494423d",
+            "width": 264,
+            "height": 165
+          },
+          {
+            "url": "/screenshots/react-aria-components/card-thumb-320.webp?v=c02bc3a9",
+            "width": 320,
+            "height": 200
+          },
+          {
+            "url": "/screenshots/react-aria-components/card-thumb-400.webp?v=56ae7d0a",
+            "width": 400,
+            "height": 250
+          },
+          {
+            "url": "/screenshots/react-aria-components/card-thumb-520.webp?v=8a07374c",
+            "width": 520,
+            "height": 325
+          },
+          {
+            "url": "/screenshots/react-aria-components/card-thumb.webp?v=547db59f",
+            "width": 640,
+            "height": 400
+          },
+          {
+            "url": "/screenshots/react-aria-components/card-thumb-960.webp?v=e0baa47d",
+            "width": 960,
+            "height": 600
+          }
+        ]
       }
     },
     {
@@ -5145,13 +5743,45 @@
         ]
       },
       "cardThumb": {
-        "url": "/screenshots/shadcn-ui-flutter/card-thumb.webp?v=f7eac4af",
+        "url": "/screenshots/shadcn-ui-flutter/card-thumb.webp?v=aa4ea2a4",
         "staticPath": "/screenshots/shadcn-ui-flutter/card-thumb.webp",
         "width": 640,
         "height": 400,
         "alt": "shadcn_ui official demo page preview",
         "sourceUrl": "https://mariuti.com/flutter-shadcn-ui/",
-        "sourceHash": "ad96f7c2f7eb95070327b26c"
+        "sourceHash": "ad96f7c2f7eb95070327b26c",
+        "variants": [
+          {
+            "url": "/screenshots/shadcn-ui-flutter/card-thumb-264.webp?v=0698f62a",
+            "width": 264,
+            "height": 165
+          },
+          {
+            "url": "/screenshots/shadcn-ui-flutter/card-thumb-320.webp?v=cf234073",
+            "width": 320,
+            "height": 200
+          },
+          {
+            "url": "/screenshots/shadcn-ui-flutter/card-thumb-400.webp?v=b6564801",
+            "width": 400,
+            "height": 250
+          },
+          {
+            "url": "/screenshots/shadcn-ui-flutter/card-thumb-520.webp?v=2914becd",
+            "width": 520,
+            "height": 325
+          },
+          {
+            "url": "/screenshots/shadcn-ui-flutter/card-thumb.webp?v=aa4ea2a4",
+            "width": 640,
+            "height": 400
+          },
+          {
+            "url": "/screenshots/shadcn-ui-flutter/card-thumb-960.webp?v=3eb4f4e1",
+            "width": 960,
+            "height": 600
+          }
+        ]
       }
     },
     {
@@ -5321,13 +5951,45 @@
         ]
       },
       "cardThumb": {
-        "url": "/screenshots/fluent-ui-flutter/card-thumb.webp?v=29e8785b",
+        "url": "/screenshots/fluent-ui-flutter/card-thumb.webp?v=f76a5bec",
         "staticPath": "/screenshots/fluent-ui-flutter/card-thumb.webp",
         "width": 640,
         "height": 440,
         "alt": "Fluent UI for Flutter example app showcase",
         "sourceUrl": "https://raw.githubusercontent.com/bdlukaa/fluent_ui/master/images/example-showcase.png",
-        "sourceHash": "d6ff58a2794fae642dbe5d46"
+        "sourceHash": "d6ff58a2794fae642dbe5d46",
+        "variants": [
+          {
+            "url": "/screenshots/fluent-ui-flutter/card-thumb-264.webp?v=8e6c7f6e",
+            "width": 264,
+            "height": 182
+          },
+          {
+            "url": "/screenshots/fluent-ui-flutter/card-thumb-320.webp?v=4cc5b6a3",
+            "width": 320,
+            "height": 220
+          },
+          {
+            "url": "/screenshots/fluent-ui-flutter/card-thumb-400.webp?v=71a4533d",
+            "width": 400,
+            "height": 275
+          },
+          {
+            "url": "/screenshots/fluent-ui-flutter/card-thumb-520.webp?v=25ee9277",
+            "width": 520,
+            "height": 358
+          },
+          {
+            "url": "/screenshots/fluent-ui-flutter/card-thumb.webp?v=f76a5bec",
+            "width": 640,
+            "height": 440
+          },
+          {
+            "url": "/screenshots/fluent-ui-flutter/card-thumb-960.webp?v=7084254b",
+            "width": 960,
+            "height": 660
+          }
+        ]
       }
     },
     {
@@ -5496,13 +6158,45 @@
         ]
       },
       "cardThumb": {
-        "url": "/screenshots/macos-ui/card-thumb.webp?v=130d0e16",
+        "url": "/screenshots/macos-ui/card-thumb.webp?v=ea3d6d05",
         "staticPath": "/screenshots/macos-ui/card-thumb.webp",
         "width": 640,
         "height": 400,
         "alt": "macos_ui official demo page preview",
         "sourceUrl": "https://macosui.dev/",
-        "sourceHash": "1e3bf6296e14907287bbe880"
+        "sourceHash": "1e3bf6296e14907287bbe880",
+        "variants": [
+          {
+            "url": "/screenshots/macos-ui/card-thumb-264.webp?v=e52a2dbc",
+            "width": 264,
+            "height": 165
+          },
+          {
+            "url": "/screenshots/macos-ui/card-thumb-320.webp?v=128d4da2",
+            "width": 320,
+            "height": 200
+          },
+          {
+            "url": "/screenshots/macos-ui/card-thumb-400.webp?v=f40cb728",
+            "width": 400,
+            "height": 250
+          },
+          {
+            "url": "/screenshots/macos-ui/card-thumb-520.webp?v=a3e439fc",
+            "width": 520,
+            "height": 325
+          },
+          {
+            "url": "/screenshots/macos-ui/card-thumb.webp?v=ea3d6d05",
+            "width": 640,
+            "height": 400
+          },
+          {
+            "url": "/screenshots/macos-ui/card-thumb-960.webp?v=6ef0784d",
+            "width": 960,
+            "height": 600
+          }
+        ]
       }
     },
     {
@@ -5671,13 +6365,45 @@
         ]
       },
       "cardThumb": {
-        "url": "/screenshots/forui/card-thumb.webp?v=10abeda7",
+        "url": "/screenshots/forui/card-thumb.webp?v=181aef78",
         "staticPath": "/screenshots/forui/card-thumb.webp",
         "width": 640,
         "height": 320,
         "alt": "Forui minimalist Flutter UI library showcase",
         "sourceUrl": "https://raw.githubusercontent.com/forus-labs/forui/main/docs/public/banners/banner-text-130226.png",
-        "sourceHash": "5e6ef288f5cda0c0aef4fd53"
+        "sourceHash": "5e6ef288f5cda0c0aef4fd53",
+        "variants": [
+          {
+            "url": "/screenshots/forui/card-thumb-264.webp?v=fabcde29",
+            "width": 264,
+            "height": 132
+          },
+          {
+            "url": "/screenshots/forui/card-thumb-320.webp?v=b3931be2",
+            "width": 320,
+            "height": 160
+          },
+          {
+            "url": "/screenshots/forui/card-thumb-400.webp?v=db4563df",
+            "width": 400,
+            "height": 200
+          },
+          {
+            "url": "/screenshots/forui/card-thumb-520.webp?v=a599af28",
+            "width": 520,
+            "height": 260
+          },
+          {
+            "url": "/screenshots/forui/card-thumb.webp?v=181aef78",
+            "width": 640,
+            "height": 320
+          },
+          {
+            "url": "/screenshots/forui/card-thumb-960.webp?v=3fa63d64",
+            "width": 960,
+            "height": 480
+          }
+        ]
       }
     },
     {
@@ -5856,13 +6582,45 @@
         ]
       },
       "cardThumb": {
-        "url": "/screenshots/getwidget/card-thumb.webp?v=f401fc83",
+        "url": "/screenshots/getwidget/card-thumb.webp?v=23cdadc1",
         "staticPath": "/screenshots/getwidget/card-thumb.webp",
         "width": 640,
         "height": 400,
         "alt": "GetWidget official demo page preview",
         "sourceUrl": "https://docs.getwidget.dev/",
-        "sourceHash": "6917235969f3ed9f7b50d013"
+        "sourceHash": "6917235969f3ed9f7b50d013",
+        "variants": [
+          {
+            "url": "/screenshots/getwidget/card-thumb-264.webp?v=0694d518",
+            "width": 264,
+            "height": 165
+          },
+          {
+            "url": "/screenshots/getwidget/card-thumb-320.webp?v=e8ab6aa8",
+            "width": 320,
+            "height": 200
+          },
+          {
+            "url": "/screenshots/getwidget/card-thumb-400.webp?v=5eb45237",
+            "width": 400,
+            "height": 250
+          },
+          {
+            "url": "/screenshots/getwidget/card-thumb-520.webp?v=3cb85d4b",
+            "width": 520,
+            "height": 325
+          },
+          {
+            "url": "/screenshots/getwidget/card-thumb.webp?v=23cdadc1",
+            "width": 640,
+            "height": 400
+          },
+          {
+            "url": "/screenshots/getwidget/card-thumb-960.webp?v=e4c1185a",
+            "width": 960,
+            "height": 600
+          }
+        ]
       }
     },
     {
@@ -6032,13 +6790,45 @@
         ]
       },
       "cardThumb": {
-        "url": "/screenshots/yaru/card-thumb.webp?v=2f8ccbe8",
+        "url": "/screenshots/yaru/card-thumb.webp?v=611ef506",
         "staticPath": "/screenshots/yaru/card-thumb.webp",
         "width": 640,
         "height": 440,
         "alt": "Yaru Ubuntu-style Flutter widgets",
         "sourceUrl": "https://raw.githubusercontent.com/ubuntu/yaru.dart/main/.github/images/screenshot.png",
-        "sourceHash": "719fbf25bbf4a6f3ba298c13"
+        "sourceHash": "719fbf25bbf4a6f3ba298c13",
+        "variants": [
+          {
+            "url": "/screenshots/yaru/card-thumb-264.webp?v=421106fd",
+            "width": 264,
+            "height": 182
+          },
+          {
+            "url": "/screenshots/yaru/card-thumb-320.webp?v=619b5150",
+            "width": 320,
+            "height": 220
+          },
+          {
+            "url": "/screenshots/yaru/card-thumb-400.webp?v=aa0fe3df",
+            "width": 400,
+            "height": 275
+          },
+          {
+            "url": "/screenshots/yaru/card-thumb-520.webp?v=368d5fe6",
+            "width": 520,
+            "height": 358
+          },
+          {
+            "url": "/screenshots/yaru/card-thumb.webp?v=611ef506",
+            "width": 640,
+            "height": 440
+          },
+          {
+            "url": "/screenshots/yaru/card-thumb-960.webp?v=fe8fbb35",
+            "width": 960,
+            "height": 660
+          }
+        ]
       }
     },
     {
@@ -6200,13 +6990,45 @@
         ]
       },
       "cardThumb": {
-        "url": "/screenshots/fluentui-qml/card-thumb.webp?v=3d17298c",
+        "url": "/screenshots/fluentui-qml/card-thumb.webp?v=79bfcbd3",
         "staticPath": "/screenshots/fluentui-qml/card-thumb.webp",
         "width": 640,
         "height": 415,
         "alt": "FluentUI for QML demo application",
         "sourceUrl": "https://raw.githubusercontent.com/zhuzichu520/FluentUI/main/doc/preview/demo_large.png",
-        "sourceHash": "91e17645917c2aef0410e3ee"
+        "sourceHash": "91e17645917c2aef0410e3ee",
+        "variants": [
+          {
+            "url": "/screenshots/fluentui-qml/card-thumb-264.webp?v=6fe0c614",
+            "width": 264,
+            "height": 171
+          },
+          {
+            "url": "/screenshots/fluentui-qml/card-thumb-320.webp?v=9cfd5bf2",
+            "width": 320,
+            "height": 208
+          },
+          {
+            "url": "/screenshots/fluentui-qml/card-thumb-400.webp?v=8e3c1e8a",
+            "width": 400,
+            "height": 259
+          },
+          {
+            "url": "/screenshots/fluentui-qml/card-thumb-520.webp?v=f12aac28",
+            "width": 520,
+            "height": 337
+          },
+          {
+            "url": "/screenshots/fluentui-qml/card-thumb.webp?v=79bfcbd3",
+            "width": 640,
+            "height": 415
+          },
+          {
+            "url": "/screenshots/fluentui-qml/card-thumb-960.webp?v=3183f5d0",
+            "width": 960,
+            "height": 623
+          }
+        ]
       }
     },
     {
@@ -6364,13 +7186,45 @@
         ]
       },
       "cardThumb": {
-        "url": "/screenshots/kirigami/card-thumb.webp?v=df5b65b7",
+        "url": "/screenshots/kirigami/card-thumb.webp?v=d9018b5d",
         "staticPath": "/screenshots/kirigami/card-thumb.webp",
         "width": 640,
         "height": 400,
         "alt": "Kirigami official demo page preview",
         "sourceUrl": "https://develop.kde.org/frameworks/kirigami/",
-        "sourceHash": "a78e1bd1876345717a5dc4eb"
+        "sourceHash": "a78e1bd1876345717a5dc4eb",
+        "variants": [
+          {
+            "url": "/screenshots/kirigami/card-thumb-264.webp?v=138634b7",
+            "width": 264,
+            "height": 165
+          },
+          {
+            "url": "/screenshots/kirigami/card-thumb-320.webp?v=8c58e337",
+            "width": 320,
+            "height": 200
+          },
+          {
+            "url": "/screenshots/kirigami/card-thumb-400.webp?v=b63369b2",
+            "width": 400,
+            "height": 250
+          },
+          {
+            "url": "/screenshots/kirigami/card-thumb-520.webp?v=d2456535",
+            "width": 520,
+            "height": 325
+          },
+          {
+            "url": "/screenshots/kirigami/card-thumb.webp?v=d9018b5d",
+            "width": 640,
+            "height": 400
+          },
+          {
+            "url": "/screenshots/kirigami/card-thumb-960.webp?v=9cf06b0f",
+            "width": 960,
+            "height": 600
+          }
+        ]
       }
     },
     {
@@ -6516,13 +7370,45 @@
         ]
       },
       "cardThumb": {
-        "url": "/screenshots/lirios-fluid/card-thumb.webp?v=dc37d148",
+        "url": "/screenshots/lirios-fluid/card-thumb.webp?v=025eb4ee",
         "staticPath": "/screenshots/lirios-fluid/card-thumb.webp",
         "width": 640,
         "height": 440,
         "alt": "Liri Fluid Material Design QML components demo",
         "sourceUrl": "https://raw.githubusercontent.com/lirios/fluid/develop/.github/demo.png",
-        "sourceHash": "2da27850081f203a674af818"
+        "sourceHash": "2da27850081f203a674af818",
+        "variants": [
+          {
+            "url": "/screenshots/lirios-fluid/card-thumb-264.webp?v=a4abe801",
+            "width": 264,
+            "height": 182
+          },
+          {
+            "url": "/screenshots/lirios-fluid/card-thumb-320.webp?v=831bfcf5",
+            "width": 320,
+            "height": 220
+          },
+          {
+            "url": "/screenshots/lirios-fluid/card-thumb-400.webp?v=4a1b838a",
+            "width": 400,
+            "height": 275
+          },
+          {
+            "url": "/screenshots/lirios-fluid/card-thumb-520.webp?v=15fd42f8",
+            "width": 520,
+            "height": 358
+          },
+          {
+            "url": "/screenshots/lirios-fluid/card-thumb.webp?v=025eb4ee",
+            "width": 640,
+            "height": 440
+          },
+          {
+            "url": "/screenshots/lirios-fluid/card-thumb-960.webp?v=818a8dd9",
+            "width": 960,
+            "height": 660
+          }
+        ]
       }
     },
     {
@@ -6684,13 +7570,45 @@
         ]
       },
       "cardThumb": {
-        "url": "/screenshots/qaterial/card-thumb.webp?v=f2155318",
+        "url": "/screenshots/qaterial/card-thumb.webp?v=c1c2be13",
         "staticPath": "/screenshots/qaterial/card-thumb.webp",
         "width": 640,
         "height": 400,
         "alt": "Qaterial official demo page preview",
         "sourceUrl": "https://olivierldff.github.io/Qaterial/",
-        "sourceHash": "eff484a90c68518d2db4d671"
+        "sourceHash": "eff484a90c68518d2db4d671",
+        "variants": [
+          {
+            "url": "/screenshots/qaterial/card-thumb-264.webp?v=b9c1400e",
+            "width": 264,
+            "height": 165
+          },
+          {
+            "url": "/screenshots/qaterial/card-thumb-320.webp?v=23a2d426",
+            "width": 320,
+            "height": 200
+          },
+          {
+            "url": "/screenshots/qaterial/card-thumb-400.webp?v=8e9e1fcc",
+            "width": 400,
+            "height": 250
+          },
+          {
+            "url": "/screenshots/qaterial/card-thumb-520.webp?v=71f07b07",
+            "width": 520,
+            "height": 325
+          },
+          {
+            "url": "/screenshots/qaterial/card-thumb.webp?v=c1c2be13",
+            "width": 640,
+            "height": 400
+          },
+          {
+            "url": "/screenshots/qaterial/card-thumb-960.webp?v=7fcafe1e",
+            "width": 960,
+            "height": 600
+          }
+        ]
       }
     },
     {
@@ -6869,13 +7787,40 @@
         ]
       },
       "cardThumb": {
-        "url": "/screenshots/dew/card-thumb.webp?v=b6323504",
+        "url": "/screenshots/dew/card-thumb.webp?v=c1ed9162",
         "staticPath": "/screenshots/dew/card-thumb.webp",
         "width": 640,
         "height": 197,
         "alt": "dew rendered via headless SoftwareBackend",
         "sourceUrl": "local:dew",
-        "sourceHash": "68dd879679e0f9ddf6340efd"
+        "sourceHash": "68dd879679e0f9ddf6340efd",
+        "variants": [
+          {
+            "url": "/screenshots/dew/card-thumb-264.webp?v=d8e2dbbc",
+            "width": 264,
+            "height": 81
+          },
+          {
+            "url": "/screenshots/dew/card-thumb-320.webp?v=bbcb65dc",
+            "width": 320,
+            "height": 99
+          },
+          {
+            "url": "/screenshots/dew/card-thumb-400.webp?v=b1dd4f43",
+            "width": 400,
+            "height": 123
+          },
+          {
+            "url": "/screenshots/dew/card-thumb-520.webp?v=0e20a1a5",
+            "width": 520,
+            "height": 160
+          },
+          {
+            "url": "/screenshots/dew/card-thumb.webp?v=c1ed9162",
+            "width": 640,
+            "height": 197
+          }
+        ]
       }
     },
     {
@@ -7054,13 +7999,40 @@
         ]
       },
       "cardThumb": {
-        "url": "/screenshots/dui/card-thumb.webp?v=224513b9",
+        "url": "/screenshots/dui/card-thumb.webp?v=c9cfda33",
         "staticPath": "/screenshots/dui/card-thumb.webp",
         "width": 640,
         "height": 197,
         "alt": "dui rendered via headless SoftwareBackend",
         "sourceUrl": "local:dui",
-        "sourceHash": "a4fb65396c7d2daf59ba1d89"
+        "sourceHash": "a4fb65396c7d2daf59ba1d89",
+        "variants": [
+          {
+            "url": "/screenshots/dui/card-thumb-264.webp?v=9563948e",
+            "width": 264,
+            "height": 81
+          },
+          {
+            "url": "/screenshots/dui/card-thumb-320.webp?v=8ea678f1",
+            "width": 320,
+            "height": 99
+          },
+          {
+            "url": "/screenshots/dui/card-thumb-400.webp?v=ff9e7522",
+            "width": 400,
+            "height": 123
+          },
+          {
+            "url": "/screenshots/dui/card-thumb-520.webp?v=19182c6c",
+            "width": 520,
+            "height": 160
+          },
+          {
+            "url": "/screenshots/dui/card-thumb.webp?v=c9cfda33",
+            "width": 640,
+            "height": 197
+          }
+        ]
       }
     },
     {
@@ -7239,13 +8211,40 @@
         ]
       },
       "cardThumb": {
-        "url": "/screenshots/fluid/card-thumb.webp?v=ec7e1801",
+        "url": "/screenshots/fluid/card-thumb.webp?v=ba459894",
         "staticPath": "/screenshots/fluid/card-thumb.webp",
         "width": 640,
         "height": 440,
         "alt": "Hello Fluid declarative D GUI showcase",
         "sourceUrl": "https://raw.githubusercontent.com/Samerion/Fluid/6ec33e272fa9800f522651d0a13e2dd79180a97a/resources/hello-fluid.png",
-        "sourceHash": "575991631b48966d681363a0"
+        "sourceHash": "575991631b48966d681363a0",
+        "variants": [
+          {
+            "url": "/screenshots/fluid/card-thumb-264.webp?v=184c06e0",
+            "width": 264,
+            "height": 182
+          },
+          {
+            "url": "/screenshots/fluid/card-thumb-320.webp?v=d397cf2c",
+            "width": 320,
+            "height": 220
+          },
+          {
+            "url": "/screenshots/fluid/card-thumb-400.webp?v=5c7f292e",
+            "width": 400,
+            "height": 275
+          },
+          {
+            "url": "/screenshots/fluid/card-thumb-520.webp?v=fb619ecf",
+            "width": 520,
+            "height": 358
+          },
+          {
+            "url": "/screenshots/fluid/card-thumb.webp?v=ba459894",
+            "width": 640,
+            "height": 440
+          }
+        ]
       }
     },
     {
@@ -7418,13 +8417,45 @@
         ]
       },
       "cardThumb": {
-        "url": "/screenshots/dlangui/card-thumb.webp?v=22af46fb",
+        "url": "/screenshots/dlangui/card-thumb.webp?v=93ed56a2",
         "staticPath": "/screenshots/dlangui/card-thumb.webp",
         "width": 640,
         "height": 440,
         "alt": "DlangUI widget showcase on Windows",
         "sourceUrl": "https://buggins.github.io/dlangui/screenshots/screenshot-example1-windows.png",
-        "sourceHash": "cdd1ee154a75a6ccf92e4e71"
+        "sourceHash": "cdd1ee154a75a6ccf92e4e71",
+        "variants": [
+          {
+            "url": "/screenshots/dlangui/card-thumb-264.webp?v=c563e367",
+            "width": 264,
+            "height": 182
+          },
+          {
+            "url": "/screenshots/dlangui/card-thumb-320.webp?v=7fd9b0dc",
+            "width": 320,
+            "height": 220
+          },
+          {
+            "url": "/screenshots/dlangui/card-thumb-400.webp?v=708378f7",
+            "width": 400,
+            "height": 275
+          },
+          {
+            "url": "/screenshots/dlangui/card-thumb-520.webp?v=dd5dabba",
+            "width": 520,
+            "height": 358
+          },
+          {
+            "url": "/screenshots/dlangui/card-thumb.webp?v=93ed56a2",
+            "width": 640,
+            "height": 440
+          },
+          {
+            "url": "/screenshots/dlangui/card-thumb-960.webp?v=a38113f7",
+            "width": 960,
+            "height": 660
+          }
+        ]
       }
     }
   ]

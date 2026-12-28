@@ -51,14 +51,24 @@ function buildPublisher(r: Row): PublisherSummary | null {
   };
 }
 
+const PREVIEW_TIERS = [264, 320, 400, 520, 640, 960];
+
 function buildPreview(r: Row): CardPreview | null {
   const raw = json<Partial<CardPreview> | null>(r.card_thumb_json, null);
   if (raw && typeof raw.url === "string" && raw.url) {
+    const variants = Array.isArray(raw.variants)
+      ? raw.variants
+          .filter((v): v is { url: string; width: number; height: number } =>
+            Boolean(v && typeof v.url === "string" && v.url && Number(v.width) > 0 && Number(v.height) > 0),
+          )
+          .map((v) => ({ url: String(v.url), width: Number(v.width), height: Number(v.height) }))
+      : undefined;
     return {
       url: raw.url,
       width: Number(raw.width) || 640,
       height: Number(raw.height) || 400,
       alt: String(raw.alt ?? `${String(r.name ?? "")} screenshot preview`),
+      ...(variants && variants.length > 0 ? { variants } : {}),
     };
   }
   const kind = String(r.kind ?? "component");
@@ -66,11 +76,21 @@ function buildPreview(r: Row): CardPreview | null {
   const shots = json<{ url?: string; width?: number; height?: number; alt?: string; label?: string }[]>(r.screenshots_json, []);
   const first = shots.find((s) => s && typeof s.url === "string" && s.url);
   if (!first?.url) return null;
+  const srcW = Number(first.width) || 640;
+  const srcH = Number(first.height) || 400;
+  const encodedId = encodeURIComponent(String(r.id));
+  const tierWidths = PREVIEW_TIERS.filter((w) => w <= srcW);
+  const variants = tierWidths.map((w) => ({
+    url: w === 640 ? `/media/preview/${encodedId}` : `/media/preview/${encodedId}?w=${w}`,
+    width: w,
+    height: Math.max(1, Math.round((w * srcH) / srcW)),
+  }));
   return {
-    url: `/media/preview/${encodeURIComponent(String(r.id))}`,
-    width: Number(first.width) || 640,
-    height: Number(first.height) || 400,
+    url: `/media/preview/${encodedId}`,
+    width: srcW,
+    height: srcH,
     alt: String(first.alt ?? first.label ?? `${String(r.name ?? "")} screenshot preview`),
+    ...(variants.length > 0 ? { variants } : {}),
   };
 }
 

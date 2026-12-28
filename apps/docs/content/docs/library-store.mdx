@@ -20,6 +20,7 @@ It is one Cloudflare Worker, `apps/library-store`, on the free plan:
 - **Hosts**: `packagehub.dev` and `www.packagehub.dev` are Worker custom domains. `www` redirects to the apex.
 - Light and dark themes follow the system, with a header toggle. A manual choice is cleared when the system theme changes.
 - Typography is self-hosted with zero CDN wait: **DM Sans Variable** for display/brand/headings and **Inter Variable** (`opsz` + `cv02`/`cv03`/`cv04`/`cv11`) for body/UI/metadata/tags, served from `public/fonts/` with Latin `woff2` preloads and locked in `.devcentr/fonts.kdl`.
+- **Responsive card thumbnails (`resting-lanczos`)**: `scripts/thumb-lib.mjs` prebakes `264w–960w` top-edge-prioritized WebP tiers directly from each master screenshot in linear RGB using 3-lobe Lanczos resampling and Sharp YUV encoding (`card-thumb.webp` for 640w fallback plus `card-thumb-{w}.webp`), served with `srcset` + `sizes` and `immutable` caching to eliminate live bilinear aliasing across 1×/1.25×/2× displays.
 - Agents get WebMCP tools (`get_site_entrypoints`, `search_libraries`, `get_library`, `get_library_readme`, `open_library_page`) when the browser offers `document.modelContext`, and the search form is a declarative WebMCP form.
 
 ## Seeding the catalog

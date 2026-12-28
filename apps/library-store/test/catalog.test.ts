@@ -142,6 +142,12 @@ beforeAll(async () => {
         width: 640,
         height: 400,
         alt: "Shoelace demo preview",
+        variants: [
+          { url: "/screenshots/shoelace/card-thumb-264.webp?v=aaa", width: 264, height: 165 },
+          { url: "/screenshots/shoelace/card-thumb-320.webp?v=bbb", width: 320, height: 200 },
+          { url: "/screenshots/shoelace/card-thumb-520.webp?v=ccc", width: 520, height: 325 },
+          { url: "/screenshots/shoelace/card-thumb.webp?v=ddd", width: 640, height: 400 },
+        ],
       }),
       rating_overall: 4.8,
       rating_json: JSON.stringify({
@@ -479,6 +485,13 @@ describe("README image proxy and passive org icon proxy", () => {
     expect(second.headers.get("X-Preview-Cache")).toBe("d1");
     expect(second.headers.get("Content-Type")).toBe("image/png");
     expect(spy).toHaveBeenCalledTimes(1);
+
+    // Tiered preview query param (?w=264) succeeds without mutating the 640w D1 BLOB.
+    spy.mockResolvedValueOnce(new Response(pngBytes, { status: 200, headers: { "Content-Type": "image/png" } }));
+    const tierRes = await get("/media/preview/argus-demo?w=264", { method: "HEAD" });
+    expect(tierRes.status).toBe(200);
+    expect(tierRes.headers.get("X-Preview-Cache")).toBe("tier-264");
+    expect(spy).toHaveBeenCalledTimes(2);
   });
 });
 
@@ -496,10 +509,13 @@ describe("Library Store pages", () => {
     expect(html).toContain('src="/library-icons/shoelace.svg"');
     expect(html).toContain('class="lib-icon lib-icon-card lib-icon-empty"');
     expect(html).toContain('class="lib-icon-x"');
-    // Visual cards show screenshot preview instead of textual summary
+    // Visual cards show screenshot preview with resting-lanczos srcset/sizes instead of textual summary
     expect(html).toContain('src="/screenshots/shoelace/card-thumb.webp"');
+    expect(html).toContain('srcset="/screenshots/shoelace/card-thumb-264.webp?v=aaa 264w, /screenshots/shoelace/card-thumb-320.webp?v=bbb 320w, /screenshots/shoelace/card-thumb-520.webp?v=ccc 520w, /screenshots/shoelace/card-thumb.webp?v=ddd 640w"');
+    expect(html).toContain('sizes="(max-width: 607px) calc(100vw - 66px), (max-width: 860px) calc(50vw - 50px), (max-width: 1191px) calc(50vw - 182px), 256px"');
     expect(html).toContain('src="/screenshots/dew/card-thumb.webp"');
     expect(html).toContain('src="/media/preview/argus-demo"');
+    expect(html).toContain('/media/preview/argus-demo?w=264 264w');
     expect(html).toContain('class="card-preview is-wide"');
     expect(html).toContain(`/assets/site.css?v=${SITE_CSS_HASH}`);
     expect(html).not.toContain("A forward-thinking library of web components");

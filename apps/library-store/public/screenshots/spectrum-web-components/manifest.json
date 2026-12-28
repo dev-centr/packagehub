@@ -10,6 +10,45 @@
     "thumbUrl": "/screenshots/spectrum-web-components/card-thumb.webp",
     "thumbWidth": 640,
     "thumbHeight": 400,
-    "thumbHash": "ef673ca6"
+    "thumbHash": "0f50b160",
+    "thumbPipelineVersion": 2,
+    "thumbVariants": [
+      {
+        "staticPath": "/screenshots/spectrum-web-components/card-thumb-264.webp",
+        "width": 264,
+        "height": 165,
+        "hash": "05359f91"
+      },
+      {
+        "staticPath": "/screenshots/spectrum-web-components/card-thumb-320.webp",
+        "width": 320,
+        "height": 200,
+        "hash": "9dea2d0f"
+      },
+      {
+        "staticPath": "/screenshots/spectrum-web-components/card-thumb-400.webp",
+        "width": 400,
+        "height": 250,
+        "hash": "bbd588db"
+      },
+      {
+        "staticPath": "/screenshots/spectrum-web-components/card-thumb-520.webp",
+        "width": 520,
+        "height": 325,
+        "hash": "c036dffb"
+      },
+      {
+        "staticPath": "/screenshots/spectrum-web-components/card-thumb.webp",
+        "width": 640,
+        "height": 400,
+        "hash": "0f50b160"
+      },
+      {
+        "staticPath": "/screenshots/spectrum-web-components/card-thumb-960.webp",
+        "width": 960,
+        "height": 600,
+        "hash": "e4225f56"
+      }
+    ]
   }
 ]

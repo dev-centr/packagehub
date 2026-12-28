@@ -21,11 +21,17 @@ export interface InstallSnippet {
   manager: string;
   command: string;
 }
+export interface CardPreviewVariant {
+  url: string;
+  width: number;
+  height: number;
+}
 export interface CardPreview {
   url: string;
   width: number;
   height: number;
   alt: string;
+  variants?: CardPreviewVariant[];
 }
 export type RatingTier = "rising" | "solid";
 export interface RatingAxis {

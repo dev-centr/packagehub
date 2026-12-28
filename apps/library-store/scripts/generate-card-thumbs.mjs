@@ -47,12 +47,15 @@ function main() {
       continue;
     }
     totalBytes += info.bytes;
+    const range = info.variants?.length
+      ? `${info.variants.length} tiers ${info.variants[0].width}..${info.variants.at(-1).width}w`
+      : `${info.width}x${info.height}`;
     if (info.generated) {
       built++;
-      console.log(`ok    ${id.padEnd(26)} ${String(info.width + "x" + info.height).padEnd(10)} ${Math.round(info.bytes / 1024)} KB v=${info.hash}`);
+      console.log(`ok    ${id.padEnd(26)} ${range.padEnd(20)} ${Math.round(info.bytes / 1024)} KB v=${info.hash}`);
     } else {
       skipped++;
-      console.log(`kept  ${id.padEnd(26)} ${info.width}x${info.height} v=${info.hash}`);
+      console.log(`kept  ${id.padEnd(26)} ${range.padEnd(20)} v=${info.hash}`);
     }
   }
 

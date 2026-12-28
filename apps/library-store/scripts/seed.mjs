@@ -222,6 +222,7 @@ function buildCardThumb(libId, captured, curatedScreenshots, name) {
           alt: String(firstCap.alt ?? firstCap.label ?? `${name} screenshot preview`),
           sourceUrl: ensured.sourceUrl,
           sourceHash: ensured.sourceHash,
+          variants: (ensured.variants ?? []).map(({ url, width, height }) => ({ url, width, height })),
         };
       }
     } catch (err) {
@@ -230,6 +231,15 @@ function buildCardThumb(libId, captured, curatedScreenshots, name) {
   }
   if (firstCap?.thumbUrl) {
     const v = firstCap.thumbHash ? `?v=${firstCap.thumbHash}` : "";
+    const variants = Array.isArray(firstCap.thumbVariants)
+      ? firstCap.thumbVariants
+          .filter((t) => t?.staticPath && t?.width && t?.height)
+          .map((t) => ({
+            url: `${t.staticPath}${t.hash ? `?v=${t.hash}` : ""}`,
+            width: Number(t.width),
+            height: Number(t.height),
+          }))
+      : [];
     return {
       url: `${firstCap.thumbUrl}${v}`,
       staticPath: String(firstCap.thumbUrl),
@@ -238,6 +248,7 @@ function buildCardThumb(libId, captured, curatedScreenshots, name) {
       alt: String(firstCap.alt ?? firstCap.label ?? `${name} screenshot preview`),
       sourceUrl: String(firstCap.sourceUrl ?? firstCap.url ?? ""),
       sourceHash: String(firstCap.thumbHash ?? ""),
+      ...(variants.length ? { variants } : {}),
     };
   }
   const fallback = firstCap || curatedScreenshots?.[0];
