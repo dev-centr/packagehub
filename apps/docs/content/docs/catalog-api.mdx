@@ -23,7 +23,8 @@ All read endpoints are public `GET` (or `HEAD`) requests that return JSON and ne
 | `/ecosystems` | Ecosystems: `[{id, name, summary, libraries}]` |
 | `/collections?ecosystem=` | Shelves, optionally within one ecosystem: `[{id, ecosystem, name, summary, libraries}]` |
 | `/tags?ecosystem=` | Tags with counts: `[{tag, libraries}]` |
-| `/libraries?ecosystem=&collection=&tag=&q=&cursor=&limit=` | `{items, total, nextCursor, revision}`. `items` are library cards. `limit` is 1 to 100 (default 24). Pass `nextCursor` back as `cursor` for the next page; it is `null` on the last page |
+| `/publishers` | Publishers with cached org icon URLs (`/media/org-icon/:id`), source kind (`identity`, `github-avatar`, `url`), Identity verification flag, and library counts |
+| `/libraries?ecosystem=&collection=&tag=&publisher=&kind=&sort=&q=&cursor=&limit=` | `{items, total, nextCursor, revision}`. `items` are library cards (including `preview`, `rating`, and `publisher`). `sort` is `featured`, `rating`, `rising`, `solid`, `recent`, or `name`. `limit` is 1 to 100 (default 24). Pass `nextCursor` back as `cursor` for the next page; it is `null` on the last page |
 | `/libraries/{id}` | One library's details (including lightweight `readmes` variant metadata) |
 | `/libraries/{id}/readme?lang=` | Resolved README content (`{libraryId, requested, resolved, matchedRequested, content, available}`). Negotiates `Accept-Language` with `Vary: Accept-Language` when `lang` is omitted |
 | `/libraries/{id}/related` | Related libraries with relation and note |
@@ -32,7 +33,7 @@ All read endpoints are public `GET` (or `HEAD`) requests that return JSON and ne
 | `/snapshot` | The whole published catalog in one document, for offline caches and mirrors |
 | `/changes?since=<revision>` | `{since, revision, changed, removed}`: ids changed or removed after a revision, so clients can refresh incrementally |
 
-`q` matches every word against the id, name, summary, description, tags, shelves and package names. Results list featured libraries first, then by name.
+`q` matches every word against the id, name, summary, description, publisher, tags, shelves and package names. Default sort lists featured libraries first, then by overall rating and name.
 
 Errors use one shape: `{"error": {"code": "not-found", "message": "..."}}`. Codes in use: `not-found`, `bad-request`, `method-not-allowed`.
 

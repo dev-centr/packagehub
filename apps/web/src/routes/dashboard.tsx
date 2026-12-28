@@ -10,6 +10,9 @@ export default function Dashboard() {
         (Placeholder: OAuth, repo list, registry connections, and managed
         workflow triggers will go here.)
       </p>
+      <p>
+        <a href="/org-icons">Configure organization icon source (<code>/.well-known/identity.json</code>)</a>
+      </p>
     </>
   );
 }
