@@ -1,10 +1,29 @@
-import { allLibraries, getLibrary, getLibraryReadme, listCollections, listEcosystems, listTags, searchLibraries } from "./db";
+import {
+  allLibraries,
+  getLibrary,
+  getLibraryReadme,
+  listCollections,
+  listEcosystems,
+  listIndexedImageHashes,
+  listTags,
+  searchLibraries,
+} from "./db";
 import { ID_PATTERN } from "./deeplink";
 import type { Env } from "./env";
 import { esc, htmlResponse, qs } from "./html";
 import { layout } from "./layout";
+import { readmeImageHash } from "./media";
 import type { Ecosystem, LibraryCard, LibraryDetails, ReadmeVariantContent, ReadmeVariantMeta } from "./model";
-import { effectiveLocale, parseAcceptLanguage, renderReadmeHtml, resolveReadmeVariant } from "./readme-i18n";
+import {
+  detectForge,
+  effectiveLocale,
+  forgeDisplayName,
+  parseAcceptLanguage,
+  renderReadmeDocument,
+  resolveReadmeVariant,
+  type ForgeKind,
+  type ReadmeHeading,
+} from "./readme-i18n";
 
 const PAGE_SIZE = 48;
 
@@ -12,6 +31,21 @@ const ORG = { "@type": "Organization", name: "DevCentr", url: "https://devcentr.
 
 function ecoName(ecos: Ecosystem[], id: string): string {
   return ecos.find((e) => e.id === id)?.name ?? id;
+}
+
+function forgeIconSvg(forge: ForgeKind): string {
+  switch (forge) {
+    case "github":
+      return '<svg class="readme-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>';
+    case "gitlab":
+      return '<svg class="readme-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="m15.97 9.058-.895-2.756L13.3.842a.37.37 0 0 0-.702 0L10.82 6.302H5.18L3.402.842a.37.37 0 0 0-.702 0L.925 6.302.03 9.058a.744.744 0 0 0 .27.832L8 15.487l7.7-5.597a.744.744 0 0 0 .27-.832Z"/></svg>';
+    case "codeberg":
+      return '<svg class="readme-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0a8 8 0 0 0-6.85 12.14L8 3.24l6.85 8.9A8 8 0 0 0 8 0Zm0 4.88 5.66 8.31A8 8 0 0 1 8 16a8 8 0 0 1-5.66-2.81L8 4.88Z"/></svg>';
+    case "bitbucket":
+      return '<svg class="readme-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M.96 1.5a.49.49 0 0 0-.48.57l2.06 12.5a.67.67 0 0 0 .66.56h9.86a.49.49 0 0 0 .48-.41l2.06-12.65a.49.49 0 0 0-.48-.57H.96Zm8.66 8.97H6.44L5.58 5.95h4.88l-.84 4.52Z"/></svg>';
+    default:
+      return '<svg class="readme-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M0 1.75A.75.75 0 0 1 .75 1h4.253c1.227 0 2.317.59 3 1.501A3.743 3.743 0 0 1 11.006 1h4.245a.75.75 0 0 1 .75.75v10.5a.75.75 0 0 1-.75.75h-4.507a2.25 2.25 0 0 0-1.591.659l-.622.621a.75.75 0 0 1-1.06 0l-.622-.621A2.25 2.25 0 0 0 5.258 13H.75a.75.75 0 0 1-.75-.75Zm7.251 10.324.004-5.073-.002-2.253A2.25 2.25 0 0 0 5.003 2.5H1.5v9h3.757a3.75 3.75 0 0 1 1.994.574ZM8.755 4.75l-.004 7.322a3.752 3.752 0 0 1 1.992-.572H14.5v-9h-3.495a2.25 2.25 0 0 0-2.25 2.25Z"/></svg>';
+  }
 }
 
 function card(lib: LibraryCard, ecos: Ecosystem[]): string {
@@ -135,6 +169,40 @@ export async function homePage(env: Env, url: URL): Promise<Response> {
   );
 }
 
+function screenshotsBlock(lib: LibraryDetails): string {
+  if (!lib.screenshots.length) return "";
+  const isSingle = lib.screenshots.length === 1;
+  const items = lib.screenshots
+    .map((s, i) => {
+      const dims = `${s.width ? ` width="${esc(s.width)}"` : ""}${s.height ? ` height="${esc(s.height)}"` : ""}`;
+      const alt = s.alt || s.label || `${lib.name} screenshot`;
+      return `<figure class="shot-card${isSingle ? " shot-single" : ""}">
+  <a class="shot-link" href="${esc(s.url)}" data-lightbox-idx="${i}" data-shot-label="${esc(s.label)}" data-shot-alt="${esc(alt)}">
+    <img src="${esc(s.url)}" alt="${esc(alt)}"${dims} loading="lazy" decoding="async">
+  </a>
+  <figcaption>${esc(s.label)}</figcaption>
+</figure>`;
+    })
+    .join("");
+  const lightbox = `<dialog id="shot-lightbox" class="shot-lightbox" aria-label="Screenshot viewer">
+  <div class="shot-lightbox-bar">
+    <span id="shot-lightbox-caption" class="shot-lightbox-caption"></span>
+    <div class="shot-lightbox-actions">
+      <button type="button" class="btn btn-small" id="shot-prev" aria-label="Previous screenshot"${isSingle ? " hidden" : ""}>Prev</button>
+      <button type="button" class="btn btn-small" id="shot-next" aria-label="Next screenshot"${isSingle ? " hidden" : ""}>Next</button>
+      <a class="btn btn-small" id="shot-open-raw" href="#" target="_blank" rel="noopener noreferrer">Open image</a>
+      <button type="button" class="btn btn-small" id="shot-close" aria-label="Close">Close</button>
+    </div>
+  </div>
+  <div class="shot-lightbox-stage"><img id="shot-lightbox-img" src="" alt=""></div>
+</dialog>`;
+  return `<section class="shots-section" aria-labelledby="shots-h">
+  <h2 id="shots-h">Screenshots</h2>
+  <div class="${isSingle ? "shot-solo" : "shot-grid"}">${items}</div>
+  ${lightbox}
+</section>`;
+}
+
 function installBlock(lib: LibraryDetails): string {
   if (!lib.install.length) return "";
   const items = lib.install
@@ -164,16 +232,31 @@ function langQueryParam(v: ReadmeVariantMeta): string {
   return eff || (v.isDefault ? "default" : v.path);
 }
 
-function readmeBlock(
+function outlineDropdown(headings: ReadmeHeading[]): string {
+  if (headings.length < 2) return "";
+  const items = headings
+    .slice(0, 60)
+    .map((h) => `<li class="outline-l${Math.min(h.level, 4)}"><a href="#${esc(h.id)}">${esc(h.text)}</a></li>`)
+    .join("");
+  return `<details class="readme-outline">
+  <summary class="readme-ctrl" aria-label="README outline">Outline</summary>
+  <nav class="readme-outline-menu" aria-label="README outline"><ul>${items}</ul></nav>
+</details>`;
+}
+
+async function readmeBlock(
+  env: Env,
   lib: LibraryDetails,
   readme: ReadmeVariantContent,
   requested: string | null,
   matchedRequested: boolean,
-): string {
+): Promise<string> {
   const eff = effectiveLocale(readme);
   const langAttr = eff || "en";
   const dirAttr = readme.rtl ? ' dir="rtl"' : "";
   const isSelected = (v: ReadmeVariantMeta) => v.path === readme.path;
+  const forge = detectForge(lib.repo, readme.sourceUrl);
+  const forgeName = forgeDisplayName(forge);
 
   let switcher = "";
   if (lib.readmes.length > 1) {
@@ -212,27 +295,54 @@ function readmeBlock(
     requested && !matchedRequested
       ? `<p class="readme-fallback-note" role="status">No README is available for <code>${esc(requested)}</code>; showing <strong>${esc(readme.displayName)}</strong>.</p>`
       : "";
-  const sourceLink = readme.sourceUrl
-    ? ` &middot; <a href="${esc(readme.sourceUrl)}" rel="noopener noreferrer">Source</a>`
-    : "";
+
   const facts = lib.facts as { defaultBranch?: string };
-  const html = renderReadmeHtml(readme.content, readme.format, {
+  const baseOpts = {
     repoUrl: lib.repo,
+    sourceUrl: readme.sourceUrl,
     readmePath: readme.path,
     defaultBranch: facts.defaultBranch || "main",
     stripLangBar: lib.readmes.length > 1,
-  });
+  };
 
-  return `<section class="readme-section" aria-labelledby="readme-h">
-  <div class="readme-head">
-    <div class="readme-title-row">
-      <h2 id="readme-h">README</h2>
-      <p class="readme-meta"><code>${esc(readme.path)}</code>${eff ? ` &middot; <span class="badge">${esc(eff)}</span>` : ""}${readme.rtl ? ' <span class="badge">RTL</span>' : ""}${sourceLink}</p>
+  let rendered = renderReadmeDocument(readme.content, readme.format, baseOpts);
+  if (rendered.imageUrls.length > 0) {
+    const urlToHash = new Map<string, string>();
+    await Promise.all(
+      rendered.imageUrls.map(async (u) => {
+        urlToHash.set(u, await readmeImageHash(u));
+      }),
+    );
+    const indexed = await listIndexedImageHashes(env.DB, [...urlToHash.values()]);
+    if (indexed.size > 0) {
+      rendered = renderReadmeDocument(readme.content, readme.format, {
+        ...baseOpts,
+        proxyImageUrl: (u) => {
+          const h = urlToHash.get(u);
+          return h && indexed.has(h) ? `/media/img/${h}` : null;
+        },
+      });
+    }
+  }
+
+  const sourceBtn = readme.sourceUrl
+    ? `<a class="readme-ctrl readme-source-btn" href="${esc(readme.sourceUrl)}" rel="noopener noreferrer">${forge === "generic" ? "Source" : `View on ${esc(forgeName)}`}</a>`
+    : "";
+
+  return `<section class="readme-frame readme-forge-${esc(forge)}" role="region" aria-labelledby="readme-h" data-forge="${esc(forge)}">
+  <header class="readme-chrome">
+    <div class="readme-chrome-left">
+      <span class="readme-tab is-active">${forgeIconSvg(forge)}<h2 id="readme-h">README</h2></span>
+      <span class="readme-file-meta"><code>${esc(readme.path)}</code>${eff ? `<span class="badge">${esc(eff)}</span>` : ""}${readme.rtl ? '<span class="badge">RTL</span>' : ""}</span>
     </div>
-    ${switcher}
-  </div>
+    <div class="readme-chrome-right">
+      ${outlineDropdown(rendered.headings)}
+      ${switcher}
+      ${sourceBtn}
+    </div>
+  </header>
   ${fallbackNote}
-  <div class="readme-body" lang="${esc(langAttr)}"${dirAttr}>${html}</div>
+  <div class="readme-body markdown-body" lang="${esc(langAttr)}"${dirAttr}>${rendered.html}</div>
 </section>`;
 }
 
@@ -250,7 +360,7 @@ export async function libraryPage(env: Env, id: string, req?: Request, url?: URL
     if (resolved) {
       const content = await getLibraryReadme(env.DB, lib.id, resolved.variant.path);
       if (content) {
-        readmeSection = readmeBlock(lib, content, requestedLang, resolved.matchedRequested);
+        readmeSection = await readmeBlock(env, lib, content, requestedLang, resolved.matchedRequested);
         if (!requestedLang && lib.readmes.length > 1) varyAcceptLanguage = true;
       }
     }
@@ -266,9 +376,24 @@ export async function libraryPage(env: Env, id: string, req?: Request, url?: URL
   for (const r of lib.registries) factRows.push([`Registry: ${esc(r.registry)}`, r.url ? `<a href="${esc(r.url)}">${esc(r.name)}</a>` : esc(r.name)]);
   if (lib.repo) factRows.push(["Repository", `<a href="${esc(lib.repo)}">${esc(lib.repo.replace(/^https:\/\//, ""))}</a>`]);
   if (lib.homepage && lib.homepage !== lib.repo) factRows.push(["Homepage", `<a href="${esc(lib.homepage)}">${esc(lib.homepage.replace(/^https?:\/\//, "").replace(/\/$/, ""))}</a>`]);
+  if (lib.demos.length) {
+    factRows.push([
+      lib.demos.length === 1 ? "Official demo" : "Official demos",
+      lib.demos.map((d) => `<a href="${esc(d.url)}" target="_blank" rel="noopener noreferrer">${esc(d.label)}</a>`).join(", "),
+    ]);
+  }
+  if (lib.examples.length) {
+    factRows.push([
+      "Examples",
+      lib.examples.map((d) => `<a href="${esc(d.url)}" target="_blank" rel="noopener noreferrer">${esc(d.label)}</a>`).join(", "),
+    ]);
+  }
   if (lib.tags.length) factRows.push(["Tags", lib.tags.map((t) => `<a href="/${qs({ tag: t })}">${esc(t)}</a>`).join(", ")]);
   if (facts.fetchedAt) factRows.push(["Facts read", `${esc(String(facts.fetchedAt).slice(0, 10))} from ${esc((facts.sources ?? []).join(", "))}`]);
 
+  const demoBtn = lib.demos.length
+    ? `<a class="btn btn-demo" href="${esc(lib.demos[0].url)}" target="_blank" rel="noopener noreferrer">${esc(lib.demos[0].label || "Official Demo")} <span aria-hidden="true">↗</span></a>`
+    : "";
   const download = lib.download
     ? `<a class="btn" href="${esc(lib.download.url)}" rel="nofollow">${esc(lib.download.label)}</a>`
     : "";
@@ -280,6 +405,7 @@ export async function libraryPage(env: Env, id: string, req?: Request, url?: URL
     <p class="lede">${esc(lib.summary)}</p>
     <div class="actions">
       <a class="btn btn-primary" id="open-in-app" href="${esc(lib.deepLinks.libtoolbox)}" data-deeplink="${esc(lib.deepLinks.libtoolbox)}">Open in Library Toolbox</a>
+      ${demoBtn}
       ${download}
       ${lib.repo ? `<a class="btn" href="${esc(lib.repo)}">Repository</a>` : ""}
     </div>
@@ -292,6 +418,7 @@ export async function libraryPage(env: Env, id: string, req?: Request, url?: URL
   <div class="library-body">
     <div class="library-main">
       ${lib.description && lib.description !== lib.summary ? `<section aria-labelledby="about-h"><h2 id="about-h">About</h2><p>${esc(lib.description)}</p></section>` : ""}
+      ${screenshotsBlock(lib)}
       ${installBlock(lib)}
       ${readmeSection}
       ${versionsBlock(lib)}
@@ -302,6 +429,7 @@ export async function libraryPage(env: Env, id: string, req?: Request, url?: URL
   </div>
 </article>`;
 
+  const absShots = lib.screenshots.map((s) => (s.url.startsWith("http") ? s.url : `${env.SITE_URL}${s.url}`));
   const jsonLd = [
     {
       "@context": "https://schema.org",
@@ -314,6 +442,8 @@ export async function libraryPage(env: Env, id: string, req?: Request, url?: URL
       version: lib.latestVersion || undefined,
       programmingLanguage: ({ web: "JavaScript", flutter: "Dart", qt: "QML", d: "D" } as Record<string, string>)[lib.ecosystem],
       keywords: lib.tags.join(", "),
+      screenshot: absShots.length ? absShots : undefined,
+      sameAs: lib.demos.length ? lib.demos.map((d) => d.url) : undefined,
     },
     {
       "@context": "https://schema.org",

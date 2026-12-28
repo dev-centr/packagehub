@@ -1,0 +1,11 @@
+[
+  {
+    "label": "dew headless render",
+    "url": "/screenshots/dew/showcase.png",
+    "width": 940,
+    "height": 290,
+    "alt": "dew rendered via headless SoftwareBackend",
+    "sourceUrl": "local:dew",
+    "capturedAt": "2026-12-28T07:27:30.448Z"
+  }
+]

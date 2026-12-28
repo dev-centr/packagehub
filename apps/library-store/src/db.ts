@@ -200,3 +200,22 @@ export async function getLibraryReadme(db: D1Database, libraryId: string, path: 
     updatedAt: String(row.updated_at ?? ""),
   };
 }
+
+/** Return the subset of image hashes that exist in D1 `readme_images`. */
+export async function listIndexedImageHashes(db: D1Database, hashes: string[]): Promise<Set<string>> {
+  const unique = [...new Set(hashes.filter((h) => /^[0-9a-f]{24}$/.test(h)))];
+  if (!unique.length) return new Set();
+  const found = new Set<string>();
+  // Query in chunks well under SQLite's bound-parameter limit.
+  const CHUNK = 80;
+  for (let i = 0; i < unique.length; i += CHUNK) {
+    const slice = unique.slice(i, i + CHUNK);
+    const placeholders = slice.map((_, idx) => `?${idx + 1}`).join(", ");
+    const { results } = await db
+      .prepare(`SELECT hash FROM readme_images WHERE hash IN (${placeholders})`)
+      .bind(...slice)
+      .all<{ hash: string }>();
+    for (const r of results) found.add(String(r.hash));
+  }
+  return found;
+}

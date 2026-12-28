@@ -1,7 +1,8 @@
 import { env } from "cloudflare:workers";
-import { beforeAll, describe, expect, it } from "vitest";
-import worker from "../src/index";
+import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import type { Env } from "../src/env";
+import worker from "../src/index";
+import { readmeImageHash } from "../src/media";
 
 const E = env as unknown as Env;
 const get = (path: string, init?: RequestInit) => worker.fetch(new Request(`https://packagehub.dev${path}`, init), E);
@@ -29,13 +30,24 @@ const lib = (id: string, over: Record<string, unknown> = {}) => ({
   ...over,
 });
 
+let logoHash = "";
+
+afterEach(() => {
+  vi.restoreAllMocks();
+});
+
 beforeAll(async () => {
   const db = E.DB;
+  logoHash = await readmeImageHash("https://raw.githubusercontent.com/Ray-lea/Argus/main/resources/logo.svg");
   await db.batch([
     db.prepare("INSERT INTO ecosystems (id, name, summary, sort) VALUES ('web','Web','Browser libraries',1), ('d','D','D GUI',2)"),
     db.prepare("INSERT INTO collections (id, ecosystem, name, summary, sort) VALUES ('web-components','web','Web components','',1), ('d-gui','d','D GUI toolkits','',1)"),
     db.prepare("INSERT INTO meta (key, value) VALUES ('revision', '200')"),
     db.prepare("INSERT INTO removed (id, revision) VALUES ('gone-lib', '150')"),
+    db.prepare("INSERT INTO readme_images (hash, url, updated_at) VALUES (?1, ?2, '2026-12-28T00:00:00.000Z')").bind(
+      logoHash,
+      "https://raw.githubusercontent.com/Ray-lea/Argus/main/resources/logo.svg",
+    ),
   ]);
   const argusReadmes = [
     {
@@ -58,7 +70,7 @@ beforeAll(async () => {
       displayName: "English",
       rtl: false,
       sourceUrl: "https://github.com/Ray-lea/Argus/blob/main/readme/README.en.md",
-      content: "# Argus\n<!-- languages:start -->\nbar\n<!-- languages:end -->\n\n![Logo](../resources/logo.svg)\n\nHello English.\n",
+      content: "# Argus\n<!-- languages:start -->\nbar\n<!-- languages:end -->\n\n![Logo](../resources/logo.svg)\n\n## Install\n\nHello English.\n",
     },
     {
       locale: "ja",
@@ -95,7 +107,15 @@ beforeAll(async () => {
     },
   ];
   const rows = [
-    lib("shoelace", { name: "Shoelace", summary: "A forward-thinking library of web components" }),
+    lib("shoelace", {
+      name: "Shoelace",
+      summary: "A forward-thinking library of web components",
+      demos_json: JSON.stringify([{ label: "Official Demo", url: "https://shoelace.style/" }]),
+      examples_json: JSON.stringify([{ label: "Guide", url: "https://shoelace.style/getting-started/overview" }]),
+      screenshots_json: JSON.stringify([
+        { label: "Shoelace official demo", url: "/screenshots/shoelace/showcase.png", width: 1280, height: 800, alt: "Shoelace demo preview" },
+      ]),
+    }),
     lib("material-web", { tags_json: JSON.stringify(["lit", "material"]) }),
     lib("dew", {
       ecosystem: "d",
@@ -241,6 +261,29 @@ describe("catalog API", () => {
   });
 });
 
+describe("README image proxy (/media/img/:hash)", () => {
+  it("rejects malformed or unindexed hashes (SSRF guard)", async () => {
+    expect((await get("/media/img/not-a-hash")).status).toBe(404);
+    expect((await get("/media/img/000000000000000000000000")).status).toBe(404);
+  });
+
+  it("proxies indexed SVG images with sandbox CSP and caching headers", async () => {
+    const spy = vi.spyOn(globalThis, "fetch").mockResolvedValueOnce(
+      new Response('<svg xmlns="http://www.w3.org/2000/svg"></svg>', {
+        status: 200,
+        headers: { "Content-Type": "image/svg+xml" },
+      }),
+    );
+    const res = await get(`/media/img/${logoHash}`);
+    expect(res.status).toBe(200);
+    expect(res.headers.get("Content-Type")).toBe("image/svg+xml");
+    expect(res.headers.get("Content-Security-Policy")).toContain("sandbox");
+    expect(res.headers.get("X-Content-Type-Options")).toBe("nosniff");
+    expect(res.headers.get("Cache-Control")).toContain("max-age=86400");
+    expect(spy).toHaveBeenCalledTimes(1);
+  });
+});
+
 describe("Library Store pages", () => {
   it("renders the catalog as server HTML with the theme toggle and a WebMCP form", async () => {
     const res = await get("/");
@@ -259,16 +302,25 @@ describe("Library Store pages", () => {
     expect(html).not.toContain('href="/libraries/shoelace"');
   });
 
-  it("renders a library page with the deep link, fallback, download and JSON-LD, escaping text", async () => {
-    const html = await (await get("/libraries/dew")).text();
-    expect(html).toContain('href="libtoolbox://library/d/dew"');
-    expect(html).toContain('id="open-fallback"');
-    expect(html).toContain("https://github.com/dev-centr/library-toolbox/releases/latest");
-    expect(html).toContain("Download 1.2.3 (.tgz)");
-    expect(html).toContain('"@type":"SoftwareSourceCode"');
-    expect(html).toContain('"@type":"BreadcrumbList"');
-    expect(html).toContain("&lt;b&gt;bold&lt;/b&gt;");
-    expect(html).not.toContain("<b>bold</b>");
+  it("renders a library page with official demo link, screenshots gallery, lightbox, deep link, and JSON-LD", async () => {
+    const html = await (await get("/libraries/shoelace")).text();
+    expect(html).toContain('class="btn btn-demo"');
+    expect(html).toContain('href="https://shoelace.style/"');
+    expect(html).toContain('class="shots-section"');
+    expect(html).toContain('src="/screenshots/shoelace/showcase.png"');
+    expect(html).toContain('id="shot-lightbox"');
+    expect(html).toContain('href="https://shoelace.style/getting-started/overview"');
+    expect(html).toContain("https://packagehub.dev/screenshots/shoelace/showcase.png");
+
+    const dewHtml = await (await get("/libraries/dew")).text();
+    expect(dewHtml).toContain('href="libtoolbox://library/d/dew"');
+    expect(dewHtml).toContain('id="open-fallback"');
+    expect(dewHtml).toContain("https://github.com/dev-centr/library-toolbox/releases/latest");
+    expect(dewHtml).toContain("Download 1.2.3 (.tgz)");
+    expect(dewHtml).toContain('"@type":"SoftwareSourceCode"');
+    expect(dewHtml).toContain('"@type":"BreadcrumbList"');
+    expect(dewHtml).toContain("&lt;b&gt;bold&lt;/b&gt;");
+    expect(dewHtml).not.toContain("<b>bold</b>");
   });
 
   it("returns 404 pages for unknown libraries", async () => {
@@ -294,26 +346,31 @@ describe("Library Store pages", () => {
     const js = await (await get("/assets/site.js")).text();
     expect(js).toContain("document.modelContext");
     expect(js).toContain("get_library_readme");
+    expect(js).toContain("syncThemePictures");
     expect(js).toContain('localStorage.removeItem("ph-theme")');
   });
 
-  it("renders localized README HTML with switcher, Vary header, RTL, link-bar stripping, and XSS escaping", async () => {
+  it("renders localized README HTML inside a forge frame with outline, proxied image, Vary header, RTL, link-bar stripping, and XSS sanitization", async () => {
     const enRes = await get("/libraries/argus-demo", { headers: { "Accept-Language": "en-US,ja;q=0.8" } });
     expect(enRes.status).toBe(200);
     expect(enRes.headers.get("Vary")).toBe("Accept-Language");
     const enHtml = await enRes.text();
+    expect(enHtml).toContain('class="readme-frame readme-forge-github"');
+    expect(enHtml).toContain('data-forge="github"');
+    expect(enHtml).toContain('class="readme-outline"');
+    expect(enHtml).toContain("View on GitHub");
     expect(enHtml).toContain('lang="en"');
     expect(enHtml).toContain("Hello English.");
     expect(enHtml).not.toContain("languages:start");
-    expect(enHtml).toContain("https://raw.githubusercontent.com/Ray-lea/Argus/main/resources/logo.svg");
+    expect(enHtml).toContain(`/media/img/${logoHash}`);
     expect(enHtml).toContain('aria-label="README languages"');
 
     const arRes = await get("/libraries/argus-demo?lang=ar");
     const arHtml = await arRes.text();
     expect(arHtml).toContain('lang="ar" dir="rtl"');
     expect(arHtml).toContain("مرحبا");
-    expect(arHtml).toContain("&lt;script&gt;alert(1)&lt;/script&gt;");
     expect(arHtml).not.toContain("<script>alert(1)</script>");
+    expect(arHtml).not.toContain("alert(1)");
 
     const missRes = await get("/libraries/argus-demo?lang=xx");
     const missHtml = await missRes.text();

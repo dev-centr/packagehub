@@ -2,7 +2,7 @@
 // Seed the PackageHub Library Store catalog (D1 database "packagehub-catalog").
 //
 //   node scripts/seed.mjs                  read facts from registries, write seed/catalog.json and seed/out/seed.sql
-//   node scripts/seed.mjs --offline        rebuild seed/out/seed.sql from seed/catalog.json without fetching
+//   node scripts/seed.mjs --offline        rebuild seed/out/seed.sql from seed/catalog.json + libraries.kdl + screenshots manifests
 //   node scripts/seed.mjs --apply local    ...then apply it to the local (wrangler dev) database
 //   node scripts/seed.mjs --apply remote   ...then apply it to the deployed database
 //
@@ -21,6 +21,7 @@ const here = dirname(fileURLToPath(import.meta.url));
 const appDir = join(here, "..");
 const seedDir = join(appDir, "seed");
 const outDir = join(seedDir, "out");
+const publicShotsDir = join(appDir, "public", "screenshots");
 const DB_NAME = "packagehub-catalog";
 const SITE_URL = "https://packagehub.dev";
 const MAX_VERSIONS = 10;
@@ -45,17 +46,80 @@ function readCuration() {
     else if (n.name === "collection")
       collections.push({ id: n.args[0], ecosystem: n.props.ecosystem, name: n.props.name, summary: n.props.summary ?? "", sort: n.props.sort ?? 0 });
     else if (n.name === "library") {
-      const lib = { id: n.args[0], name: n.props.display ?? n.args[0], ecosystem: n.props.ecosystem, collections: [], tags: [], featured: false };
+      const lib = {
+        id: n.args[0],
+        name: n.props.display ?? n.args[0],
+        ecosystem: n.props.ecosystem,
+        collections: [],
+        tags: [],
+        demos: [],
+        examples: [],
+        screenshots: [],
+        related: [],
+        demoRun: null,
+        screenshotCapture: null,
+        featured: false,
+      };
       for (const c of n.children) {
         if (c.name === "npm" || c.name === "pub" || c.name === "dub") lib.source = { kind: c.name, name: c.args[0] };
         else if (c.name === "github") lib.github = c.args[0];
+        else if (c.name === "gitlab") lib.gitlab = c.args[0];
+        else if (c.name === "forgejo") lib.forgejo = c.args[0];
         else if (c.name === "collections") lib.collections = c.args;
         else if (c.name === "tags") lib.tags = c.args;
         else if (c.name === "featured") lib.featured = c.args[0] === true;
-        else throw new Error(`${lib.id}: unknown field ${c.name}`);
+        else if (c.name === "demo") {
+          const [label, url] = c.args.length >= 2 ? [c.args[0], c.args[1]] : ["Official Demo", c.args[0]];
+          if (url) lib.demos.push({ label: String(label), url: String(url) });
+        } else if (c.name === "example") {
+          const [label, url] = c.args.length >= 2 ? [c.args[0], c.args[1]] : ["Example", c.args[0]];
+          if (url) lib.examples.push({ label: String(label), url: String(url) });
+        } else if (c.name === "screenshot") {
+          const [label, url] = c.args.length >= 2 ? [c.args[0], c.args[1]] : [`${lib.name} screenshot`, c.args[0]];
+          if (url) {
+            lib.screenshots.push({
+              label: String(label),
+              url: String(url),
+              alt: String(c.props.alt ?? label ?? `${lib.name} screenshot`),
+              ...(c.props.width ? { width: Number(c.props.width) } : {}),
+              ...(c.props.height ? { height: Number(c.props.height) } : {}),
+            });
+          }
+        } else if (c.name === "screenshot-capture") {
+          lib.screenshotCapture = {
+            ...(c.props.url ? { url: String(c.props.url) } : {}),
+            ...(c.props.wait ? { wait: Number(c.props.wait) } : {}),
+            ...(c.props.selector ? { selector: String(c.props.selector) } : {}),
+            ...(c.props.mode ? { mode: String(c.props.mode) } : {}),
+          };
+        } else if (c.name === "related") {
+          lib.related.push({
+            id: String(c.args[0]),
+            relation: String(c.props.relation ?? "alternative"),
+            note: String(c.props.note ?? ""),
+          });
+        } else if (c.name === "demo-run") {
+          const install = [];
+          let run = c.props.run ?? "";
+          for (const dc of c.children ?? []) {
+            if (dc.name === "install" && dc.args[0]) install.push(String(dc.args[0]));
+            else if (dc.name === "run" && dc.args[0]) run = String(dc.args[0]);
+          }
+          lib.demoRun = {
+            kind: c.props.kind ?? "component",
+            fetch: c.props.fetch ?? "git",
+            repo: c.props.repo ?? "",
+            ref: c.props.ref ?? "",
+            dir: c.props.dir ?? "",
+            install,
+            run,
+            serve: c.props.serve ?? "",
+            open: c.props.open ?? "/",
+          };
+        } else throw new Error(`${lib.id}: unknown field ${c.name}`);
       }
       if (!/^[a-z0-9][a-z0-9._-]{0,79}$/.test(lib.id)) throw new Error(`bad id ${lib.id}`);
-      if (!lib.source && !lib.github) throw new Error(`${lib.id}: needs a registry or github source`);
+      if (!lib.source && !lib.github && !lib.gitlab && !lib.forgejo) throw new Error(`${lib.id}: needs a registry or repo source`);
       libraries.push(lib);
     } else throw new Error(`unknown node ${n.name}`);
   }
@@ -71,11 +135,52 @@ function readCuration() {
   return { ecosystems, collections, libraries };
 }
 
+function loadCapturedScreenshots(libId) {
+  const manifestPath = join(publicShotsDir, libId, "manifest.json");
+  if (!existsSync(manifestPath)) return [];
+  try {
+    const raw = JSON.parse(readFileSync(manifestPath, "utf8"));
+    return Array.isArray(raw) ? raw : [];
+  } catch {
+    return [];
+  }
+}
+
+function mergeScreenshots(curated, captured) {
+  // Prefer local mirrored/captured screenshots over raw external URLs with the same sourceUrl.
+  const mirroredSources = new Set(captured.map((s) => s.sourceUrl).filter(Boolean));
+  const out = [];
+  const seenUrls = new Set();
+  for (const s of captured) {
+    if (!s?.url || seenUrls.has(s.url)) continue;
+    seenUrls.add(s.url);
+    out.push({
+      label: String(s.label ?? ""),
+      url: String(s.url),
+      ...(s.width ? { width: Number(s.width) } : {}),
+      ...(s.height ? { height: Number(s.height) } : {}),
+      alt: String(s.alt ?? s.label ?? ""),
+    });
+  }
+  for (const s of curated ?? []) {
+    if (!s?.url || seenUrls.has(s.url) || mirroredSources.has(s.url)) continue;
+    seenUrls.add(s.url);
+    out.push({
+      label: String(s.label ?? ""),
+      url: String(s.url),
+      ...(s.width ? { width: Number(s.width) } : {}),
+      ...(s.height ? { height: Number(s.height) } : {}),
+      alt: String(s.alt ?? s.label ?? ""),
+    });
+  }
+  return out;
+}
+
 // ---------- fetch helpers ----------
 let ghToken = process.env.GITHUB_TOKEN;
 if (!ghToken && !offline) {
   try {
-    ghToken = execFileSync("gh", ["auth", "token"], { stdio: ["ignore", "pipe", "ignore"] }).toString().trim();
+    ghToken = execFileSync("gh", ["auth", "token"], { stdio: ["ignore", "pipe", "ignore"], windowsHide: true }).toString().trim();
   } catch {
     ghToken = undefined;
   }
@@ -137,14 +242,78 @@ const ISO_639_1 = new Set([
 const ISO_639_3 = new Set(["ast","ceb","ckb","fil","haw","jbo","kab","kok","mai","mni","nds","pap","scn","tok","wuu","yue"]);
 const RTL_PRIMARY = new Set(["ar","ckb","dv","fa","he","iw","ps","sd","ug","ur","yi"]);
 const RTL_SCRIPTS = new Set(["Arab","Hebr","Syrc","Thaa"]);
+// Full ENDONYMS map synced with src/readme-i18n.ts.
 const ENDONYMS = {
-  ar: "العربية", de: "Deutsch", en: "English", "en-GB": "English (UK)", "en-US": "English (US)",
-  es: "Español", "es-419": "Español (Latinoamérica)", fr: "Français", he: "עברית", hi: "हिन्दी",
-  id: "Bahasa Indonesia", it: "Italiano", ja: "日本語", ko: "한국어", nl: "Nederlands", pl: "Polski",
-  pt: "Português", "pt-BR": "Português (Brasil)", "pt-PT": "Português (Portugal)",
-  ru: "Русский", sv: "Svenska", th: "ไทย", tr: "Türkçe", uk: "Українська", vi: "Tiếng Việt",
-  zh: "中文", "zh-CN": "简体中文", "zh-HK": "繁體中文 (香港)", "zh-Hans": "简体中文",
-  "zh-Hans-CN": "简体中文", "zh-Hant": "繁體中文", "zh-Hant-TW": "繁體中文", "zh-TW": "繁體中文",
+  af: "Afrikaans",
+  ar: "العربية",
+  ast: "Asturianu",
+  bg: "Български",
+  bn: "বাংলা",
+  ca: "Català",
+  ceb: "Cebuano",
+  ckb: "کوردیی ناوەندی",
+  cs: "Čeština",
+  cy: "Cymraeg",
+  da: "Dansk",
+  de: "Deutsch",
+  el: "Ελληνικά",
+  en: "English",
+  "en-GB": "English (UK)",
+  "en-US": "English (US)",
+  es: "Español",
+  "es-419": "Español (Latinoamérica)",
+  et: "Eesti",
+  eu: "Euskara",
+  fa: "فارسی",
+  fi: "Suomi",
+  fil: "Filipino",
+  fr: "Français",
+  ga: "Gaeilge",
+  gl: "Galego",
+  he: "עברית",
+  hi: "हिन्दी",
+  hr: "Hrvatski",
+  hu: "Magyar",
+  id: "Bahasa Indonesia",
+  is: "Íslenska",
+  it: "Italiano",
+  ja: "日本語",
+  ko: "한국어",
+  lt: "Lietuvių",
+  lv: "Latviešu",
+  ms: "Bahasa Melayu",
+  nb: "Norsk bokmål",
+  nds: "Plattdüütsch",
+  nl: "Nederlands",
+  no: "Norsk",
+  pl: "Polski",
+  pt: "Português",
+  "pt-BR": "Português (Brasil)",
+  "pt-PT": "Português (Portugal)",
+  ro: "Română",
+  ru: "Русский",
+  sk: "Slovenčina",
+  sl: "Slovenščina",
+  sr: "Српски",
+  sv: "Svenska",
+  sw: "Kiswahili",
+  ta: "தமிழ்",
+  te: "తెలుగు",
+  th: "ไทย",
+  tr: "Türkçe",
+  uk: "Українська",
+  ur: "اردو",
+  vi: "Tiếng Việt",
+  wuu: "吴语",
+  yue: "粵語",
+  zh: "中文",
+  "zh-CN": "简体中文",
+  "zh-HK": "繁體中文 (香港)",
+  "zh-Hans": "简体中文",
+  "zh-Hans-CN": "简体中文",
+  "zh-Hant": "繁體中文",
+  "zh-Hant-TW": "繁體中文",
+  "zh-TW": "繁體中文",
 };
 const MAX_README_BYTES = 256 * 1024;
 const MAX_README_VARIANTS = 30;
@@ -204,6 +373,147 @@ function detectDeclaredLocale(content, format) {
     }
   }
   return "";
+}
+
+// ---------- multi-forge URL resolution & README image indexing (mirrors src/readme-render.ts + src/media.ts) ----------
+function imageHash(url) {
+  return createHash("sha256").update(url).digest("hex").slice(0, 24);
+}
+
+function detectForge(repoUrl) {
+  if (!repoUrl) return "generic";
+  try {
+    const u = new URL(repoUrl);
+    const h = u.hostname.toLowerCase();
+    if (h === "github.com" || h === "www.github.com") return "github";
+    if (h === "gitlab.com" || h === "invent.kde.org" || /^gitlab\./i.test(h)) return "gitlab";
+    if (h === "codeberg.org" || h === "git.samerion.com") return "codeberg";
+    if (h === "bitbucket.org" || h === "www.bitbucket.org") return "bitbucket";
+  } catch {}
+  return "generic";
+}
+
+function rewriteBlobToRaw(rawUrl) {
+  try {
+    const parsed = new URL(rawUrl);
+    const host = parsed.hostname.toLowerCase();
+    if (host === "github.com" || host === "www.github.com") {
+      const m = /^\/([^/]+)\/([^/]+)\/(?:blob|raw)\/(.+)$/.exec(parsed.pathname);
+      if (m) {
+        const out = new URL(`https://raw.githubusercontent.com/${m[1]}/${m[2]}/${m[3]}`);
+        return out.toString();
+      }
+    }
+    if (parsed.pathname.includes("/-/blob/")) {
+      parsed.pathname = parsed.pathname.replace("/-/blob/", "/-/raw/");
+      return parsed.toString();
+    }
+    if (parsed.pathname.includes("/src/branch/")) {
+      parsed.pathname = parsed.pathname.replace("/src/branch/", "/raw/branch/");
+      return parsed.toString();
+    }
+    if (host === "bitbucket.org" || host === "www.bitbucket.org") {
+      const m = /^\/([^/]+)\/([^/]+)\/src\/(.+)$/.exec(parsed.pathname);
+      if (m) {
+        parsed.pathname = `/${m[1]}/${m[2]}/raw/${m[3]}`;
+        return parsed.toString();
+      }
+    }
+  } catch {}
+  return rawUrl;
+}
+
+function resolveRawImageUrl(rawUrl, readmePath, repoUrl, defaultBranch) {
+  const clean = String(rawUrl ?? "").trim().replace(/#gh-(?:dark|light)-mode-only$/i, "");
+  if (!clean) return null;
+  if (/^https?:\/\//i.test(clean)) {
+    try {
+      const parsed = new URL(clean);
+      if (parsed.protocol !== "http:" && parsed.protocol !== "https:") return null;
+      return rewriteBlobToRaw(parsed.toString());
+    } catch {
+      return null;
+    }
+  }
+  if (/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(clean) || clean.startsWith("//")) return null;
+  if (!repoUrl) return null;
+  const forge = detectForge(repoUrl);
+  let parsedRepo;
+  try {
+    parsedRepo = new URL(repoUrl);
+  } catch {
+    return null;
+  }
+  const repoPath = parsedRepo.pathname.replace(/\.git$/i, "").replace(/\/+$/, "").replace(/^\/+/, "");
+  const branch = encodeURIComponent(defaultBranch || "main");
+  const cleanReadme = readmePath.replace(/\\/g, "/").replace(/^\/+/, "");
+  const slash = cleanReadme.lastIndexOf("/");
+  const baseDir = slash >= 0 ? cleanReadme.slice(0, slash + 1) : "";
+  let origin;
+  let prefix;
+  if (forge === "github") {
+    const parts = repoPath.split("/");
+    if (parts.length < 2) return null;
+    origin = "https://raw.githubusercontent.com";
+    prefix = `/${parts[0]}/${parts[1]}/${branch}/`;
+  } else if (forge === "gitlab") {
+    origin = parsedRepo.origin;
+    prefix = `/${repoPath}/-/raw/${branch}/`;
+  } else if (forge === "codeberg") {
+    origin = parsedRepo.origin;
+    prefix = `/${repoPath}/raw/branch/${branch}/`;
+  } else if (forge === "bitbucket") {
+    origin = "https://bitbucket.org";
+    prefix = `/${repoPath}/raw/${branch}/`;
+  } else {
+    return null;
+  }
+  const base = clean.startsWith("/") ? `${origin}${prefix}` : `${origin}${prefix}${baseDir}`;
+  try {
+    const resolved = new URL(clean.replace(/^\/+/, ""), base);
+    return resolved.origin === origin ? resolved.toString() : null;
+  } catch {
+    return null;
+  }
+}
+
+function extractImagesFromContent(content, readmePath, repoUrl, defaultBranch) {
+  const urls = new Set();
+  const add = (raw) => {
+    const resolved = resolveRawImageUrl(raw, readmePath, repoUrl, defaultBranch);
+    if (resolved) urls.add(resolved);
+  };
+  // Strip fenced code blocks to avoid indexing example markdown inside code samples.
+  const stripped = String(content ?? "").replace(/(`{3,}|~{3,})[\s\S]*?\1/g, "");
+  // Markdown images: ![alt](url "title")
+  for (const m of stripped.matchAll(/!\[[^\]]*\]\(\s*<?([^)\s>]+)>?(?:\s+"[^"]*")?\s*\)/g)) add(m[1]);
+  // HTML <img src="...">
+  for (const m of stripped.matchAll(/<img\b[^>]*\bsrc\s*=\s*(?:"([^"]+)"|'([^']+)'|([^\s>]+))/gi)) add(m[1] || m[2] || m[3]);
+  // HTML <source srcset="...">
+  for (const m of stripped.matchAll(/<source\b[^>]*\bsrcset\s*=\s*(?:"([^"]+)"|'([^']+)'|([^\s>]+))/gi)) {
+    const raw = m[1] || m[2] || m[3] || "";
+    for (const part of raw.split(/,(?=\s|$)/)) {
+      const u = part.trim().split(/\s+/)[0];
+      if (u) add(u);
+    }
+  }
+  // AsciiDoc image::path[] and image:path[]
+  for (const m of stripped.matchAll(/image::?([^:\[\s][^\[\s]*)\[/g)) add(m[1]);
+  return [...urls];
+}
+
+function collectCatalogReadmeImages(libraries) {
+  const map = new Map();
+  for (const lib of libraries) {
+    const branch = lib.facts?.defaultBranch || "main";
+    for (const r of lib.readmes ?? []) {
+      for (const u of extractImagesFromContent(r.content, r.path, lib.repo, branch)) {
+        const h = imageHash(u);
+        if (!map.has(h)) map.set(h, u);
+      }
+    }
+  }
+  return [...map.entries()].map(([hash, url]) => ({ hash, url }));
 }
 
 async function readGithubReadmes(full, defaultBranch) {
@@ -337,7 +647,6 @@ async function readPub(name) {
   const pkg = await getJson(`https://pub.dev/api/packages/${name}`);
   if (!pkg) throw new Error(`pub package ${name} not found`);
   const score = await getJson(`https://pub.dev/api/packages/${name}/score`);
-  // pub.dev lists one license: tag per license it finds in the package (e.g. MIT code plus OFL fonts).
   const lics = (score?.tags ?? [])
     .filter((t) => t.startsWith("license:") && !["license:fsf-libre", "license:osi-approved", "license:unknown"].includes(t))
     .map((t) => t.slice("license:".length))
@@ -409,7 +718,6 @@ async function readGithubRepo(full) {
   };
 }
 
-/** Versions straight from GitHub, for libraries with no registry (Qt/QML). */
 async function readGithubReleases(full) {
   const releases = ((await gh(`repos/${full}/releases?per_page=30`)) ?? []).filter((r) => !r.draft && !r.prerelease && stable(r.tag_name));
   let tags;
@@ -468,6 +776,7 @@ async function readLibrary(lib) {
     }
   }
   const summary = reg?.summary || repo?.description || "";
+  const captured = loadCapturedScreenshots(lib.id);
   return {
     id: lib.id,
     name: lib.name,
@@ -477,7 +786,6 @@ async function readLibrary(lib) {
     tags: lib.tags,
     summary,
     description: repo?.description && repo.description !== summary ? repo.description : "",
-    // DUB's license field is free text ("BSL", "Boost"); GitHub's SPDX id is more precise when present.
     license: (reg?.source === "DUB" && repo?.license) || reg?.license || repo?.license || "",
     repo: repo?.url ?? "",
     homepage: reg?.homepage || repo?.homepage || "",
@@ -487,6 +795,11 @@ async function readLibrary(lib) {
     download,
     versions,
     install,
+    screenshots: mergeScreenshots(lib.screenshots, captured),
+    demos: lib.demos ?? [],
+    examples: lib.examples ?? [],
+    related: lib.related ?? [],
+    demoRun: lib.demoRun ?? null,
     readmes,
     facts: { sources, fetchedAt, archived: repo?.archived ?? false, defaultBranch: repo?.defaultBranch ?? "main" },
   };
@@ -512,7 +825,8 @@ function buildSql(catalog) {
   const cols = [
     "id", "name", "summary", "description", "ecosystem", "kind", "featured", "license", "repo", "homepage", "icon",
     "latest_version", "latest_published_at", "download_json", "registries_json", "collections_json", "tags_json",
-    "install_json", "versions_json", "readmes_json", "facts_json", "search_text", "content_hash", "source", "revision", "updated_at",
+    "install_json", "versions_json", "screenshots_json", "demos_json", "examples_json", "related_json", "demo_run_json",
+    "readmes_json", "facts_json", "search_text", "content_hash", "source", "revision", "updated_at",
   ];
   const updates = cols
     .filter((c) => !["id", "revision", "updated_at"].includes(c))
@@ -526,7 +840,10 @@ function buildSql(catalog) {
     const values = [
       l.id, l.name, l.summary, l.description, l.ecosystem, "component", l.featured ? 1 : 0, l.license, l.repo, l.homepage, "",
       l.latestVersion, l.latestPublishedAt, JSON.stringify(l.download), JSON.stringify(l.registries), JSON.stringify(l.collections),
-      JSON.stringify(l.tags), JSON.stringify(l.install), JSON.stringify(l.versions), JSON.stringify(readmeMeta), JSON.stringify(l.facts), search, contentHash(l),
+      JSON.stringify(l.tags), JSON.stringify(l.install), JSON.stringify(l.versions),
+      JSON.stringify(l.screenshots ?? []), JSON.stringify(l.demos ?? []), JSON.stringify(l.examples ?? []),
+      JSON.stringify(l.related ?? []), JSON.stringify(l.demoRun ?? null),
+      JSON.stringify(readmeMeta), JSON.stringify(l.facts), search, contentHash(l),
       "seed", revision, now,
     ];
     lines.push(
@@ -544,6 +861,11 @@ function buildSql(catalog) {
       );
     }
   }
+  // Sync SSRF-allowlist table for /media/img/:hash
+  lines.push("DELETE FROM readme_images;");
+  for (const img of catalog.readmeImages ?? []) {
+    lines.push(`INSERT OR REPLACE INTO readme_images (hash, url, updated_at) VALUES (${q(img.hash)}, ${q(img.url)}, ${q(now)});`);
+  }
   const ids = catalog.libraries.map((l) => q(l.id)).join(", ");
   lines.push(`DELETE FROM library_readmes WHERE library_id NOT IN (${ids});`);
   lines.push(`INSERT OR REPLACE INTO removed (id, revision) SELECT id, ${q(revision)} FROM libraries WHERE source = 'seed' AND id NOT IN (${ids});`);
@@ -558,11 +880,40 @@ function buildSql(catalog) {
 // ---------- main ----------
 const catalogPath = join(seedDir, "catalog.json");
 let catalog;
+const cur = readCuration();
 if (offline) {
   if (!existsSync(catalogPath)) throw new Error("seed/catalog.json is missing; run without --offline first");
-  catalog = JSON.parse(readFileSync(catalogPath, "utf8"));
+  const prev = JSON.parse(readFileSync(catalogPath, "utf8"));
+  const curById = new Map(cur.libraries.map((l) => [l.id, l]));
+  const libraries = prev.libraries.map((old) => {
+    const c = curById.get(old.id);
+    if (!c) return old;
+    const captured = loadCapturedScreenshots(old.id);
+    return {
+      ...old,
+      name: c.name,
+      featured: c.featured,
+      collections: c.collections,
+      tags: c.tags,
+      demos: c.demos ?? [],
+      examples: c.examples ?? [],
+      related: c.related ?? [],
+      demoRun: c.demoRun ?? null,
+      screenshots: mergeScreenshots(c.screenshots, captured),
+    };
+  });
+  const readmeImages = collectCatalogReadmeImages(libraries);
+  catalog = {
+    generatedAt: new Date().toISOString(),
+    site: SITE_URL,
+    ecosystems: cur.ecosystems,
+    collections: cur.collections,
+    readmeImages,
+    libraries,
+  };
+  writeFileSync(catalogPath, JSON.stringify(catalog, null, 2) + "\n", "utf8");
+  console.log(`Offline merged ${libraries.length} libraries, ${readmeImages.length} README images -> seed/catalog.json`);
 } else {
-  const cur = readCuration();
   const previous = existsSync(catalogPath) ? JSON.parse(readFileSync(catalogPath, "utf8")) : { libraries: [] };
   const libraries = [];
   const failed = [];
@@ -575,18 +926,27 @@ if (offline) {
       const old = previous.libraries.find((p) => p.id === lib.id);
       if (!old) throw new Error(`${lib.id}: ${err.message} (and no earlier facts to keep)`);
       failed.push(lib.id);
-      libraries.push(old);
+      const captured = loadCapturedScreenshots(lib.id);
+      libraries.push({
+        ...old,
+        demos: lib.demos ?? old.demos ?? [],
+        examples: lib.examples ?? old.examples ?? [],
+        related: lib.related ?? old.related ?? [],
+        demoRun: lib.demoRun ?? old.demoRun ?? null,
+        screenshots: mergeScreenshots(lib.screenshots, captured),
+      });
       console.warn(`kept  ${lib.id}: ${err.message}; reusing facts from ${old.facts.fetchedAt}`);
     }
   }
-  catalog = { generatedAt: new Date().toISOString(), site: SITE_URL, ecosystems: cur.ecosystems, collections: cur.collections, libraries };
-  writeFileSync(catalogPath, JSON.stringify(catalog, null, 2) + "\n");
-  console.log(`\n${libraries.length} libraries (${failed.length} kept from the last run) -> seed/catalog.json`);
+  const readmeImages = collectCatalogReadmeImages(libraries);
+  catalog = { generatedAt: new Date().toISOString(), site: SITE_URL, ecosystems: cur.ecosystems, collections: cur.collections, readmeImages, libraries };
+  writeFileSync(catalogPath, JSON.stringify(catalog, null, 2) + "\n", "utf8");
+  console.log(`\n${libraries.length} libraries, ${readmeImages.length} README images (${failed.length} kept from the last run) -> seed/catalog.json`);
 }
 
 mkdirSync(outDir, { recursive: true });
 const sqlPath = join(outDir, "seed.sql");
-writeFileSync(sqlPath, buildSql(catalog));
+writeFileSync(sqlPath, buildSql(catalog), "utf8");
 console.log(`SQL -> ${sqlPath}`);
 
 if (applyTarget) {
@@ -594,5 +954,6 @@ if (applyTarget) {
     cwd: appDir,
     stdio: "inherit",
     shell: process.platform === "win32",
+    windowsHide: true,
   });
 }

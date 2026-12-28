@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T07:06:14.527Z",
+  "generatedAt": "2026-12-28T07:27:53.077Z",
   "site": "https://packagehub.dev",
   "ecosystems": [
     {
@@ -69,6 +69,1292 @@
       "name": "D GUI toolkits",
       "summary": "Native GUI for D; dew and dui come first",
       "sort": 1
+    }
+  ],
+  "readmeImages": [
+    {
+      "hash": "f9d9cc34da67c64049ee04db",
+      "url": "https://raw.githubusercontent.com/shoelace-style/shoelace/next/.github/readme-banner.png"
+    },
+    {
+      "hash": "cb1f90514bfc80bfe9b80041",
+      "url": "https://img.shields.io/npm/v/%40material%2Fweb"
+    },
+    {
+      "hash": "4ab4c74716dda0fa0b2627c6",
+      "url": "https://img.shields.io/badge/discord-join%20chat-5865F2.svg?logo=discord&logoColor=fff&label=%23material"
+    },
+    {
+      "hash": "0131b55c3cc7fac2b4691df8",
+      "url": "https://github.com/material-components/material-web/actions/workflows/test.yml/badge.svg"
+    },
+    {
+      "hash": "c139dcec7a3dce129441d775",
+      "url": "https://img.shields.io/npm/dm/%40material%2Fweb?label=npm%20downloads"
+    },
+    {
+      "hash": "9a4fcbc0fc2d16a69c311fa4",
+      "url": "https://img.shields.io/jsdelivr/npm/hm/%40material%2Fweb"
+    },
+    {
+      "hash": "9c962ddb2fb66a8e99d675f8",
+      "url": "https://raw.githubusercontent.com/material-components/material-web/main/docs/images/material-web.gif"
+    },
+    {
+      "hash": "efe3d35a190a2a1d5b9b9bf0",
+      "url": "https://img.shields.io/npm/v/@ionic/core/latest.svg"
+    },
+    {
+      "hash": "dedec0a602e4f702bc5c426e",
+      "url": "https://img.shields.io/npm/v/@ionic/angular/latest.svg"
+    },
+    {
+      "hash": "807318fbae212ee9f297eff1",
+      "url": "https://img.shields.io/npm/v/@ionic/vue/latest.svg"
+    },
+    {
+      "hash": "16ee1db4043912eb4d012a1e",
+      "url": "https://img.shields.io/npm/v/@ionic/react/latest.svg"
+    },
+    {
+      "hash": "4818c88402118eb47507fcdd",
+      "url": "https://raw.githubusercontent.com/ionic-team/ionic-framework/main/.github/assets/logo.png"
+    },
+    {
+      "hash": "87c58b6a6945713c32081031",
+      "url": "https://img.shields.io/badge/license-MIT-blue.svg"
+    },
+    {
+      "hash": "d7f38b00703dabd251f40e94",
+      "url": "https://img.shields.io/badge/PRs-welcome-brightgreen.svg"
+    },
+    {
+      "hash": "5ed3efc4074d9dee5cedc83f",
+      "url": "https://img.shields.io/twitter/follow/ionicframework.svg?label=Follow%20@IonicFramework"
+    },
+    {
+      "hash": "0e78f5bc8f3bab08cb11badc",
+      "url": "https://img.shields.io/discord/520266681499779082?color=7289DA&label=%23ionic&logo=discord&logoColor=white"
+    },
+    {
+      "hash": "1728f759519ce0774d63b123",
+      "url": "https://img.shields.io/npm/dm/@ionic/core.svg"
+    },
+    {
+      "hash": "b407b833e7ab7b96dfe3a0df",
+      "url": "https://img.shields.io/npm/dm/@ionic/angular.svg"
+    },
+    {
+      "hash": "fd1cb30e89a6dc499ed6dc8f",
+      "url": "https://img.shields.io/npm/dm/@ionic/vue.svg"
+    },
+    {
+      "hash": "7aedd9b7ec503279c5e38a1a",
+      "url": "https://img.shields.io/npm/dm/@ionic/react.svg"
+    },
+    {
+      "hash": "208d1181b20ca16a1c65d9de",
+      "url": "https://img.shields.io/azure-devops/build/uifabric/fabricpublic/164/master?style=flat-square"
+    },
+    {
+      "hash": "d691751ee58aa986f4216c15",
+      "url": "https://img.shields.io/github/contributors/microsoft/fluentui?style=flat-square"
+    },
+    {
+      "hash": "eefe60433f7c2cdf6120b786",
+      "url": "https://img.shields.io/github/languages/top/microsoft/fluentui?style=flat-square"
+    },
+    {
+      "hash": "fd292278b065d3f1d3443f51",
+      "url": "https://img.shields.io/twitter/follow/fluentui?logo=x&style=flat-square"
+    },
+    {
+      "hash": "0deb6d8681a726dd4c6d6d89",
+      "url": "https://img.shields.io/npm/v/@fluentui/react-components?style=flat-square"
+    },
+    {
+      "hash": "d0cf2f69a673062dc0232a26",
+      "url": "https://img.shields.io/npm/v/@fluentui/react?style=flat-square"
+    },
+    {
+      "hash": "4f9c7b1d4fc1906d3b80a80f",
+      "url": "https://img.shields.io/npm/v/@fluentui/web-components/beta?style=flat-square"
+    },
+    {
+      "hash": "147540ea8039ef0ade43f07c",
+      "url": "https://img.shields.io/github/issues/microsoft/fluentui/Fluent%20UI%20react-components%20(v9"
+    },
+    {
+      "hash": "05c02d27d89f785b174929db",
+      "url": "https://img.shields.io/github/issues/microsoft/fluentui/Fluent%20UI%20react%20(v8"
+    },
+    {
+      "hash": "cf5a803008383bd0489c0d1e",
+      "url": "https://img.shields.io/github/issues/microsoft/fluentui/web-components?label=issues&style=flat-square"
+    },
+    {
+      "hash": "e4e95c98a088b6031c0b802d",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui/master/ghdocs/medias/fluentui-ep01-preview.gif"
+    },
+    {
+      "hash": "1e4e41f9c8f2c80c4886121f",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui/master/ghdocs/medias/fluentui-ep02-preview.gif"
+    },
+    {
+      "hash": "1942dfe4e6ba4d9ec17bb596",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui/master/ghdocs/medias/fluentui-ep03-preview.gif"
+    },
+    {
+      "hash": "24fa87beab170ec50ebff87e",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui/master/ghdocs/medias/fluentui-ep04-preview.gif"
+    },
+    {
+      "hash": "7d8b0f99675b8fa9cd8c9fec",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui/master/ghdocs/medias/fluentui-ep05-preview.gif"
+    },
+    {
+      "hash": "4810aaab32f13ea6e651ae85",
+      "url": "https://raw.githubusercontent.com/microsoft/fluentui/master/ghdocs/medias/fluentui-ep06-preview.gif"
+    },
+    {
+      "hash": "c2e4c8c63bebc3635ed77f7a",
+      "url": "https://raw.githubusercontent.com/UI5/webcomponents/main/docs/images/Logo_wide_25.png"
+    },
+    {
+      "hash": "fe1c21a966d501264c987c1a",
+      "url": "https://github.com/UI5/webcomponents/actions/workflows/test.yaml/badge.svg"
+    },
+    {
+      "hash": "8fdf2cd33b7042749001ba17",
+      "url": "https://badge.fury.io/js/%40ui5%2Fwebcomponents.svg"
+    },
+    {
+      "hash": "23b34e083793aebd2e2f64f7",
+      "url": "https://api.reuse.software/badge/github.com/UI5/webcomponents"
+    },
+    {
+      "hash": "f30fc70143f635c4ed593604",
+      "url": "https://img.shields.io/npm/v/%40carbon%2Freact"
+    },
+    {
+      "hash": "1236bc70d9562baae6b41dd9",
+      "url": "https://img.shields.io/npm/dw/%40carbon%2Freact"
+    },
+    {
+      "hash": "6b2189c197d4c18e461e8146",
+      "url": "https://img.shields.io/npm/v/%40carbon%2Fweb-components"
+    },
+    {
+      "hash": "529034ffcb7da268aaa1c040",
+      "url": "https://img.shields.io/npm/dw/%40carbon%2Fweb-components"
+    },
+    {
+      "hash": "53c1f2fde944ea745f4a4499",
+      "url": "https://img.shields.io/npm/v/%40carbon%2Fcolors"
+    },
+    {
+      "hash": "65c42424d23616d805f51115",
+      "url": "https://img.shields.io/npm/dw/%40carbon%2Fcolors"
+    },
+    {
+      "hash": "2081176a9b68bea3a77b1458",
+      "url": "https://img.shields.io/npm/v/%40carbon%2Felements"
+    },
+    {
+      "hash": "b136c9d5b23abb733753be27",
+      "url": "https://img.shields.io/npm/dw/%40carbon%2Felements"
+    },
+    {
+      "hash": "b704d6faf4d1f30dc4539ed0",
+      "url": "https://img.shields.io/npm/v/%40carbon%2Fgrid"
+    },
+    {
+      "hash": "15ff68899e3cebcb41371bc9",
+      "url": "https://img.shields.io/npm/dw/%40carbon%2Fgrid"
+    },
+    {
+      "hash": "6cba3d1c2a26a3893a1c2392",
+      "url": "https://img.shields.io/npm/v/%40carbon%2Ficons"
+    },
+    {
+      "hash": "6c297cd1ccc11b8a5973bff3",
+      "url": "https://img.shields.io/npm/dw/%40carbon%2Ficons"
+    },
+    {
+      "hash": "f32f84f3f36a4aeadfeaca71",
+      "url": "https://img.shields.io/npm/v/%40carbon%2Flayout"
+    },
+    {
+      "hash": "0059d06171e59dd234298c52",
+      "url": "https://img.shields.io/npm/dw/%40carbon%2Flayout"
+    },
+    {
+      "hash": "52284a63c804e17f78fea2cf",
+      "url": "https://img.shields.io/npm/v/%40carbon%2Fmotion"
+    },
+    {
+      "hash": "0cd41a7c345d3e2a9b647fea",
+      "url": "https://img.shields.io/npm/dw/%40carbon%2Fmotion"
+    },
+    {
+      "hash": "ebcd492ab15641637423d3f9",
+      "url": "https://img.shields.io/npm/v/%40carbon%2Fpictograms"
+    },
+    {
+      "hash": "92908bdb613ec956e62abf88",
+      "url": "https://img.shields.io/npm/dw/%40carbon%2Fpictograms"
+    },
+    {
+      "hash": "7ea3fb4b5eac7559146ddd67",
+      "url": "https://img.shields.io/npm/v/%40carbon%2Fstyles"
+    },
+    {
+      "hash": "e1afab68a2a6742f852feda1",
+      "url": "https://img.shields.io/npm/dw/%40carbon%2Fstyles"
+    },
+    {
+      "hash": "24c3cff58502e0d75e1fc7b5",
+      "url": "https://img.shields.io/npm/v/%40carbon%2Fthemes"
+    },
+    {
+      "hash": "2806714a205101863781b879",
+      "url": "https://img.shields.io/npm/dw/%40carbon%2Fthemes"
+    },
+    {
+      "hash": "b824d9afc8680c56b2432af4",
+      "url": "https://img.shields.io/npm/v/%40carbon%2Ftype"
+    },
+    {
+      "hash": "4bf9d80d86995d1979587b08",
+      "url": "https://img.shields.io/npm/dw/%40carbon%2Ftype"
+    },
+    {
+      "hash": "7e10541eb217f2c41fb60e9d",
+      "url": "https://contrib.rocks/image?repo=carbon-design-system/carbon&columns=20&max=240"
+    },
+    {
+      "hash": "4b92496dab182bb310767976",
+      "url": "https://user-images.githubusercontent.com/3901764/57545698-ce5f2380-7320-11e9-8682-903df232d7b0.png"
+    },
+    {
+      "hash": "2e431e19a713e0b9a23c9ec5",
+      "url": "https://github.com/carbon-design-system/carbon/actions/workflows/ci.yml/badge.svg"
+    },
+    {
+      "hash": "44e7959e14225e5266ea9c9b",
+      "url": "https://bestpractices.coreinfrastructure.org/projects/7034/badge"
+    },
+    {
+      "hash": "a8b3f16d4a95676cf488f99c",
+      "url": "https://img.shields.io/github/license/carbon-design-system/carbon"
+    },
+    {
+      "hash": "2c6cb5090eaf72881890863f",
+      "url": "https://img.shields.io/discord/689212587170201628?label=chat&logo=discord&logoColor=white&color=5865F2"
+    },
+    {
+      "hash": "5e73d18206058aa8cbdd504f",
+      "url": "https://github.com/no42-org/lcars-47/actions/workflows/ci.yml/badge.svg"
+    },
+    {
+      "hash": "e4762ce7ebc03cb9c911030e",
+      "url": "https://img.shields.io/github/v/release/no42-org/lcars-47"
+    },
+    {
+      "hash": "5b67b365e51d7746b3a41bae",
+      "url": "https://img.shields.io/badge/license-LGPL--3.0--or--later-blue.svg"
+    },
+    {
+      "hash": "a746b4fe958fe0ddca44a66b",
+      "url": "https://api.scorecard.dev/projects/github.com/no42-org/lcars-47/badge"
+    },
+    {
+      "hash": "48573ce767e27d13f3f8b68e",
+      "url": "https://raw.githubusercontent.com/no42-org/lcars-47/main/docs/workbench.gif"
+    },
+    {
+      "hash": "46bd56325280b875a91085da",
+      "url": "https://img.shields.io/badge/license-MIT-1890ff.svg"
+    },
+    {
+      "hash": "de840374cfa14f2854d5d6d7",
+      "url": "https://img.shields.io/github/checks-status/kobaltedev/kobalte/main"
+    },
+    {
+      "hash": "766df55d81a32cf88e74f20c",
+      "url": "https://badge.socket.dev/npm/package/@kobalte/core"
+    },
+    {
+      "hash": "8fdb8016be31e64a0a197e36",
+      "url": "https://kobalte.dev/kobalte.svg"
+    },
+    {
+      "hash": "7c567486535dace6931784e5",
+      "url": "https://www.solidjs.com/img/logos/lockup/solid-lockup-light.svg"
+    },
+    {
+      "hash": "e1006f825c48845d9ab6ae9d",
+      "url": "https://ark-ui.com/images/ark-logo-on-brand.svg"
+    },
+    {
+      "hash": "0d085e5885a0e3caab48b2df",
+      "url": "https://img.shields.io/npm/l/@ark-ui/react?style=for-the-badge"
+    },
+    {
+      "hash": "107dcd6d308c7f50e0375320",
+      "url": "https://img.shields.io/npm/dm/@ark-ui/react?style=for-the-badge"
+    },
+    {
+      "hash": "bdf224b3f6aaba5410c97979",
+      "url": "https://img.shields.io/github/stars/chakra-ui/ark?logo=github&style=for-the-badge"
+    },
+    {
+      "hash": "1a866f9f99672d429a74b806",
+      "url": "https://img.shields.io/discord/660863154703695893?label=discord&logo=discord&style=for-the-badge"
+    },
+    {
+      "hash": "a4cadc2865d76fc4bd44a5b0",
+      "url": "https://img.shields.io/endpoint?color=a888f1&label=downloads&url=https://combined-npm-downloads.deno.dev/@corvu/accordion,@corvu/calendar,@corvu/dialog,@corvu/disclosure,@corvu/drawer,@corvu/otp-field,@corvu/popover,@corvu/resizable,@corvu/tooltip"
+    },
+    {
+      "hash": "0bf9677aa0e435106d22c846",
+      "url": "https://img.shields.io/github/license/corvudev/corvu?color=a888f1"
+    },
+    {
+      "hash": "7c5b2842818e019272a4981b",
+      "url": "https://corvu.dev/readme/corvu.png"
+    },
+    {
+      "hash": "8184707082f9526962f8da8d",
+      "url": "https://corvu.dev/primitives/accordion.jpg"
+    },
+    {
+      "hash": "f0ed950373a74eb21f85fa78",
+      "url": "https://corvu.dev/primitives/calendar.jpg"
+    },
+    {
+      "hash": "716483e0b517b13652f3d48e",
+      "url": "https://corvu.dev/primitives/dialog.jpg"
+    },
+    {
+      "hash": "556cac8d1e11b605eed2e364",
+      "url": "https://corvu.dev/primitives/disclosure.jpg"
+    },
+    {
+      "hash": "48c95d2a17965c063f6e0cd7",
+      "url": "https://corvu.dev/primitives/drawer.jpg"
+    },
+    {
+      "hash": "4f66059ceb325f1464713964",
+      "url": "https://corvu.dev/primitives/otp-field.jpg"
+    },
+    {
+      "hash": "7c5b381816d3fe9383c7c7a2",
+      "url": "https://corvu.dev/primitives/popover.jpg"
+    },
+    {
+      "hash": "0e53f6c83147f15de3d809c0",
+      "url": "https://corvu.dev/primitives/resizable.jpg"
+    },
+    {
+      "hash": "98f5668c048fb510f5a626d6",
+      "url": "https://corvu.dev/primitives/tooltip.jpg"
+    },
+    {
+      "hash": "a86d9c76ff981ba99acc85e9",
+      "url": "https://img.shields.io/npm/v/@mui/material/latest.svg"
+    },
+    {
+      "hash": "93b857c4f88f495216d858c8",
+      "url": "https://img.shields.io/npm/v/@mui/material/next.svg"
+    },
+    {
+      "hash": "cdffe592d12d0d89659a2284",
+      "url": "https://img.shields.io/npm/dm/@mui/material.svg"
+    },
+    {
+      "hash": "280a8dadb6ff7b227d4b3310",
+      "url": "https://img.shields.io/github/checks-status/mui/material-ui/HEAD"
+    },
+    {
+      "hash": "af05cef7576dba6f05d36784",
+      "url": "https://img.shields.io/codecov/c/github/mui/material-ui.svg"
+    },
+    {
+      "hash": "b0defc9ae7a7d089d8557098",
+      "url": "https://img.shields.io/twitter/follow/MaterialUI.svg?label=follow+Material+UI"
+    },
+    {
+      "hash": "6352e8414a407ca033c510ca",
+      "url": "https://img.shields.io/badge/renovate-enabled-brightgreen.svg"
+    },
+    {
+      "hash": "0ac8d9d959dfc7cc95314ecd",
+      "url": "https://isitmaintained.com/badge/resolution/mui/material-ui.svg"
+    },
+    {
+      "hash": "3d1e772add670e92a5cbc58f",
+      "url": "https://img.shields.io/opencollective/all/mui-org"
+    },
+    {
+      "hash": "ed79c6cd377b9d19e6d5a210",
+      "url": "https://www.bestpractices.dev/projects/1320/badge"
+    },
+    {
+      "hash": "4362f536c32ef62c1aebd114",
+      "url": "https://mui.com/static/logo.svg"
+    },
+    {
+      "hash": "44d304984211ddb3bb2db194",
+      "url": "https://mui.com/static/sponsors/doit-square.svg"
+    },
+    {
+      "hash": "944ce4aa47a18bdf3654e73e",
+      "url": "https://avatars.githubusercontent.com/u/30204434?s=288"
+    },
+    {
+      "hash": "6225cbcb8bf0d6a3734d75d0",
+      "url": "https://images.opencollective.com/dialmycalls/f5ae9ab/avatar/288.png"
+    },
+    {
+      "hash": "77ae3302541bfed2ad1090cb",
+      "url": "https://mui.com/static/readme/github-lightmode.svg"
+    },
+    {
+      "hash": "1664a79282c691db34063111",
+      "url": "https://mui.com/static/readme/netlify-lightmode.svg"
+    },
+    {
+      "hash": "02720f35cb51dbc28675a693",
+      "url": "https://avatars.githubusercontent.com/u/8226205?s=105"
+    },
+    {
+      "hash": "0cbd14cd7c897067a45f7dca",
+      "url": "https://mui.com/static/readme/github-darkmode.svg"
+    },
+    {
+      "hash": "e3f2918a320da1be13ff330a",
+      "url": "https://mui.com/static/readme/netlify-darkmode.svg"
+    },
+    {
+      "hash": "f068d3265504be5a54fb2eab",
+      "url": "https://radix-ui.com/social/themes.png"
+    },
+    {
+      "hash": "3eefb41bc40410ef3a135c04",
+      "url": "https://raw.githubusercontent.com/chakra-ui/chakra-ui/main/media/logo-colored@2x.png?raw=true"
+    },
+    {
+      "hash": "cce00f3dc5d28e396c05da6d",
+      "url": "https://cursor.com/deeplink/mcp-install-light.svg"
+    },
+    {
+      "hash": "38f6e5022b725f45e7ba0e4c",
+      "url": "https://img.shields.io/github/checks-status/chakra-ui/chakra-ui/main"
+    },
+    {
+      "hash": "345988d37755c82468cc1865",
+      "url": "https://img.shields.io/github/license/chakra-ui/chakra-ui"
+    },
+    {
+      "hash": "451c83279d537c127474004b",
+      "url": "https://img.shields.io/npm/dm/@chakra-ui/react.svg?style=flat"
+    },
+    {
+      "hash": "47e5811f34664f3a08ee0270",
+      "url": "https://img.shields.io/npm/v/@chakra-ui/react?style=flat-square&color=43cc11"
+    },
+    {
+      "hash": "c608b87e91f563fd9f3c6bda",
+      "url": "https://img.shields.io/github/stars/chakra-ui/chakra-ui?style=social"
+    },
+    {
+      "hash": "756b15b2becc409a9f94498d",
+      "url": "https://img.shields.io/discord/660863154703695893.svg?label=&logo=discord&logoColor=ffffff&color=7389D8&labelColor=6A7EC2"
+    },
+    {
+      "hash": "7da64e0c297413e00dc161e5",
+      "url": "https://opencollective.com/chakra-ui/organization/0/avatar.svg?avatarHeight=130"
+    },
+    {
+      "hash": "812c3962a536b1407b4af024",
+      "url": "https://opencollective.com/chakra-ui/organization/1/avatar.svg?avatarHeight=130"
+    },
+    {
+      "hash": "366e672f655730d409c641aa",
+      "url": "https://opencollective.com/chakra-ui/organization/2/avatar.svg?avatarHeight=130"
+    },
+    {
+      "hash": "2150899c4919e7febfa2b7f5",
+      "url": "https://opencollective.com/chakra-ui/organization/3/avatar.svg?avatarHeight=130"
+    },
+    {
+      "hash": "e2fa3907824f05484728d1d5",
+      "url": "https://opencollective.com/chakra-ui/organization/4/avatar.svg?avatarHeight=130"
+    },
+    {
+      "hash": "423622cef0fceb33f48aa616",
+      "url": "https://opencollective.com/chakra-ui/organization/5/avatar.svg?avatarHeight=130"
+    },
+    {
+      "hash": "455c3eebfe6281cf1ce42605",
+      "url": "https://opencollective.com/chakra-ui/organization/6/avatar.svg?avatarHeight=130"
+    },
+    {
+      "hash": "2a3ded7675dd81a6fcc162cb",
+      "url": "https://opencollective.com/chakra-ui/organization/7/avatar.svg?avatarHeight=130"
+    },
+    {
+      "hash": "249f1b59849a05af295d54f8",
+      "url": "https://opencollective.com/chakra-ui/organization/8/avatar.svg?avatarHeight=130"
+    },
+    {
+      "hash": "f70a94c80bbd63a894706c9e",
+      "url": "https://opencollective.com/chakra-ui/organization/9/avatar.svg?avatarHeight=130"
+    },
+    {
+      "hash": "4c63fffa68fc8857c0aa12d0",
+      "url": "https://opencollective.com/chakra-ui/individuals.svg?width=890"
+    },
+    {
+      "hash": "e70a94997b05ea373768a9b2",
+      "url": "https://raw.githubusercontent.com/chakra-ui/chakra-ui/main/media/tech-radar.png"
+    },
+    {
+      "hash": "f2f9da1b75988e7c093dc941",
+      "url": "https://raw.githubusercontent.com/chakra-ui/chakra-ui/main/media/os-awards.png"
+    },
+    {
+      "hash": "239e6fea9c87abbe6e67c2eb",
+      "url": "https://raw.githubusercontent.com/chakra-ui/chakra-ui/main/media/logo-colored-white@2x.png?raw=true"
+    },
+    {
+      "hash": "4ca587a64f7d9bb5a87fbc21",
+      "url": "https://img.shields.io/npm/l/@mantine/core"
+    },
+    {
+      "hash": "8b9c654dc3c7afbddf4a7b24",
+      "url": "https://opencollective.com/mantinedev/backers/badge.svg"
+    },
+    {
+      "hash": "2ce903de32e8f3528c83cbab",
+      "url": "https://img.shields.io/github/contributors/mantinedev/mantine"
+    },
+    {
+      "hash": "7068c560b161578f8d495fa5",
+      "url": "https://img.shields.io/npm/v/@mantine/core"
+    },
+    {
+      "hash": "a8180bc8325fec81371a7557",
+      "url": "https://img.shields.io/npm/dm/@mantine/hooks"
+    },
+    {
+      "hash": "2d401cde6fe5350652a4653c",
+      "url": "https://img.shields.io/github/labels/mantinedev/mantine/help%20wanted?label=Contribute"
+    },
+    {
+      "hash": "a4813fce7670b13f58abf85a",
+      "url": "https://img.shields.io/badge/Chat%20on-Discord-%235865f2"
+    },
+    {
+      "hash": "2be9ee8f91254c57f9031b45",
+      "url": "https://img.shields.io/twitter/follow/mantinedev?style=social"
+    },
+    {
+      "hash": "64bfaee1bdeb6c3e91741539",
+      "url": "https://opencollective.com/mantinedev/individuals.svg?width=890"
+    },
+    {
+      "hash": "e84f3d623566903b8594f597",
+      "url": "https://contrib.rocks/image?repo=mantinedev/mantine"
+    },
+    {
+      "hash": "b17c16fd35d35f9ec870465c",
+      "url": "https://opencollective.com/ant-design/tiers/sponsors/badge.svg?label=Sponsors&color=brightgreen"
+    },
+    {
+      "hash": "070049aafb8bf834954fd75d",
+      "url": "https://user-images.githubusercontent.com/507615/209472919-6f7e8561-be8c-4b0b-9976-eb3c692aa20a.png"
+    },
+    {
+      "hash": "c98388954142dece93926f80",
+      "url": "https://custom-icon-badges.demolab.com/badge/opensumi-run-blue.svg?logo=opensumi"
+    },
+    {
+      "hash": "2111b55d05ae0f006c2a2c31",
+      "url": "https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square"
+    },
+    {
+      "hash": "33ec21db790eccd37eaadba0",
+      "url": "https://raw.githubusercontent.com/BoostIO/issuehunt-materials/master/v1/issuehunt-button-v1.svg"
+    },
+    {
+      "hash": "777db368b335affda1a49dbf",
+      "url": "https://opencollective.com/ant-design/tiers/backers/badge.svg?label=Backers&color=brightgreen"
+    },
+    {
+      "hash": "5827750fce4d6481aad7400e",
+      "url": "https://opencollective.com/ant-design/tiers/backers.svg?avatarHeight=72"
+    },
+    {
+      "hash": "154093a7cb8d465ba43d6277",
+      "url": "https://gw.alipayobjects.com/zos/rmsportal/KDpgvguMpGfqaHPjicRK.svg"
+    },
+    {
+      "hash": "bf2977e5619614e3e4b90243",
+      "url": "https://mdn.alipayobjects.com/huamei_vmgq1x/afts/img/A*SXcuQYBZ6oQAAAAAQJAAAAgAeh6VAQ/original"
+    },
+    {
+      "hash": "82613c89833f5f52ed27c7c0",
+      "url": "https://mdn.alipayobjects.com/huamei_vmgq1x/afts/img/A*Z4-4Q67SG5UAAAAAQLAAAAgAeh6VAQ/original"
+    },
+    {
+      "hash": "b9b35934281a4827525971ed",
+      "url": "https://unpkg.com/@lobehub/icons-static-svg@1.79.0/icons/lobehub-color.svg"
+    },
+    {
+      "hash": "47d60c588a21812b8e0724ba",
+      "url": "https://mdn.alipayobjects.com/huamei_vmgq1x/afts/img/A*yHnhRL4x1DEAAAAAQBAAAAgAeh6VAQ/original"
+    },
+    {
+      "hash": "cd14687705e789652306a1d2",
+      "url": "https://raw.githubusercontent.com/alrra/browser-logos/master/src/edge/edge_48x48.png"
+    },
+    {
+      "hash": "1626c7fe4199b6bd174449d2",
+      "url": "https://raw.githubusercontent.com/alrra/browser-logos/master/src/firefox/firefox_48x48.png"
+    },
+    {
+      "hash": "733a458a2cb1df384f58b5b2",
+      "url": "https://raw.githubusercontent.com/alrra/browser-logos/master/src/chrome/chrome_48x48.png"
+    },
+    {
+      "hash": "299b2ce171317387448c0725",
+      "url": "https://raw.githubusercontent.com/alrra/browser-logos/master/src/safari/safari_48x48.png"
+    },
+    {
+      "hash": "2a689b925bb796b2e1880c3b",
+      "url": "https://raw.githubusercontent.com/alrra/browser-logos/master/src/electron/electron_48x48.png"
+    },
+    {
+      "hash": "bf861a5eed25a731884a7fed",
+      "url": "https://openomy.app/svg?repo=ant-design/ant-design&chart=bubble&latestMonth=3"
+    },
+    {
+      "hash": "2f93323ccfd92f2684532a22",
+      "url": "https://img.shields.io/badge/license-MIT-purple.svg"
+    },
+    {
+      "hash": "4c45ebf3c813ee3b5c2f0687",
+      "url": "https://img.shields.io/github/stars/nank1ro/flutter-shadcn-ui"
+    },
+    {
+      "hash": "25a61f1db8985e45fda28712",
+      "url": "https://img.shields.io/github/issues/nank1ro/flutter-shadcn-ui"
+    },
+    {
+      "hash": "ab5627c855aebd7d3eb8fb19",
+      "url": "https://img.shields.io/github/issues-pr/nank1ro/flutter-shadcn-ui.svg"
+    },
+    {
+      "hash": "20edcb986e296d2d90dbdaac",
+      "url": "https://img.shields.io/pub/v/shadcn_ui?include_prereleases"
+    },
+    {
+      "hash": "6180d2e12bf40ea6b4071d2f",
+      "url": "https://img.shields.io/coderabbit/prs/github/nank1ro/flutter-shadcn-ui"
+    },
+    {
+      "hash": "2e8480a8b3cf113dcb75237c",
+      "url": "https://dcbadge.limes.pink/api/server/ZhRMAPNh5Y?style=flat"
+    },
+    {
+      "hash": "289ac7cae2a56cd9e00b96b3",
+      "url": "https://custom-icon-badges.demolab.com/badge/Supported%20by-ufirst-blue?logo=heart"
+    },
+    {
+      "hash": "595247b0707ffff8746f971d",
+      "url": "https://star-history.dera.page/svg?repos=nank1ro/flutter-shadcn-ui&type=Date"
+    },
+    {
+      "hash": "70a4ee2a3cc1856bce27548b",
+      "url": "https://cdn.buymeacoffee.com/buttons/default-orange.png"
+    },
+    {
+      "hash": "89afef33daf1f47091a7363c",
+      "url": "https://trendshift.io/api/badge/trendshift/repositories/9443/daily?language=Dart"
+    },
+    {
+      "hash": "ee127b021cd7c94508eec1d4",
+      "url": "https://img.shields.io/pub/v/fluent_ui.svg"
+    },
+    {
+      "hash": "23fb6365f3d21cde40ca3520",
+      "url": "https://img.shields.io/github/license/bdlukaa/fluent_ui"
+    },
+    {
+      "hash": "58760947900e4da192c8f153",
+      "url": "https://img.shields.io/discord/809528329337962516?label=Discord"
+    },
+    {
+      "hash": "576893e18dd55f9c10a8393d",
+      "url": "https://raw.githubusercontent.com/bdlukaa/fluent_ui/master/images/example-showcase.png"
+    },
+    {
+      "hash": "d646971d08cc2f8feefd52e4",
+      "url": "https://img.shields.io/pub/v/macos_ui.svg"
+    },
+    {
+      "hash": "4d4d7246333fcc1870b051de",
+      "url": "https://img.shields.io/pub/publisher/macos_ui.svg"
+    },
+    {
+      "hash": "40db07f9895f67ca00d92157",
+      "url": "https://github.com/GroovinChip/macos_ui/actions/workflows/flutter_analysis.yml/badge.svg?branch=stable"
+    },
+    {
+      "hash": "da7c13cb67200b4082398dfb",
+      "url": "https://github.com/GroovinChip/macos_ui/actions/workflows/pana_analysis.yml/badge.svg"
+    },
+    {
+      "hash": "03b22a71e2fdd090572d4dc2",
+      "url": "https://github.com/GroovinChip/macos_ui/actions/workflows/codecov.yaml/badge.svg"
+    },
+    {
+      "hash": "89dc6e6a16d5571e02a5d3ac",
+      "url": "https://codecov.io/gh/macosui/macos_ui/branch/dev/graph/badge.svg?token=1SZGEVVMCH"
+    },
+    {
+      "hash": "f7e54f9a5cd808581b04f589",
+      "url": "https://imgur.com/pQB99M2.png"
+    },
+    {
+      "hash": "fc5aeddf98d27e6752a56aef",
+      "url": "https://imgur.com/Pu4EDAE.png"
+    },
+    {
+      "hash": "8c8efcc899c362aaf651840f",
+      "url": "https://imgur.com/CB3Kmwo.png"
+    },
+    {
+      "hash": "985a23642c7f7c07bae8c20c",
+      "url": "https://imgur.com/T44rV38.png"
+    },
+    {
+      "hash": "cba92ff0241906faa9759714",
+      "url": "https://imgur.com/DlP7uLV.png"
+    },
+    {
+      "hash": "fc031199c3df911790d645c8",
+      "url": "https://imgur.com/HI0eQsU.png"
+    },
+    {
+      "hash": "091ccc5f866564f0db05d722",
+      "url": "https://imgur.com/4zbGsFi.png"
+    },
+    {
+      "hash": "05df4e988be94e4face07fe9",
+      "url": "https://imgur.com/5fgkRU9.png"
+    },
+    {
+      "hash": "802a82d2307bc7ecf57e9696",
+      "url": "https://imgur.com/jOyJrZO.png"
+    },
+    {
+      "hash": "a134db3cda47994f00fad7b9",
+      "url": "https://imgur.com/NX9taPj.png"
+    },
+    {
+      "hash": "7739b21d661f59816142451a",
+      "url": "https://imgur.com/Mnw2ywm.png"
+    },
+    {
+      "hash": "08814b75d8f280279b770e28",
+      "url": "https://i.imgur.com/dc4YjoX.png"
+    },
+    {
+      "hash": "7fde44cbb604d08dc06059de",
+      "url": "https://i.imgur.com/KckOTUf.png"
+    },
+    {
+      "hash": "47cde40070d6929c7a745761",
+      "url": "https://imgur.com/ySQBpL6.png"
+    },
+    {
+      "hash": "c97af3275ed7cbdab6e69aee",
+      "url": "https://imgur.com/44iJB7H.png"
+    },
+    {
+      "hash": "3750962fbccb6381143d4fe1",
+      "url": "https://storage.googleapis.com/cms-storage-bucket/0dbfcc7a59cd1cf16282.png"
+    },
+    {
+      "hash": "29fc5e73aaf2a1c554f460b5",
+      "url": "https://imgur.com/TIP0V7H.png"
+    },
+    {
+      "hash": "1069ec97f2f455e7fda24062",
+      "url": "https://imgur.com/olstQFC.png"
+    },
+    {
+      "hash": "ffbec5e1865dccc4945de583",
+      "url": "https://imgur.com/yFXsoSy.png"
+    },
+    {
+      "hash": "653c2ac86c434097ac9d4804",
+      "url": "https://imgur.com/IBbp5rN.gif"
+    },
+    {
+      "hash": "1efbfa55d52420ed36534625",
+      "url": "https://imgur.com/BfoHcXE.png"
+    },
+    {
+      "hash": "d8492fc8bab971ed3416183e",
+      "url": "https://imgur.com/ePV2x2p.png"
+    },
+    {
+      "hash": "40046d7a19a86827d5c0ff3e",
+      "url": "https://imgur.com/76fpFE2.png"
+    },
+    {
+      "hash": "6a18b4a7dbaf2a1462feb8e5",
+      "url": "https://imgur.com/BDUdQkj.png"
+    },
+    {
+      "hash": "8748947f2ca8337c26b67e06",
+      "url": "https://imgur.com/PtrjhPx.png"
+    },
+    {
+      "hash": "a1db354d75e0d3c496e0983b",
+      "url": "https://imgur.com/Ouaud12.png"
+    },
+    {
+      "hash": "1abe9c53244971fe59af56ea",
+      "url": "https://imgur.com/msGmcNY.png"
+    },
+    {
+      "hash": "2596fe3dcd96d0f0c372bf1b",
+      "url": "https://imgur.com/eAgcsKY.png"
+    },
+    {
+      "hash": "75b0f6a0cae23692394bdfda",
+      "url": "https://imgur.com/u4LDaxj.gif"
+    },
+    {
+      "hash": "96008d3d75d5a9e3d7453254",
+      "url": "https://imgur.com/WNF1CSl.png"
+    },
+    {
+      "hash": "949fbee0500dfa8cba3e04bc",
+      "url": "https://imgur.com/XZlsUxF.jpg"
+    },
+    {
+      "hash": "ab4bea1a6510c6b7cabe6cff",
+      "url": "https://imgur.com/EtrydYd.jpg"
+    },
+    {
+      "hash": "bca448cf9c2d297f0443b82a",
+      "url": "https://imgur.com/KVX8OsR.jpg"
+    },
+    {
+      "hash": "7ab1acd2c559e474413e000b",
+      "url": "https://imgur.com/mTvBxyL.jpg"
+    },
+    {
+      "hash": "d445647afdf6e698d49bbb34",
+      "url": "https://imgur.com/k1Wm6fd.jpg"
+    },
+    {
+      "hash": "1446da13d7b382793e8fec3c",
+      "url": "https://imgur.com/wb08RXI.jpg"
+    },
+    {
+      "hash": "d43128edfc687934dffc1e23",
+      "url": "https://imgur.com/ov0kzJC.jpg"
+    },
+    {
+      "hash": "22ac73567e3dd4520697744e",
+      "url": "https://imgur.com/buhYEo1.jpg"
+    },
+    {
+      "hash": "a704c2ab2b932649113cf42f",
+      "url": "https://imgur.com/BOEH59L.jpg"
+    },
+    {
+      "hash": "345275c591a2c127620bb903",
+      "url": "https://imgur.com/61S7DSX.jpg"
+    },
+    {
+      "hash": "6bc07d13798c1cfe11d52d91",
+      "url": "https://imgur.com/zY0d8RF.jpg"
+    },
+    {
+      "hash": "4cb0cfbf707f4b232ac7b2a0",
+      "url": "https://imgur.com/W4CMa5z.jpg"
+    },
+    {
+      "hash": "027c3f6133c52cc8a32cd951",
+      "url": "https://imgur.com/RLg1tWu.png"
+    },
+    {
+      "hash": "20b12d8fd01469ede597bea8",
+      "url": "https://imgur.com/zymbEIE.png"
+    },
+    {
+      "hash": "927db2015982f43f38dd47fb",
+      "url": "https://imgur.com/bH7I0Lg.png"
+    },
+    {
+      "hash": "9236f145839a83e2bda28be6",
+      "url": "https://imgur.com/uuaXiS3.png"
+    },
+    {
+      "hash": "435c3d03e5cf22ed0f12b542",
+      "url": "https://imgur.com/6fIkCMr.png"
+    },
+    {
+      "hash": "f9634fe09e3be566c8d61193",
+      "url": "https://imgur.com/UzyMlcL.png"
+    },
+    {
+      "hash": "7e739f1f1b5cc627fa123c8f",
+      "url": "https://imgur.com/qbabwAW.png"
+    },
+    {
+      "hash": "73860178b7dcfc794f1c76dc",
+      "url": "https://imgur.com/Jol85ny.jpg"
+    },
+    {
+      "hash": "432144ad33c296384231f606",
+      "url": "https://imgur.com/xP3l3Lv.jpg"
+    },
+    {
+      "hash": "69930d2ffbf52df669f47d18",
+      "url": "https://imgur.com/0qLFqdK.jpg"
+    },
+    {
+      "hash": "8293e90c7773b18269e83c81",
+      "url": "https://imgur.com/Y3PLqBo.jpg"
+    },
+    {
+      "hash": "a58912b0e5957e02c7fb299a",
+      "url": "https://imgur.com/hr3dHn9.jpg"
+    },
+    {
+      "hash": "17fcc5e012e13dfe45703471",
+      "url": "https://imgur.com/NSbKqLK.gif"
+    },
+    {
+      "hash": "41e7310be623d116cfa92f55",
+      "url": "https://imgur.com/tdYgJmB.jpg"
+    },
+    {
+      "hash": "12dfe007af14db4b8fcc41b3",
+      "url": "https://imgur.com/U7hcCqJ.png"
+    },
+    {
+      "hash": "fe349fe08cf7f1fe4ad7bbe7",
+      "url": "https://imgur.com/AJyXG6p.png"
+    },
+    {
+      "hash": "278f36dcb3932bb4b37a5341",
+      "url": "https://imgur.com/sprmep1.png"
+    },
+    {
+      "hash": "109fa2d96965e7404b22b80e",
+      "url": "https://imgur.com/RtPbRo2.png"
+    },
+    {
+      "hash": "d3b806cab8f9044644c57682",
+      "url": "https://imgur.com/VpK4IlM.gif"
+    },
+    {
+      "hash": "299e78f6b9b54e06fbb6788d",
+      "url": "https://raw.githubusercontent.com/duobaseio/forui/main/docs/public/logos/light_logo.png"
+    },
+    {
+      "hash": "e48b5fb42b5fd966b6ea8b31",
+      "url": "https://img.shields.io/github/actions/workflow/status/duobaseio/forui/forui_build.yaml?branch=main&style=flat&logo=github&label=main"
+    },
+    {
+      "hash": "e0b516fcefd228a52489c53d",
+      "url": "https://codecov.io/gh/duobaseio/forui/branch/main/graph/badge.svg?token=YxGxA8Ydmg"
+    },
+    {
+      "hash": "f9ccc38f4d320cc0f7d1ad66",
+      "url": "https://img.shields.io/pub/v/forui?style=flat&logo=dart&label=pub.dev&color=00589B"
+    },
+    {
+      "hash": "69eae1b6991a9bc908f67960",
+      "url": "https://img.shields.io/github/stars/duobaseio/forui?style=flat&logo=github&color=8957e5&link=https%3A%2F%2Fgithub.com%2Fduobaseio%2Fforui"
+    },
+    {
+      "hash": "a3a82a611ff9d382d8f3d168",
+      "url": "https://img.shields.io/discord/1268920771062009886?logo=discord&logoColor=fff&label=discord&color=%237289da"
+    },
+    {
+      "hash": "4bb94c71d422b54d58ca4c92",
+      "url": "https://raw.githubusercontent.com/duobaseio/forui/main/docs/public/banners/banner-text-130226.png"
+    },
+    {
+      "hash": "0a8cc0c488e35a17fadd6629",
+      "url": "https://img.shields.io/github/actions/workflow/status/duobaseio/forui/forui_hooks_build.yaml?branch=main&style=flat&logo=github&label=forui_hooks"
+    },
+    {
+      "hash": "7fb14513266ab94c4772f6f6",
+      "url": "https://img.shields.io/pub/v/forui_hooks?style=flat&logo=dart&label=pub.dev:%20forui_hooks&color=00589B"
+    },
+    {
+      "hash": "756b37f6e774f5f3b68a02d3",
+      "url": "https://raw.githubusercontent.com/duobaseio/forui/main/docs/public/logos/dark_logo.png"
+    },
+    {
+      "hash": "8328253b1f033a5503793ff8",
+      "url": "https://img.shields.io/pub/v/getwidget.svg"
+    },
+    {
+      "hash": "73fbed117f6153a106bd31d4",
+      "url": "https://travis-ci.org/ionicfirebaseapp/getwidget.svg?branch=master"
+    },
+    {
+      "hash": "f23fbcd8e6b85e5a7b1206f1",
+      "url": "https://badges.frapsoft.com/os/v1/open-source.svg?v=102"
+    },
+    {
+      "hash": "b5386211f415931789f2c627",
+      "url": "https://img.shields.io/badge/license-MIT-orange.svg"
+    },
+    {
+      "hash": "598e06dc1d249d29443d515c",
+      "url": "https://img.shields.io/twitter/follow/getwidget.svg?style=social"
+    },
+    {
+      "hash": "70942506c3b9e3ba224f66bd",
+      "url": "https://ik.imagekit.io/ionicfirebaseapp/logo.black_iOBoLWdj2I.png"
+    },
+    {
+      "hash": "6469f64fa7506cdb0b4d37b2",
+      "url": "https://ik.imagekit.io/h9hq9qdx8/getwidget/GitHub_Image.webp"
+    },
+    {
+      "hash": "b4ddac9c0fd0790339b49ba8",
+      "url": "https://ik.imagekit.io/ionicfirebaseapp/tr:dpr-auto,tr:w-auto/playstore_NQQBiJIQ1.png"
+    },
+    {
+      "hash": "eb123100acbd9b322e7d8a36",
+      "url": "https://opencollective.com/getwidget/contributors.svg?width=890&button=false"
+    },
+    {
+      "hash": "1c780e7b9519d1123442c262",
+      "url": "https://opencollective.com/getwidget/individuals.svg?width=890"
+    },
+    {
+      "hash": "f130d686775e6161bb23c8f0",
+      "url": "https://opencollective.com/getwidget/organization/0/avatar.svg"
+    },
+    {
+      "hash": "961eebe84115dd59bfdd0d56",
+      "url": "https://opencollective.com/getwidget/organization/1/avatar.svg"
+    },
+    {
+      "hash": "4b3ea46942507d84afccaadc",
+      "url": "https://opencollective.com/getwidget/organization/2/avatar.svg"
+    },
+    {
+      "hash": "b38ffd558dfed9b574a3cbb8",
+      "url": "https://opencollective.com/getwidget/organization/3/avatar.svg"
+    },
+    {
+      "hash": "d07a8b6fb0f1ef1a0ef9f0f9",
+      "url": "https://opencollective.com/getwidget/organization/4/avatar.svg"
+    },
+    {
+      "hash": "ead4c5b6f4d595337a97556f",
+      "url": "https://opencollective.com/getwidget/organization/5/avatar.svg"
+    },
+    {
+      "hash": "754edd79438d481a248879f8",
+      "url": "https://opencollective.com/getwidget/organization/6/avatar.svg"
+    },
+    {
+      "hash": "87c0a3faf0db191e6eb35214",
+      "url": "https://opencollective.com/getwidget/organization/7/avatar.svg"
+    },
+    {
+      "hash": "64c50ac5d03898d5589b0b80",
+      "url": "https://opencollective.com/getwidget/organization/8/avatar.svg"
+    },
+    {
+      "hash": "da0767ab374547abfdb4c594",
+      "url": "https://opencollective.com/getwidget/organization/9/avatar.svg"
+    },
+    {
+      "hash": "d0d230e5757b1d0785fbe896",
+      "url": "https://img.shields.io/pub/v/yaru.svg"
+    },
+    {
+      "hash": "ffa2242dcbf75897502c4c46",
+      "url": "https://raw.githubusercontent.com/ubuntu/yaru.dart/main/.github/images/screenshot.png"
+    },
+    {
+      "hash": "30e3cae0562c3efa47b64b0c",
+      "url": "https://raw.githubusercontent.com/ubuntu/yaru.dart/main/.github/images/icons.png"
+    },
+    {
+      "hash": "4ee604b7cb36fb0cdac58e26",
+      "url": "https://raw.githubusercontent.com/ubuntu/yaru.dart/main/.github/images/theme.png"
+    },
+    {
+      "hash": "9bb1fa8de0d637779b7e6be3",
+      "url": "https://raw.githubusercontent.com/zhuzichu520/FluentUI/main/doc/preview/demo_standardbtn.png"
+    },
+    {
+      "hash": "085bbd00293231d50bd08395",
+      "url": "https://raw.githubusercontent.com/zhuzichu520/FluentUI/main/doc/preview/demo_filledbtn.png"
+    },
+    {
+      "hash": "6409f2970c176d7c2a08f5ae",
+      "url": "https://raw.githubusercontent.com/zhuzichu520/FluentUI/main/doc/preview/demo_textbtn.png"
+    },
+    {
+      "hash": "4ec88710d16701a8ddb67f95",
+      "url": "https://raw.githubusercontent.com/zhuzichu520/FluentUI/main/doc/preview/demo_toggle_btn.png"
+    },
+    {
+      "hash": "2037743efc84c896572c3a5e",
+      "url": "https://raw.githubusercontent.com/zhuzichu520/FluentUI/main/doc/preview/demo_icon.png"
+    },
+    {
+      "hash": "51d382d001999f3db820fa87",
+      "url": "https://raw.githubusercontent.com/zhuzichu520/FluentUI/main/doc/preview/demo_radiobtn.png"
+    },
+    {
+      "hash": "c3ae2d5e5bf3c30b80e15690",
+      "url": "https://raw.githubusercontent.com/zhuzichu520/FluentUI/main/doc/preview/demo_textbox.png"
+    },
+    {
+      "hash": "95d059b878f15761bbd3bbf3",
+      "url": "https://raw.githubusercontent.com/zhuzichu520/FluentUI/main/doc/preview/demo_multiline_textbox.png"
+    },
+    {
+      "hash": "4de1bf6b3398b2722d47f2a0",
+      "url": "https://raw.githubusercontent.com/zhuzichu520/FluentUI/main/doc/preview/demo_toggle_switch.png"
+    },
+    {
+      "hash": "c9b2687115f915540f1c48c9",
+      "url": "https://api.star-history.com/svg?repos=zhuzichu520/FluentUI&type=Date"
+    },
+    {
+      "hash": "6c4ebb2a8599c0f2c1f19b1e",
+      "url": "https://profile-counter.glitch.me/zhuzichu520-FluentUI/count.svg"
+    },
+    {
+      "hash": "e8430b43ff6c80596a746754",
+      "url": "https://raw.githubusercontent.com/zhuzichu520/FluentUI/main/doc/preview/fluent_design.svg"
+    },
+    {
+      "hash": "0a5b38d778c8245ebd0891b2",
+      "url": "https://raw.githubusercontent.com/zhuzichu520/FluentUI/main/doc/preview/demo_large.png"
+    },
+    {
+      "hash": "b562d6f1566275d04bc618cb",
+      "url": "https://raw.githubusercontent.com/zhuzichu520/FluentUI/main/doc/preview/qt_creator_project.png"
+    },
+    {
+      "hash": "783264fba45348389398aca6",
+      "url": "https://img.shields.io/badge/license-MPL2-blue.svg"
+    },
+    {
+      "hash": "1a8683fae2256e84a8969525",
+      "url": "https://img.shields.io/github/release/lirios/fluid.svg"
+    },
+    {
+      "hash": "a0cb8a790ef6c8b4d942e09a",
+      "url": "https://img.shields.io/github/issues/lirios/fluid.svg"
+    },
+    {
+      "hash": "8106a2629d5c5587ae61c766",
+      "url": "https://github.com/lirios/fluid/workflows/CI/badge.svg?branch=develop"
+    },
+    {
+      "hash": "290fec63f7f0c50fa781f0d0",
+      "url": "https://raw.githubusercontent.com/lirios/fluid/develop/.github/demo.png"
+    },
+    {
+      "hash": "ff7882277da409f6a6e8e6da",
+      "url": "https://github.com/OlivierLDff/Qaterial/workflows/%F0%9F%91%B7%20Continuous%20Deployment/badge.svg"
+    },
+    {
+      "hash": "c61d94eb7369a1edc4761e7b",
+      "url": "https://github.com/OlivierLDff/Qaterial/actions/workflows/nix.yml/badge.svg"
+    },
+    {
+      "hash": "6be75e05b890cabb64f7dffa",
+      "url": "https://img.shields.io/badge/gitmoji-%20%F0%9F%98%9C%20%F0%9F%98%8D-FFDD67.svg?style=flat-square"
+    },
+    {
+      "hash": "9701e6f1bd438c0a52666a1b",
+      "url": "https://raw.githubusercontent.com/OlivierLDff/Qaterial/master/docs/dependencies.svg"
+    },
+    {
+      "hash": "8f91c7f64dd12ae8e3f8d5f5",
+      "url": "https://img.shields.io/dub/v/dew.svg?style=for-the-badge"
+    },
+    {
+      "hash": "db3ff93f82736182774ec209",
+      "url": "https://img.shields.io/github/contributors/dlang-supplemental/dew.svg?style=for-the-badge"
+    },
+    {
+      "hash": "cb559042cf5ee55a043f1bf5",
+      "url": "https://img.shields.io/github/forks/dlang-supplemental/dew.svg?style=for-the-badge"
+    },
+    {
+      "hash": "6b1b5108c4bb25d95134f050",
+      "url": "https://img.shields.io/github/stars/dlang-supplemental/dew.svg?style=for-the-badge"
+    },
+    {
+      "hash": "589daa3897425cf59c88233b",
+      "url": "https://img.shields.io/github/issues/dlang-supplemental/dew.svg?style=for-the-badge"
+    },
+    {
+      "hash": "62660f7f76500d3a5739ee7f",
+      "url": "https://img.shields.io/github/license/dlang-supplemental/dew.svg?style=for-the-badge"
+    },
+    {
+      "hash": "13e8a7f5146926b9501828b0",
+      "url": "https://img.shields.io/dub/v/dui.svg?style=for-the-badge"
+    },
+    {
+      "hash": "84faaeefac0f94d607753bae",
+      "url": "https://img.shields.io/github/license/dlang-supplemental/dui.svg?style=for-the-badge"
+    },
+    {
+      "hash": "96f4973d7c31f4a097068e23",
+      "url": "https://raw.githubusercontent.com/Samerion/Fluid/main/resources/hello-fluid.png"
+    },
+    {
+      "hash": "4328994a36d39051a57bd672",
+      "url": "https://github.com/buggins/dlangui/actions/workflows/pipeline.yml/badge.svg"
+    },
+    {
+      "hash": "b4b70a8779ccb0453afa931c",
+      "url": "https://img.shields.io/dub/v/dlangui"
+    },
+    {
+      "hash": "2410e3389bfb0fd1fbf8c8d1",
+      "url": "https://img.shields.io/badge/paypal-donate-yellow.svg"
+    },
+    {
+      "hash": "57b2c0beb66fcbf29e2abb9b",
+      "url": "https://buggins.github.io/dlangui/screenshots/screenshot-example1-windows.png"
+    },
+    {
+      "hash": "4592099fae6b4f9c43c10538",
+      "url": "https://buggins.github.io/dlangui/screenshots/screenshot-dlangide-dark.png"
+    },
+    {
+      "hash": "a4da50ccdc07bc0fdde5d3b6",
+      "url": "https://buggins.github.io/dlangui/screenshots/screenshot-dmledit.png"
     }
   ],
   "libraries": [
@@ -186,7 +1472,25 @@
         "fetchedAt": "2026-12-28T07:05:31.270Z",
         "archived": true,
         "defaultBranch": "next"
-      }
+      },
+      "demos": [
+        {
+          "label": "Official Demo",
+          "url": "https://shoelace.style/"
+        }
+      ],
+      "examples": [],
+      "related": [],
+      "demoRun": null,
+      "screenshots": [
+        {
+          "label": "Shoelace official demo",
+          "url": "/screenshots/shoelace/showcase.png",
+          "width": 1280,
+          "height": 800,
+          "alt": "Shoelace official demo page preview"
+        }
+      ]
     },
     {
       "id": "webawesome",
@@ -302,7 +1606,25 @@
         "fetchedAt": "2026-12-28T07:05:33.373Z",
         "archived": false,
         "defaultBranch": "next"
-      }
+      },
+      "demos": [
+        {
+          "label": "Official Demo",
+          "url": "https://webawesome.com/"
+        }
+      ],
+      "examples": [],
+      "related": [],
+      "demoRun": null,
+      "screenshots": [
+        {
+          "label": "Web Awesome official demo",
+          "url": "/screenshots/webawesome/showcase.png",
+          "width": 1280,
+          "height": 800,
+          "alt": "Web Awesome official demo page preview"
+        }
+      ]
     },
     {
       "id": "material-web",
@@ -418,7 +1740,30 @@
         "fetchedAt": "2026-12-28T07:05:35.095Z",
         "archived": false,
         "defaultBranch": "main"
-      }
+      },
+      "demos": [
+        {
+          "label": "Official Demo",
+          "url": "https://material-web.dev/"
+        }
+      ],
+      "examples": [
+        {
+          "label": "Material 3 Web Guide",
+          "url": "https://m3.material.io/develop/web"
+        }
+      ],
+      "related": [],
+      "demoRun": null,
+      "screenshots": [
+        {
+          "label": "Material Web components showcase",
+          "url": "/screenshots/material-web/material-web-components-showcase.gif",
+          "width": 520,
+          "height": 340,
+          "alt": "Animated showcase of Material Web components"
+        }
+      ]
     },
     {
       "id": "spectrum-web-components",
@@ -534,7 +1879,25 @@
         "fetchedAt": "2026-12-28T07:05:36.913Z",
         "archived": false,
         "defaultBranch": "main"
-      }
+      },
+      "demos": [
+        {
+          "label": "Official Demo",
+          "url": "https://opensource.adobe.com/spectrum-web-components/"
+        }
+      ],
+      "examples": [],
+      "related": [],
+      "demoRun": null,
+      "screenshots": [
+        {
+          "label": "Spectrum Web Components official demo",
+          "url": "/screenshots/spectrum-web-components/showcase.png",
+          "width": 1280,
+          "height": 800,
+          "alt": "Spectrum Web Components official demo page preview"
+        }
+      ]
     },
     {
       "id": "ionic-core",
@@ -650,7 +2013,25 @@
         "fetchedAt": "2026-12-28T07:05:38.411Z",
         "archived": false,
         "defaultBranch": "main"
-      }
+      },
+      "demos": [
+        {
+          "label": "Component Gallery",
+          "url": "https://ionicframework.com/docs/components"
+        }
+      ],
+      "examples": [],
+      "related": [],
+      "demoRun": null,
+      "screenshots": [
+        {
+          "label": "Ionic Core official demo",
+          "url": "/screenshots/ionic-core/showcase.png",
+          "width": 1280,
+          "height": 800,
+          "alt": "Ionic Core official demo page preview"
+        }
+      ]
     },
     {
       "id": "fluentui-web-components",
@@ -766,7 +2147,30 @@
         "fetchedAt": "2026-12-28T07:05:39.906Z",
         "archived": false,
         "defaultBranch": "master"
-      }
+      },
+      "demos": [
+        {
+          "label": "Storybook",
+          "url": "https://storybooks.fluentui.dev/web-components/"
+        }
+      ],
+      "examples": [
+        {
+          "label": "Microsoft Learn Docs",
+          "url": "https://learn.microsoft.com/en-us/fluent-ui/web-components/"
+        }
+      ],
+      "related": [],
+      "demoRun": null,
+      "screenshots": [
+        {
+          "label": "Fluent UI Web Components official demo",
+          "url": "/screenshots/fluentui-web-components/showcase.png",
+          "width": 1280,
+          "height": 800,
+          "alt": "Fluent UI Web Components official demo page preview"
+        }
+      ]
     },
     {
       "id": "ui5-webcomponents",
@@ -882,7 +2286,25 @@
         "fetchedAt": "2026-12-28T07:05:41.389Z",
         "archived": false,
         "defaultBranch": "main"
-      }
+      },
+      "demos": [
+        {
+          "label": "Official Playground",
+          "url": "https://ui5.github.io/webcomponents/"
+        }
+      ],
+      "examples": [],
+      "related": [],
+      "demoRun": null,
+      "screenshots": [
+        {
+          "label": "UI5 Web Components official demo",
+          "url": "/screenshots/ui5-webcomponents/showcase.png",
+          "width": 1280,
+          "height": 800,
+          "alt": "UI5 Web Components official demo page preview"
+        }
+      ]
     },
     {
       "id": "carbon-web-components",
@@ -998,7 +2420,25 @@
         "fetchedAt": "2026-12-28T07:05:43.057Z",
         "archived": false,
         "defaultBranch": "main"
-      }
+      },
+      "demos": [
+        {
+          "label": "Storybook",
+          "url": "https://web-components.carbondesignsystem.com/"
+        }
+      ],
+      "examples": [],
+      "related": [],
+      "demoRun": null,
+      "screenshots": [
+        {
+          "label": "Carbon Web Components official demo",
+          "url": "/screenshots/carbon-web-components/showcase.png",
+          "width": 1280,
+          "height": 800,
+          "alt": "Carbon Web Components official demo page preview"
+        }
+      ]
     },
     {
       "id": "lcars-47",
@@ -1114,7 +2554,25 @@
         "fetchedAt": "2026-12-28T07:05:44.906Z",
         "archived": false,
         "defaultBranch": "main"
-      }
+      },
+      "demos": [
+        {
+          "label": "Live Workbench",
+          "url": "https://lcars-47.no42.org/"
+        }
+      ],
+      "examples": [],
+      "related": [],
+      "demoRun": null,
+      "screenshots": [
+        {
+          "label": "LCARS-47 workbench",
+          "url": "/screenshots/lcars-47/lcars-47-workbench.gif",
+          "width": 1440,
+          "height": 900,
+          "alt": "Animated preview of the LCARS-47 component workbench"
+        }
+      ]
     },
     {
       "id": "kobalte",
@@ -1230,7 +2688,25 @@
         "fetchedAt": "2026-12-28T07:05:46.423Z",
         "archived": false,
         "defaultBranch": "main"
-      }
+      },
+      "demos": [
+        {
+          "label": "Docs & Demos",
+          "url": "https://kobalte.dev/docs/core/overview/introduction"
+        }
+      ],
+      "examples": [],
+      "related": [],
+      "demoRun": null,
+      "screenshots": [
+        {
+          "label": "Kobalte official demo",
+          "url": "/screenshots/kobalte/showcase.png",
+          "width": 1280,
+          "height": 800,
+          "alt": "Kobalte official demo page preview"
+        }
+      ]
     },
     {
       "id": "ark-ui-solid",
@@ -1346,7 +2822,25 @@
         "fetchedAt": "2026-12-28T07:05:47.757Z",
         "archived": false,
         "defaultBranch": "main"
-      }
+      },
+      "demos": [
+        {
+          "label": "Official Demo",
+          "url": "https://ark-ui.com/"
+        }
+      ],
+      "examples": [],
+      "related": [],
+      "demoRun": null,
+      "screenshots": [
+        {
+          "label": "Ark UI for Solid official demo",
+          "url": "/screenshots/ark-ui-solid/showcase.png",
+          "width": 1280,
+          "height": 800,
+          "alt": "Ark UI for Solid official demo page preview"
+        }
+      ]
     },
     {
       "id": "corvu",
@@ -1462,7 +2956,25 @@
         "fetchedAt": "2026-12-28T07:05:49.200Z",
         "archived": false,
         "defaultBranch": "main"
-      }
+      },
+      "demos": [
+        {
+          "label": "Official Demo",
+          "url": "https://corvu.dev/"
+        }
+      ],
+      "examples": [],
+      "related": [],
+      "demoRun": null,
+      "screenshots": [
+        {
+          "label": "corvu showcase banner",
+          "url": "/screenshots/corvu/corvu-showcase-banner.png",
+          "width": 1877,
+          "height": 376,
+          "alt": "corvu unstyled UI primitives for SolidJS"
+        }
+      ]
     },
     {
       "id": "suid-material",
@@ -1577,7 +3089,25 @@
         "fetchedAt": "2026-12-28T07:05:50.944Z",
         "archived": false,
         "defaultBranch": "main"
-      }
+      },
+      "demos": [
+        {
+          "label": "Official Demo",
+          "url": "https://suid.dev/"
+        }
+      ],
+      "examples": [],
+      "related": [],
+      "demoRun": null,
+      "screenshots": [
+        {
+          "label": "SUID Material official demo",
+          "url": "/screenshots/suid-material/showcase.png",
+          "width": 1280,
+          "height": 800,
+          "alt": "SUID Material official demo page preview"
+        }
+      ]
     },
     {
       "id": "mui-material",
@@ -1693,7 +3223,25 @@
         "fetchedAt": "2026-12-28T07:05:52.407Z",
         "archived": false,
         "defaultBranch": "master"
-      }
+      },
+      "demos": [
+        {
+          "label": "All Components",
+          "url": "https://mui.com/material-ui/all-components/"
+        }
+      ],
+      "examples": [],
+      "related": [],
+      "demoRun": null,
+      "screenshots": [
+        {
+          "label": "Material UI official demo",
+          "url": "/screenshots/mui-material/showcase.png",
+          "width": 1280,
+          "height": 800,
+          "alt": "Material UI official demo page preview"
+        }
+      ]
     },
     {
       "id": "radix-themes",
@@ -1809,7 +3357,30 @@
         "fetchedAt": "2026-12-28T07:05:53.450Z",
         "archived": false,
         "defaultBranch": "main"
-      }
+      },
+      "demos": [
+        {
+          "label": "Themes Playground",
+          "url": "https://www.radix-ui.com/themes/playground"
+        }
+      ],
+      "examples": [
+        {
+          "label": "Radix Themes Docs",
+          "url": "https://www.radix-ui.com/themes"
+        }
+      ],
+      "related": [],
+      "demoRun": null,
+      "screenshots": [
+        {
+          "label": "Radix Themes official demo",
+          "url": "/screenshots/radix-themes/showcase.png",
+          "width": 1280,
+          "height": 800,
+          "alt": "Radix Themes official demo page preview"
+        }
+      ]
     },
     {
       "id": "chakra-ui",
@@ -1925,7 +3496,25 @@
         "fetchedAt": "2026-12-28T07:05:54.769Z",
         "archived": false,
         "defaultBranch": "main"
-      }
+      },
+      "demos": [
+        {
+          "label": "Official Demo",
+          "url": "https://chakra-ui.com/"
+        }
+      ],
+      "examples": [],
+      "related": [],
+      "demoRun": null,
+      "screenshots": [
+        {
+          "label": "Chakra UI official demo",
+          "url": "/screenshots/chakra-ui/showcase.png",
+          "width": 1280,
+          "height": 800,
+          "alt": "Chakra UI official demo page preview"
+        }
+      ]
     },
     {
       "id": "mantine",
@@ -2040,7 +3629,25 @@
         "fetchedAt": "2026-12-28T07:05:56.047Z",
         "archived": false,
         "defaultBranch": "master"
-      }
+      },
+      "demos": [
+        {
+          "label": "Official Demo",
+          "url": "https://mantine.dev/"
+        }
+      ],
+      "examples": [],
+      "related": [],
+      "demoRun": null,
+      "screenshots": [
+        {
+          "label": "Mantine official demo",
+          "url": "/screenshots/mantine/showcase.png",
+          "width": 1280,
+          "height": 800,
+          "alt": "Mantine official demo page preview"
+        }
+      ]
     },
     {
       "id": "antd",
@@ -2156,7 +3763,30 @@
         "fetchedAt": "2026-12-28T07:05:57.174Z",
         "archived": false,
         "defaultBranch": "master"
-      }
+      },
+      "demos": [
+        {
+          "label": "Components Overview",
+          "url": "https://ant.design/components/overview/"
+        }
+      ],
+      "examples": [
+        {
+          "label": "Ant Design Home",
+          "url": "https://ant.design/"
+        }
+      ],
+      "related": [],
+      "demoRun": null,
+      "screenshots": [
+        {
+          "label": "Ant Design official demo",
+          "url": "/screenshots/antd/showcase.png",
+          "width": 1280,
+          "height": 800,
+          "alt": "Ant Design official demo page preview"
+        }
+      ]
     },
     {
       "id": "react-aria-components",
@@ -2272,7 +3902,25 @@
         "fetchedAt": "2026-12-28T07:05:58.530Z",
         "archived": false,
         "defaultBranch": "main"
-      }
+      },
+      "demos": [
+        {
+          "label": "Official Demo",
+          "url": "https://react-aria.adobe.com/"
+        }
+      ],
+      "examples": [],
+      "related": [],
+      "demoRun": null,
+      "screenshots": [
+        {
+          "label": "React Aria Components official demo",
+          "url": "/screenshots/react-aria-components/showcase.png",
+          "width": 1280,
+          "height": 800,
+          "alt": "React Aria Components official demo page preview"
+        }
+      ]
     },
     {
       "id": "shadcn-ui-flutter",
@@ -2388,7 +4036,25 @@
         "fetchedAt": "2026-12-28T07:05:59.935Z",
         "archived": false,
         "defaultBranch": "main"
-      }
+      },
+      "demos": [
+        {
+          "label": "Docs & Showcase",
+          "url": "https://mariuti.com/flutter-shadcn-ui/"
+        }
+      ],
+      "examples": [],
+      "related": [],
+      "demoRun": null,
+      "screenshots": [
+        {
+          "label": "shadcn_ui official demo",
+          "url": "/screenshots/shadcn-ui-flutter/showcase.png",
+          "width": 1280,
+          "height": 800,
+          "alt": "shadcn_ui official demo page preview"
+        }
+      ]
     },
     {
       "id": "fluent-ui-flutter",
@@ -2505,7 +4171,25 @@
         "fetchedAt": "2026-12-28T07:06:00.846Z",
         "archived": false,
         "defaultBranch": "master"
-      }
+      },
+      "demos": [
+        {
+          "label": "Live Flutter Web Demo",
+          "url": "https://bdlukaa.github.io/fluent_ui/"
+        }
+      ],
+      "examples": [],
+      "related": [],
+      "demoRun": null,
+      "screenshots": [
+        {
+          "label": "Fluent UI for Flutter showcase",
+          "url": "/screenshots/fluent-ui-flutter/fluent-ui-for-flutter-showcase.png",
+          "width": 2448,
+          "height": 1720,
+          "alt": "Fluent UI for Flutter example app showcase"
+        }
+      ]
     },
     {
       "id": "macos-ui",
@@ -2621,7 +4305,25 @@
         "fetchedAt": "2026-12-28T07:06:01.681Z",
         "archived": false,
         "defaultBranch": "dev"
-      }
+      },
+      "demos": [
+        {
+          "label": "Official Showcase",
+          "url": "https://macosui.dev/"
+        }
+      ],
+      "examples": [],
+      "related": [],
+      "demoRun": null,
+      "screenshots": [
+        {
+          "label": "macos_ui official demo",
+          "url": "/screenshots/macos-ui/showcase.png",
+          "width": 1280,
+          "height": 800,
+          "alt": "macos_ui official demo page preview"
+        }
+      ]
     },
     {
       "id": "forui",
@@ -2737,7 +4439,25 @@
         "fetchedAt": "2026-12-28T07:06:02.888Z",
         "archived": false,
         "defaultBranch": "main"
-      }
+      },
+      "demos": [
+        {
+          "label": "Official Demo",
+          "url": "https://forui.dev/"
+        }
+      ],
+      "examples": [],
+      "related": [],
+      "demoRun": null,
+      "screenshots": [
+        {
+          "label": "Forui banner",
+          "url": "/screenshots/forui/forui-banner.png",
+          "width": 3840,
+          "height": 1920,
+          "alt": "Forui minimalist Flutter UI library showcase"
+        }
+      ]
     },
     {
       "id": "getwidget",
@@ -2853,7 +4573,35 @@
         "fetchedAt": "2026-12-28T07:06:03.834Z",
         "archived": false,
         "defaultBranch": "master"
-      }
+      },
+      "demos": [
+        {
+          "label": "Official Docs",
+          "url": "https://docs.getwidget.dev/"
+        }
+      ],
+      "examples": [
+        {
+          "label": "GetWidget Home",
+          "url": "https://www.getwidget.dev/"
+        }
+      ],
+      "related": [],
+      "demoRun": null,
+      "screenshots": [
+        {
+          "label": "GetWidget official demo",
+          "url": "/screenshots/getwidget/showcase.png",
+          "width": 1280,
+          "height": 800,
+          "alt": "GetWidget official demo page preview"
+        },
+        {
+          "label": "GetWidget components preview",
+          "url": "https://ik.imagekit.io/h9hq9qdx8/getwidget/GitHub_Image.webp",
+          "alt": "GetWidget Flutter UI widgets showcase"
+        }
+      ]
     },
     {
       "id": "yaru",
@@ -2970,7 +4718,25 @@
         "fetchedAt": "2026-12-28T07:06:04.762Z",
         "archived": false,
         "defaultBranch": "main"
-      }
+      },
+      "demos": [
+        {
+          "label": "Flutter Web Demo",
+          "url": "https://ubuntu.github.io/yaru.dart/"
+        }
+      ],
+      "examples": [],
+      "related": [],
+      "demoRun": null,
+      "screenshots": [
+        {
+          "label": "Yaru widgets screenshot",
+          "url": "/screenshots/yaru/yaru-widgets-screenshot.png",
+          "width": 1764,
+          "height": 1540,
+          "alt": "Yaru Ubuntu-style Flutter widgets"
+        }
+      ]
     },
     {
       "id": "fluentui-qml",
@@ -3079,7 +4845,25 @@
         "fetchedAt": "2026-12-28T07:06:05.712Z",
         "archived": false,
         "defaultBranch": "main"
-      }
+      },
+      "demos": [
+        {
+          "label": "Repository & Previews",
+          "url": "https://github.com/zhuzichu520/FluentUI"
+        }
+      ],
+      "examples": [],
+      "related": [],
+      "demoRun": null,
+      "screenshots": [
+        {
+          "label": "FluentUI QML demo window",
+          "url": "/screenshots/fluentui-qml/fluentui-qml-demo-window.png",
+          "width": 1030,
+          "height": 668,
+          "alt": "FluentUI for QML demo application"
+        }
+      ]
     },
     {
       "id": "kirigami",
@@ -3180,7 +4964,30 @@
         "fetchedAt": "2026-12-28T07:06:06.784Z",
         "archived": false,
         "defaultBranch": "master"
-      }
+      },
+      "demos": [
+        {
+          "label": "KDE Developer Docs",
+          "url": "https://develop.kde.org/frameworks/kirigami/"
+        }
+      ],
+      "examples": [
+        {
+          "label": "KDE GitLab Repo",
+          "url": "https://invent.kde.org/frameworks/kirigami"
+        }
+      ],
+      "related": [],
+      "demoRun": null,
+      "screenshots": [
+        {
+          "label": "Kirigami official demo",
+          "url": "/screenshots/kirigami/showcase.png",
+          "width": 1280,
+          "height": 800,
+          "alt": "Kirigami official demo page preview"
+        }
+      ]
     },
     {
       "id": "lirios-fluid",
@@ -3274,7 +5081,25 @@
         "fetchedAt": "2026-12-28T07:06:08.266Z",
         "archived": false,
         "defaultBranch": "develop"
-      }
+      },
+      "demos": [
+        {
+          "label": "Official Docs",
+          "url": "https://docs.liri.io/sdk/fluid/develop/"
+        }
+      ],
+      "examples": [],
+      "related": [],
+      "demoRun": null,
+      "screenshots": [
+        {
+          "label": "Liri Fluid demo",
+          "url": "/screenshots/lirios-fluid/liri-fluid-demo.png",
+          "width": 1032,
+          "height": 836,
+          "alt": "Liri Fluid Material Design QML components demo"
+        }
+      ]
     },
     {
       "id": "qaterial",
@@ -3383,7 +5208,25 @@
         "fetchedAt": "2026-12-28T07:06:09.229Z",
         "archived": false,
         "defaultBranch": "master"
-      }
+      },
+      "demos": [
+        {
+          "label": "Qaterial Docs",
+          "url": "https://olivierldff.github.io/Qaterial/"
+        }
+      ],
+      "examples": [],
+      "related": [],
+      "demoRun": null,
+      "screenshots": [
+        {
+          "label": "Qaterial official demo",
+          "url": "/screenshots/qaterial/showcase.png",
+          "width": 1280,
+          "height": 800,
+          "alt": "Qaterial official demo page preview"
+        }
+      ]
     },
     {
       "id": "dew",
@@ -3504,7 +5347,30 @@
         "fetchedAt": "2026-12-28T07:06:10.170Z",
         "archived": false,
         "defaultBranch": "main"
-      }
+      },
+      "demos": [
+        {
+          "label": "DUB Package",
+          "url": "https://code.dlang.org/packages/dew"
+        }
+      ],
+      "examples": [
+        {
+          "label": "GitHub Repository",
+          "url": "https://github.com/dlang-supplemental/dew"
+        }
+      ],
+      "related": [],
+      "demoRun": null,
+      "screenshots": [
+        {
+          "label": "dew headless render",
+          "url": "/screenshots/dew/showcase.png",
+          "width": 940,
+          "height": 290,
+          "alt": "dew rendered via headless SoftwareBackend"
+        }
+      ]
     },
     {
       "id": "dui",
@@ -3625,7 +5491,30 @@
         "fetchedAt": "2026-12-28T07:06:11.366Z",
         "archived": false,
         "defaultBranch": "main"
-      }
+      },
+      "demos": [
+        {
+          "label": "DUB Package",
+          "url": "https://code.dlang.org/packages/dui"
+        }
+      ],
+      "examples": [
+        {
+          "label": "GitHub Repository",
+          "url": "https://github.com/dlang-supplemental/dui"
+        }
+      ],
+      "related": [],
+      "demoRun": null,
+      "screenshots": [
+        {
+          "label": "dui headless render",
+          "url": "/screenshots/dui/showcase.png",
+          "width": 940,
+          "height": 290,
+          "alt": "dui rendered via headless SoftwareBackend"
+        }
+      ]
     },
     {
       "id": "fluid",
@@ -3746,7 +5635,30 @@
         "fetchedAt": "2026-12-28T07:06:12.237Z",
         "archived": false,
         "defaultBranch": "main"
-      }
+      },
+      "demos": [
+        {
+          "label": "Official Docs",
+          "url": "https://libfluid.org/docs/main"
+        }
+      ],
+      "examples": [
+        {
+          "label": "Forgejo Repository",
+          "url": "https://git.samerion.com/Samerion/Fluid"
+        }
+      ],
+      "related": [],
+      "demoRun": null,
+      "screenshots": [
+        {
+          "label": "Fluid showcase",
+          "url": "/screenshots/fluid/fluid-showcase.png",
+          "width": 672,
+          "height": 503,
+          "alt": "Hello Fluid declarative D GUI showcase"
+        }
+      ]
     },
     {
       "id": "dlangui",
@@ -3866,7 +5778,25 @@
         "fetchedAt": "2026-12-28T07:06:13.067Z",
         "archived": false,
         "defaultBranch": "master"
-      }
+      },
+      "demos": [
+        {
+          "label": "Official Docs & Screenshots",
+          "url": "https://buggins.github.io/dlangui/"
+        }
+      ],
+      "examples": [],
+      "related": [],
+      "demoRun": null,
+      "screenshots": [
+        {
+          "label": "Widget example on Windows",
+          "url": "/screenshots/dlangui/widget-example-on-windows.png",
+          "width": 1177,
+          "height": 1111,
+          "alt": "DlangUI widget showcase on Windows"
+        }
+      ]
     }
   ]
 }

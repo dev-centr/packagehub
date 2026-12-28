@@ -2,6 +2,7 @@ import { API_BASE, handleApi } from "./api";
 import { FAVICON_SVG, SITE_JS, THEME_BOOT_JS } from "./assets";
 import { SITE_CSS } from "./css";
 import type { Env } from "./env";
+import { handleMediaImage } from "./media";
 import { homePage, libraryPage, notFoundPage, robotsTxt, sitemapXml } from "./pages";
 
 export type { Env } from "./env";
@@ -11,7 +12,7 @@ function asset(body: string, type: string): Response {
 }
 
 export default {
-  async fetch(req: Request, env: Env): Promise<Response> {
+  async fetch(req: Request, env: Env, ctx?: ExecutionContext): Promise<Response> {
     const url = new URL(req.url);
     // One canonical host: www visits keep working but point at the apex.
     if (url.hostname.startsWith("www.")) {
@@ -28,6 +29,8 @@ export default {
     if (path === "/assets/site.js") return asset(SITE_JS, "text/javascript; charset=utf-8");
     if (path === "/assets/theme-boot.js") return asset(THEME_BOOT_JS, "text/javascript; charset=utf-8");
     if (path === "/favicon.svg" || path === "/favicon.ico") return asset(FAVICON_SVG, "image/svg+xml");
+    const media = /^\/media\/img\/([0-9a-f]{24})$/.exec(path);
+    if (media) return handleMediaImage(req, env, media[1], ctx);
     const m = /^\/libraries\/([^/]+)\/?$/.exec(path);
     if (m) return libraryPage(env, decodeURIComponent(m[1]), req, url);
     return notFoundPage(env);

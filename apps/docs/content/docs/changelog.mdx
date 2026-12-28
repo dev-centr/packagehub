@@ -7,6 +7,15 @@ description: Notable changes to PackageHub
 
 Notable changes to PackageHub.
 
+## 2026-12-28 - GitHub-grade READMEs, image proxy, forge frames, demos & screenshots
+
+* Upgraded the [Library Store](/docs/library-store) README renderer to `unified` + `remark-gfm` + `rehype-raw` + `rehype-sanitize`: supports safe raw HTML (`<picture>`, `<source>`, `<img>`, `<details>`, `<summary>`, `<table>`, `<kbd>`, `align`), GitHub Alerts (`[!NOTE]`, `[!TIP]`, `[!IMPORTANT]`, `[!WARNING]`, `[!CAUTION]`), task lists, `#gh-dark-mode-only` / `#gh-light-mode-only` fragments, manual-theme `<picture>` syncing, upgraded AsciiDoc (`image::`, sanitized `++++` passthrough HTML, tables, admonitions), and multi-forge relative/blob URL resolution (GitHub, GitLab, Codeberg/Forgejo, Bitbucket).
+* Added an edge-cached, SSRF-safe embedded README image proxy at `GET /media/img/{hash}` backed by D1 `readme_images` (`0003_readme_images.sql`) with SVG `sandbox` CSP headers.
+* Framed READMEs inside dedicated forge-themed regions (`github`, `gitlab`, `codeberg`, `bitbucket`, and a `generic` editorial preset) with outline dropdowns, source links, and full `README.<locale>.<ext>` switching.
+* Curated official demo/example links and added the automated `scripts/capture-screenshots.mjs` pipeline (official mirroring, headless Chromium capture, and local headless D GUI `dew`/`dui` renders), served via Cloudflare Workers Static Assets (`/screenshots/...`) with a gallery and `<dialog>` lightbox.
+
+---
+
 ## 2026-12-15 - Library Store live on packagehub.dev
 
 * The [Library Store](/docs/library-store) now runs on https://packagehub.dev: a server-rendered catalog with search, ecosystem, shelf and tag filters, library pages with install commands, versions and upstream downloads, light and dark themes, a sitemap, and WebMCP tools for agents.

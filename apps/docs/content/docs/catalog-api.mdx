@@ -11,7 +11,7 @@ The catalog API serves the library catalog to **Library Toolbox** (the desktop b
 
 Finished apps are out of scope. They belong to a future, separate App Store that links to and from the Library Store.
 
-Base URL: `https://packagehub.dev/api/catalog/v1`. The server is the `apps/library-store` Cloudflare Worker with a D1 database (free tier). See [Library Store](/docs/library-store).
+Base URL: `https://packagehub.dev/api/catalog/v1`. The server is the `apps/library-store` Cloudflare Worker with a D1 database and Workers Static Assets (free tier). It also serves edge-cached embedded README images at `GET /media/img/{hash}` (restricted to hashes indexed in D1 `readme_images`) and generated product screenshots under `/screenshots/{id}/`. See [Library Store](/docs/library-store).
 
 ## Read endpoints
 

@@ -14,6 +14,18 @@ export const SITE_JS = `(function () {
   var root = document.documentElement;
   var media = window.matchMedia("(prefers-color-scheme: dark)");
   var toggle = document.getElementById("theme-toggle");
+
+  // Keep <picture><source media="(prefers-color-scheme: ...)"> inside READMEs in sync with manual theme toggles.
+  function syncThemePictures() {
+    var isDark = root.dataset.theme === "dark";
+    var sources = document.querySelectorAll("source[data-theme-media]");
+    for (var i = 0; i < sources.length; i++) {
+      var mode = sources[i].getAttribute("data-theme-media");
+      if (mode === "dark") sources[i].setAttribute("media", isDark ? "all" : "not all");
+      else if (mode === "light") sources[i].setAttribute("media", isDark ? "not all" : "all");
+    }
+  }
+
   function label() {
     if (!toggle) return;
     var next = root.dataset.theme === "dark" ? "light" : "dark";
@@ -21,17 +33,20 @@ export const SITE_JS = `(function () {
     toggle.title = "Switch to " + next + " theme";
   }
   label();
+  syncThemePictures();
   if (toggle) toggle.addEventListener("click", function () {
     var next = root.dataset.theme === "dark" ? "light" : "dark";
     root.dataset.theme = next;
     try { localStorage.setItem("ph-theme", next); } catch (e) {}
     label();
+    syncThemePictures();
   });
   // An OS theme change clears the manual choice so the page follows the system again.
   media.addEventListener("change", function (e) {
     try { localStorage.removeItem("ph-theme"); } catch (err) {}
     root.dataset.theme = e.matches ? "dark" : "light";
     label();
+    syncThemePictures();
   });
 
   // Copy buttons on install snippets.
@@ -52,6 +67,58 @@ export const SITE_JS = `(function () {
       if (readmeSelect.value) window.location.href = readmeSelect.value;
     });
   }
+
+  // Screenshot gallery lightbox (<dialog>).
+  var dialog = document.getElementById("shot-lightbox");
+  var shotLinks = Array.prototype.slice.call(document.querySelectorAll("a[data-lightbox-idx]"));
+  if (dialog && shotLinks.length && typeof dialog.showModal === "function") {
+    var imgEl = document.getElementById("shot-lightbox-img");
+    var capEl = document.getElementById("shot-lightbox-caption");
+    var rawEl = document.getElementById("shot-open-raw");
+    var prevBtn = document.getElementById("shot-prev");
+    var nextBtn = document.getElementById("shot-next");
+    var closeBtn = document.getElementById("shot-close");
+    var curIdx = 0;
+
+    function showShot(idx) {
+      curIdx = (idx + shotLinks.length) % shotLinks.length;
+      var a = shotLinks[curIdx];
+      var href = a.getAttribute("href") || "";
+      var lbl = a.getAttribute("data-shot-label") || "";
+      var alt = a.getAttribute("data-shot-alt") || lbl;
+      imgEl.src = href;
+      imgEl.alt = alt;
+      capEl.textContent = shotLinks.length > 1 ? lbl + " (" + (curIdx + 1) + "/" + shotLinks.length + ")" : lbl;
+      rawEl.href = href;
+    }
+
+    shotLinks.forEach(function (a, idx) {
+      a.addEventListener("click", function (e) {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+        e.preventDefault();
+        showShot(idx);
+        dialog.showModal();
+      });
+    });
+    if (prevBtn) prevBtn.addEventListener("click", function () { showShot(curIdx - 1); });
+    if (nextBtn) nextBtn.addEventListener("click", function () { showShot(curIdx + 1); });
+    if (closeBtn) closeBtn.addEventListener("click", function () { dialog.close(); });
+    dialog.addEventListener("click", function (e) {
+      if (e.target === dialog) dialog.close();
+    });
+    dialog.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft" && shotLinks.length > 1) showShot(curIdx - 1);
+      else if (e.key === "ArrowRight" && shotLinks.length > 1) showShot(curIdx + 1);
+    });
+  }
+
+  // Close README outline dropdown after clicking a heading link.
+  document.addEventListener("click", function (e) {
+    var link = e.target && e.target.closest ? e.target.closest(".readme-outline-menu a") : null;
+    if (!link) return;
+    var det = link.closest("details.readme-outline");
+    if (det) det.open = false;
+  });
 
   // "Open in Library Toolbox": try the deep link, then offer the download when nothing took it.
   var open = document.getElementById("open-in-app");

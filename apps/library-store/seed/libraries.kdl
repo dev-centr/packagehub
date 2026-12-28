@@ -1,5 +1,6 @@
 // PackageHub Library Store seed list.
-// Only curation lives here: which libraries, their display names, shelves and tags.
+// Only curation lives here: which libraries, their display names, shelves, tags,
+// official demo/example links, and optional screenshot overrides.
 // Every fact (summary, license, versions, dates, download URLs) is read from the
 // library's registry and repository by scripts/seed.mjs. Never type a fact into this file.
 //
@@ -8,7 +9,11 @@
 //   github "<owner>/<repo>"                                (repository; the only source for Qt/QML)
 //   collections "<collection id>" ...
 //   tags "<tag>" ...
-//   featured #true                                          (sorts first)
+//   demo "<label>" "<url>"                                 (official demo / playground / docs)
+//   example "<label>" "<url>"                              (additional official example / guide)
+//   screenshot "<label>" "<url>" alt="<alt>"               (optional explicit official screenshot)
+//   screenshot-capture url="<url>" wait=<ms>               (optional capture override)
+//   featured #true                                         (sorts first)
 // }
 
 ecosystem "web" name="Web" summary="JavaScript and TypeScript libraries for the browser" sort=1
@@ -29,54 +34,69 @@ library "shoelace" display="Shoelace" ecosystem="web" {
   github "shoelace-style/shoelace"
   collections "web-components"
   tags "web-components" "lit" "design-system"
+  demo "Official Demo" "https://shoelace.style/"
 }
 library "webawesome" display="Web Awesome" ecosystem="web" {
   npm "@awesome.me/webawesome"
   github "shoelace-style/webawesome"
   collections "web-components"
   tags "web-components" "lit" "design-system"
+  demo "Official Demo" "https://webawesome.com/"
 }
 library "material-web" display="Material Web" ecosystem="web" {
   npm "@material/web"
   github "material-components/material-web"
   collections "web-components"
   tags "web-components" "lit" "material"
+  demo "Official Demo" "https://material-web.dev/"
+  example "Material 3 Web Guide" "https://m3.material.io/develop/web"
+  screenshot "Material Web components showcase" "https://raw.githubusercontent.com/material-components/material-web/main/docs/images/material-web.gif" alt="Animated showcase of Material Web components"
 }
 library "spectrum-web-components" display="Spectrum Web Components" ecosystem="web" {
   npm "@spectrum-web-components/bundle"
   github "adobe/spectrum-web-components"
   collections "web-components"
   tags "web-components" "lit" "design-system"
+  demo "Official Demo" "https://opensource.adobe.com/spectrum-web-components/"
 }
 library "ionic-core" display="Ionic Core" ecosystem="web" {
   npm "@ionic/core"
   github "ionic-team/ionic-framework"
   collections "web-components"
   tags "web-components" "stencil" "mobile"
+  demo "Component Gallery" "https://ionicframework.com/docs/components"
 }
 library "fluentui-web-components" display="Fluent UI Web Components" ecosystem="web" {
   npm "@fluentui/web-components"
   github "microsoft/fluentui"
   collections "web-components"
   tags "web-components" "fluent" "design-system"
+  demo "Storybook" "https://storybooks.fluentui.dev/web-components/"
+  example "Microsoft Learn Docs" "https://learn.microsoft.com/en-us/fluent-ui/web-components/"
+  screenshot-capture url="https://learn.microsoft.com/en-us/fluent-ui/web-components/" wait=2500
 }
 library "ui5-webcomponents" display="UI5 Web Components" ecosystem="web" {
   npm "@ui5/webcomponents"
   github "UI5/webcomponents"
   collections "web-components"
   tags "web-components" "enterprise" "design-system"
+  demo "Official Playground" "https://ui5.github.io/webcomponents/"
 }
 library "carbon-web-components" display="Carbon Web Components" ecosystem="web" {
   npm "@carbon/web-components"
   github "carbon-design-system/carbon"
   collections "web-components"
   tags "web-components" "lit" "design-system"
+  demo "Storybook" "https://web-components.carbondesignsystem.com/"
+  screenshot-capture url="https://web-components.carbondesignsystem.com/" wait=4000
 }
 library "lcars-47" display="LCARS-47" ecosystem="web" {
   npm "@no42-org/lcars-47"
   github "no42-org/lcars-47"
   collections "web-components"
   tags "web-components" "themes" "design-tokens"
+  demo "Live Workbench" "https://lcars-47.no42.org/"
+  screenshot "LCARS-47 workbench" "https://raw.githubusercontent.com/no42-org/lcars-47/main/docs/workbench.gif" alt="Animated preview of the LCARS-47 component workbench"
 }
 
 // SolidJS
@@ -85,24 +105,29 @@ library "kobalte" display="Kobalte" ecosystem="web" {
   github "kobaltedev/kobalte"
   collections "solid-ui"
   tags "solid" "headless" "accessible"
+  demo "Docs & Demos" "https://kobalte.dev/docs/core/overview/introduction"
 }
 library "ark-ui-solid" display="Ark UI for Solid" ecosystem="web" {
   npm "@ark-ui/solid"
   github "chakra-ui/ark"
   collections "solid-ui"
   tags "solid" "headless" "accessible"
+  demo "Official Demo" "https://ark-ui.com/"
 }
 library "corvu" display="corvu" ecosystem="web" {
   npm "corvu"
   github "corvudev/corvu"
   collections "solid-ui"
   tags "solid" "headless" "accessible"
+  demo "Official Demo" "https://corvu.dev/"
+  screenshot "corvu showcase banner" "https://corvu.dev/readme/corvu.png" alt="corvu unstyled UI primitives for SolidJS"
 }
 library "suid-material" display="SUID Material" ecosystem="web" {
   npm "@suid/material"
   github "swordev/suid"
   collections "solid-ui"
   tags "solid" "material"
+  demo "Official Demo" "https://suid.dev/"
 }
 
 // React
@@ -111,36 +136,44 @@ library "mui-material" display="Material UI" ecosystem="web" {
   github "mui/material-ui"
   collections "react-ui"
   tags "react" "material" "design-system"
+  demo "All Components" "https://mui.com/material-ui/all-components/"
 }
 library "radix-themes" display="Radix Themes" ecosystem="web" {
   npm "@radix-ui/themes"
   github "radix-ui/themes"
   collections "react-ui"
   tags "react" "themes" "accessible"
+  demo "Themes Playground" "https://www.radix-ui.com/themes/playground"
+  example "Radix Themes Docs" "https://www.radix-ui.com/themes"
 }
 library "chakra-ui" display="Chakra UI" ecosystem="web" {
   npm "@chakra-ui/react"
   github "chakra-ui/chakra-ui"
   collections "react-ui"
   tags "react" "design-system" "accessible"
+  demo "Official Demo" "https://chakra-ui.com/"
 }
 library "mantine" display="Mantine" ecosystem="web" {
   npm "@mantine/core"
   github "mantinedev/mantine"
   collections "react-ui"
   tags "react" "design-system"
+  demo "Official Demo" "https://mantine.dev/"
 }
 library "antd" display="Ant Design" ecosystem="web" {
   npm "antd"
   github "ant-design/ant-design"
   collections "react-ui"
   tags "react" "enterprise" "design-system"
+  demo "Components Overview" "https://ant.design/components/overview/"
+  example "Ant Design Home" "https://ant.design/"
 }
 library "react-aria-components" display="React Aria Components" ecosystem="web" {
   npm "react-aria-components"
   github "adobe/react-spectrum"
   collections "react-ui"
   tags "react" "headless" "accessible"
+  demo "Official Demo" "https://react-aria.adobe.com/"
 }
 
 // Flutter (facts from pub.dev)
@@ -148,31 +181,42 @@ library "shadcn-ui-flutter" display="shadcn_ui" ecosystem="flutter" {
   pub "shadcn_ui"
   collections "flutter-ui"
   tags "flutter" "design-system"
+  demo "Docs & Showcase" "https://mariuti.com/flutter-shadcn-ui/"
 }
 library "fluent-ui-flutter" display="fluent_ui" ecosystem="flutter" {
   pub "fluent_ui"
   collections "flutter-ui"
   tags "flutter" "fluent" "windows"
+  demo "Live Flutter Web Demo" "https://bdlukaa.github.io/fluent_ui/"
+  screenshot "Fluent UI for Flutter showcase" "https://raw.githubusercontent.com/bdlukaa/fluent_ui/master/images/example-showcase.png" alt="Fluent UI for Flutter example app showcase"
 }
 library "macos-ui" display="macos_ui" ecosystem="flutter" {
   pub "macos_ui"
   collections "flutter-ui"
   tags "flutter" "macos"
+  demo "Official Showcase" "https://macosui.dev/"
 }
 library "forui" display="Forui" ecosystem="flutter" {
   pub "forui"
   collections "flutter-ui"
   tags "flutter" "design-system"
+  demo "Official Demo" "https://forui.dev/"
+  screenshot "Forui banner" "https://raw.githubusercontent.com/forus-labs/forui/main/docs/public/banners/banner-text-130226.png" alt="Forui minimalist Flutter UI library showcase"
 }
 library "getwidget" display="GetWidget" ecosystem="flutter" {
   pub "getwidget"
   collections "flutter-ui"
   tags "flutter" "widgets"
+  demo "Official Docs" "https://docs.getwidget.dev/"
+  example "GetWidget Home" "https://www.getwidget.dev/"
+  screenshot "GetWidget components preview" "https://ik.imagekit.io/h9hq9qdx8/getwidget/GitHub_Image.webp" alt="GetWidget Flutter UI widgets showcase"
 }
 library "yaru" display="Yaru" ecosystem="flutter" {
   pub "yaru"
   collections "flutter-ui"
   tags "flutter" "linux" "themes"
+  demo "Flutter Web Demo" "https://ubuntu.github.io/yaru.dart/"
+  screenshot "Yaru widgets screenshot" "https://raw.githubusercontent.com/ubuntu/yaru.dart/main/.github/images/screenshot.png" alt="Yaru Ubuntu-style Flutter widgets"
 }
 
 // Qt and QML (no central registry: facts come from the GitHub repository)
@@ -180,21 +224,28 @@ library "fluentui-qml" display="FluentUI for QML" ecosystem="qt" {
   github "zhuzichu520/FluentUI"
   collections "qml-components"
   tags "qml" "fluent"
+  demo "Repository & Previews" "https://github.com/zhuzichu520/FluentUI"
+  screenshot "FluentUI QML demo window" "https://raw.githubusercontent.com/zhuzichu520/FluentUI/main/doc/preview/demo_large.png" alt="FluentUI for QML demo application"
 }
 library "kirigami" display="Kirigami" ecosystem="qt" {
   github "KDE/kirigami"
   collections "qml-components"
   tags "qml" "kde" "convergent"
+  demo "KDE Developer Docs" "https://develop.kde.org/frameworks/kirigami/"
+  example "KDE GitLab Repo" "https://invent.kde.org/frameworks/kirigami"
 }
 library "lirios-fluid" display="Liri Fluid" ecosystem="qt" {
   github "lirios/fluid"
   collections "qml-components"
   tags "qml" "material"
+  demo "Official Docs" "https://docs.liri.io/sdk/fluid/develop/"
+  screenshot "Liri Fluid demo" "https://raw.githubusercontent.com/lirios/fluid/develop/.github/demo.png" alt="Liri Fluid Material Design QML components demo"
 }
 library "qaterial" display="Qaterial" ecosystem="qt" {
   github "OlivierLDff/Qaterial"
   collections "qml-components"
   tags "qml" "material"
+  demo "Qaterial Docs" "https://olivierldff.github.io/Qaterial/"
 }
 
 // D: dew and dui first (DevCentr's own GUI stack), then the established toolkits
@@ -203,6 +254,9 @@ library "dew" display="dew" ecosystem="d" {
   github "dlang-supplemental/dew"
   collections "d-gui"
   tags "dlang" "retained-mode" "devcentr"
+  demo "DUB Package" "https://code.dlang.org/packages/dew"
+  example "GitHub Repository" "https://github.com/dlang-supplemental/dew"
+  screenshot-capture mode="d-app"
   featured #true
 }
 library "dui" display="dui" ecosystem="d" {
@@ -210,6 +264,9 @@ library "dui" display="dui" ecosystem="d" {
   github "dlang-supplemental/dui"
   collections "d-gui"
   tags "dlang" "app-kit" "devcentr"
+  demo "DUB Package" "https://code.dlang.org/packages/dui"
+  example "GitHub Repository" "https://github.com/dlang-supplemental/dui"
+  screenshot-capture mode="d-app"
   featured #true
 }
 library "fluid" display="Fluid" ecosystem="d" {
@@ -217,10 +274,15 @@ library "fluid" display="Fluid" ecosystem="d" {
   github "Samerion/fluid"
   collections "d-gui"
   tags "dlang" "declarative" "raylib"
+  demo "Official Docs" "https://libfluid.org/docs/main"
+  example "Forgejo Repository" "https://git.samerion.com/Samerion/Fluid"
+  screenshot "Fluid showcase" "https://raw.githubusercontent.com/Samerion/Fluid/6ec33e272fa9800f522651d0a13e2dd79180a97a/resources/hello-fluid.png" alt="Hello Fluid declarative D GUI showcase"
 }
 library "dlangui" display="DlangUI" ecosystem="d" {
   dub "dlangui"
   github "buggins/dlangui"
   collections "d-gui"
   tags "dlang" "widgets"
+  demo "Official Docs & Screenshots" "https://buggins.github.io/dlangui/"
+  screenshot "Widget example on Windows" "https://buggins.github.io/dlangui/screenshots/screenshot-example1-windows.png" alt="DlangUI widget showcase on Windows"
 }

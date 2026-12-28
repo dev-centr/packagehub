@@ -1,0 +1,11 @@
+[
+  {
+    "label": "dui headless render",
+    "url": "/screenshots/dui/showcase.png",
+    "width": 940,
+    "height": 290,
+    "alt": "dui rendered via headless SoftwareBackend",
+    "sourceUrl": "local:dui",
+    "capturedAt": "2026-12-28T07:27:34.817Z"
+  }
+]

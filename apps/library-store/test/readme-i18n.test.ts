@@ -1,14 +1,17 @@
 import { describe, expect, it } from "vitest";
 import {
   detectDeclaredLocale,
+  detectForge,
   isRtlLocale,
   nativeLocaleName,
   normalizeLocale,
   parseAcceptLanguage,
   parseReadmeFilename,
+  renderReadmeDocument,
   renderReadmeHtml,
   resolveReadmeVariant,
   resolveRepoAssetUrl,
+  rewriteForgeBlobToRaw,
   stripManualLangBar,
   type ReadmeVariantMeta,
 } from "../src/readme-i18n";
@@ -109,52 +112,164 @@ describe("README i18n standard", () => {
     expect(stripManualLangBar(standard)).toContain("Hello");
   });
 
-  it("resolves relative paths from readme/ and blocks dangerous URL schemes", () => {
+  it("detects forges and resolves relative/blob URLs across GitHub, GitLab, Codeberg, and Bitbucket", () => {
+    expect(detectForge("https://github.com/mui/material-ui")).toBe("github");
+    expect(detectForge("https://gitlab.com/group/project")).toBe("gitlab");
+    expect(detectForge("https://invent.kde.org/frameworks/kirigami")).toBe("gitlab");
+    expect(detectForge("https://codeberg.org/alice/app")).toBe("codeberg");
+    expect(detectForge("https://git.samerion.com/Samerion/Fluid")).toBe("codeberg");
+    expect(detectForge("https://bitbucket.org/team/repo")).toBe("bitbucket");
+    expect(detectForge("https://example.org/repo")).toBe("generic");
+
     expect(
       resolveRepoAssetUrl("../resources/logo.svg", "readme/README.en.md", "https://github.com/Ray-lea/Argus", "main", "raw"),
     ).toBe("https://raw.githubusercontent.com/Ray-lea/Argus/main/resources/logo.svg");
     expect(
       resolveRepoAssetUrl("../LICENSE", "readme/README.en.md", "https://github.com/Ray-lea/Argus", "main", "blob"),
     ).toBe("https://github.com/Ray-lea/Argus/blob/main/LICENSE");
-    expect(resolveRepoAssetUrl("#install", "readme/README.en.md", "https://github.com/Ray-lea/Argus", "main", "blob")).toBe("#install");
+    expect(
+      resolveRepoAssetUrl("docs/demo.png", "README.md", "https://invent.kde.org/frameworks/kirigami", "master", "raw"),
+    ).toBe("https://invent.kde.org/frameworks/kirigami/-/raw/master/docs/demo.png");
+    expect(
+      resolveRepoAssetUrl("img/hero.png", "README.md", "https://git.samerion.com/Samerion/Fluid", "main", "raw"),
+    ).toBe("https://git.samerion.com/Samerion/Fluid/raw/branch/main/img/hero.png");
+    expect(
+      resolveRepoAssetUrl("img/shot.png", "README.md", "https://bitbucket.org/team/repo", "main", "raw"),
+    ).toBe("https://bitbucket.org/team/repo/raw/main/img/shot.png");
+
+    expect(rewriteForgeBlobToRaw("https://github.com/ionic-team/ionic-framework/blob/main/.github/assets/logo.png?raw=true")).toBe(
+      "https://raw.githubusercontent.com/ionic-team/ionic-framework/main/.github/assets/logo.png",
+    );
+    expect(rewriteForgeBlobToRaw("https://gitlab.com/org/app/-/blob/main/pic.png")).toBe(
+      "https://gitlab.com/org/app/-/raw/main/pic.png",
+    );
+    expect(rewriteForgeBlobToRaw("https://codeberg.org/org/app/src/branch/main/pic.png")).toBe(
+      "https://codeberg.org/org/app/raw/branch/main/pic.png",
+    );
+
+    expect(resolveRepoAssetUrl("#install", "README.md", "https://github.com/a/b", "main", "blob")).toBe("#install");
     expect(resolveRepoAssetUrl("javascript:alert(1)", "README.md", "https://github.com/a/b", "main", "blob")).toBeNull();
     expect(resolveRepoAssetUrl("data:image/svg+xml,<svg/>", "README.md", "https://github.com/a/b", "main", "raw")).toBeNull();
+    expect(resolveRepoAssetUrl("//evil.example/a.png", "README.md", "https://github.com/a/b", "main", "raw")).toBeNull();
   });
 
-  it("renders Markdown and AsciiDoc safely without allowing raw HTML injection", () => {
+  it("renders GitHub-grade HTML, picture theme sources, dark/light fragments, alerts, tables, task lists, and strictly strips XSS", () => {
     const md = [
-      "# Argus",
       "<!-- languages:start -->",
       "<p>bar</p>",
       "<!-- languages:end -->",
       "",
-      "![Logo](../resources/logo.svg)",
+      '<p align="center">',
+      '  <picture>',
+      '    <source media="(prefers-color-scheme: dark)" srcset="./logo-dark.png 1x, ./logo-dark@2x.png 2x">',
+      '    <source media="(prefers-color-scheme: light)" srcset="./logo-light.png">',
+      '    <img src="./logo-light.png" width="240" alt="Logo" onerror="alert(1)" style="color:red">',
+      "  </picture>",
+      "</p>",
       "",
-      "Read [license](../LICENSE) or [bad](javascript:alert(1)) <script>alert(1)</script>.",
+      "![Dark badge](https://example.com/badge-dark.svg#gh-dark-mode-only)",
+      "![Light badge](https://example.com/badge-light.svg#gh-light-mode-only)",
+      "",
+      "# Argus",
+      "",
+      "> [!NOTE]",
+      "> Useful information for readers.",
+      "",
+      "> [!WARNING]",
+      "> Watch out for sharp edges.",
+      "",
+      "<details><summary>Expand me</summary>",
+      "",
+      "Inside details with <kbd>Ctrl</kbd>+<kbd>C</kbd>.",
+      "",
+      "</details>",
+      "",
+      "- [x] Done item",
+      "- [ ] Open item",
+      "",
+      "| Col A | Col B |",
+      "| :--- | ---: |",
+      "| One | 2 |",
+      "",
+      "Read [license](../LICENSE) or [bad](javascript:alert(1)) <script>alert(1)</script><iframe src='https://evil.test'></iframe>.",
       "",
       "```sh",
       "echo hi",
       "```",
     ].join("\n");
-    const html = renderReadmeHtml(md, "md", {
+
+    const rendered = renderReadmeDocument(md, "md", {
       repoUrl: "https://github.com/Ray-lea/Argus",
       readmePath: "readme/README.en.md",
       defaultBranch: "main",
       stripLangBar: true,
     });
-    expect(html).not.toContain("languages:start");
-    expect(html).not.toContain("<script>");
-    expect(html).toContain("&lt;script&gt;alert(1)&lt;/script&gt;");
-    expect(html).not.toContain("javascript:");
-    expect(html).toContain("https://raw.githubusercontent.com/Ray-lea/Argus/main/resources/logo.svg");
-    expect(html).toContain("https://github.com/Ray-lea/Argus/blob/main/LICENSE");
-    expect(html).toContain('<code class="lang-sh">echo hi</code>');
 
-    const adoc = ":toc: macro\n= Title\n\n++++\n<script>bad()</script>\n++++\n\nSee link:https://example.com[Docs] and `code`.\n";
-    const adocHtml = renderReadmeHtml(adoc, "adoc");
-    expect(adocHtml).not.toContain("<script>");
-    expect(adocHtml).toContain("<h3>Title</h3>");
-    expect(adocHtml).toContain('<a href="https://example.com/" rel="noopener noreferrer">Docs</a>');
-    expect(adocHtml).toContain("<code>code</code>");
+    expect(rendered.forge).toBe("github");
+    expect(rendered.headings).toEqual([{ level: 1, id: "readme-argus", text: "Argus" }]);
+    expect(rendered.imageUrls).toContain("https://raw.githubusercontent.com/Ray-lea/Argus/main/readme/logo-dark.png");
+    expect(rendered.imageUrls).toContain("https://raw.githubusercontent.com/Ray-lea/Argus/main/readme/logo-light.png");
+    expect(rendered.imageUrls).toContain("https://example.com/badge-dark.svg");
+
+    const html = rendered.html;
+    expect(html).not.toContain("languages:start");
+    expect(html).not.toContain("<script");
+    expect(html).not.toContain("alert(1)");
+    expect(html).not.toContain("<iframe");
+    expect(html).not.toContain("onerror");
+    expect(html).not.toContain("style=");
+    expect(html).not.toContain("javascript:");
+
+    expect(html).toContain('<p align="center">');
+    expect(html).toContain("<picture>");
+    expect(html).toContain('data-theme-media="dark"');
+    expect(html).toContain('data-theme-media="light"');
+    expect(html).toContain('class="gh-dark-only"');
+    expect(html).toContain('class="gh-light-only"');
+    expect(html).toContain('class="markdown-alert markdown-alert-note"');
+    expect(html).toContain('class="markdown-alert markdown-alert-warning"');
+    expect(html).toContain("<details><summary>Expand me</summary>");
+    expect(html).toContain("<kbd>Ctrl</kbd>");
+    expect(html).toContain('type="checkbox"');
+    expect(html).toContain('<div class="table-wrap"><table>');
+    expect(html).toContain('data-md-level="1"');
+    expect(html).toContain("https://github.com/Ray-lea/Argus/blob/main/LICENSE");
+    expect(html).toContain('<code class="language-sh">echo hi\n</code>');
+  });
+
+  it("supports proxyImageUrl rewriting in both Markdown and AsciiDoc", () => {
+    const md = "![Pic](https://example.com/pic.png)";
+    const mdHtml = renderReadmeHtml(md, "md", {
+      proxyImageUrl: (u) => (u === "https://example.com/pic.png" ? "/media/img/0123456789abcdef01234567" : null),
+    });
+    expect(mdHtml).toContain('src="/media/img/0123456789abcdef01234567"');
+
+    const adoc = [
+      ":toc: macro",
+      "= Title",
+      "",
+      "++++",
+      '<div align="center"><img src="https://example.com/logo.png" alt="Logo"><script>bad()</script></div>',
+      "++++",
+      "",
+      "image::docs/shot.png[Shot]",
+      "",
+      "NOTE: Read the docs carefully.",
+      "",
+      "See link:https://example.com[Docs] and `code`.",
+    ].join("\n");
+    const adocDoc = renderReadmeDocument(adoc, "adoc", {
+      repoUrl: "https://github.com/a/b",
+      defaultBranch: "main",
+      proxyImageUrl: () => "/media/img/aaaaaaaaaaaaaaaaaaaaaaaa",
+    });
+    expect(adocDoc.html).not.toContain("<script");
+    expect(adocDoc.html).not.toContain("bad()");
+    expect(adocDoc.html).toContain('<div align="center">');
+    expect(adocDoc.html).toContain('src="/media/img/aaaaaaaaaaaaaaaaaaaaaaaa"');
+    expect(adocDoc.html).toContain('class="markdown-alert markdown-alert-note"');
+    expect(adocDoc.html).toContain('data-md-level="1"');
+    expect(adocDoc.html).toContain('<a href="https://example.com/" rel="noopener noreferrer">Docs</a>');
+    expect(adocDoc.html).toContain("<code>code</code>");
   });
 });
