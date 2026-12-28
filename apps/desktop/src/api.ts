@@ -109,18 +109,84 @@ export interface CatalogMeta {
 export interface RegistryCard {
   registry: string;
   name: string;
+  url?: string;
 }
+
+export interface CardPreviewVariant {
+  url: string;
+  width: number;
+  height: number;
+}
+
+export interface CardPreview {
+  url: string;
+  width: number;
+  height: number;
+  alt: string;
+  variants?: CardPreviewVariant[];
+}
+
+export type RatingTier = "rising" | "solid";
+
+export interface RatingAxis {
+  key: string;
+  label: string;
+  score: number;
+}
+
+export interface LibraryRating {
+  overall: number;
+  tier: RatingTier | null;
+  axes: RatingAxis[];
+  scores?: { completeness: number; modernity: number; maintenance: number };
+}
+
+export interface PublisherSummary {
+  id: string;
+  name: string;
+  url: string;
+  iconUrl: string;
+  iconSourceKind?: string;
+  iconSourceUrl?: string;
+  identityVerified: boolean;
+}
+
+export interface ReadmeVariantMeta {
+  path: string;
+  format: "markdown" | "asciidoc" | "text" | string;
+  displayName: string;
+  locale: string;
+  isDefault: boolean;
+  rtl: boolean;
+  sourceUrl: string;
+}
+
+export interface ReadmeResponse {
+  libraryId: string;
+  requested: string | null;
+  resolved: ReadmeVariantMeta;
+  matchedRequested: boolean;
+  content: string;
+  available: ReadmeVariantMeta[];
+}
+
+export type CatalogSortMode = "featured" | "rating" | "rising" | "solid" | "recent";
 
 export interface LibraryCard {
   id: string;
   name: string;
   summary: string;
   ecosystem: string;
+  kind?: string;
   icon: string;
+  preview?: CardPreview | null;
+  rating?: LibraryRating | null;
+  publisher?: PublisherSummary | null;
   collections: string[];
   tags: string[];
   registries: RegistryCard[];
   latestVersion?: string;
+  latestPublishedAt?: string;
   license?: string;
   featured?: boolean;
 }
@@ -155,6 +221,15 @@ export interface RelatedLibrary {
   known: boolean;
 }
 
+export interface ScreenshotItem {
+  label: string;
+  url: string;
+  width?: number;
+  height?: number;
+  alt?: string;
+  thumbUrl?: string;
+}
+
 export interface LibraryDetail extends LibraryCard {
   description: string;
   repo: string;
@@ -162,13 +237,15 @@ export interface LibraryDetail extends LibraryCard {
   license: string;
   packagehubUrl: string;
   demos: Link[];
-  screenshots: Link[];
+  screenshots: ScreenshotItem[];
   examples: Link[];
   related: RelatedLibrary[];
   install?: InstallCommand[];
   versions?: LibraryVersion[];
   download?: Download | null;
   latestPublishedAt?: string;
+  readmes?: ReadmeVariantMeta[];
+  facts?: { sources?: string[]; fetchedAt?: string; defaultBranch?: string; [key: string]: unknown };
   catalog: CatalogMeta;
 }
 
@@ -285,12 +362,14 @@ export const api = {
   account: () => call<Account>("GET", "/v1/account"),
   signIn: () => call<unknown>("POST", "/v1/account/sign-in", {}),
   ecosystems: () => call<CatalogMeta & { ecosystems: EcosystemInfo[] }>("GET", "/v1/catalog/ecosystems"),
-  libraries: (p: { ecosystem?: string; collection?: string; q?: string }) =>
+  libraries: (p: { ecosystem?: string; collection?: string; tag?: string; publisher?: string; sort?: string; q?: string }) =>
     call<CatalogMeta & { libraries: LibraryCard[] }>(
       "GET",
-      `/v1/catalog/libraries?ecosystem=${q(p.ecosystem ?? "")}&collection=${q(p.collection ?? "")}&q=${q(p.q ?? "")}`,
+      `/v1/catalog/libraries?ecosystem=${q(p.ecosystem ?? "")}&collection=${q(p.collection ?? "")}&tag=${q(p.tag ?? "")}&publisher=${q(p.publisher ?? "")}&sort=${q(p.sort ?? "featured")}&q=${q(p.q ?? "")}`,
     ),
   library: (id: string) => call<LibraryDetail>("GET", `/v1/catalog/libraries/${q(id)}`),
+  libraryReadme: (id: string, lang = "") =>
+    call<ReadmeResponse>("GET", `/v1/catalog/libraries/${q(id)}/readme${lang ? `?lang=${q(lang)}` : ""}`),
   handoff: (id: string) => call<Handoff>("GET", `/v1/handoff/${q(id)}`),
   toolboxStatus: () => invoke<ToolboxStatus>("library_toolbox_status"),
   openToolbox: (url: string) => invoke<void>("open_library_toolbox", { url }),

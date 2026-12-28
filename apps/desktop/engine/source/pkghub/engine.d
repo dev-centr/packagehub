@@ -283,8 +283,16 @@ final class Engine
 		if (rest == ["catalog", "libraries"])
 		{
 			auto j = catalogMeta();
-			j["libraries"] = arrayOf(search(cat_, r.param("ecosystem"), r.param("collection"), r.param("tag"), r.param("q")));
+			j["libraries"] = arrayOf(search(cat_, r.param("ecosystem"), r.param("collection"), r.param("tag"),
+				r.param("q"), r.param("publisher"), r.param("sort", "featured")));
 			return ok(j);
+		}
+		if (rest.length == 4 && rest[0] == "catalog" && rest[1] == "libraries" && rest[3] == "readme")
+		{
+			auto rm = loadLibraryReadme(fetcher_, catalogUrl(), state_.dir, rest[2], r.param("lang"));
+			if (rm.text("content") == "")
+				return err(404, "not-found", "no readme available for " ~ rest[2]);
+			return ok(rm);
 		}
 		if (rest.length == 3 && rest[0] == "catalog" && rest[1] == "libraries")
 		{

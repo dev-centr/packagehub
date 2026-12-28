@@ -85,22 +85,67 @@ CatalogData loadCatalog(Fetcher f, string base, string dir)
 	return mockCatalog();
 }
 
-/// A library card: the fields the list shows.
+/// A library card: the fields the list shows (matching packagehub.dev).
 JSONValue card(JSONValue lib)
 {
 	JSONValue o = JSONValue.emptyObject;
-	foreach (k; ["id", "name", "summary", "ecosystem", "icon", "latestVersion", "license"])
+	foreach (k; ["id", "name", "summary", "ecosystem", "kind", "icon", "latestVersion", "latestPublishedAt", "license"])
 		o[k] = lib.text(k);
 	o["featured"] = lib.flag("featured");
 	o["collections"] = lib.arr("collections").length ? arrayOf(lib.arr("collections")) : arrayOf([]);
 	o["tags"] = arrayOf(lib.arr("tags"));
 	o["registries"] = arrayOf(lib.arr("registries"));
+	if (lib.type == JSONType.object)
+	{
+		foreach (k; ["preview", "rating", "publisher"])
+		{
+			if (auto p = k in lib.object)
+				if (p.type == JSONType.object)
+					o[k] = *p;
+		}
+	}
 	return o;
 }
 
-/// Cards filtered by ecosystem, collection, tag, and a free-text query. Like the API, every word of the query must match
-/// the id, name, summary, description, tags, shelves, or package names (case-insensitive). Featured libraries come first.
-JSONValue[] search(CatalogData c, string ecosystem, string collection, string tag, string q)
+private double numDouble(JSONValue j, string key, double def = 0.0)
+{
+	if (j.type != JSONType.object)
+		return def;
+	auto p = key in j.object;
+	if (p is null)
+		return def;
+	switch (p.type)
+	{
+	case JSONType.float_:
+		return p.floating;
+	case JSONType.integer:
+		return cast(double) p.integer;
+	case JSONType.uinteger:
+		return cast(double) p.uinteger;
+	default:
+		return def;
+	}
+}
+
+private double ratingOverall(JSONValue lib)
+{
+	return numDouble(lib.obj("rating"), "overall", 0.0);
+}
+
+private string ratingTier(JSONValue lib)
+{
+	return lib.obj("rating").text("tier");
+}
+
+private string publisherId(JSONValue lib)
+{
+	return lib.obj("publisher").text("id");
+}
+
+/// Cards filtered by ecosystem, collection, tag, publisher, and a free-text query. Like the API, every word of the query
+/// must match the id, name, summary, description, tags, shelves, or package names (case-insensitive).
+JSONValue[] search(CatalogData c, string ecosystem, string collection, string tag, string q,
+	string publisher = "", string sortMode = "featured")
 {
 	JSONValue[] r;
 	auto needle = q.toLower;
@@ -112,12 +157,118 @@ JSONValue[] search(CatalogData c, string ecosystem, string collection, string ta
 			continue;
 		if (tag.length && !hasString(l.arr("tags"), tag))
 			continue;
+		if (publisher.length && publisherId(l) != publisher)
+			continue;
 		if (needle.length && !matchesAllWords(l, needle))
 			continue;
 		r ~= card(l);
 	}
-	r.sort!((a, b) => a.flag("featured") != b.flag("featured") ? a.flag("featured") : a.text("name").toLower < b.text("name").toLower);
+	switch (sortMode.toLower)
+	{
+	case "rating":
+		r.sort!((a, b) {
+			const ra = ratingOverall(a), rb = ratingOverall(b);
+			if (ra != rb)
+				return ra > rb;
+			return a.text("name").toLower < b.text("name").toLower;
+		});
+		break;
+	case "rising":
+		r.sort!((a, b) {
+			bool ta = ratingTier(a) == "rising", tb = ratingTier(b) == "rising";
+			if (ta != tb)
+				return ta;
+			const ra = ratingOverall(a), rb = ratingOverall(b);
+			if (ra != rb)
+				return ra > rb;
+			return a.text("name").toLower < b.text("name").toLower;
+		});
+		break;
+	case "solid":
+		r.sort!((a, b) {
+			bool ta = ratingTier(a) == "solid", tb = ratingTier(b) == "solid";
+			if (ta != tb)
+				return ta;
+			const ra = ratingOverall(a), rb = ratingOverall(b);
+			if (ra != rb)
+				return ra > rb;
+			return a.text("name").toLower < b.text("name").toLower;
+		});
+		break;
+	case "recent":
+		r.sort!((a, b) {
+			const da = a.text("latestPublishedAt"), db = b.text("latestPublishedAt");
+			if (da != db)
+				return da > db;
+			return a.text("name").toLower < b.text("name").toLower;
+		});
+		break;
+	default: // "featured"
+		r.sort!((a, b) {
+			if (a.flag("featured") != b.flag("featured"))
+				return a.flag("featured");
+			const ra = ratingOverall(a), rb = ratingOverall(b);
+			if (ra != rb)
+				return ra > rb;
+			return a.text("name").toLower < b.text("name").toLower;
+		});
+		break;
+	}
 	return r;
+}
+
+private string safeCacheToken(string s)
+{
+	char[] buf;
+	foreach (char c; s)
+	{
+		if ((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') || c == '-' || c == '_' || c == '.')
+			buf ~= c;
+	}
+	return buf.length ? buf.idup : "default";
+}
+
+/// Fetch one library's README from the catalog API, caching the JSON under `<dir>/cache/readmes/` for offline fallback.
+JSONValue loadLibraryReadme(Fetcher f, string base, string dir, string id, string lang = "")
+{
+	import std.uri : encodeComponent;
+
+	const safeId = safeCacheToken(id);
+	const safeLang = safeCacheToken(lang);
+	const url = base ~ "/libraries/" ~ encodeComponent(id) ~ "/readme"
+		~ (lang.length ? "?lang=" ~ encodeComponent(lang) : "");
+	const path = buildPath(dir, "cache", "readmes", safeId ~ "-" ~ safeLang ~ ".json");
+	auto r = f.get(url);
+	if (r.ok)
+	{
+		try
+		{
+			auto j = parseJSON(r.body_);
+			if (j.type == JSONType.object && j.text("content").length)
+			{
+				mkdirRecurse(dirName(path));
+				write(path ~ ".tmp", j.toString);
+				rename(path ~ ".tmp", path);
+				return j;
+			}
+		}
+		catch (Exception)
+		{
+		}
+	}
+	if (exists(path))
+	{
+		try
+		{
+			auto j = parseJSON(readText(path));
+			if (j.type == JSONType.object && j.text("content").length)
+				return j;
+		}
+		catch (Exception)
+		{
+		}
+	}
+	return JSONValue.emptyObject;
 }
 
 private bool matchesAllWords(JSONValue lib, string needle)
@@ -247,6 +398,35 @@ unittest
 	assert(cards[1].text("latestVersion") == "1.0.0" && cards[1].text("license") == "MIT");
 	auto offline = loadCatalog(new MockFetcher(), "http://c", d);
 	assert(offline.source == "cache" && offline.libraries.length == 2);
+
+	// rich card fields, publisher filter, and sort modes
+	auto f2 = new MockFetcher();
+	f2.answers["http://c/snapshot"] = FetchResult(200, `{
+		"revision":"r10",
+		"ecosystems":[{"id":"d","name":"D"}],
+		"collections":[],
+		"libraries":[
+			{"id":"alpha","name":"Alpha","ecosystem":"d","kind":"gui-engine","summary":"a","collections":[],"tags":["oss"],"registries":[],"latestVersion":"1.0.0","latestPublishedAt":"2026-01-01T00:00:00Z","license":"MIT","featured":false,"preview":{"url":"/s/a.webp","width":640,"height":360,"alt":"a"},"rating":{"overall":4.2,"tier":"solid","axes":[]},"publisher":{"id":"pub-a","name":"Pub A","url":"","iconUrl":"/i/a.png","iconSourceKind":"url","iconSourceUrl":"","identityVerified":true}},
+			{"id":"beta","name":"Beta","ecosystem":"d","kind":"gui-engine","summary":"b","collections":[],"tags":["oss"],"registries":[],"latestVersion":"2.0.0","latestPublishedAt":"2026-12-01T00:00:00Z","license":"BSL-1.0","featured":false,"rating":{"overall":4.9,"tier":"rising","axes":[]},"publisher":{"id":"pub-b","name":"Pub B","url":"","iconUrl":"","iconSourceKind":"","iconSourceUrl":"","identityVerified":false}}
+		]
+	}`, "");
+	auto rich = loadCatalog(f2, "http://c", d);
+	auto pubFiltered = search(rich, "", "", "", "", "pub-a");
+	assert(pubFiltered.length == 1 && pubFiltered[0].text("id") == "alpha");
+	assert(pubFiltered[0].text("kind") == "gui-engine");
+	assert(pubFiltered[0].obj("preview").text("url") == "/s/a.webp");
+	assert(pubFiltered[0].obj("publisher").flag("identityVerified"));
+	assert(search(rich, "", "", "", "", "", "rating")[0].text("id") == "beta");
+	assert(search(rich, "", "", "", "", "", "rising")[0].text("id") == "beta");
+	assert(search(rich, "", "", "", "", "", "solid")[0].text("id") == "alpha");
+	assert(search(rich, "", "", "", "", "", "recent")[0].text("id") == "beta");
+
+	// README fetch + offline cache fallback
+	f2.answers["http://c/libraries/alpha/readme?lang=ja"] = FetchResult(200, `{"libraryId":"alpha","content":"# Alpha JA","resolved":{"path":"README.ja.md","format":"markdown","displayName":"日本語","locale":"ja","isDefault":false,"rtl":false,"sourceUrl":""},"available":[]}`, "");
+	auto rmLive = loadLibraryReadme(f2, "http://c", d, "alpha", "ja");
+	assert(rmLive.text("content") == "# Alpha JA");
+	auto rmOff = loadLibraryReadme(new MockFetcher(), "http://c", d, "alpha", "ja");
+	assert(rmOff.text("content") == "# Alpha JA");
 }
 
 
