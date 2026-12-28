@@ -1,5 +1,5 @@
 import { API_BASE, handleApi } from "./api";
-import { BRAND_MARK_HASH, BRAND_MARK_SVG, FAVICON_HASH, FAVICON_SVG, SITE_JS, SITE_JS_HASH, THEME_BOOT_HASH, THEME_BOOT_JS } from "./assets";
+import { BRAND_MARK_HASH, BRAND_MARK_SVG, FAVICON_HASH, FAVICON_SVG, GRAIN_HASH, GRAIN_SVG, SITE_JS, SITE_JS_HASH, THEME_BOOT_HASH, THEME_BOOT_JS } from "./assets";
 import { SITE_CSS, SITE_CSS_HASH } from "./css";
 import type { Env } from "./env";
 import { iconGuidePage } from "./icon-guide";
@@ -33,6 +33,7 @@ export default {
     if (path === "/assets/site.js") return asset(SITE_JS, "text/javascript; charset=utf-8", url, SITE_JS_HASH);
     if (path === "/assets/theme-boot.js") return asset(THEME_BOOT_JS, "text/javascript; charset=utf-8", url, THEME_BOOT_HASH);
     if (path === "/assets/brand-mark.svg") return asset(BRAND_MARK_SVG, "image/svg+xml", url, BRAND_MARK_HASH);
+    if (path === "/assets/grain.svg") return asset(GRAIN_SVG, "image/svg+xml", url, GRAIN_HASH);
     if (path === "/favicon.svg" || path === "/favicon.ico") return asset(FAVICON_SVG, "image/svg+xml", url, FAVICON_HASH);
     const media = /^\/media\/img\/([0-9a-f]{24})$/.exec(path);
     if (media) return handleMediaImage(req, env, media[1], ctx);

@@ -114,7 +114,7 @@ function card(lib: LibraryCard, ecos: Ecosystem[]): string {
     showPreview && lib.preview
       ? `<a class="card-preview${isWide ? " is-wide" : ""}" href="/libraries/${esc(lib.id)}" aria-label="${esc(lib.name)} screenshot preview"><img src="${esc(lib.preview.url)}" alt="${esc(lib.preview.alt)}" width="${lib.preview.width}" height="${lib.preview.height}" loading="lazy" decoding="async"></a>`
       : `<p class="card-summary">${esc(lib.summary)}</p>`;
-  return `<li class="card${showPreview ? " card-visual" : ""}">
+  return `<li class="card${showPreview ? " card-visual" : ""}${lib.featured ? " card-featured" : ""}">
   <div class="card-head">
     ${libraryIcon(lib.icon, "card")}
     <div class="card-head-body">

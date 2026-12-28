@@ -1,3 +1,4 @@
+import { GRAIN_HASH } from "../src/assets";
 import { SITE_CSS_HASH } from "../src/css";
 import { env } from "cloudflare:workers";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
@@ -516,6 +517,7 @@ describe("Library Store pages", () => {
     expect(html).toContain('class="meta-license-text is-faded">LGPL-3.0-or-later');
     expect(html).toContain('class="meta-license-text">MIT');
     expect(html).toContain('class="card-tags-wrap"');
+    expect(html).toContain('class="card card-visual card-featured"');
     expect(html).toContain('class="tag-oss"');
     expect(html).toContain('>OSS</a>');
     // Sort bar
@@ -635,7 +637,13 @@ describe("Library Store pages", () => {
     const cssText = await verCss.text();
     expect(cssText).toContain('font-family: "Inter Variable"');
     expect(cssText).toContain('font-family: "DM Sans Variable"');
+    expect(cssText).toContain(`/assets/grain.svg?v=${GRAIN_HASH}`);
     expect(cssText).not.toContain("fonts.googleapis.com");
+    const grain = await get(`/assets/grain.svg?v=${GRAIN_HASH}`);
+    expect(grain.status).toBe(200);
+    expect(grain.headers.get("Content-Type")).toContain("image/svg+xml");
+    expect(grain.headers.get("Cache-Control")).toContain("immutable");
+    expect(await grain.text()).toContain("<feTurbulence");
     const unvCss = await get("/assets/site.css");
     expect(unvCss.headers.get("Cache-Control")).toContain("max-age=300");
     const svg = await (await get("/assets/brand-mark.svg")).text();

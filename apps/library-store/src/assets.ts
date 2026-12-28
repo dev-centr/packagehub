@@ -209,9 +209,12 @@ export const BRAND_GLYPH_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox=
 
 export const EMPTY_ICON_X_SVG = `<svg class="lib-icon-x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5L17.5 17.5M17.5 6.5L6.5 17.5"/></svg>`;
 
+export const GRAIN_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160"><filter id="g"><feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" stitchTiles="stitch"/></filter><rect width="160" height="160" filter="url(#g)" opacity="0.5"/></svg>`;
+
 export const FAVICON_SVG = BRAND_MARK_SVG;
 
 export const SITE_JS_HASH = shortHash(SITE_JS);
 export const THEME_BOOT_HASH = shortHash(THEME_BOOT_JS);
 export const BRAND_MARK_HASH = shortHash(BRAND_MARK_SVG);
+export const GRAIN_HASH = shortHash(GRAIN_SVG);
 export const FAVICON_HASH = shortHash(FAVICON_SVG);
