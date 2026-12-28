@@ -1,3 +1,4 @@
+import { SITE_CSS_HASH } from "../src/css";
 import { env } from "cloudflare:workers";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import type { Env } from "../src/env";
@@ -199,6 +200,9 @@ beforeAll(async () => {
     lib("argus-demo", {
       name: "Argus Demo",
       repo: "https://github.com/Ray-lea/Argus",
+      screenshots_json: JSON.stringify([
+        { label: "Argus upstream preview", url: "https://example.org/argus-preview.png", width: 1200, height: 750, alt: "Argus preview" },
+      ]),
       readmes_json: JSON.stringify(argusReadmes.map(({ content, ...meta }) => meta)),
       facts_json: JSON.stringify({ sources: ["GitHub"], fetchedAt: "2026-12-24T00:00:00.000Z", defaultBranch: "main" }),
     }),
@@ -455,6 +459,25 @@ describe("README image proxy and passive org icon proxy", () => {
     expect(res.headers.get("Content-Type")).toBe("image/png");
     expect(res.headers.get("X-Icon-Source")).toBe("github-avatar");
   });
+
+  it("auto-caches upstream card previews in D1 at /media/preview/:id", async () => {
+    const pngBytes = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0x00, 0x01]);
+    const spy = vi.spyOn(globalThis, "fetch").mockResolvedValueOnce(
+      new Response(pngBytes, { status: 200, headers: { "Content-Type": "image/png" } }),
+    );
+
+    const first = await get("/media/preview/argus-demo", { method: "HEAD" });
+    expect(first.status).toBe(200);
+    expect(first.headers.get("X-Preview-Cache")).toBe("auto-cached");
+    expect(spy).toHaveBeenCalledTimes(1);
+
+    // Second request (HEAD bypasses edge cache) must hit D1 BLOB with 0 upstream fetches.
+    const second = await get("/media/preview/argus-demo", { method: "HEAD" });
+    expect(second.status).toBe(200);
+    expect(second.headers.get("X-Preview-Cache")).toBe("d1");
+    expect(second.headers.get("Content-Type")).toBe("image/png");
+    expect(spy).toHaveBeenCalledTimes(1);
+  });
 });
 
 describe("Library Store pages", () => {
@@ -473,7 +496,9 @@ describe("Library Store pages", () => {
     // Visual cards show screenshot preview instead of textual summary
     expect(html).toContain('src="/screenshots/shoelace/card-thumb.webp"');
     expect(html).toContain('src="/screenshots/dew/card-thumb.webp"');
+    expect(html).toContain('src="/media/preview/argus-demo"');
     expect(html).toContain('class="card-preview is-wide"');
+    expect(html).toContain(`/assets/site.css?v=${SITE_CSS_HASH}`);
     expect(html).not.toContain("A forward-thinking library of web components");
     // Non-visual utility card keeps textual summary
     expect(html).toContain("Material utility summary text");
@@ -589,8 +614,12 @@ describe("Library Store pages", () => {
     expect(res.headers.get("Location")).toBe("https://packagehub.dev/libraries/dew?x=1");
   });
 
-  it("serves its own assets including brand mark SVG", async () => {
-    expect((await get("/assets/site.css")).headers.get("Content-Type")).toContain("text/css");
+  it("serves its own assets with immutable caching on matching version hash", async () => {
+    const verCss = await get(`/assets/site.css?v=${SITE_CSS_HASH}`);
+    expect(verCss.headers.get("Content-Type")).toContain("text/css");
+    expect(verCss.headers.get("Cache-Control")).toContain("immutable");
+    const unvCss = await get("/assets/site.css");
+    expect(unvCss.headers.get("Cache-Control")).toContain("max-age=300");
     const svg = await (await get("/assets/brand-mark.svg")).text();
     expect(svg).toContain("<svg");
     const fav = await (await get("/favicon.svg")).text();

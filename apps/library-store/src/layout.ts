@@ -1,4 +1,5 @@
-import { BRAND_MARK_SVG } from "./assets";
+import { BRAND_MARK_SVG, FAVICON_HASH, SITE_JS_HASH, THEME_BOOT_HASH } from "./assets";
+import { SITE_CSS_HASH } from "./css";
 import type { Env } from "./env";
 import { esc, ldJson } from "./html";
 
@@ -39,9 +40,9 @@ ${meta.noindex ? '<meta name="robots" content="noindex">' : ""}
 <meta property="og:description" content="${esc(meta.description)}">
 <meta property="og:url" content="${esc(canonical)}">
 <meta property="og:site_name" content="PackageHub Library Store">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/site.css">
-<script src="/assets/theme-boot.js"></script>
+<link rel="icon" href="/favicon.svg?v=${FAVICON_HASH}" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css?v=${SITE_CSS_HASH}">
+<script src="/assets/theme-boot.js?v=${THEME_BOOT_HASH}"></script>
 ${meta.jsonLd.map((d) => `<script type="application/ld+json">${ldJson(d)}</script>`).join("\n")}
 </head>
 <body data-ui-check-page="${meta.pageClass}" data-docs="${esc(env.DOCS_URL)}">
@@ -92,7 +93,7 @@ ${body}
   </div>
   <p class="footer-note">Library facts are read from each library's registry and repository. Downloads come straight from those sources.</p>
 </footer>
-<script src="/assets/site.js" defer></script>
+<script src="/assets/site.js?v=${SITE_JS_HASH}" defer></script>
 </body>
 </html>`;
 }

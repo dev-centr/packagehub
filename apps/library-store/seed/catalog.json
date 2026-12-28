@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T21:34:13.681Z",
+  "generatedAt": "2026-12-28T21:40:55.638Z",
   "site": "https://packagehub.dev",
   "ecosystems": [
     {
@@ -1801,10 +1801,13 @@
         ]
       },
       "cardThumb": {
-        "url": "/screenshots/shoelace/card-thumb.webp",
+        "url": "/screenshots/shoelace/card-thumb.webp?v=4482732e",
+        "staticPath": "/screenshots/shoelace/card-thumb.webp",
         "width": 640,
         "height": 400,
-        "alt": "Shoelace official demo page preview"
+        "alt": "Shoelace official demo page preview",
+        "sourceUrl": "https://shoelace.style/",
+        "sourceHash": "7a667d5ad779b5c450c166fc"
       }
     },
     {
@@ -1972,10 +1975,13 @@
         ]
       },
       "cardThumb": {
-        "url": "/screenshots/webawesome/card-thumb.webp",
+        "url": "/screenshots/webawesome/card-thumb.webp?v=01d7bd20",
+        "staticPath": "/screenshots/webawesome/card-thumb.webp",
         "width": 640,
         "height": 400,
-        "alt": "Web Awesome official demo page preview"
+        "alt": "Web Awesome official demo page preview",
+        "sourceUrl": "https://webawesome.com/",
+        "sourceHash": "2e7bfcb1094920c0eef1fe26"
       }
     },
     {
@@ -2148,10 +2154,13 @@
         ]
       },
       "cardThumb": {
-        "url": "/screenshots/material-web/card-thumb.webp",
+        "url": "/screenshots/material-web/card-thumb.webp?v=32c037fc",
+        "staticPath": "/screenshots/material-web/card-thumb.webp",
         "width": 520,
         "height": 340,
-        "alt": "Animated showcase of Material Web components"
+        "alt": "Animated showcase of Material Web components",
+        "sourceUrl": "https://raw.githubusercontent.com/material-components/material-web/main/docs/images/material-web.gif",
+        "sourceHash": "698048ec627d6dcc5c48907f"
       }
     },
     {
@@ -2319,10 +2328,13 @@
         ]
       },
       "cardThumb": {
-        "url": "/screenshots/spectrum-web-components/card-thumb.webp",
+        "url": "/screenshots/spectrum-web-components/card-thumb.webp?v=ef673ca6",
+        "staticPath": "/screenshots/spectrum-web-components/card-thumb.webp",
         "width": 640,
         "height": 400,
-        "alt": "Spectrum Web Components official demo page preview"
+        "alt": "Spectrum Web Components official demo page preview",
+        "sourceUrl": "https://opensource.adobe.com/spectrum-web-components/",
+        "sourceHash": "76cf7bbb6e97d5104122e378"
       }
     },
     {
@@ -2490,10 +2502,13 @@
         ]
       },
       "cardThumb": {
-        "url": "/screenshots/ionic-core/card-thumb.webp",
+        "url": "/screenshots/ionic-core/card-thumb.webp?v=d7c5a945",
+        "staticPath": "/screenshots/ionic-core/card-thumb.webp",
         "width": 640,
         "height": 400,
-        "alt": "Ionic Core official demo page preview"
+        "alt": "Ionic Core official demo page preview",
+        "sourceUrl": "https://ionicframework.com/docs/components",
+        "sourceHash": "40d73dc4a4cf81eff770d536"
       }
     },
     {
@@ -2666,10 +2681,13 @@
         ]
       },
       "cardThumb": {
-        "url": "/screenshots/fluentui-web-components/card-thumb.webp",
+        "url": "/screenshots/fluentui-web-components/card-thumb.webp?v=41a79b3f",
+        "staticPath": "/screenshots/fluentui-web-components/card-thumb.webp",
         "width": 640,
         "height": 400,
-        "alt": "Fluent UI Web Components official demo page preview"
+        "alt": "Fluent UI Web Components official demo page preview",
+        "sourceUrl": "https://learn.microsoft.com/en-us/fluent-ui/web-components/",
+        "sourceHash": "9c00b4774e74174e6800ebfe"
       }
     },
     {
@@ -2837,10 +2855,13 @@
         ]
       },
       "cardThumb": {
-        "url": "/screenshots/ui5-webcomponents/card-thumb.webp",
+        "url": "/screenshots/ui5-webcomponents/card-thumb.webp?v=61fddba8",
+        "staticPath": "/screenshots/ui5-webcomponents/card-thumb.webp",
         "width": 640,
         "height": 400,
-        "alt": "UI5 Web Components official demo page preview"
+        "alt": "UI5 Web Components official demo page preview",
+        "sourceUrl": "https://ui5.github.io/webcomponents/",
+        "sourceHash": "d282f40c0ae6c9c622f6b6db"
       }
     },
     {
@@ -3008,10 +3029,13 @@
         ]
       },
       "cardThumb": {
-        "url": "/screenshots/carbon-web-components/card-thumb.webp",
+        "url": "/screenshots/carbon-web-components/card-thumb.webp?v=6c5ba40f",
+        "staticPath": "/screenshots/carbon-web-components/card-thumb.webp",
         "width": 640,
         "height": 400,
-        "alt": "Carbon Web Components official demo page preview"
+        "alt": "Carbon Web Components official demo page preview",
+        "sourceUrl": "https://web-components.carbondesignsystem.com/",
+        "sourceHash": "dd1287b423bd43468ae3e457"
       }
     },
     {
@@ -3179,10 +3203,13 @@
         ]
       },
       "cardThumb": {
-        "url": "/screenshots/lcars-47/card-thumb.webp",
+        "url": "/screenshots/lcars-47/card-thumb.webp?v=671cd6bb",
+        "staticPath": "/screenshots/lcars-47/card-thumb.webp",
         "width": 640,
         "height": 400,
-        "alt": "Animated preview of the LCARS-47 component workbench"
+        "alt": "Animated preview of the LCARS-47 component workbench",
+        "sourceUrl": "https://raw.githubusercontent.com/no42-org/lcars-47/main/docs/workbench.gif",
+        "sourceHash": "8baf6c6dfeba79012665a053"
       }
     },
     {
@@ -3350,10 +3377,13 @@
         ]
       },
       "cardThumb": {
-        "url": "/screenshots/kobalte/card-thumb.webp",
+        "url": "/screenshots/kobalte/card-thumb.webp?v=b70f7963",
+        "staticPath": "/screenshots/kobalte/card-thumb.webp",
         "width": 640,
         "height": 400,
-        "alt": "Kobalte official demo page preview"
+        "alt": "Kobalte official demo page preview",
+        "sourceUrl": "https://kobalte.dev/docs/core/overview/introduction",
+        "sourceHash": "1023077a271fba4ef66b7281"
       }
     },
     {
@@ -3521,10 +3551,13 @@
         ]
       },
       "cardThumb": {
-        "url": "/screenshots/ark-ui-solid/card-thumb.webp",
+        "url": "/screenshots/ark-ui-solid/card-thumb.webp?v=84afa979",
+        "staticPath": "/screenshots/ark-ui-solid/card-thumb.webp",
         "width": 640,
         "height": 400,
-        "alt": "Ark UI for Solid official demo page preview"
+        "alt": "Ark UI for Solid official demo page preview",
+        "sourceUrl": "https://ark-ui.com/",
+        "sourceHash": "e3b4173db3f509301c14f0e1"
       }
     },
     {
@@ -3692,10 +3725,13 @@
         ]
       },
       "cardThumb": {
-        "url": "/screenshots/corvu/card-thumb.webp",
+        "url": "/screenshots/corvu/card-thumb.webp?v=78574248",
+        "staticPath": "/screenshots/corvu/card-thumb.webp",
         "width": 640,
         "height": 128,
-        "alt": "corvu unstyled UI primitives for SolidJS"
+        "alt": "corvu unstyled UI primitives for SolidJS",
+        "sourceUrl": "https://corvu.dev/readme/corvu.png",
+        "sourceHash": "863bd63b32c8425ed1239695"
       }
     },
     {
@@ -3862,10 +3898,13 @@
         ]
       },
       "cardThumb": {
-        "url": "/screenshots/suid-material/card-thumb.webp",
+        "url": "/screenshots/suid-material/card-thumb.webp?v=7866fa9a",
+        "staticPath": "/screenshots/suid-material/card-thumb.webp",
         "width": 640,
         "height": 400,
-        "alt": "SUID Material official demo page preview"
+        "alt": "SUID Material official demo page preview",
+        "sourceUrl": "https://suid.dev/",
+        "sourceHash": "428f972d40bb09191e4ba6c0"
       }
     },
     {
@@ -4033,10 +4072,13 @@
         ]
       },
       "cardThumb": {
-        "url": "/screenshots/mui-material/card-thumb.webp",
+        "url": "/screenshots/mui-material/card-thumb.webp?v=988968b0",
+        "staticPath": "/screenshots/mui-material/card-thumb.webp",
         "width": 640,
         "height": 400,
-        "alt": "Material UI official demo page preview"
+        "alt": "Material UI official demo page preview",
+        "sourceUrl": "https://mui.com/material-ui/all-components/",
+        "sourceHash": "1e1123183c2ea936cc26e3c8"
       }
     },
     {
@@ -4209,10 +4251,13 @@
         ]
       },
       "cardThumb": {
-        "url": "/screenshots/radix-themes/card-thumb.webp",
+        "url": "/screenshots/radix-themes/card-thumb.webp?v=72a2560b",
+        "staticPath": "/screenshots/radix-themes/card-thumb.webp",
         "width": 640,
         "height": 400,
-        "alt": "Radix Themes official demo page preview"
+        "alt": "Radix Themes official demo page preview",
+        "sourceUrl": "https://www.radix-ui.com/themes/playground",
+        "sourceHash": "35ab3b8d7417f9597e6ee8a2"
       }
     },
     {
@@ -4380,10 +4425,13 @@
         ]
       },
       "cardThumb": {
-        "url": "/screenshots/chakra-ui/card-thumb.webp",
+        "url": "/screenshots/chakra-ui/card-thumb.webp?v=9dca1837",
+        "staticPath": "/screenshots/chakra-ui/card-thumb.webp",
         "width": 640,
         "height": 400,
-        "alt": "Chakra UI official demo page preview"
+        "alt": "Chakra UI official demo page preview",
+        "sourceUrl": "https://chakra-ui.com/",
+        "sourceHash": "6a427fa28ed655e248594a36"
       }
     },
     {
@@ -4550,10 +4598,13 @@
         ]
       },
       "cardThumb": {
-        "url": "/screenshots/mantine/card-thumb.webp",
+        "url": "/screenshots/mantine/card-thumb.webp?v=37be99da",
+        "staticPath": "/screenshots/mantine/card-thumb.webp",
         "width": 640,
         "height": 400,
-        "alt": "Mantine official demo page preview"
+        "alt": "Mantine official demo page preview",
+        "sourceUrl": "https://mantine.dev/",
+        "sourceHash": "8e37b20aaf2c91d3fde58919"
       }
     },
     {
@@ -4726,10 +4777,13 @@
         ]
       },
       "cardThumb": {
-        "url": "/screenshots/antd/card-thumb.webp",
+        "url": "/screenshots/antd/card-thumb.webp?v=c2c3f7f0",
+        "staticPath": "/screenshots/antd/card-thumb.webp",
         "width": 640,
         "height": 400,
-        "alt": "Ant Design official demo page preview"
+        "alt": "Ant Design official demo page preview",
+        "sourceUrl": "https://ant.design/components/overview/",
+        "sourceHash": "e6c0475868ff9e683f165553"
       }
     },
     {
@@ -4897,10 +4951,13 @@
         ]
       },
       "cardThumb": {
-        "url": "/screenshots/react-aria-components/card-thumb.webp",
+        "url": "/screenshots/react-aria-components/card-thumb.webp?v=3af84324",
+        "staticPath": "/screenshots/react-aria-components/card-thumb.webp",
         "width": 640,
         "height": 400,
-        "alt": "React Aria Components official demo page preview"
+        "alt": "React Aria Components official demo page preview",
+        "sourceUrl": "https://react-aria.adobe.com/",
+        "sourceHash": "d8aafdfaba572a6e08e8e9d8"
       }
     },
     {
@@ -5068,10 +5125,13 @@
         ]
       },
       "cardThumb": {
-        "url": "/screenshots/shadcn-ui-flutter/card-thumb.webp",
+        "url": "/screenshots/shadcn-ui-flutter/card-thumb.webp?v=f7eac4af",
+        "staticPath": "/screenshots/shadcn-ui-flutter/card-thumb.webp",
         "width": 640,
         "height": 400,
-        "alt": "shadcn_ui official demo page preview"
+        "alt": "shadcn_ui official demo page preview",
+        "sourceUrl": "https://mariuti.com/flutter-shadcn-ui/",
+        "sourceHash": "ad96f7c2f7eb95070327b26c"
       }
     },
     {
@@ -5240,10 +5300,13 @@
         ]
       },
       "cardThumb": {
-        "url": "/screenshots/fluent-ui-flutter/card-thumb.webp",
+        "url": "/screenshots/fluent-ui-flutter/card-thumb.webp?v=29e8785b",
+        "staticPath": "/screenshots/fluent-ui-flutter/card-thumb.webp",
         "width": 640,
         "height": 440,
-        "alt": "Fluent UI for Flutter example app showcase"
+        "alt": "Fluent UI for Flutter example app showcase",
+        "sourceUrl": "https://raw.githubusercontent.com/bdlukaa/fluent_ui/master/images/example-showcase.png",
+        "sourceHash": "d6ff58a2794fae642dbe5d46"
       }
     },
     {
@@ -5411,10 +5474,13 @@
         ]
       },
       "cardThumb": {
-        "url": "/screenshots/macos-ui/card-thumb.webp",
+        "url": "/screenshots/macos-ui/card-thumb.webp?v=130d0e16",
+        "staticPath": "/screenshots/macos-ui/card-thumb.webp",
         "width": 640,
         "height": 400,
-        "alt": "macos_ui official demo page preview"
+        "alt": "macos_ui official demo page preview",
+        "sourceUrl": "https://macosui.dev/",
+        "sourceHash": "1e3bf6296e14907287bbe880"
       }
     },
     {
@@ -5582,10 +5648,13 @@
         ]
       },
       "cardThumb": {
-        "url": "/screenshots/forui/card-thumb.webp",
+        "url": "/screenshots/forui/card-thumb.webp?v=10abeda7",
+        "staticPath": "/screenshots/forui/card-thumb.webp",
         "width": 640,
         "height": 320,
-        "alt": "Forui minimalist Flutter UI library showcase"
+        "alt": "Forui minimalist Flutter UI library showcase",
+        "sourceUrl": "https://raw.githubusercontent.com/forus-labs/forui/main/docs/public/banners/banner-text-130226.png",
+        "sourceHash": "5e6ef288f5cda0c0aef4fd53"
       }
     },
     {
@@ -5763,10 +5832,13 @@
         ]
       },
       "cardThumb": {
-        "url": "/screenshots/getwidget/card-thumb.webp",
+        "url": "/screenshots/getwidget/card-thumb.webp?v=f401fc83",
+        "staticPath": "/screenshots/getwidget/card-thumb.webp",
         "width": 640,
         "height": 400,
-        "alt": "GetWidget official demo page preview"
+        "alt": "GetWidget official demo page preview",
+        "sourceUrl": "https://docs.getwidget.dev/",
+        "sourceHash": "6917235969f3ed9f7b50d013"
       }
     },
     {
@@ -5935,10 +6007,13 @@
         ]
       },
       "cardThumb": {
-        "url": "/screenshots/yaru/card-thumb.webp",
+        "url": "/screenshots/yaru/card-thumb.webp?v=2f8ccbe8",
+        "staticPath": "/screenshots/yaru/card-thumb.webp",
         "width": 640,
         "height": 440,
-        "alt": "Yaru Ubuntu-style Flutter widgets"
+        "alt": "Yaru Ubuntu-style Flutter widgets",
+        "sourceUrl": "https://raw.githubusercontent.com/ubuntu/yaru.dart/main/.github/images/screenshot.png",
+        "sourceHash": "719fbf25bbf4a6f3ba298c13"
       }
     },
     {
@@ -6099,10 +6174,13 @@
         ]
       },
       "cardThumb": {
-        "url": "/screenshots/fluentui-qml/card-thumb.webp",
+        "url": "/screenshots/fluentui-qml/card-thumb.webp?v=3d17298c",
+        "staticPath": "/screenshots/fluentui-qml/card-thumb.webp",
         "width": 640,
         "height": 415,
-        "alt": "FluentUI for QML demo application"
+        "alt": "FluentUI for QML demo application",
+        "sourceUrl": "https://raw.githubusercontent.com/zhuzichu520/FluentUI/main/doc/preview/demo_large.png",
+        "sourceHash": "91e17645917c2aef0410e3ee"
       }
     },
     {
@@ -6260,10 +6338,13 @@
         ]
       },
       "cardThumb": {
-        "url": "/screenshots/kirigami/card-thumb.webp",
+        "url": "/screenshots/kirigami/card-thumb.webp?v=df5b65b7",
+        "staticPath": "/screenshots/kirigami/card-thumb.webp",
         "width": 640,
         "height": 400,
-        "alt": "Kirigami official demo page preview"
+        "alt": "Kirigami official demo page preview",
+        "sourceUrl": "https://develop.kde.org/frameworks/kirigami/",
+        "sourceHash": "a78e1bd1876345717a5dc4eb"
       }
     },
     {
@@ -6409,10 +6490,13 @@
         ]
       },
       "cardThumb": {
-        "url": "/screenshots/lirios-fluid/card-thumb.webp",
+        "url": "/screenshots/lirios-fluid/card-thumb.webp?v=dc37d148",
+        "staticPath": "/screenshots/lirios-fluid/card-thumb.webp",
         "width": 640,
         "height": 440,
-        "alt": "Liri Fluid Material Design QML components demo"
+        "alt": "Liri Fluid Material Design QML components demo",
+        "sourceUrl": "https://raw.githubusercontent.com/lirios/fluid/develop/.github/demo.png",
+        "sourceHash": "2da27850081f203a674af818"
       }
     },
     {
@@ -6573,10 +6657,13 @@
         ]
       },
       "cardThumb": {
-        "url": "/screenshots/qaterial/card-thumb.webp",
+        "url": "/screenshots/qaterial/card-thumb.webp?v=f2155318",
+        "staticPath": "/screenshots/qaterial/card-thumb.webp",
         "width": 640,
         "height": 400,
-        "alt": "Qaterial official demo page preview"
+        "alt": "Qaterial official demo page preview",
+        "sourceUrl": "https://olivierldff.github.io/Qaterial/",
+        "sourceHash": "eff484a90c68518d2db4d671"
       }
     },
     {
@@ -6754,10 +6841,13 @@
         ]
       },
       "cardThumb": {
-        "url": "/screenshots/dew/card-thumb.webp",
+        "url": "/screenshots/dew/card-thumb.webp?v=b6323504",
+        "staticPath": "/screenshots/dew/card-thumb.webp",
         "width": 640,
         "height": 197,
-        "alt": "dew rendered via headless SoftwareBackend"
+        "alt": "dew rendered via headless SoftwareBackend",
+        "sourceUrl": "local:dew",
+        "sourceHash": "68dd879679e0f9ddf6340efd"
       }
     },
     {
@@ -6935,10 +7025,13 @@
         ]
       },
       "cardThumb": {
-        "url": "/screenshots/dui/card-thumb.webp",
+        "url": "/screenshots/dui/card-thumb.webp?v=224513b9",
+        "staticPath": "/screenshots/dui/card-thumb.webp",
         "width": 640,
         "height": 197,
-        "alt": "dui rendered via headless SoftwareBackend"
+        "alt": "dui rendered via headless SoftwareBackend",
+        "sourceUrl": "local:dui",
+        "sourceHash": "a4fb65396c7d2daf59ba1d89"
       }
     },
     {
@@ -7116,10 +7209,13 @@
         ]
       },
       "cardThumb": {
-        "url": "/screenshots/fluid/card-thumb.webp",
+        "url": "/screenshots/fluid/card-thumb.webp?v=ec7e1801",
+        "staticPath": "/screenshots/fluid/card-thumb.webp",
         "width": 640,
         "height": 440,
-        "alt": "Hello Fluid declarative D GUI showcase"
+        "alt": "Hello Fluid declarative D GUI showcase",
+        "sourceUrl": "https://raw.githubusercontent.com/Samerion/Fluid/6ec33e272fa9800f522651d0a13e2dd79180a97a/resources/hello-fluid.png",
+        "sourceHash": "575991631b48966d681363a0"
       }
     },
     {
@@ -7291,10 +7387,13 @@
         ]
       },
       "cardThumb": {
-        "url": "/screenshots/dlangui/card-thumb.webp",
+        "url": "/screenshots/dlangui/card-thumb.webp?v=22af46fb",
+        "staticPath": "/screenshots/dlangui/card-thumb.webp",
         "width": 640,
         "height": 440,
-        "alt": "DlangUI widget showcase on Windows"
+        "alt": "DlangUI widget showcase on Windows",
+        "sourceUrl": "https://buggins.github.io/dlangui/screenshots/screenshot-example1-windows.png",
+        "sourceHash": "cdd1ee154a75a6ccf92e4e71"
       }
     }
   ]

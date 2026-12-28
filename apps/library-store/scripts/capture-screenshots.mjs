@@ -18,6 +18,7 @@ import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseKdl } from "./kdl-lite.mjs";
+import { ensureCardThumb } from "./thumb-lib.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const appDir = join(here, "..");
@@ -138,6 +139,13 @@ function writeManifest(libId, entries) {
   const dir = join(shotsRoot, libId);
   mkdirSync(dir, { recursive: true });
   writeFileSync(join(dir, "manifest.json"), JSON.stringify(entries, null, 2) + "\n", "utf8");
+  if (entries.length > 0) {
+    try {
+      ensureCardThumb(libId, entries[0], { appDir, force: true });
+    } catch (err) {
+      console.warn(`warn  ${libId.padEnd(26)} card thumb generation skipped: ${err.message}`);
+    }
+  }
 }
 
 function hasValidManifest(libId) {

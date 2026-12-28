@@ -15,9 +15,12 @@ import { resolveIdentitySlot, sha256Hex, validateIdentityDoc } from "./identity"
 const MAX_IMAGE_BYTES = 10 * 1024 * 1024;
 const MAX_ORG_ICON_BYTES = 512 * 1024;
 const MAX_IDENTITY_BYTES = 256 * 1024;
+const MAX_PREVIEW_BYTES = 2 * 1024 * 1024;
+const MAX_PREVIEW_D1_BYTES = 1024 * 1024;
 const HASH_RE = /^[0-9a-f]{24}$/;
 const PUBLISHER_ID_RE = /^[a-z0-9][a-z0-9._-]{0,79}$/i;
 const CACHE_CONTROL = "public, max-age=86400, stale-while-revalidate=604800";
+const PREVIEW_CACHE_CONTROL = "public, max-age=604800, stale-while-revalidate=2592000";
 
 const EXT_MIME: Record<string, string> = {
   ".svg": "image/svg+xml",
@@ -336,6 +339,182 @@ export async function handleOrgIcon(
       "X-Icon-Source": resolvedVia,
       "X-Icon-SHA256": fetched.sha256,
     }),
+  });
+  if (cache && req.method === "GET") {
+    const cacheable = res.clone();
+    if (ctx && typeof ctx.waitUntil === "function") ctx.waitUntil(cache.put(cacheKey, cacheable));
+    else await cache.put(cacheKey, cacheable);
+  }
+  return res;
+}
+
+interface PreviewCacheRow {
+  source_url: string;
+  source_hash: string;
+  content_type: string;
+  width: number;
+  height: number;
+  bytes: ArrayBuffer | Uint8Array | number[] | null;
+  static_path: string;
+}
+
+function toUint8Array(raw: PreviewCacheRow["bytes"]): Uint8Array | null {
+  if (!raw) return null;
+  if (raw instanceof Uint8Array) return raw.byteLength > 0 ? raw : null;
+  if (raw instanceof ArrayBuffer) return raw.byteLength > 0 ? new Uint8Array(raw) : null;
+  if (Array.isArray(raw) && raw.length > 0) return new Uint8Array(raw);
+  return null;
+}
+
+/**
+ * Serve and automatically cache downsized card preview thumbnails (`/media/preview/:id`).
+ * Checks Cloudflare Edge Cache -> D1 `preview_cache` (BLOB or static redirect) -> upstream screenshot
+ * (SSRF-checked, fetched with Cloudflare image resize hints, and persisted in D1 `preview_cache`).
+ */
+export async function handleCardPreview(
+  req: Request,
+  env: Env,
+  libraryId: string,
+  ctx?: ExecutionContext,
+): Promise<Response> {
+  if (!PUBLISHER_ID_RE.test(libraryId)) {
+    return new Response("Not found", { status: 404 });
+  }
+
+  const cache = typeof caches !== "undefined" ? (caches as unknown as { default?: Cache }).default : undefined;
+  const cacheKey = new Request(`https://packagehub.dev/media/preview/${encodeURIComponent(libraryId)}`, {
+    method: "GET",
+  });
+  if (cache && req.method === "GET") {
+    const hit = await cache.match(cacheKey);
+    if (hit) return hit;
+  }
+
+  const cached = await env.DB.prepare(
+    "SELECT source_url, source_hash, content_type, width, height, bytes, static_path FROM preview_cache WHERE library_id = ?1",
+  )
+    .bind(libraryId)
+    .first<PreviewCacheRow>();
+
+  if (cached) {
+    const blob = toUint8Array(cached.bytes);
+    if (blob) {
+      const bodyCopy = new Uint8Array(blob.byteLength);
+      bodyCopy.set(blob);
+      const res = new Response(req.method === "HEAD" ? null : bodyCopy, {
+        status: 200,
+        headers: {
+          "Content-Type": cached.content_type || "image/webp",
+          "Cache-Control": PREVIEW_CACHE_CONTROL,
+          "X-Content-Type-Options": "nosniff",
+          "Access-Control-Allow-Origin": "*",
+          "X-Preview-Cache": "d1",
+        },
+      });
+      if (cache && req.method === "GET") {
+        const cacheable = res.clone();
+        if (ctx && typeof ctx.waitUntil === "function") ctx.waitUntil(cache.put(cacheKey, cacheable));
+        else await cache.put(cacheKey, cacheable);
+      }
+      return res;
+    }
+    if (cached.static_path && cached.static_path.startsWith("/")) {
+      return new Response(null, {
+        status: 302,
+        headers: { Location: cached.static_path, "Cache-Control": "public, max-age=3600" },
+      });
+    }
+  }
+
+  const libRow = await env.DB.prepare("SELECT screenshots_json FROM libraries WHERE id = ?1")
+    .bind(libraryId)
+    .first<{ screenshots_json: string }>();
+  if (!libRow?.screenshots_json) return new Response("Not found", { status: 404 });
+
+  let firstShot: { url?: string; width?: number; height?: number } | undefined;
+  try {
+    const parsed = JSON.parse(libRow.screenshots_json);
+    if (Array.isArray(parsed)) firstShot = parsed.find((s) => s && typeof s.url === "string" && s.url);
+  } catch {}
+  if (!firstShot?.url) return new Response("Not found", { status: 404 });
+
+  if (firstShot.url.startsWith("/")) {
+    return new Response(null, {
+      status: 302,
+      headers: { Location: firstShot.url, "Cache-Control": "public, max-age=3600" },
+    });
+  }
+
+  let target: URL;
+  try {
+    target = new URL(firstShot.url);
+  } catch {
+    return new Response("Bad upstream screenshot URL", { status: 502 });
+  }
+  if ((target.protocol !== "https:" && target.protocol !== "http:") || isDisallowedHost(target.hostname)) {
+    return new Response("Forbidden upstream screenshot URL", { status: 403 });
+  }
+
+  let upstream: Response;
+  try {
+    const init: RequestInit & { cf?: Record<string, unknown> } = {
+      method: "GET",
+      redirect: "follow",
+      headers: {
+        "User-Agent": "PackageHub-Preview-Proxy/1.0 (+https://packagehub.dev)",
+        Accept: "image/webp,image/avif,image/png,image/*,*/*;q=0.5",
+      },
+      cf: {
+        image: { width: 640, height: 400, fit: "cover", gravity: "top", format: "webp", quality: 82 },
+      },
+    };
+    upstream = await fetch(target.toString(), init);
+  } catch {
+    return new Response("Upstream screenshot fetch failed", { status: 502 });
+  }
+
+  if (!upstream.ok) {
+    return new Response("Upstream screenshot unavailable", { status: upstream.status === 404 ? 404 : 502 });
+  }
+  const clHeader = upstream.headers.get("Content-Length");
+  if (clHeader && Number(clHeader) > MAX_PREVIEW_BYTES) {
+    return new Response("Preview too large", { status: 413 });
+  }
+
+  const body = await upstream.arrayBuffer();
+  if (body.byteLength > MAX_PREVIEW_BYTES) {
+    return new Response("Preview too large", { status: 413 });
+  }
+  let contentType = inferImageContentType(upstream.headers.get("Content-Type"), new URL(upstream.url || target.toString()));
+  if (!contentType && sniffSvg(body)) contentType = "image/svg+xml";
+  if (!contentType) return new Response("Unsupported preview media type", { status: 415 });
+
+  if (body.byteLength <= MAX_PREVIEW_D1_BYTES) {
+    const sourceHash = (await sha256Hex(target.toString().length ? new TextEncoder().encode(target.toString()) : body)).slice(0, 24);
+    const bytes = new Uint8Array(body);
+    await env.DB.prepare(
+      `INSERT OR REPLACE INTO preview_cache (library_id, source_url, source_hash, content_type, width, height, bytes, static_path, updated_at)
+       VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, '', ?8)`,
+    )
+      .bind(
+        libraryId,
+        target.toString(),
+        sourceHash,
+        contentType,
+        Number(firstShot.width) || 640,
+        Number(firstShot.height) || 400,
+        bytes,
+        new Date().toISOString(),
+      )
+      .run();
+  }
+
+  const res = new Response(req.method === "HEAD" ? null : body, {
+    status: 200,
+    headers: {
+      ...imageHeaders(contentType, { "X-Preview-Cache": "auto-cached" }),
+      "Cache-Control": PREVIEW_CACHE_CONTROL,
+    },
   });
   if (cache && req.method === "GET") {
     const cacheable = res.clone();

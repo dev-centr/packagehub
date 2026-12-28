@@ -1,15 +1,17 @@
 import { API_BASE, handleApi } from "./api";
-import { BRAND_MARK_SVG, FAVICON_SVG, SITE_JS, THEME_BOOT_JS } from "./assets";
-import { SITE_CSS } from "./css";
+import { BRAND_MARK_HASH, BRAND_MARK_SVG, FAVICON_HASH, FAVICON_SVG, SITE_JS, SITE_JS_HASH, THEME_BOOT_HASH, THEME_BOOT_JS } from "./assets";
+import { SITE_CSS, SITE_CSS_HASH } from "./css";
 import type { Env } from "./env";
 import { iconGuidePage } from "./icon-guide";
-import { handleMediaImage, handleOrgIcon } from "./media";
+import { handleCardPreview, handleMediaImage, handleOrgIcon } from "./media";
 import { homePage, libraryPage, notFoundPage, robotsTxt, sitemapXml } from "./pages";
 
 export type { Env } from "./env";
 
-function asset(body: string, type: string): Response {
-  return new Response(body, { headers: { "Content-Type": type, "Cache-Control": "public, max-age=3600" } });
+function asset(body: string, type: string, url: URL, expectedHash: string): Response {
+  const versioned = url.searchParams.get("v") === expectedHash;
+  const cacheControl = versioned ? "public, max-age=31536000, immutable" : "public, max-age=300, must-revalidate";
+  return new Response(body, { headers: { "Content-Type": type, "Cache-Control": cacheControl, ETag: `"${expectedHash}"` } });
 }
 
 export default {
@@ -27,15 +29,17 @@ export default {
     if (path === "/icons" || path === "/icons/") return iconGuidePage(env);
     if (path === "/robots.txt") return robotsTxt(env);
     if (path === "/sitemap.xml") return sitemapXml(env);
-    if (path === "/assets/site.css") return asset(SITE_CSS, "text/css; charset=utf-8");
-    if (path === "/assets/site.js") return asset(SITE_JS, "text/javascript; charset=utf-8");
-    if (path === "/assets/theme-boot.js") return asset(THEME_BOOT_JS, "text/javascript; charset=utf-8");
-    if (path === "/assets/brand-mark.svg") return asset(BRAND_MARK_SVG, "image/svg+xml");
-    if (path === "/favicon.svg" || path === "/favicon.ico") return asset(FAVICON_SVG, "image/svg+xml");
+    if (path === "/assets/site.css") return asset(SITE_CSS, "text/css; charset=utf-8", url, SITE_CSS_HASH);
+    if (path === "/assets/site.js") return asset(SITE_JS, "text/javascript; charset=utf-8", url, SITE_JS_HASH);
+    if (path === "/assets/theme-boot.js") return asset(THEME_BOOT_JS, "text/javascript; charset=utf-8", url, THEME_BOOT_HASH);
+    if (path === "/assets/brand-mark.svg") return asset(BRAND_MARK_SVG, "image/svg+xml", url, BRAND_MARK_HASH);
+    if (path === "/favicon.svg" || path === "/favicon.ico") return asset(FAVICON_SVG, "image/svg+xml", url, FAVICON_HASH);
     const media = /^\/media\/img\/([0-9a-f]{24})$/.exec(path);
     if (media) return handleMediaImage(req, env, media[1], ctx);
     const orgIcon = /^\/media\/org-icon\/([^/]+)$/.exec(path);
     if (orgIcon) return handleOrgIcon(req, env, decodeURIComponent(orgIcon[1]), ctx);
+    const preview = /^\/media\/preview\/([^/]+)$/.exec(path);
+    if (preview) return handleCardPreview(req, env, decodeURIComponent(preview[1]), ctx);
     const m = /^\/libraries\/([^/]+)\/?$/.exec(path);
     if (m) return libraryPage(env, decodeURIComponent(m[1]), req, url);
     return notFoundPage(env);

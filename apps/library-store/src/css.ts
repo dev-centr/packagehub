@@ -1,3 +1,5 @@
+import { shortHash } from "./hash";
+
 export const SITE_CSS = `
 :root {
   color-scheme: light;
@@ -23,6 +25,7 @@ export const SITE_CSS = `
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.55 var(--font); }
 a { color: var(--link); text-underline-offset: 2px; }
+img { max-width: 100%; height: auto; }
 a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 code, pre { font-family: var(--mono); font-size: 0.92em; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -103,9 +106,9 @@ main { max-width: 1200px; margin: 0 auto; padding: 24px 16px 48px; }
 .tier-pill { font-size: 0.72rem; font-weight: 600; padding: 1px 7px; border-radius: 999px; white-space: nowrap; }
 .tier-rising { background: var(--rising-soft); color: var(--rising); border: 1px solid var(--rising); }
 .tier-solid { background: var(--solid-soft); color: var(--solid); border: 1px solid var(--solid); }
-.card-preview { display: block; border-radius: 7px; overflow: hidden; border: 1px solid var(--border); background: var(--surface-2); aspect-ratio: 16 / 10; line-height: 0; }
-.card-preview img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: top center; transition: transform 0.18s ease; }
-.card-preview.is-wide img { height: auto; object-fit: contain; object-position: top center; }
+.card-preview { display: block; width: 100%; max-width: 100%; min-width: 0; border-radius: 7px; overflow: hidden; border: 1px solid var(--border); background: var(--surface-2); aspect-ratio: 16 / 10; line-height: 0; }
+.card-preview img { width: 100%; max-width: 100%; height: 100%; display: block; object-fit: cover; object-position: top center; transition: transform 0.18s ease; }
+.card-preview.is-wide img { width: 100%; max-width: 100%; height: auto; object-fit: contain; object-position: top center; }
 .card-preview:hover img { transform: scale(1.025); }
 .card-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; }
 .badge-verified { background: var(--verified-soft); border-color: var(--verified); color: var(--verified); text-decoration: none; }
@@ -648,3 +651,5 @@ th { font-size: 0.88rem; color: var(--muted); }
   .library-title-row { align-items: flex-start; gap: 12px; }
 }
 `;
+
+export const SITE_CSS_HASH = shortHash(SITE_CSS);

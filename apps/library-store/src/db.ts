@@ -12,7 +12,7 @@ import type {
   ReadmeVariantContent,
   ReadmeVariantMeta,
 } from "./model";
-import { normalizeRating } from "./ratings";
+import { isVisualKind, normalizeRating } from "./ratings";
 
 type Row = Record<string, unknown>;
 
@@ -26,7 +26,7 @@ function json<T>(v: unknown, fallback: T): T {
 }
 
 const CARD_SELECT = `l.id, l.name, l.summary, l.ecosystem, l.kind, l.collections_json, l.tags_json,
-  l.icon, l.card_thumb_json, l.rating_overall, l.rating_json, l.publisher_id,
+  l.icon, l.card_thumb_json, l.screenshots_json, l.rating_overall, l.rating_json, l.publisher_id,
   l.registries_json, l.latest_version, l.license, l.featured,
   p.name AS pub_name, p.url AS pub_url, p.icon_source_kind AS pub_icon_kind,
   p.icon_source_url AS pub_icon_source_url, p.icon_resolved_url AS pub_icon_resolved_url`;
@@ -53,12 +53,24 @@ function buildPublisher(r: Row): PublisherSummary | null {
 
 function buildPreview(r: Row): CardPreview | null {
   const raw = json<Partial<CardPreview> | null>(r.card_thumb_json, null);
-  if (!raw || typeof raw.url !== "string" || !raw.url) return null;
+  if (raw && typeof raw.url === "string" && raw.url) {
+    return {
+      url: raw.url,
+      width: Number(raw.width) || 640,
+      height: Number(raw.height) || 400,
+      alt: String(raw.alt ?? `${String(r.name ?? "")} screenshot preview`),
+    };
+  }
+  const kind = String(r.kind ?? "component");
+  if (!isVisualKind(kind)) return null;
+  const shots = json<{ url?: string; width?: number; height?: number; alt?: string; label?: string }[]>(r.screenshots_json, []);
+  const first = shots.find((s) => s && typeof s.url === "string" && s.url);
+  if (!first?.url) return null;
   return {
-    url: raw.url,
-    width: Number(raw.width) || 640,
-    height: Number(raw.height) || 400,
-    alt: String(raw.alt ?? `${String(r.name ?? "")} screenshot preview`),
+    url: `/media/preview/${encodeURIComponent(String(r.id))}`,
+    width: Number(first.width) || 640,
+    height: Number(first.height) || 400,
+    alt: String(first.alt ?? first.label ?? `${String(r.name ?? "")} screenshot preview`),
   };
 }
 

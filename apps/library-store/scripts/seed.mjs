@@ -16,6 +16,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseKdl } from "./kdl-lite.mjs";
+import { ensureCardThumb } from "./thumb-lib.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const appDir = join(here, "..");
@@ -207,23 +208,48 @@ function computeRating(raw, kind) {
   };
 }
 
-function buildCardThumb(captured, curatedScreenshots, name) {
+function buildCardThumb(libId, captured, curatedScreenshots, name) {
   const firstCap = captured[0];
+  if (firstCap?.url && String(firstCap.url).startsWith("/")) {
+    try {
+      const ensured = ensureCardThumb(libId, firstCap, { appDir });
+      if (ensured) {
+        return {
+          url: ensured.url,
+          staticPath: ensured.staticPath,
+          width: ensured.width,
+          height: ensured.height,
+          alt: String(firstCap.alt ?? firstCap.label ?? `${name} screenshot preview`),
+          sourceUrl: ensured.sourceUrl,
+          sourceHash: ensured.sourceHash,
+        };
+      }
+    } catch (err) {
+      console.warn(`warn  ${libId.padEnd(26)} auto thumb skipped: ${err.message}`);
+    }
+  }
   if (firstCap?.thumbUrl) {
+    const v = firstCap.thumbHash ? `?v=${firstCap.thumbHash}` : "";
     return {
-      url: String(firstCap.thumbUrl),
+      url: `${firstCap.thumbUrl}${v}`,
+      staticPath: String(firstCap.thumbUrl),
       width: Number(firstCap.thumbWidth) || 640,
       height: Number(firstCap.thumbHeight) || 400,
       alt: String(firstCap.alt ?? firstCap.label ?? `${name} screenshot preview`),
+      sourceUrl: String(firstCap.sourceUrl ?? firstCap.url ?? ""),
+      sourceHash: String(firstCap.thumbHash ?? ""),
     };
   }
   const fallback = firstCap || curatedScreenshots?.[0];
   if (fallback?.url) {
     return {
       url: String(fallback.url),
+      staticPath: String(fallback.url).startsWith("/") ? String(fallback.url) : "",
       width: Number(fallback.width) || 640,
       height: Number(fallback.height) || 400,
       alt: String(fallback.alt ?? fallback.label ?? `${name} screenshot preview`),
+      sourceUrl: String(fallback.sourceUrl ?? fallback.url ?? ""),
+      sourceHash: "",
     };
   }
   return null;
@@ -923,7 +949,7 @@ async function readLibrary(lib, mirroredIcons = {}) {
     publisherId,
     ratingOverall: ratingInfo.overall,
     rating: ratingInfo.json,
-    cardThumb: buildCardThumb(captured, mergedShots, lib.name),
+    cardThumb: buildCardThumb(lib.id, captured, mergedShots, lib.name),
     featured: lib.featured,
     collections: lib.collections,
     tags: lib.tags,
@@ -1008,6 +1034,21 @@ function buildSql(catalog) {
         `updated_at = CASE WHEN libraries.content_hash = excluded.content_hash THEN libraries.updated_at ELSE excluded.updated_at END, ` +
         `${updates};`,
     );
+    if (l.cardThumb?.staticPath) {
+      lines.push(
+        `INSERT OR REPLACE INTO preview_cache (library_id, source_url, source_hash, content_type, width, height, bytes, static_path, updated_at) VALUES (${[
+          l.id,
+          l.cardThumb.sourceUrl || l.cardThumb.staticPath,
+          l.cardThumb.sourceHash || "",
+          "image/webp",
+          Number(l.cardThumb.width) || 640,
+          Number(l.cardThumb.height) || 400,
+          null,
+          l.cardThumb.staticPath,
+          now,
+        ].map(q).join(", ")});`,
+      );
+    }
     lines.push(`DELETE FROM library_readmes WHERE library_id = ${q(l.id)};`);
     for (const r of l.readmes ?? []) {
       lines.push(
@@ -1057,7 +1098,7 @@ if (offline) {
       publisherId,
       ratingOverall: ratingInfo.overall,
       rating: ratingInfo.json,
-      cardThumb: buildCardThumb(captured, mergedShots, c.name),
+      cardThumb: buildCardThumb(old.id, captured, mergedShots, c.name),
       featured: c.featured,
       collections: c.collections,
       tags: c.tags,
@@ -1106,7 +1147,7 @@ if (offline) {
         publisherId,
         ratingOverall: ratingInfo.overall,
         rating: ratingInfo.json,
-        cardThumb: buildCardThumb(captured, mergedShots, lib.name),
+        cardThumb: buildCardThumb(lib.id, captured, mergedShots, lib.name),
         icon: mirroredIcons[lib.id]?.url || lib.icon || old.icon || "",
         demos: lib.demos ?? old.demos ?? [],
         examples: lib.examples ?? old.examples ?? [],
