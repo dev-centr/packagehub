@@ -263,7 +263,7 @@ function ratingsPanel(lib: LibraryDetails): string {
   const axesHtml = lib.rating.axes
     .map(
       (a) => `<div class="rating-axis">
-        <div class="rating-axis-head"><span>${esc(a.label)}</span><strong>${esc(a.score.toFixed(1))}</strong></div>
+        <div class="rating-axis-head"><span>${esc(a.label)}</span> <strong>${esc(a.score.toFixed(1))}</strong></div>
         <meter class="axis-meter" min="0" max="5" low="3" high="4.3" optimum="5" value="${esc(a.score.toFixed(1))}">${esc(a.score.toFixed(1))} out of 5</meter>
       </div>`,
     )
@@ -275,8 +275,7 @@ function ratingsPanel(lib: LibraryDetails): string {
   </div>
   <div class="rating-card-score">
     ${renderStarsSvg(lib.rating.overall, `detail-${lib.id}`, "md")}
-    <span class="rating-big">${esc(lib.rating.overall.toFixed(1))}</span>
-    <span class="rating-outof">/ 5</span>
+    <span class="rating-value"><span class="rating-big">${esc(lib.rating.overall.toFixed(1))}</span> <span class="rating-outof">/ 5</span></span>
   </div>
   <div class="rating-axes">${axesHtml}</div>
 </section>`;
@@ -493,7 +492,7 @@ export async function libraryPage(env: Env, id: string, req?: Request, url?: URL
       : "";
     factRows.push([
       "Publisher",
-      `<span class="fact-publisher">${iconHtml}<a href="/${qs({ publisher: p.id })}">${esc(p.name)}</a>${verifyBadge}</span>`,
+      `<span class="fact-publisher">${iconHtml ? `${iconHtml} ` : ""}<a href="/${qs({ publisher: p.id })}">${esc(p.name)}</a>${verifyBadge}</span>`,
     ]);
   }
   factRows.push(
