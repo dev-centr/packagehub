@@ -15,6 +15,7 @@
     "seed:local": "node scripts/seed.mjs --apply local",
     "seed:remote": "node scripts/seed.mjs --apply remote",
     "screenshots": "node scripts/capture-screenshots.mjs",
+    "thumbs": "node scripts/generate-card-thumbs.mjs",
     "icons": "node scripts/fetch-icons.mjs",
     "deploy": "wrangler deploy"
   },

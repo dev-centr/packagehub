@@ -1,9 +1,9 @@
 import { API_BASE, handleApi } from "./api";
-import { FAVICON_SVG, SITE_JS, THEME_BOOT_JS } from "./assets";
+import { BRAND_MARK_SVG, FAVICON_SVG, SITE_JS, THEME_BOOT_JS } from "./assets";
 import { SITE_CSS } from "./css";
 import type { Env } from "./env";
 import { iconGuidePage } from "./icon-guide";
-import { handleMediaImage } from "./media";
+import { handleMediaImage, handleOrgIcon } from "./media";
 import { homePage, libraryPage, notFoundPage, robotsTxt, sitemapXml } from "./pages";
 
 export type { Env } from "./env";
@@ -30,9 +30,12 @@ export default {
     if (path === "/assets/site.css") return asset(SITE_CSS, "text/css; charset=utf-8");
     if (path === "/assets/site.js") return asset(SITE_JS, "text/javascript; charset=utf-8");
     if (path === "/assets/theme-boot.js") return asset(THEME_BOOT_JS, "text/javascript; charset=utf-8");
+    if (path === "/assets/brand-mark.svg") return asset(BRAND_MARK_SVG, "image/svg+xml");
     if (path === "/favicon.svg" || path === "/favicon.ico") return asset(FAVICON_SVG, "image/svg+xml");
     const media = /^\/media\/img\/([0-9a-f]{24})$/.exec(path);
     if (media) return handleMediaImage(req, env, media[1], ctx);
+    const orgIcon = /^\/media\/org-icon\/([^/]+)$/.exec(path);
+    if (orgIcon) return handleOrgIcon(req, env, decodeURIComponent(orgIcon[1]), ctx);
     const m = /^\/libraries\/([^/]+)\/?$/.exec(path);
     if (m) return libraryPage(env, decodeURIComponent(m[1]), req, url);
     return notFoundPage(env);

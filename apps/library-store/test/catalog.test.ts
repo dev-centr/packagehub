@@ -1,6 +1,7 @@
 import { env } from "cloudflare:workers";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import type { Env } from "../src/env";
+import { sha256Hex } from "../src/identity";
 import worker from "../src/index";
 import { readmeImageHash } from "../src/media";
 
@@ -12,10 +13,12 @@ const lib = (id: string, over: Record<string, unknown> = {}) => ({
   name: id,
   summary: `${id} summary`,
   ecosystem: "web",
+  kind: "component",
   featured: 0,
   license: "MIT",
   repo: `https://github.com/example/${id}`,
   latest_version: "1.2.3",
+  latest_published_at: "2026-10-01T00:00:00.000Z",
   download_json: JSON.stringify({ url: `https://registry.npmjs.org/${id}/-/${id}-1.2.3.tgz`, kind: "registry-tarball", label: "Download 1.2.3 (.tgz)" }),
   registries_json: JSON.stringify([{ registry: "npm", name: id, url: `https://www.npmjs.com/package/${id}` }]),
   collections_json: JSON.stringify(["web-components"]),
@@ -26,11 +29,17 @@ const lib = (id: string, over: Record<string, unknown> = {}) => ({
     { version: "1.2.2", download: `https://registry.npmjs.org/${id}/-/${id}-1.2.2.tgz` },
   ]),
   facts_json: JSON.stringify({ sources: ["npm", "GitHub"], fetchedAt: "2026-12-15T06:00:00.000Z" }),
+  card_thumb_json: "null",
+  rating_overall: 0,
+  rating_json: "null",
+  publisher_id: "",
   revision: "100",
   ...over,
 });
 
 let logoHash = "";
+const VERIFIED_SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="#B03931"/></svg>';
+let verifiedSvgSha = "";
 
 afterEach(() => {
   vi.restoreAllMocks();
@@ -39,6 +48,7 @@ afterEach(() => {
 beforeAll(async () => {
   const db = E.DB;
   logoHash = await readmeImageHash("https://raw.githubusercontent.com/Ray-lea/Argus/main/resources/logo.svg");
+  verifiedSvgSha = await sha256Hex(new TextEncoder().encode(VERIFIED_SVG));
   await db.batch([
     db.prepare("INSERT INTO ecosystems (id, name, summary, sort) VALUES ('web','Web','Browser libraries',1), ('d','D','D GUI',2)"),
     db.prepare("INSERT INTO collections (id, ecosystem, name, summary, sort) VALUES ('web-components','web','Web components','',1), ('d-gui','d','D GUI toolkits','',1)"),
@@ -47,6 +57,18 @@ beforeAll(async () => {
     db.prepare("INSERT INTO readme_images (hash, url, updated_at) VALUES (?1, ?2, '2026-12-28T00:00:00.000Z')").bind(
       logoHash,
       "https://raw.githubusercontent.com/Ray-lea/Argus/main/resources/logo.svg",
+    ),
+    db.prepare(
+      `INSERT INTO publishers (id, name, url, icon_source_kind, icon_source_url, icon_resolved_url, identity_pin_json, updated_at)
+       VALUES ('dlang-supplemental', 'dlang-supplemental', 'https://dlang-supplemental.github.io', 'identity',
+               'https://dlang-supplemental.github.io/.well-known/identity.json', '',
+               '{"role":"mark","colorway":"full"}', '2026-12-28T00:00:00.000Z')`,
+    ),
+    db.prepare(
+      `INSERT INTO publishers (id, name, url, icon_source_kind, icon_source_url, icon_resolved_url, identity_pin_json, updated_at)
+       VALUES ('shoelace-style', 'Shoelace / Web Awesome', 'https://webawesome.com', 'github-avatar',
+               'https://github.com/shoelace-style.png?size=128', 'https://github.com/shoelace-style.png?size=128',
+               'null', '2026-12-28T00:00:00.000Z')`,
     ),
   ]);
   const argusReadmes = [
@@ -111,17 +133,64 @@ beforeAll(async () => {
       name: "Shoelace",
       summary: "A forward-thinking library of web components",
       icon: "/library-icons/shoelace.svg",
+      publisher_id: "shoelace-style",
+      latest_published_at: "2025-03-11T00:00:00.000Z",
+      card_thumb_json: JSON.stringify({
+        url: "/screenshots/shoelace/card-thumb.webp",
+        width: 640,
+        height: 400,
+        alt: "Shoelace demo preview",
+      }),
+      rating_overall: 4.8,
+      rating_json: JSON.stringify({
+        overall: 4.8,
+        tier: "solid",
+        kind: "component",
+        scores: { completeness: 4.9, modernity: 4.6, maintenance: 4.9 },
+        axes: [
+          { key: "completeness", label: "Components & A11y", score: 4.9 },
+          { key: "modernity", label: "Modern Architecture", score: 4.6 },
+          { key: "maintenance", label: "Maintenance", score: 4.9 },
+        ],
+      }),
       demos_json: JSON.stringify([{ label: "Official Demo", url: "https://shoelace.style/" }]),
       examples_json: JSON.stringify([{ label: "Guide", url: "https://shoelace.style/getting-started/overview" }]),
       screenshots_json: JSON.stringify([
         { label: "Shoelace official demo", url: "/screenshots/shoelace/showcase.png", width: 1280, height: 800, alt: "Shoelace demo preview" },
       ]),
     }),
-    lib("material-web", { tags_json: JSON.stringify(["lit", "material"]) }),
+    lib("material-web", {
+      kind: "utility",
+      tags_json: JSON.stringify(["lit", "material"]),
+      rating_overall: 3.9,
+      latest_published_at: "2026-07-15T00:00:00.000Z",
+      summary: "Material utility summary text",
+    }),
     lib("dew", {
       ecosystem: "d",
+      kind: "gui-engine",
       featured: 1,
       license: "BSL-1.0",
+      publisher_id: "dlang-supplemental",
+      latest_published_at: "2026-12-28T00:00:00.000Z",
+      card_thumb_json: JSON.stringify({
+        url: "/screenshots/dew/card-thumb.webp",
+        width: 640,
+        height: 197,
+        alt: "dew headless preview",
+      }),
+      rating_overall: 4.6,
+      rating_json: JSON.stringify({
+        overall: 4.6,
+        tier: "rising",
+        kind: "gui-engine",
+        scores: { completeness: 3.9, modernity: 4.9, maintenance: 4.9 },
+        axes: [
+          { key: "completeness", label: "Toolkit & Widgets", score: 3.9 },
+          { key: "modernity", label: "Rendering & API", score: 4.9 },
+          { key: "maintenance", label: "Maintenance", score: 4.9 },
+        ],
+      }),
       collections_json: JSON.stringify(["d-gui"]),
       tags_json: JSON.stringify(["dlang"]),
       revision: "200",
@@ -135,7 +204,7 @@ beforeAll(async () => {
     }),
   ];
   for (const r of rows) {
-    const search = [r.id, r.name, r.summary, r.ecosystem, r.tags_json].join(" ").toLowerCase();
+    const search = [r.id, r.name, r.summary, r.ecosystem, r.publisher_id, r.tags_json].join(" ").toLowerCase();
     const cols = Object.keys(r);
     await db
       .prepare(`INSERT INTO libraries (${cols.join(", ")}, search_text, updated_at) VALUES (${cols.map(() => "?").join(", ")}, ?, ?)`)
@@ -154,15 +223,21 @@ beforeAll(async () => {
 });
 
 describe("catalog API", () => {
-  it("lists ecosystems with library counts", async () => {
+  it("lists ecosystems and publishers with library counts", async () => {
     const res = await get("/api/catalog/v1/ecosystems");
     expect(res.status).toBe(200);
     expect(res.headers.get("Access-Control-Allow-Origin")).toBe("*");
     const body = (await res.json()) as { id: string; libraries: number }[];
     expect(body).toEqual([expect.objectContaining({ id: "web", libraries: 3 }), expect.objectContaining({ id: "d", libraries: 1 })]);
+
+    const pubs = (await (await get("/api/catalog/v1/publishers")).json()) as { id: string; identityVerified: boolean; libraries: number; iconUrl: string }[];
+    expect(pubs).toEqual([
+      expect.objectContaining({ id: "dlang-supplemental", identityVerified: true, libraries: 1, iconUrl: "/media/org-icon/dlang-supplemental" }),
+      expect.objectContaining({ id: "shoelace-style", identityVerified: false, libraries: 1, iconUrl: "/media/org-icon/shoelace-style" }),
+    ]);
   });
 
-  it("filters libraries by ecosystem, tag, collection and query, featured first", async () => {
+  it("filters libraries by ecosystem, tag, collection, publisher, sort and query", async () => {
     const all = (await (await get("/api/catalog/v1/libraries")).json()) as { items: { id: string }[]; total: number };
     expect(all.total).toBe(4);
     expect(all.items[0].id).toBe("dew");
@@ -170,6 +245,16 @@ describe("catalog API", () => {
     expect(byTag.items.map((i) => i.id)).toEqual(["material-web"]);
     const byEco = (await (await get("/api/catalog/v1/libraries?ecosystem=d")).json()) as { items: { id: string }[] };
     expect(byEco.items.map((i) => i.id)).toEqual(["dew"]);
+    const byPub = (await (await get("/api/catalog/v1/libraries?publisher=dlang-supplemental")).json()) as { items: { id: string }[] };
+    expect(byPub.items.map((i) => i.id)).toEqual(["dew"]);
+    const byRating = (await (await get("/api/catalog/v1/libraries?sort=rating")).json()) as { items: { id: string }[] };
+    expect(byRating.items[0].id).toBe("shoelace");
+    const byRising = (await (await get("/api/catalog/v1/libraries?sort=rising")).json()) as { items: { id: string }[] };
+    expect(byRising.items[0].id).toBe("dew");
+    const bySolid = (await (await get("/api/catalog/v1/libraries?sort=solid")).json()) as { items: { id: string }[] };
+    expect(bySolid.items[0].id).toBe("shoelace");
+    const byRecent = (await (await get("/api/catalog/v1/libraries?sort=recent")).json()) as { items: { id: string }[] };
+    expect(byRecent.items[0].id).toBe("dew");
     const byCol = (await (await get("/api/catalog/v1/libraries?collection=web-components")).json()) as { total: number };
     expect(byCol.total).toBe(3);
     const byQ = (await (await get("/api/catalog/v1/libraries?q=forward%20thinking")).json()) as { items: { id: string }[] };
@@ -188,13 +273,16 @@ describe("catalog API", () => {
     expect(second.nextCursor).toBeNull();
   });
 
-  it("returns details with deep links, install snippets and versions", async () => {
+  it("returns details with deep links, install snippets, rating, publisher, and versions", async () => {
     const d = (await (await get("/api/catalog/v1/libraries/dew")).json()) as Record<string, any>;
     expect(d.deepLinks).toEqual({ libtoolbox: "libtoolbox://library/d/dew", packagehub: "packagehub://library/d/dew" });
     expect(d.packagehubUrl).toBe("https://packagehub.dev/libraries/dew");
     expect(d.versions).toHaveLength(2);
     expect(d.install[0].manager).toBe("npm");
-    expect(d.kind).toBe("component");
+    expect(d.kind).toBe("gui-engine");
+    expect(d.rating.overall).toBe(4.6);
+    expect(d.publisher.id).toBe("dlang-supplemental");
+    expect(d.publisher.identityVerified).toBe(true);
   });
 
   it("answers 304 to a matching If-None-Match", async () => {
@@ -225,13 +313,14 @@ describe("catalog API", () => {
     expect((await get("/api/catalog/v1/libraries/shoelace/download?version=9.9.9")).status).toBe(404);
   });
 
-  it("reports changes and removals since a revision, and serves a snapshot", async () => {
+  it("reports changes and removals since a revision, and serves a snapshot with publishers", async () => {
     const ch = (await (await get("/api/catalog/v1/changes?since=120")).json()) as Record<string, unknown>;
     expect(ch).toMatchObject({ changed: ["dew"], removed: ["gone-lib"], revision: "200" });
     expect((await get("/api/catalog/v1/changes?since=abc")).status).toBe(400);
-    const snap = (await (await get("/api/catalog/v1/snapshot")).json()) as { libraries: unknown[]; ecosystems: unknown[] };
+    const snap = (await (await get("/api/catalog/v1/snapshot")).json()) as { libraries: unknown[]; ecosystems: unknown[]; publishers: unknown[] };
     expect(snap.libraries).toHaveLength(4);
     expect(snap.ecosystems).toHaveLength(2);
+    expect(snap.publishers).toHaveLength(2);
   });
 
   it("serves localized README metadata and negotiated content via /libraries/{id}/readme", async () => {
@@ -262,10 +351,11 @@ describe("catalog API", () => {
   });
 });
 
-describe("README image proxy (/media/img/:hash)", () => {
+describe("README image proxy and passive org icon proxy", () => {
   it("rejects malformed or unindexed hashes (SSRF guard)", async () => {
     expect((await get("/media/img/not-a-hash")).status).toBe(404);
     expect((await get("/media/img/000000000000000000000000")).status).toBe(404);
+    expect((await get("/media/org-icon/nonexistent-org")).status).toBe(404);
   });
 
   it("proxies indexed SVG images with sandbox CSP and caching headers", async () => {
@@ -283,10 +373,92 @@ describe("README image proxy (/media/img/:hash)", () => {
     expect(res.headers.get("Cache-Control")).toContain("max-age=86400");
     expect(spy).toHaveBeenCalledTimes(1);
   });
+
+  it("resolves and SHA-256 verifies Identity org icons at /media/org-icon/:id", async () => {
+    const manifest = {
+      spec: "1",
+      name: "dlang-supplemental",
+      url: "https://dlang-supplemental.github.io",
+      use: { default: "mark" },
+      resources: [
+        {
+          id: "mark",
+          role: "mark",
+          colorway: "full",
+          variants: [
+            {
+              id: "mark",
+              tag: "1",
+              mediaType: "image/svg+xml",
+              url: "https://dlang-supplemental.github.io/.well-known/identity/mark/1.svg",
+              sha256: verifiedSvgSha,
+              default: true,
+            },
+          ],
+        },
+      ],
+    };
+    const spy = vi
+      .spyOn(globalThis, "fetch")
+      .mockResolvedValueOnce(new Response(JSON.stringify(manifest), { status: 200, headers: { "Content-Type": "application/json" } }))
+      .mockResolvedValueOnce(new Response(VERIFIED_SVG, { status: 200, headers: { "Content-Type": "image/svg+xml" } }));
+
+    const res = await get("/media/org-icon/dlang-supplemental");
+    expect(res.status).toBe(200);
+    expect(res.headers.get("X-Icon-Source")).toBe("identity");
+    expect(res.headers.get("X-Icon-SHA256")).toBe(verifiedSvgSha);
+    expect(res.headers.get("Content-Security-Policy")).toContain("sandbox");
+    expect(spy).toHaveBeenCalledTimes(2);
+  });
+
+  it("rejects Identity org icons on SHA-256 mismatch", async () => {
+    const manifest = {
+      spec: "1",
+      name: "dlang-supplemental",
+      url: "https://dlang-supplemental.github.io",
+      use: { default: "mark" },
+      resources: [
+        {
+          id: "mark",
+          role: "mark",
+          colorway: "full",
+          variants: [
+            {
+              id: "mark",
+              tag: "1",
+              mediaType: "image/svg+xml",
+              url: "https://dlang-supplemental.github.io/.well-known/identity/mark/1.svg",
+              sha256: "0".repeat(64),
+              default: true,
+            },
+          ],
+        },
+      ],
+    };
+    vi.spyOn(globalThis, "fetch")
+      .mockResolvedValueOnce(new Response(JSON.stringify(manifest), { status: 200, headers: { "Content-Type": "application/json" } }))
+      .mockResolvedValueOnce(new Response(VERIFIED_SVG, { status: 200, headers: { "Content-Type": "image/svg+xml" } }));
+
+    // Use a separate cache-bypassing HEAD request so previous cached GET doesn't hide the check.
+    const res = await get("/media/org-icon/dlang-supplemental", { method: "HEAD" });
+    expect(res.status).toBe(502);
+    expect(await res.text()).toContain("SHA-256 mismatch");
+  });
+
+  it("proxies direct GitHub org avatar icons safely", async () => {
+    const pngBytes = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+    vi.spyOn(globalThis, "fetch").mockResolvedValueOnce(
+      new Response(pngBytes, { status: 200, headers: { "Content-Type": "image/png" } }),
+    );
+    const res = await get("/media/org-icon/shoelace-style");
+    expect(res.status).toBe(200);
+    expect(res.headers.get("Content-Type")).toBe("image/png");
+    expect(res.headers.get("X-Icon-Source")).toBe("github-avatar");
+  });
 });
 
 describe("Library Store pages", () => {
-  it("renders the catalog as server HTML with the theme toggle and a WebMCP form", async () => {
+  it("renders visual cards with screenshot previews, subdivided stars, org badges, and non-visual summaries", async () => {
     const res = await get("/");
     expect(res.status).toBe(200);
     const html = await res.text();
@@ -298,23 +470,55 @@ describe("Library Store pages", () => {
     expect(html).toContain('class="lib-icon lib-icon-card lib-icon-img"');
     expect(html).toContain('src="/library-icons/shoelace.svg"');
     expect(html).toContain('class="lib-icon lib-icon-card lib-icon-empty"');
+    // Visual cards show screenshot preview instead of textual summary
+    expect(html).toContain('src="/screenshots/shoelace/card-thumb.webp"');
+    expect(html).toContain('src="/screenshots/dew/card-thumb.webp"');
+    expect(html).toContain('class="card-preview is-wide"');
+    expect(html).not.toContain("A forward-thinking library of web components");
+    // Non-visual utility card keeps textual summary
+    expect(html).toContain("Material utility summary text");
+    // Subdivided star ratings and tiers
+    expect(html).toContain('class="stars-svg stars-sm"');
+    expect(html).toContain('tier-rising');
+    expect(html).toContain('tier-solid');
+    // Top-right org badges
+    expect(html).toContain('src="/media/org-icon/dlang-supplemental"');
+    expect(html).toContain('class="org-badge is-verified"');
+    // Sort bar
+    expect(html).toContain('aria-label="Sort libraries"');
+    expect(html).toContain("New &amp; Rising");
+    expect(html).toContain("Solid Picks");
     expect(html).toContain('href="/icons"');
+    expect(html).toContain('class="select-wrap"');
+    expect(html).toContain('class="select-caret"');
+    expect(html).not.toContain('>PH<');
     expect(html).not.toMatch(/\sstyle="/i);
+    const css = await (await get("/assets/site.css")).text();
+    expect(css).toContain(".select-wrap");
+    expect(css).toContain("appearance: none");
   });
 
-  it("filters the HTML catalog with query parameters", async () => {
+  it("filters the HTML catalog with ecosystem, publisher, and sort query parameters", async () => {
     const html = await (await get("/?ecosystem=d")).text();
     expect(html).toContain('href="/libraries/dew"');
     expect(html).not.toContain('href="/libraries/shoelace"');
+
+    const pubHtml = await (await get("/?publisher=dlang-supplemental")).text();
+    expect(pubHtml).toContain('class="publisher-banner"');
+    expect(pubHtml).toContain('href="/libraries/dew"');
+    expect(pubHtml).not.toContain('href="/libraries/shoelace"');
   });
 
-  it("renders a library page with official demo link, screenshots gallery, lightbox, deep link, and JSON-LD", async () => {
+  it("renders a library page with rating breakdown meters, publisher badge, official demo link, screenshots gallery, and JSON-LD", async () => {
     const html = await (await get("/libraries/shoelace")).text();
     expect(html).toContain('class="btn btn-demo"');
     expect(html).toContain('href="https://shoelace.style/"');
     expect(html).toContain('class="shots-section"');
     expect(html).toContain('src="/screenshots/shoelace/showcase.png"');
     expect(html).toContain('id="shot-lightbox"');
+    expect(html).toContain('class="rating-card"');
+    expect(html).toContain('<meter class="axis-meter"');
+    expect(html).toContain("Components &amp; A11y");
     expect(html).toContain('href="https://shoelace.style/getting-started/overview"');
     expect(html).toContain("https://packagehub.dev/screenshots/shoelace/showcase.png");
     expect(html).toContain('class="lib-icon lib-icon-detail lib-icon-img"');
@@ -329,17 +533,24 @@ describe("Library Store pages", () => {
     expect(dewHtml).toContain('"@type":"SoftwareSourceCode"');
     expect(dewHtml).toContain('"@type":"BreadcrumbList"');
     expect(dewHtml).toContain('class="lib-icon lib-icon-detail lib-icon-empty"');
+    expect(dewHtml).toContain("Toolkit &amp; Widgets");
+    expect(dewHtml).toContain('badge-verified" href="/icons#org-icons"');
     expect(dewHtml).toContain('None yet — <a href="/icons">how to add or create one</a>');
     expect(dewHtml).toContain("&lt;b&gt;bold&lt;/b&gt;");
     expect(dewHtml).not.toContain("<b>bold</b>");
     expect(dewHtml).not.toMatch(/\sstyle="/i);
   });
 
-  it("renders the /icons guide page with resources, prompt copy, live missing list, and no inline styles", async () => {
+  it("renders the /icons guide page with Identity protocol docs, live publishers, resources, and no inline styles", async () => {
     const res = await get("/icons");
     expect(res.status).toBe(200);
     const html = await res.text();
     expect(html).toContain('"@type":"CollectionPage"');
+    expect(html).toContain('id="org-icons"');
+    expect(html).toContain("/.well-known/identity.json");
+    expect(html).toContain("https://docs.devcentr.org/identity/");
+    expect(html).toContain("2 publishers in the catalog");
+    expect(html).toContain('href="/?publisher=dlang-supplemental"');
     expect(html).toContain('id="free-icons"');
     expect(html).toContain('id="free-ai"');
     expect(html).toContain('id="paid-services"');
@@ -353,7 +564,6 @@ describe("Library Store pages", () => {
     expect(html).toContain('data-copy="Minimalist flat geometric app icon');
     expect(html).toContain("1 of 4");
     expect(html).toContain("3 libraries currently showing the placeholder");
-    expect(html).toContain('href="/libraries/dew"');
     const missingPart = html.slice(html.indexOf('id="missing-icons"'));
     expect(missingPart).toContain('href="/libraries/dew"');
     expect(missingPart).not.toContain('href="/libraries/shoelace"');
@@ -379,8 +589,12 @@ describe("Library Store pages", () => {
     expect(res.headers.get("Location")).toBe("https://packagehub.dev/libraries/dew?x=1");
   });
 
-  it("serves its own assets", async () => {
+  it("serves its own assets including brand mark SVG", async () => {
     expect((await get("/assets/site.css")).headers.get("Content-Type")).toContain("text/css");
+    const svg = await (await get("/assets/brand-mark.svg")).text();
+    expect(svg).toContain("<svg");
+    const fav = await (await get("/favicon.svg")).text();
+    expect(fav).toContain("<svg");
     const js = await (await get("/assets/site.js")).text();
     expect(js).toContain("document.modelContext");
     expect(js).toContain("iconsGuide");

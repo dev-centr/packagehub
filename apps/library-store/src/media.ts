@@ -1,16 +1,22 @@
 /**
- * Edge-cached, SSRF-safe proxy for embedded README images (`/media/img/:hash`).
+ * Edge-cached, SSRF-safe proxy for embedded README images (`/media/img/:hash`)
+ * and passively cached publisher organization icons (`/media/org-icon/:id`).
  *
  * Security invariants:
- * - Only fetches URLs indexed in D1 `readme_images` by the catalog seeder.
+ * - Only fetches URLs indexed in D1 (`readme_images` or `publishers`).
  * - Rejects non-http(s) schemes and private/loopback/metadata IP ranges or `.local` hosts.
- * - Verifies response status, content length (<= 10 MiB), and image MIME type.
+ * - For Identity (`/.well-known/identity.json`) icons, verifies lowercase hex SHA-256.
+ * - Verifies response status, content length, and image MIME type.
  * - Serves SVGs with a restrictive `sandbox` CSP so embedded scripts can never run.
  */
 import type { Env } from "./env";
+import { resolveIdentitySlot, sha256Hex, validateIdentityDoc } from "./identity";
 
 const MAX_IMAGE_BYTES = 10 * 1024 * 1024;
+const MAX_ORG_ICON_BYTES = 512 * 1024;
+const MAX_IDENTITY_BYTES = 256 * 1024;
 const HASH_RE = /^[0-9a-f]{24}$/;
+const PUBLISHER_ID_RE = /^[a-z0-9][a-z0-9._-]{0,79}$/i;
 const CACHE_CONTROL = "public, max-age=86400, stale-while-revalidate=604800";
 
 const EXT_MIME: Record<string, string> = {
@@ -34,7 +40,7 @@ export async function readmeImageHash(url: string): Promise<string> {
     .join("");
 }
 
-function isDisallowedHost(hostname: string): boolean {
+export function isDisallowedHost(hostname: string): boolean {
   const h = hostname.toLowerCase().replace(/^\[|\]$/g, "");
   if (h === "localhost" || h.endsWith(".local") || h.endsWith(".internal")) return true;
   if (h === "::1" || h === "0.0.0.0" || h.startsWith("fc") || h.startsWith("fd") || h.startsWith("fe80:")) return true;
@@ -56,17 +62,41 @@ function inferImageContentType(rawType: string | null, url: URL): string | null 
   if (normalized.startsWith("image/")) {
     return normalized === "image/svg" ? "image/svg+xml" : normalized;
   }
-  if (normalized === "text/html" || normalized === "application/xhtml+xml" || normalized === "application/javascript" || normalized === "text/javascript" || normalized === "application/json") {
+  if (
+    normalized === "text/html" ||
+    normalized === "application/xhtml+xml" ||
+    normalized === "application/javascript" ||
+    normalized === "text/javascript" ||
+    normalized === "application/json"
+  ) {
     return null;
   }
   const lowerPath = url.pathname.toLowerCase();
   for (const [ext, mime] of Object.entries(EXT_MIME)) {
     if (lowerPath.endsWith(ext)) return mime;
   }
-  // SVG badges (e.g. shields.io or GitHub Actions badge URLs without .svg extension) occasionally send text/plain or empty.
   if (normalized === "application/xml" || normalized === "text/xml") return "image/svg+xml";
   if (/\/badge\b/i.test(lowerPath) && (!normalized || normalized === "application/octet-stream")) return "image/svg+xml";
   return null;
+}
+
+function sniffSvg(body: ArrayBuffer): boolean {
+  const head = new TextDecoder().decode(body.slice(0, 256)).trimStart().toLowerCase();
+  return head.startsWith("<svg") || (head.startsWith("<?xml") && head.includes("<svg"));
+}
+
+function imageHeaders(contentType: string, extra?: Record<string, string>): Record<string, string> {
+  const headers: Record<string, string> = {
+    "Content-Type": contentType,
+    "Cache-Control": CACHE_CONTROL,
+    "X-Content-Type-Options": "nosniff",
+    "Access-Control-Allow-Origin": "*",
+    ...extra,
+  };
+  if (contentType === "image/svg+xml") {
+    headers["Content-Security-Policy"] = "default-src 'none'; style-src 'unsafe-inline'; sandbox";
+  }
+  return headers;
 }
 
 export async function handleMediaImage(
@@ -132,35 +162,185 @@ export async function handleMediaImage(
     return new Response("Image too large", { status: 413 });
   }
 
-  if (!contentType) {
-    // Last-resort sniff for XML/SVG payloads lacking a proper Content-Type header.
-    const head = new TextDecoder().decode(body.slice(0, 256)).trimStart().toLowerCase();
-    if (head.startsWith("<svg") || (head.startsWith("<?xml") && head.includes("<svg"))) {
-      contentType = "image/svg+xml";
-    }
-  }
+  if (!contentType && sniffSvg(body)) contentType = "image/svg+xml";
   if (!contentType) {
     return new Response("Unsupported media type", { status: 415 });
   }
 
-  const headers: Record<string, string> = {
-    "Content-Type": contentType,
-    "Cache-Control": CACHE_CONTROL,
-    "X-Content-Type-Options": "nosniff",
-    "Access-Control-Allow-Origin": "*",
-  };
-  if (contentType === "image/svg+xml") {
-    headers["Content-Security-Policy"] = "default-src 'none'; style-src 'unsafe-inline'; sandbox";
-  }
-
-  const res = new Response(req.method === "HEAD" ? null : body, { status: 200, headers });
+  const res = new Response(req.method === "HEAD" ? null : body, { status: 200, headers: imageHeaders(contentType) });
   if (cache && req.method === "GET") {
     const cacheable = res.clone();
-    if (ctx && typeof ctx.waitUntil === "function") {
-      ctx.waitUntil(cache.put(cacheKey, cacheable));
-    } else {
-      await cache.put(cacheKey, cacheable);
+    if (ctx && typeof ctx.waitUntil === "function") ctx.waitUntil(cache.put(cacheKey, cacheable));
+    else await cache.put(cacheKey, cacheable);
+  }
+  return res;
+}
+
+interface PublisherIconRow {
+  id: string;
+  icon_source_kind: string;
+  icon_source_url: string;
+  icon_resolved_url: string;
+  identity_pin_json: string;
+}
+
+async function fetchSafeIcon(
+  rawUrl: string,
+  expectedSha256?: string,
+): Promise<{ body: ArrayBuffer; contentType: string; sha256: string } | { error: string; status: number }> {
+  let target: URL;
+  try {
+    target = new URL(rawUrl);
+  } catch {
+    return { error: "Bad upstream icon URL", status: 502 };
+  }
+  if ((target.protocol !== "https:" && target.protocol !== "http:") || isDisallowedHost(target.hostname)) {
+    return { error: "Forbidden upstream icon URL", status: 403 };
+  }
+  let res: Response;
+  try {
+    res = await fetch(target.toString(), {
+      method: "GET",
+      redirect: "follow",
+      headers: {
+        "User-Agent": "PackageHub-OrgIcon-Proxy/1.0 (+https://packagehub.dev/icons#org-icons)",
+        Accept: "image/svg+xml,image/png,image/webp,image/avif,image/*,*/*;q=0.5",
+      },
+    });
+  } catch {
+    return { error: "Upstream icon fetch failed", status: 502 };
+  }
+  if (!res.ok) return { error: "Upstream icon unavailable", status: res.status === 404 ? 404 : 502 };
+  const clHeader = res.headers.get("Content-Length");
+  if (clHeader && Number(clHeader) > MAX_ORG_ICON_BYTES) {
+    return { error: "Icon too large", status: 413 };
+  }
+  const body = await res.arrayBuffer();
+  if (body.byteLength > MAX_ORG_ICON_BYTES) return { error: "Icon too large", status: 413 };
+  let contentType = inferImageContentType(res.headers.get("Content-Type"), new URL(res.url || target.toString()));
+  if (!contentType && sniffSvg(body)) contentType = "image/svg+xml";
+  if (!contentType) return { error: "Unsupported icon media type", status: 415 };
+
+  const actualSha = await sha256Hex(body);
+  if (expectedSha256 && actualSha !== expectedSha256.toLowerCase()) {
+    return { error: "Identity SHA-256 mismatch", status: 502 };
+  }
+  return { body, contentType, sha256: actualSha };
+}
+
+/**
+ * Passively fetch, verify (for Identity manifests), and edge-cache a publisher's
+ * official organization icon from D1 `publishers` (`/media/org-icon/:id`).
+ */
+export async function handleOrgIcon(
+  req: Request,
+  env: Env,
+  publisherId: string,
+  ctx?: ExecutionContext,
+): Promise<Response> {
+  if (!PUBLISHER_ID_RE.test(publisherId)) {
+    return new Response("Not found", { status: 404 });
+  }
+  const row = await env.DB.prepare(
+    "SELECT id, icon_source_kind, icon_source_url, icon_resolved_url, identity_pin_json FROM publishers WHERE id = ?1",
+  )
+    .bind(publisherId)
+    .first<PublisherIconRow>();
+  if (!row || (!row.icon_source_url && !row.icon_resolved_url)) {
+    return new Response("Not found", { status: 404 });
+  }
+
+  const cache = typeof caches !== "undefined" ? (caches as unknown as { default?: Cache }).default : undefined;
+  const cacheKey = new Request(`https://packagehub.dev/media/org-icon/${encodeURIComponent(publisherId)}`, {
+    method: "GET",
+  });
+  if (cache && req.method === "GET") {
+    const hit = await cache.match(cacheKey);
+    if (hit) return hit;
+  }
+
+  let pinSha: string | undefined;
+  let pinRole = "mark";
+  if (row.identity_pin_json && row.identity_pin_json !== "null") {
+    try {
+      const pin = JSON.parse(row.identity_pin_json) as { sha256?: string; role?: string };
+      if (typeof pin.sha256 === "string" && /^[0-9a-f]{64}$/i.test(pin.sha256)) pinSha = pin.sha256.toLowerCase();
+      if (typeof pin.role === "string" && pin.role) pinRole = pin.role;
+    } catch {}
+  }
+
+  let fetched: { body: ArrayBuffer; contentType: string; sha256: string } | { error: string; status: number } | null = null;
+  let resolvedVia = row.icon_source_kind || "url";
+
+  if (row.icon_source_kind === "identity" && row.icon_source_url) {
+    let manifestUrl: URL;
+    try {
+      manifestUrl = new URL(row.icon_source_url);
+    } catch {
+      return new Response("Bad identity manifest URL", { status: 502 });
     }
+    if (manifestUrl.protocol !== "https:" || isDisallowedHost(manifestUrl.hostname)) {
+      return new Response("Forbidden identity manifest URL", { status: 403 });
+    }
+    try {
+      const mRes = await fetch(manifestUrl.toString(), {
+        method: "GET",
+        redirect: "follow",
+        headers: {
+          "User-Agent": "PackageHub-Identity-Resolver/1.0 (+https://packagehub.dev/icons#org-icons)",
+          Accept: "application/json",
+        },
+      });
+      if (mRes.ok) {
+        const mText = await mRes.text();
+        if (mText.length <= MAX_IDENTITY_BYTES) {
+          const parsed = JSON.parse(mText);
+          const validated = validateIdentityDoc(parsed);
+          if (validated.ok) {
+            const slot = resolveIdentitySlot(validated.doc, { role: pinRole, colorway: "full" });
+            if (slot.ok) {
+              fetched = await fetchSafeIcon(slot.variant.url, slot.variant.sha256);
+              if ("body" in fetched) resolvedVia = "identity";
+            } else {
+              fetched = { error: `Identity resolution failed: ${slot.error}`, status: 502 };
+            }
+          } else {
+            fetched = { error: `Invalid identity manifest: ${validated.error}`, status: 502 };
+          }
+        }
+      }
+    } catch {
+      // Fall through to fallback below when manifest endpoint is temporarily unreachable.
+    }
+    // Only fall back when the manifest fetch itself failed (not on an explicit SHA-256 mismatch).
+    const isHashMismatch = fetched && "error" in fetched && fetched.error.includes("SHA-256 mismatch");
+    if ((!fetched || "error" in fetched) && !isHashMismatch && row.icon_resolved_url) {
+      const fallback = await fetchSafeIcon(row.icon_resolved_url, pinSha);
+      if ("body" in fallback) {
+        fetched = fallback;
+        resolvedVia = "identity-fallback";
+      }
+    }
+  } else {
+    const directUrl = row.icon_resolved_url || row.icon_source_url;
+    fetched = await fetchSafeIcon(directUrl);
+  }
+
+  if (!fetched || "error" in fetched) {
+    return new Response(fetched?.error ?? "Icon unavailable", { status: fetched?.status ?? 502 });
+  }
+
+  const res = new Response(req.method === "HEAD" ? null : fetched.body, {
+    status: 200,
+    headers: imageHeaders(fetched.contentType, {
+      "X-Icon-Source": resolvedVia,
+      "X-Icon-SHA256": fetched.sha256,
+    }),
+  });
+  if (cache && req.method === "GET") {
+    const cacheable = res.clone();
+    if (ctx && typeof ctx.waitUntil === "function") ctx.waitUntil(cache.put(cacheKey, cacheable));
+    else await cache.put(cacheKey, cacheable);
   }
   return res;
 }

@@ -41,16 +41,45 @@ function readCuration() {
   const nodes = parseKdl(readFileSync(join(seedDir, "libraries.kdl"), "utf8"));
   const ecosystems = [];
   const collections = [];
+  const publishers = [];
   const libraries = [];
   for (const n of nodes) {
     if (n.name === "ecosystem") ecosystems.push({ id: n.args[0], name: n.props.name, summary: n.props.summary ?? "", sort: n.props.sort ?? 0 });
     else if (n.name === "collection")
       collections.push({ id: n.args[0], ecosystem: n.props.ecosystem, name: n.props.name, summary: n.props.summary ?? "", sort: n.props.sort ?? 0 });
-    else if (n.name === "library") {
+    else if (n.name === "publisher") {
+      const pub = {
+        id: String(n.args[0]),
+        name: String(n.props.name ?? n.args[0]),
+        url: String(n.props.url ?? ""),
+        iconSourceKind: "",
+        iconSourceUrl: "",
+        iconResolvedUrl: "",
+        identityPin: null,
+      };
+      for (const c of n.children ?? []) {
+        if (c.name === "identity" && c.args[0]) {
+          pub.iconSourceKind = "identity";
+          pub.iconSourceUrl = String(c.args[0]);
+          pub.identityPin = { role: String(c.props.role ?? "mark"), colorway: String(c.props.colorway ?? "full") };
+        } else if (c.name === "icon" && c.args[0]) {
+          const url = String(c.args[0]);
+          pub.iconSourceKind = /^https:\/\/github\.com\/[^/]+\.png/i.test(url) ? "github-avatar" : "url";
+          pub.iconSourceUrl = url;
+          pub.iconResolvedUrl = url;
+        } else if (c.name === "fallback-icon" && c.args[0]) {
+          pub.iconResolvedUrl = String(c.args[0]);
+        } else throw new Error(`publisher ${pub.id}: unknown field ${c.name}`);
+      }
+      publishers.push(pub);
+    } else if (n.name === "library") {
       const lib = {
         id: n.args[0],
         name: n.props.display ?? n.args[0],
         ecosystem: n.props.ecosystem,
+        kind: "component",
+        publisherId: "",
+        rating: null,
         collections: [],
         tags: [],
         demos: [],
@@ -67,7 +96,16 @@ function readCuration() {
         else if (c.name === "github") lib.github = c.args[0];
         else if (c.name === "gitlab") lib.gitlab = c.args[0];
         else if (c.name === "forgejo") lib.forgejo = c.args[0];
-        else if (c.name === "collections") lib.collections = c.args;
+        else if (c.name === "kind") lib.kind = String(c.args[0] ?? "component");
+        else if (c.name === "publisher") lib.publisherId = String(c.args[0] ?? "");
+        else if (c.name === "rating") {
+          lib.rating = {
+            completeness: Number(c.props.completeness ?? 0),
+            modernity: Number(c.props.modernity ?? 0),
+            maintenance: Number(c.props.maintenance ?? 0),
+            tier: c.props.tier === "rising" || c.props.tier === "solid" ? c.props.tier : null,
+          };
+        } else if (c.name === "collections") lib.collections = c.args;
         else if (c.name === "tags") lib.tags = c.args;
         else if (c.name === "featured") lib.featured = c.args[0] === true;
         else if (c.name === "icon") lib.icon = String(c.args[0] ?? "");
@@ -135,7 +173,89 @@ function readCuration() {
     if (!ecoIds.has(l.ecosystem)) throw new Error(`${l.id}: unknown ecosystem ${l.ecosystem}`);
     for (const c of l.collections) if (!colIds.has(c)) throw new Error(`${l.id}: unknown collection ${c}`);
   }
-  return { ecosystems, collections, libraries };
+  return { ecosystems, collections, publishers, libraries };
+}
+
+const AXIS_LABELS_BY_KIND = {
+  component: { completeness: "Components & A11y", modernity: "Modern Architecture", maintenance: "Maintenance" },
+  "gui-engine": { completeness: "Toolkit & Widgets", modernity: "Rendering & API", maintenance: "Maintenance" },
+  default: { completeness: "Completeness", modernity: "Modernity", maintenance: "Maintenance" },
+};
+
+function computeRating(raw, kind) {
+  if (!raw) return { overall: 0, json: null };
+  const c = Math.min(5, Math.max(0, Number(raw.completeness) || 0));
+  const m = Math.min(5, Math.max(0, Number(raw.modernity) || 0));
+  const k = Math.min(5, Math.max(0, Number(raw.maintenance) || 0));
+  if (c <= 0 && m <= 0 && k <= 0) return { overall: 0, json: null };
+  const overall = Math.round(((c + m + k) / 3) * 10) / 10;
+  const labels = AXIS_LABELS_BY_KIND[kind] ?? AXIS_LABELS_BY_KIND.default;
+  const tier = raw.tier === "rising" || raw.tier === "solid" ? raw.tier : null;
+  return {
+    overall,
+    json: {
+      overall,
+      tier,
+      kind,
+      scores: { completeness: c, modernity: m, maintenance: k },
+      axes: [
+        { key: "completeness", label: labels.completeness, score: c },
+        { key: "modernity", label: labels.modernity, score: m },
+        { key: "maintenance", label: labels.maintenance, score: k },
+      ],
+    },
+  };
+}
+
+function buildCardThumb(captured, curatedScreenshots, name) {
+  const firstCap = captured[0];
+  if (firstCap?.thumbUrl) {
+    return {
+      url: String(firstCap.thumbUrl),
+      width: Number(firstCap.thumbWidth) || 640,
+      height: Number(firstCap.thumbHeight) || 400,
+      alt: String(firstCap.alt ?? firstCap.label ?? `${name} screenshot preview`),
+    };
+  }
+  const fallback = firstCap || curatedScreenshots?.[0];
+  if (fallback?.url) {
+    return {
+      url: String(fallback.url),
+      width: Number(fallback.width) || 640,
+      height: Number(fallback.height) || 400,
+      alt: String(fallback.alt ?? fallback.label ?? `${name} screenshot preview`),
+    };
+  }
+  return null;
+}
+
+function inferPublisherId(curLib, repoUrl) {
+  if (curLib.publisherId) return curLib.publisherId;
+  const m = /github\.com[/:]([^/]+)\//i.exec(repoUrl || curLib.github || "");
+  return m ? m[1].toLowerCase() : "";
+}
+
+function mergePublishers(curPublishers, libraries) {
+  const byId = new Map();
+  for (const p of curPublishers ?? []) {
+    byId.set(p.id.toLowerCase(), { ...p });
+  }
+  for (const l of libraries) {
+    const pid = (l.publisherId || "").toLowerCase();
+    if (!pid || byId.has(pid)) continue;
+    const m = /github\.com[/:]([^/]+)\//i.exec(l.repo || "");
+    const owner = m ? m[1] : pid;
+    byId.set(pid, {
+      id: pid,
+      name: owner,
+      url: `https://github.com/${owner}`,
+      iconSourceKind: "github-avatar",
+      iconSourceUrl: `https://github.com/${owner}.png?size=128`,
+      iconResolvedUrl: `https://github.com/${owner}.png?size=128`,
+      identityPin: null,
+    });
+  }
+  return [...byId.values()].sort((a, b) => a.id.localeCompare(b.id));
 }
 
 function loadCapturedScreenshots(libId) {
@@ -791,10 +911,19 @@ async function readLibrary(lib, mirroredIcons = {}) {
   const summary = reg?.summary || repo?.description || "";
   const captured = loadCapturedScreenshots(lib.id);
   const icon = mirroredIcons[lib.id]?.url || lib.icon || "";
+  const mergedShots = mergeScreenshots(lib.screenshots, captured);
+  const kind = lib.kind || "component";
+  const ratingInfo = computeRating(lib.rating, kind);
+  const publisherId = inferPublisherId(lib, repo?.url ?? "");
   return {
     id: lib.id,
     name: lib.name,
     ecosystem: lib.ecosystem,
+    kind,
+    publisherId,
+    ratingOverall: ratingInfo.overall,
+    rating: ratingInfo.json,
+    cardThumb: buildCardThumb(captured, mergedShots, lib.name),
     featured: lib.featured,
     collections: lib.collections,
     tags: lib.tags,
@@ -810,7 +939,7 @@ async function readLibrary(lib, mirroredIcons = {}) {
     download,
     versions,
     install,
-    screenshots: mergeScreenshots(lib.screenshots, captured),
+    screenshots: mergedShots,
     demos: lib.demos ?? [],
     examples: lib.examples ?? [],
     related: lib.related ?? [],
@@ -837,8 +966,19 @@ function buildSql(catalog) {
   for (const c of catalog.collections)
     lines.push(`INSERT OR REPLACE INTO collections (id, ecosystem, name, summary, sort) VALUES (${q(c.id)}, ${q(c.ecosystem)}, ${q(c.name)}, ${q(c.summary)}, ${q(c.sort)});`);
   lines.push(`DELETE FROM collections WHERE id NOT IN (${catalog.collections.map((c) => q(c.id)).join(", ")});`);
+  for (const p of catalog.publishers ?? []) {
+    lines.push(
+      `INSERT OR REPLACE INTO publishers (id, name, url, icon_source_kind, icon_source_url, icon_resolved_url, identity_pin_json, updated_at) VALUES (${[
+        p.id, p.name, p.url ?? "", p.iconSourceKind ?? "", p.iconSourceUrl ?? "", p.iconResolvedUrl ?? "", JSON.stringify(p.identityPin ?? null), now,
+      ].map(q).join(", ")});`,
+    );
+  }
+  if ((catalog.publishers ?? []).length > 0) {
+    lines.push(`DELETE FROM publishers WHERE id NOT IN (${catalog.publishers.map((p) => q(p.id)).join(", ")});`);
+  }
   const cols = [
     "id", "name", "summary", "description", "ecosystem", "kind", "featured", "license", "repo", "homepage", "icon",
+    "card_thumb_json", "rating_overall", "rating_json", "publisher_id",
     "latest_version", "latest_published_at", "download_json", "registries_json", "collections_json", "tags_json",
     "install_json", "versions_json", "screenshots_json", "demos_json", "examples_json", "related_json", "demo_run_json",
     "readmes_json", "facts_json", "search_text", "content_hash", "source", "revision", "updated_at",
@@ -849,11 +989,12 @@ function buildSql(catalog) {
     .join(", ");
   for (const l of catalog.libraries) {
     const readmeMeta = (l.readmes ?? []).map(({ content, ...meta }) => meta);
-    const search = [l.id, l.name, l.summary, l.description, l.ecosystem, ...l.tags, ...l.collections, ...l.registries.map((r) => r.name)]
+    const search = [l.id, l.name, l.summary, l.description, l.ecosystem, l.publisherId ?? "", ...l.tags, ...l.collections, ...l.registries.map((r) => r.name)]
       .join(" ")
       .toLowerCase();
     const values = [
-      l.id, l.name, l.summary, l.description, l.ecosystem, "component", l.featured ? 1 : 0, l.license, l.repo, l.homepage, l.icon ?? "",
+      l.id, l.name, l.summary, l.description, l.ecosystem, l.kind ?? "component", l.featured ? 1 : 0, l.license, l.repo, l.homepage, l.icon ?? "",
+      JSON.stringify(l.cardThumb ?? null), Number(l.ratingOverall ?? 0), JSON.stringify(l.rating ?? null), l.publisherId ?? "",
       l.latestVersion, l.latestPublishedAt, JSON.stringify(l.download), JSON.stringify(l.registries), JSON.stringify(l.collections),
       JSON.stringify(l.tags), JSON.stringify(l.install), JSON.stringify(l.versions),
       JSON.stringify(l.screenshots ?? []), JSON.stringify(l.demos ?? []), JSON.stringify(l.examples ?? []),
@@ -905,9 +1046,18 @@ if (offline) {
     const c = curById.get(old.id);
     if (!c) return old;
     const captured = loadCapturedScreenshots(old.id);
+    const mergedShots = mergeScreenshots(c.screenshots, captured);
+    const kind = c.kind || old.kind || "component";
+    const ratingInfo = computeRating(c.rating, kind);
+    const publisherId = inferPublisherId(c, old.repo);
     return {
       ...old,
       name: c.name,
+      kind,
+      publisherId,
+      ratingOverall: ratingInfo.overall,
+      rating: ratingInfo.json,
+      cardThumb: buildCardThumb(captured, mergedShots, c.name),
       featured: c.featured,
       collections: c.collections,
       tags: c.tags,
@@ -916,20 +1066,22 @@ if (offline) {
       examples: c.examples ?? [],
       related: c.related ?? [],
       demoRun: c.demoRun ?? null,
-      screenshots: mergeScreenshots(c.screenshots, captured),
+      screenshots: mergedShots,
     };
   });
+  const publishers = mergePublishers(cur.publishers, libraries);
   const readmeImages = collectCatalogReadmeImages(libraries);
   catalog = {
     generatedAt: new Date().toISOString(),
     site: SITE_URL,
     ecosystems: cur.ecosystems,
     collections: cur.collections,
+    publishers,
     readmeImages,
     libraries,
   };
   writeFileSync(catalogPath, JSON.stringify(catalog, null, 2) + "\n", "utf8");
-  console.log(`Offline merged ${libraries.length} libraries, ${readmeImages.length} README images -> seed/catalog.json`);
+  console.log(`Offline merged ${libraries.length} libraries, ${publishers.length} publishers, ${readmeImages.length} README images -> seed/catalog.json`);
 } else {
   const previous = existsSync(catalogPath) ? JSON.parse(readFileSync(catalogPath, "utf8")) : { libraries: [] };
   const libraries = [];
@@ -944,22 +1096,32 @@ if (offline) {
       if (!old) throw new Error(`${lib.id}: ${err.message} (and no earlier facts to keep)`);
       failed.push(lib.id);
       const captured = loadCapturedScreenshots(lib.id);
+      const mergedShots = mergeScreenshots(lib.screenshots, captured);
+      const kind = lib.kind || old.kind || "component";
+      const ratingInfo = computeRating(lib.rating, kind);
+      const publisherId = inferPublisherId(lib, old.repo);
       libraries.push({
         ...old,
+        kind,
+        publisherId,
+        ratingOverall: ratingInfo.overall,
+        rating: ratingInfo.json,
+        cardThumb: buildCardThumb(captured, mergedShots, lib.name),
         icon: mirroredIcons[lib.id]?.url || lib.icon || old.icon || "",
         demos: lib.demos ?? old.demos ?? [],
         examples: lib.examples ?? old.examples ?? [],
         related: lib.related ?? old.related ?? [],
         demoRun: lib.demoRun ?? old.demoRun ?? null,
-        screenshots: mergeScreenshots(lib.screenshots, captured),
+        screenshots: mergedShots,
       });
       console.warn(`kept  ${lib.id}: ${err.message}; reusing facts from ${old.facts.fetchedAt}`);
     }
   }
+  const publishers = mergePublishers(cur.publishers, libraries);
   const readmeImages = collectCatalogReadmeImages(libraries);
-  catalog = { generatedAt: new Date().toISOString(), site: SITE_URL, ecosystems: cur.ecosystems, collections: cur.collections, readmeImages, libraries };
+  catalog = { generatedAt: new Date().toISOString(), site: SITE_URL, ecosystems: cur.ecosystems, collections: cur.collections, publishers, readmeImages, libraries };
   writeFileSync(catalogPath, JSON.stringify(catalog, null, 2) + "\n", "utf8");
-  console.log(`\n${libraries.length} libraries, ${readmeImages.length} README images (${failed.length} kept from the last run) -> seed/catalog.json`);
+  console.log(`\n${libraries.length} libraries, ${publishers.length} publishers, ${readmeImages.length} README images (${failed.length} kept from the last run) -> seed/catalog.json`);
 }
 
 mkdirSync(outDir, { recursive: true });

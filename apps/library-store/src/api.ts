@@ -6,7 +6,9 @@ import {
   getLibraryReadme,
   listCollections,
   listEcosystems,
+  listPublishers,
   listTags,
+  normalizeSort,
   searchLibraries,
 } from "./db";
 import { ID_PATTERN } from "./deeplink";
@@ -87,19 +89,37 @@ export async function handleApi(req: Request, env: Env, url: URL): Promise<Respo
       version: 1,
       revision: await catalogRevision(db),
       docs: `${env.DOCS_URL}/catalog-api/`,
-      endpoints: ["/ecosystems", "/collections", "/tags", "/libraries", "/libraries/{id}", "/libraries/{id}/readme", "/libraries/{id}/related", "/libraries/{id}/demo", "/libraries/{id}/download", "/snapshot", "/changes?since="],
+      endpoints: [
+        "/ecosystems",
+        "/collections",
+        "/tags",
+        "/publishers",
+        "/libraries",
+        "/libraries/{id}",
+        "/libraries/{id}/readme",
+        "/libraries/{id}/related",
+        "/libraries/{id}/demo",
+        "/libraries/{id}/download",
+        "/snapshot",
+        "/changes?since=",
+      ],
     });
   }
   if (path === "/ecosystems") return jsonResponse(req, await listEcosystems(db));
   if (path === "/collections") return jsonResponse(req, await listCollections(db, param(url, "ecosystem")));
   if (path === "/tags") return jsonResponse(req, await listTags(db, param(url, "ecosystem")));
+  if (path === "/publishers") return jsonResponse(req, await listPublishers(db));
   if (path === "/libraries") {
     const limit = Math.min(MAX_LIMIT, Math.max(1, Number(param(url, "limit") ?? DEFAULT_LIMIT) || DEFAULT_LIMIT));
     const offset = decodeCursor(url.searchParams.get("cursor"));
+    const sort = normalizeSort(param(url, "sort"));
     const { items, total } = await searchLibraries(db, {
       ecosystem: param(url, "ecosystem"),
       collection: param(url, "collection"),
       tag: param(url, "tag"),
+      publisher: param(url, "publisher"),
+      kind: param(url, "kind"),
+      sort,
       q: param(url, "q"),
       offset,
       limit,
@@ -108,13 +128,14 @@ export async function handleApi(req: Request, env: Env, url: URL): Promise<Respo
     return jsonResponse(req, { items, total, nextCursor: next, revision: await catalogRevision(db) });
   }
   if (path === "/snapshot") {
-    const [ecosystems, collections, libraries, revision] = await Promise.all([
+    const [ecosystems, collections, publishers, libraries, revision] = await Promise.all([
       listEcosystems(db),
       listCollections(db),
+      listPublishers(db),
       allLibraries(db, env.SITE_URL),
       catalogRevision(db),
     ]);
-    return jsonResponse(req, { revision, ecosystems, collections, libraries }, 900);
+    return jsonResponse(req, { revision, ecosystems, collections, publishers, libraries }, 900);
   }
   if (path === "/changes") {
     const since = param(url, "since") ?? "0";
@@ -156,7 +177,6 @@ export async function handleApi(req: Request, env: Env, url: URL): Promise<Respo
     if (m[2] === "demo") {
       return lib.demoRun ? jsonResponse(req, lib.demoRun) : apiError(404, "not-found", `${lib.name} declares no runnable demo.`);
     }
-    // download: send the client to the upstream file (registry tarball or source archive).
     const version = param(url, "version");
     const target = version ? lib.versions.find((v) => v.version === version)?.download : lib.download?.url;
     if (!target) return apiError(404, "not-found", version ? `No download for ${lib.name} ${version}.` : `${lib.name} has no download.`);

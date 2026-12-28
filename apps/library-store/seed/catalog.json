@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T21:09:51.569Z",
+  "generatedAt": "2026-12-28T21:34:13.681Z",
   "site": "https://packagehub.dev",
   "ecosystems": [
     {
@@ -69,6 +69,284 @@
       "name": "D GUI toolkits",
       "summary": "Native GUI for D; dew and dui come first",
       "sort": 1
+    }
+  ],
+  "publishers": [
+    {
+      "id": "adobe",
+      "name": "Adobe",
+      "url": "https://github.com/adobe",
+      "iconSourceKind": "github-avatar",
+      "iconSourceUrl": "https://github.com/adobe.png?size=128",
+      "iconResolvedUrl": "https://github.com/adobe.png?size=128",
+      "identityPin": null
+    },
+    {
+      "id": "ant-design",
+      "name": "Ant Design",
+      "url": "https://ant.design",
+      "iconSourceKind": "github-avatar",
+      "iconSourceUrl": "https://github.com/ant-design.png?size=128",
+      "iconResolvedUrl": "https://github.com/ant-design.png?size=128",
+      "identityPin": null
+    },
+    {
+      "id": "bdlukaa",
+      "name": "bdlukaa",
+      "url": "https://github.com/bdlukaa",
+      "iconSourceKind": "github-avatar",
+      "iconSourceUrl": "https://github.com/bdlukaa.png?size=128",
+      "iconResolvedUrl": "https://github.com/bdlukaa.png?size=128",
+      "identityPin": null
+    },
+    {
+      "id": "buggins",
+      "name": "buggins",
+      "url": "https://github.com/buggins",
+      "iconSourceKind": "github-avatar",
+      "iconSourceUrl": "https://github.com/buggins.png?size=128",
+      "iconResolvedUrl": "https://github.com/buggins.png?size=128",
+      "identityPin": null
+    },
+    {
+      "id": "carbon-design-system",
+      "name": "Carbon Design System",
+      "url": "https://carbondesignsystem.com",
+      "iconSourceKind": "github-avatar",
+      "iconSourceUrl": "https://github.com/carbon-design-system.png?size=128",
+      "iconResolvedUrl": "https://github.com/carbon-design-system.png?size=128",
+      "identityPin": null
+    },
+    {
+      "id": "chakra-ui",
+      "name": "Chakra UI",
+      "url": "https://chakra-ui.com",
+      "iconSourceKind": "github-avatar",
+      "iconSourceUrl": "https://github.com/chakra-ui.png?size=128",
+      "iconResolvedUrl": "https://github.com/chakra-ui.png?size=128",
+      "identityPin": null
+    },
+    {
+      "id": "corvudev",
+      "name": "corvu",
+      "url": "https://corvu.dev",
+      "iconSourceKind": "github-avatar",
+      "iconSourceUrl": "https://github.com/corvudev.png?size=128",
+      "iconResolvedUrl": "https://github.com/corvudev.png?size=128",
+      "identityPin": null
+    },
+    {
+      "id": "dev-centr",
+      "name": "DevCentr",
+      "url": "https://devcentr.org",
+      "iconSourceKind": "identity",
+      "iconSourceUrl": "https://devcentr.org/.well-known/identity.json",
+      "iconResolvedUrl": "https://raw.githubusercontent.com/dev-centr/.github/main/profile/logo.svg",
+      "identityPin": {
+        "role": "mark",
+        "colorway": "full"
+      }
+    },
+    {
+      "id": "dlang-supplemental",
+      "name": "dlang-supplemental",
+      "url": "https://dlang-supplemental.github.io",
+      "iconSourceKind": "identity",
+      "iconSourceUrl": "https://dlang-supplemental.github.io/.well-known/identity.json",
+      "iconResolvedUrl": "https://raw.githubusercontent.com/dlang-supplemental/.github/main/profile/logo.svg",
+      "identityPin": {
+        "role": "mark",
+        "colorway": "full"
+      }
+    },
+    {
+      "id": "duobaseio",
+      "name": "Forus Labs",
+      "url": "https://forui.dev",
+      "iconSourceKind": "github-avatar",
+      "iconSourceUrl": "https://github.com/duobaseio.png?size=128",
+      "iconResolvedUrl": "https://github.com/duobaseio.png?size=128",
+      "identityPin": null
+    },
+    {
+      "id": "ionic-team",
+      "name": "Ionic",
+      "url": "https://ionicframework.com",
+      "iconSourceKind": "github-avatar",
+      "iconSourceUrl": "https://github.com/ionic-team.png?size=128",
+      "iconResolvedUrl": "https://github.com/ionic-team.png?size=128",
+      "identityPin": null
+    },
+    {
+      "id": "ionicfirebaseapp",
+      "name": "GetWidget",
+      "url": "https://www.getwidget.dev",
+      "iconSourceKind": "github-avatar",
+      "iconSourceUrl": "https://github.com/ionicfirebaseapp.png?size=128",
+      "iconResolvedUrl": "https://github.com/ionicfirebaseapp.png?size=128",
+      "identityPin": null
+    },
+    {
+      "id": "kde",
+      "name": "KDE",
+      "url": "https://kde.org",
+      "iconSourceKind": "github-avatar",
+      "iconSourceUrl": "https://github.com/KDE.png?size=128",
+      "iconResolvedUrl": "https://github.com/KDE.png?size=128",
+      "identityPin": null
+    },
+    {
+      "id": "kobaltedev",
+      "name": "Kobalte",
+      "url": "https://kobalte.dev",
+      "iconSourceKind": "github-avatar",
+      "iconSourceUrl": "https://github.com/kobaltedev.png?size=128",
+      "iconResolvedUrl": "https://github.com/kobaltedev.png?size=128",
+      "identityPin": null
+    },
+    {
+      "id": "lirios",
+      "name": "Liri",
+      "url": "https://liri.io",
+      "iconSourceKind": "github-avatar",
+      "iconSourceUrl": "https://github.com/lirios.png?size=128",
+      "iconResolvedUrl": "https://github.com/lirios.png?size=128",
+      "identityPin": null
+    },
+    {
+      "id": "macosui",
+      "name": "macos_ui",
+      "url": "https://macosui.dev",
+      "iconSourceKind": "github-avatar",
+      "iconSourceUrl": "https://github.com/macosui.png?size=128",
+      "iconResolvedUrl": "https://github.com/macosui.png?size=128",
+      "identityPin": null
+    },
+    {
+      "id": "mantinedev",
+      "name": "Mantine",
+      "url": "https://mantine.dev",
+      "iconSourceKind": "github-avatar",
+      "iconSourceUrl": "https://github.com/mantinedev.png?size=128",
+      "iconResolvedUrl": "https://github.com/mantinedev.png?size=128",
+      "identityPin": null
+    },
+    {
+      "id": "material-components",
+      "name": "Material Components",
+      "url": "https://github.com/material-components",
+      "iconSourceKind": "github-avatar",
+      "iconSourceUrl": "https://github.com/material-components.png?size=128",
+      "iconResolvedUrl": "https://github.com/material-components.png?size=128",
+      "identityPin": null
+    },
+    {
+      "id": "microsoft",
+      "name": "Microsoft",
+      "url": "https://github.com/microsoft",
+      "iconSourceKind": "github-avatar",
+      "iconSourceUrl": "https://github.com/microsoft.png?size=128",
+      "iconResolvedUrl": "https://github.com/microsoft.png?size=128",
+      "identityPin": null
+    },
+    {
+      "id": "mui",
+      "name": "MUI",
+      "url": "https://mui.com",
+      "iconSourceKind": "github-avatar",
+      "iconSourceUrl": "https://github.com/mui.png?size=128",
+      "iconResolvedUrl": "https://github.com/mui.png?size=128",
+      "identityPin": null
+    },
+    {
+      "id": "nank1ro",
+      "name": "nank1ro",
+      "url": "https://github.com/nank1ro",
+      "iconSourceKind": "github-avatar",
+      "iconSourceUrl": "https://github.com/nank1ro.png?size=128",
+      "iconResolvedUrl": "https://github.com/nank1ro.png?size=128",
+      "identityPin": null
+    },
+    {
+      "id": "no42-org",
+      "name": "no42-org",
+      "url": "https://github.com/no42-org",
+      "iconSourceKind": "github-avatar",
+      "iconSourceUrl": "https://github.com/no42-org.png?size=128",
+      "iconResolvedUrl": "https://github.com/no42-org.png?size=128",
+      "identityPin": null
+    },
+    {
+      "id": "olivierldff",
+      "name": "OlivierLDff",
+      "url": "https://github.com/OlivierLDff",
+      "iconSourceKind": "github-avatar",
+      "iconSourceUrl": "https://github.com/OlivierLDff.png?size=128",
+      "iconResolvedUrl": "https://github.com/OlivierLDff.png?size=128",
+      "identityPin": null
+    },
+    {
+      "id": "radix-ui",
+      "name": "WorkOS / Radix",
+      "url": "https://www.radix-ui.com",
+      "iconSourceKind": "github-avatar",
+      "iconSourceUrl": "https://github.com/radix-ui.png?size=128",
+      "iconResolvedUrl": "https://github.com/radix-ui.png?size=128",
+      "identityPin": null
+    },
+    {
+      "id": "samerion",
+      "name": "Samerion",
+      "url": "https://libfluid.org",
+      "iconSourceKind": "github-avatar",
+      "iconSourceUrl": "https://github.com/Samerion.png?size=128",
+      "iconResolvedUrl": "https://github.com/Samerion.png?size=128",
+      "identityPin": null
+    },
+    {
+      "id": "shoelace-style",
+      "name": "Shoelace / Web Awesome",
+      "url": "https://webawesome.com",
+      "iconSourceKind": "github-avatar",
+      "iconSourceUrl": "https://github.com/shoelace-style.png?size=128",
+      "iconResolvedUrl": "https://github.com/shoelace-style.png?size=128",
+      "identityPin": null
+    },
+    {
+      "id": "swordev",
+      "name": "SUID",
+      "url": "https://suid.dev",
+      "iconSourceKind": "github-avatar",
+      "iconSourceUrl": "https://github.com/swordev.png?size=128",
+      "iconResolvedUrl": "https://github.com/swordev.png?size=128",
+      "identityPin": null
+    },
+    {
+      "id": "ubuntu",
+      "name": "Ubuntu",
+      "url": "https://ubuntu.com",
+      "iconSourceKind": "github-avatar",
+      "iconSourceUrl": "https://github.com/ubuntu.png?size=128",
+      "iconResolvedUrl": "https://github.com/ubuntu.png?size=128",
+      "identityPin": null
+    },
+    {
+      "id": "ui5",
+      "name": "UI5 (SAP)",
+      "url": "https://ui5.github.io/webcomponents/",
+      "iconSourceKind": "github-avatar",
+      "iconSourceUrl": "https://github.com/UI5.png?size=128",
+      "iconResolvedUrl": "https://github.com/UI5.png?size=128",
+      "identityPin": null
+    },
+    {
+      "id": "zhuzichu520",
+      "name": "zhuzichu520",
+      "url": "https://github.com/zhuzichu520",
+      "iconSourceKind": "github-avatar",
+      "iconSourceUrl": "https://github.com/zhuzichu520.png?size=128",
+      "iconResolvedUrl": "https://github.com/zhuzichu520.png?size=128",
+      "identityPin": null
     }
   ],
   "readmeImages": [
@@ -1491,7 +1769,43 @@
           "alt": "Shoelace official demo page preview"
         }
       ],
-      "icon": "/library-icons/shoelace.svg"
+      "icon": "/library-icons/shoelace.svg",
+      "kind": "component",
+      "publisherId": "shoelace-style",
+      "ratingOverall": 3.8,
+      "rating": {
+        "overall": 3.8,
+        "tier": "solid",
+        "kind": "component",
+        "scores": {
+          "completeness": 4.5,
+          "modernity": 3.9,
+          "maintenance": 3
+        },
+        "axes": [
+          {
+            "key": "completeness",
+            "label": "Components & A11y",
+            "score": 4.5
+          },
+          {
+            "key": "modernity",
+            "label": "Modern Architecture",
+            "score": 3.9
+          },
+          {
+            "key": "maintenance",
+            "label": "Maintenance",
+            "score": 3
+          }
+        ]
+      },
+      "cardThumb": {
+        "url": "/screenshots/shoelace/card-thumb.webp",
+        "width": 640,
+        "height": 400,
+        "alt": "Shoelace official demo page preview"
+      }
     },
     {
       "id": "webawesome",
@@ -1626,7 +1940,43 @@
           "alt": "Web Awesome official demo page preview"
         }
       ],
-      "icon": "/library-icons/webawesome.svg"
+      "icon": "/library-icons/webawesome.svg",
+      "kind": "component",
+      "publisherId": "shoelace-style",
+      "ratingOverall": 4.8,
+      "rating": {
+        "overall": 4.8,
+        "tier": "rising",
+        "kind": "component",
+        "scores": {
+          "completeness": 4.6,
+          "modernity": 4.9,
+          "maintenance": 4.9
+        },
+        "axes": [
+          {
+            "key": "completeness",
+            "label": "Components & A11y",
+            "score": 4.6
+          },
+          {
+            "key": "modernity",
+            "label": "Modern Architecture",
+            "score": 4.9
+          },
+          {
+            "key": "maintenance",
+            "label": "Maintenance",
+            "score": 4.9
+          }
+        ]
+      },
+      "cardThumb": {
+        "url": "/screenshots/webawesome/card-thumb.webp",
+        "width": 640,
+        "height": 400,
+        "alt": "Web Awesome official demo page preview"
+      }
     },
     {
       "id": "material-web",
@@ -1766,7 +2116,43 @@
           "alt": "Animated showcase of Material Web components"
         }
       ],
-      "icon": "/library-icons/material-web.svg"
+      "icon": "/library-icons/material-web.svg",
+      "kind": "component",
+      "publisherId": "material-components",
+      "ratingOverall": 3.9,
+      "rating": {
+        "overall": 3.9,
+        "tier": null,
+        "kind": "component",
+        "scores": {
+          "completeness": 3.9,
+          "modernity": 4.3,
+          "maintenance": 3.4
+        },
+        "axes": [
+          {
+            "key": "completeness",
+            "label": "Components & A11y",
+            "score": 3.9
+          },
+          {
+            "key": "modernity",
+            "label": "Modern Architecture",
+            "score": 4.3
+          },
+          {
+            "key": "maintenance",
+            "label": "Maintenance",
+            "score": 3.4
+          }
+        ]
+      },
+      "cardThumb": {
+        "url": "/screenshots/material-web/card-thumb.webp",
+        "width": 520,
+        "height": 340,
+        "alt": "Animated showcase of Material Web components"
+      }
     },
     {
       "id": "spectrum-web-components",
@@ -1901,7 +2287,43 @@
           "alt": "Spectrum Web Components official demo page preview"
         }
       ],
-      "icon": ""
+      "icon": "",
+      "kind": "component",
+      "publisherId": "adobe",
+      "ratingOverall": 4.7,
+      "rating": {
+        "overall": 4.7,
+        "tier": "solid",
+        "kind": "component",
+        "scores": {
+          "completeness": 4.8,
+          "modernity": 4.6,
+          "maintenance": 4.7
+        },
+        "axes": [
+          {
+            "key": "completeness",
+            "label": "Components & A11y",
+            "score": 4.8
+          },
+          {
+            "key": "modernity",
+            "label": "Modern Architecture",
+            "score": 4.6
+          },
+          {
+            "key": "maintenance",
+            "label": "Maintenance",
+            "score": 4.7
+          }
+        ]
+      },
+      "cardThumb": {
+        "url": "/screenshots/spectrum-web-components/card-thumb.webp",
+        "width": 640,
+        "height": 400,
+        "alt": "Spectrum Web Components official demo page preview"
+      }
     },
     {
       "id": "ionic-core",
@@ -2036,7 +2458,43 @@
           "alt": "Ionic Core official demo page preview"
         }
       ],
-      "icon": "/library-icons/ionic-core.png"
+      "icon": "/library-icons/ionic-core.png",
+      "kind": "component",
+      "publisherId": "ionic-team",
+      "ratingOverall": 4.6,
+      "rating": {
+        "overall": 4.6,
+        "tier": "solid",
+        "kind": "component",
+        "scores": {
+          "completeness": 4.8,
+          "modernity": 4.3,
+          "maintenance": 4.8
+        },
+        "axes": [
+          {
+            "key": "completeness",
+            "label": "Components & A11y",
+            "score": 4.8
+          },
+          {
+            "key": "modernity",
+            "label": "Modern Architecture",
+            "score": 4.3
+          },
+          {
+            "key": "maintenance",
+            "label": "Maintenance",
+            "score": 4.8
+          }
+        ]
+      },
+      "cardThumb": {
+        "url": "/screenshots/ionic-core/card-thumb.webp",
+        "width": 640,
+        "height": 400,
+        "alt": "Ionic Core official demo page preview"
+      }
     },
     {
       "id": "fluentui-web-components",
@@ -2176,7 +2634,43 @@
           "alt": "Fluent UI Web Components official demo page preview"
         }
       ],
-      "icon": ""
+      "icon": "",
+      "kind": "component",
+      "publisherId": "microsoft",
+      "ratingOverall": 4.6,
+      "rating": {
+        "overall": 4.6,
+        "tier": "solid",
+        "kind": "component",
+        "scores": {
+          "completeness": 4.4,
+          "modernity": 4.6,
+          "maintenance": 4.7
+        },
+        "axes": [
+          {
+            "key": "completeness",
+            "label": "Components & A11y",
+            "score": 4.4
+          },
+          {
+            "key": "modernity",
+            "label": "Modern Architecture",
+            "score": 4.6
+          },
+          {
+            "key": "maintenance",
+            "label": "Maintenance",
+            "score": 4.7
+          }
+        ]
+      },
+      "cardThumb": {
+        "url": "/screenshots/fluentui-web-components/card-thumb.webp",
+        "width": 640,
+        "height": 400,
+        "alt": "Fluent UI Web Components official demo page preview"
+      }
     },
     {
       "id": "ui5-webcomponents",
@@ -2311,7 +2805,43 @@
           "alt": "UI5 Web Components official demo page preview"
         }
       ],
-      "icon": "/library-icons/ui5-webcomponents.png"
+      "icon": "/library-icons/ui5-webcomponents.png",
+      "kind": "component",
+      "publisherId": "ui5",
+      "ratingOverall": 4.6,
+      "rating": {
+        "overall": 4.6,
+        "tier": "solid",
+        "kind": "component",
+        "scores": {
+          "completeness": 4.7,
+          "modernity": 4.3,
+          "maintenance": 4.8
+        },
+        "axes": [
+          {
+            "key": "completeness",
+            "label": "Components & A11y",
+            "score": 4.7
+          },
+          {
+            "key": "modernity",
+            "label": "Modern Architecture",
+            "score": 4.3
+          },
+          {
+            "key": "maintenance",
+            "label": "Maintenance",
+            "score": 4.8
+          }
+        ]
+      },
+      "cardThumb": {
+        "url": "/screenshots/ui5-webcomponents/card-thumb.webp",
+        "width": 640,
+        "height": 400,
+        "alt": "UI5 Web Components official demo page preview"
+      }
     },
     {
       "id": "carbon-web-components",
@@ -2446,7 +2976,43 @@
           "alt": "Carbon Web Components official demo page preview"
         }
       ],
-      "icon": ""
+      "icon": "",
+      "kind": "component",
+      "publisherId": "carbon-design-system",
+      "ratingOverall": 4.6,
+      "rating": {
+        "overall": 4.6,
+        "tier": "solid",
+        "kind": "component",
+        "scores": {
+          "completeness": 4.7,
+          "modernity": 4.4,
+          "maintenance": 4.8
+        },
+        "axes": [
+          {
+            "key": "completeness",
+            "label": "Components & A11y",
+            "score": 4.7
+          },
+          {
+            "key": "modernity",
+            "label": "Modern Architecture",
+            "score": 4.4
+          },
+          {
+            "key": "maintenance",
+            "label": "Maintenance",
+            "score": 4.8
+          }
+        ]
+      },
+      "cardThumb": {
+        "url": "/screenshots/carbon-web-components/card-thumb.webp",
+        "width": 640,
+        "height": 400,
+        "alt": "Carbon Web Components official demo page preview"
+      }
     },
     {
       "id": "lcars-47",
@@ -2581,7 +3147,43 @@
           "alt": "Animated preview of the LCARS-47 component workbench"
         }
       ],
-      "icon": ""
+      "icon": "",
+      "kind": "component",
+      "publisherId": "no42-org",
+      "ratingOverall": 4.1,
+      "rating": {
+        "overall": 4.1,
+        "tier": "rising",
+        "kind": "component",
+        "scores": {
+          "completeness": 3.3,
+          "modernity": 4.6,
+          "maintenance": 4.3
+        },
+        "axes": [
+          {
+            "key": "completeness",
+            "label": "Components & A11y",
+            "score": 3.3
+          },
+          {
+            "key": "modernity",
+            "label": "Modern Architecture",
+            "score": 4.6
+          },
+          {
+            "key": "maintenance",
+            "label": "Maintenance",
+            "score": 4.3
+          }
+        ]
+      },
+      "cardThumb": {
+        "url": "/screenshots/lcars-47/card-thumb.webp",
+        "width": 640,
+        "height": 400,
+        "alt": "Animated preview of the LCARS-47 component workbench"
+      }
     },
     {
       "id": "kobalte",
@@ -2716,7 +3318,43 @@
           "alt": "Kobalte official demo page preview"
         }
       ],
-      "icon": "/library-icons/kobalte.png"
+      "icon": "/library-icons/kobalte.png",
+      "kind": "component",
+      "publisherId": "kobaltedev",
+      "ratingOverall": 4.6,
+      "rating": {
+        "overall": 4.6,
+        "tier": "rising",
+        "kind": "component",
+        "scores": {
+          "completeness": 4.4,
+          "modernity": 4.8,
+          "maintenance": 4.7
+        },
+        "axes": [
+          {
+            "key": "completeness",
+            "label": "Components & A11y",
+            "score": 4.4
+          },
+          {
+            "key": "modernity",
+            "label": "Modern Architecture",
+            "score": 4.8
+          },
+          {
+            "key": "maintenance",
+            "label": "Maintenance",
+            "score": 4.7
+          }
+        ]
+      },
+      "cardThumb": {
+        "url": "/screenshots/kobalte/card-thumb.webp",
+        "width": 640,
+        "height": 400,
+        "alt": "Kobalte official demo page preview"
+      }
     },
     {
       "id": "ark-ui-solid",
@@ -2851,7 +3489,43 @@
           "alt": "Ark UI for Solid official demo page preview"
         }
       ],
-      "icon": "/library-icons/ark-ui-solid.svg"
+      "icon": "/library-icons/ark-ui-solid.svg",
+      "kind": "component",
+      "publisherId": "chakra-ui",
+      "ratingOverall": 4.8,
+      "rating": {
+        "overall": 4.8,
+        "tier": "rising",
+        "kind": "component",
+        "scores": {
+          "completeness": 4.6,
+          "modernity": 4.9,
+          "maintenance": 4.9
+        },
+        "axes": [
+          {
+            "key": "completeness",
+            "label": "Components & A11y",
+            "score": 4.6
+          },
+          {
+            "key": "modernity",
+            "label": "Modern Architecture",
+            "score": 4.9
+          },
+          {
+            "key": "maintenance",
+            "label": "Maintenance",
+            "score": 4.9
+          }
+        ]
+      },
+      "cardThumb": {
+        "url": "/screenshots/ark-ui-solid/card-thumb.webp",
+        "width": 640,
+        "height": 400,
+        "alt": "Ark UI for Solid official demo page preview"
+      }
     },
     {
       "id": "corvu",
@@ -2986,7 +3660,43 @@
           "alt": "corvu unstyled UI primitives for SolidJS"
         }
       ],
-      "icon": "/library-icons/corvu.svg"
+      "icon": "/library-icons/corvu.svg",
+      "kind": "component",
+      "publisherId": "corvudev",
+      "ratingOverall": 3.5,
+      "rating": {
+        "overall": 3.5,
+        "tier": null,
+        "kind": "component",
+        "scores": {
+          "completeness": 3.4,
+          "modernity": 4.3,
+          "maintenance": 2.9
+        },
+        "axes": [
+          {
+            "key": "completeness",
+            "label": "Components & A11y",
+            "score": 3.4
+          },
+          {
+            "key": "modernity",
+            "label": "Modern Architecture",
+            "score": 4.3
+          },
+          {
+            "key": "maintenance",
+            "label": "Maintenance",
+            "score": 2.9
+          }
+        ]
+      },
+      "cardThumb": {
+        "url": "/screenshots/corvu/card-thumb.webp",
+        "width": 640,
+        "height": 128,
+        "alt": "corvu unstyled UI primitives for SolidJS"
+      }
     },
     {
       "id": "suid-material",
@@ -3120,7 +3830,43 @@
           "alt": "SUID Material official demo page preview"
         }
       ],
-      "icon": ""
+      "icon": "",
+      "kind": "component",
+      "publisherId": "swordev",
+      "ratingOverall": 3.5,
+      "rating": {
+        "overall": 3.5,
+        "tier": null,
+        "kind": "component",
+        "scores": {
+          "completeness": 3.8,
+          "modernity": 3.6,
+          "maintenance": 3.1
+        },
+        "axes": [
+          {
+            "key": "completeness",
+            "label": "Components & A11y",
+            "score": 3.8
+          },
+          {
+            "key": "modernity",
+            "label": "Modern Architecture",
+            "score": 3.6
+          },
+          {
+            "key": "maintenance",
+            "label": "Maintenance",
+            "score": 3.1
+          }
+        ]
+      },
+      "cardThumb": {
+        "url": "/screenshots/suid-material/card-thumb.webp",
+        "width": 640,
+        "height": 400,
+        "alt": "SUID Material official demo page preview"
+      }
     },
     {
       "id": "mui-material",
@@ -3255,7 +4001,43 @@
           "alt": "Material UI official demo page preview"
         }
       ],
-      "icon": "/library-icons/mui-material.svg"
+      "icon": "/library-icons/mui-material.svg",
+      "kind": "component",
+      "publisherId": "mui",
+      "ratingOverall": 4.8,
+      "rating": {
+        "overall": 4.8,
+        "tier": "solid",
+        "kind": "component",
+        "scores": {
+          "completeness": 4.9,
+          "modernity": 4.6,
+          "maintenance": 4.9
+        },
+        "axes": [
+          {
+            "key": "completeness",
+            "label": "Components & A11y",
+            "score": 4.9
+          },
+          {
+            "key": "modernity",
+            "label": "Modern Architecture",
+            "score": 4.6
+          },
+          {
+            "key": "maintenance",
+            "label": "Maintenance",
+            "score": 4.9
+          }
+        ]
+      },
+      "cardThumb": {
+        "url": "/screenshots/mui-material/card-thumb.webp",
+        "width": 640,
+        "height": 400,
+        "alt": "Material UI official demo page preview"
+      }
     },
     {
       "id": "radix-themes",
@@ -3395,7 +4177,43 @@
           "alt": "Radix Themes official demo page preview"
         }
       ],
-      "icon": "/library-icons/radix-themes.svg"
+      "icon": "/library-icons/radix-themes.svg",
+      "kind": "component",
+      "publisherId": "radix-ui",
+      "ratingOverall": 4.4,
+      "rating": {
+        "overall": 4.4,
+        "tier": "solid",
+        "kind": "component",
+        "scores": {
+          "completeness": 4.4,
+          "modernity": 4.6,
+          "maintenance": 4.1
+        },
+        "axes": [
+          {
+            "key": "completeness",
+            "label": "Components & A11y",
+            "score": 4.4
+          },
+          {
+            "key": "modernity",
+            "label": "Modern Architecture",
+            "score": 4.6
+          },
+          {
+            "key": "maintenance",
+            "label": "Maintenance",
+            "score": 4.1
+          }
+        ]
+      },
+      "cardThumb": {
+        "url": "/screenshots/radix-themes/card-thumb.webp",
+        "width": 640,
+        "height": 400,
+        "alt": "Radix Themes official demo page preview"
+      }
     },
     {
       "id": "chakra-ui",
@@ -3530,7 +4348,43 @@
           "alt": "Chakra UI official demo page preview"
         }
       ],
-      "icon": "/library-icons/chakra-ui.ico"
+      "icon": "/library-icons/chakra-ui.ico",
+      "kind": "component",
+      "publisherId": "chakra-ui",
+      "ratingOverall": 4.8,
+      "rating": {
+        "overall": 4.8,
+        "tier": "solid",
+        "kind": "component",
+        "scores": {
+          "completeness": 4.8,
+          "modernity": 4.7,
+          "maintenance": 4.8
+        },
+        "axes": [
+          {
+            "key": "completeness",
+            "label": "Components & A11y",
+            "score": 4.8
+          },
+          {
+            "key": "modernity",
+            "label": "Modern Architecture",
+            "score": 4.7
+          },
+          {
+            "key": "maintenance",
+            "label": "Maintenance",
+            "score": 4.8
+          }
+        ]
+      },
+      "cardThumb": {
+        "url": "/screenshots/chakra-ui/card-thumb.webp",
+        "width": 640,
+        "height": 400,
+        "alt": "Chakra UI official demo page preview"
+      }
     },
     {
       "id": "mantine",
@@ -3664,7 +4518,43 @@
           "alt": "Mantine official demo page preview"
         }
       ],
-      "icon": "/library-icons/mantine.svg"
+      "icon": "/library-icons/mantine.svg",
+      "kind": "component",
+      "publisherId": "mantinedev",
+      "ratingOverall": 4.9,
+      "rating": {
+        "overall": 4.9,
+        "tier": "solid",
+        "kind": "component",
+        "scores": {
+          "completeness": 4.9,
+          "modernity": 4.8,
+          "maintenance": 5
+        },
+        "axes": [
+          {
+            "key": "completeness",
+            "label": "Components & A11y",
+            "score": 4.9
+          },
+          {
+            "key": "modernity",
+            "label": "Modern Architecture",
+            "score": 4.8
+          },
+          {
+            "key": "maintenance",
+            "label": "Maintenance",
+            "score": 5
+          }
+        ]
+      },
+      "cardThumb": {
+        "url": "/screenshots/mantine/card-thumb.webp",
+        "width": 640,
+        "height": 400,
+        "alt": "Mantine official demo page preview"
+      }
     },
     {
       "id": "antd",
@@ -3804,7 +4694,43 @@
           "alt": "Ant Design official demo page preview"
         }
       ],
-      "icon": "/library-icons/antd.png"
+      "icon": "/library-icons/antd.png",
+      "kind": "component",
+      "publisherId": "ant-design",
+      "ratingOverall": 4.8,
+      "rating": {
+        "overall": 4.8,
+        "tier": "solid",
+        "kind": "component",
+        "scores": {
+          "completeness": 5,
+          "modernity": 4.5,
+          "maintenance": 4.9
+        },
+        "axes": [
+          {
+            "key": "completeness",
+            "label": "Components & A11y",
+            "score": 5
+          },
+          {
+            "key": "modernity",
+            "label": "Modern Architecture",
+            "score": 4.5
+          },
+          {
+            "key": "maintenance",
+            "label": "Maintenance",
+            "score": 4.9
+          }
+        ]
+      },
+      "cardThumb": {
+        "url": "/screenshots/antd/card-thumb.webp",
+        "width": 640,
+        "height": 400,
+        "alt": "Ant Design official demo page preview"
+      }
     },
     {
       "id": "react-aria-components",
@@ -3939,7 +4865,43 @@
           "alt": "React Aria Components official demo page preview"
         }
       ],
-      "icon": "/library-icons/react-aria-components.svg"
+      "icon": "/library-icons/react-aria-components.svg",
+      "kind": "component",
+      "publisherId": "adobe",
+      "ratingOverall": 4.9,
+      "rating": {
+        "overall": 4.9,
+        "tier": "solid",
+        "kind": "component",
+        "scores": {
+          "completeness": 4.9,
+          "modernity": 4.9,
+          "maintenance": 4.9
+        },
+        "axes": [
+          {
+            "key": "completeness",
+            "label": "Components & A11y",
+            "score": 4.9
+          },
+          {
+            "key": "modernity",
+            "label": "Modern Architecture",
+            "score": 4.9
+          },
+          {
+            "key": "maintenance",
+            "label": "Maintenance",
+            "score": 4.9
+          }
+        ]
+      },
+      "cardThumb": {
+        "url": "/screenshots/react-aria-components/card-thumb.webp",
+        "width": 640,
+        "height": 400,
+        "alt": "React Aria Components official demo page preview"
+      }
     },
     {
       "id": "shadcn-ui-flutter",
@@ -4074,7 +5036,43 @@
           "alt": "shadcn_ui official demo page preview"
         }
       ],
-      "icon": "/library-icons/shadcn-ui-flutter.svg"
+      "icon": "/library-icons/shadcn-ui-flutter.svg",
+      "kind": "component",
+      "publisherId": "nank1ro",
+      "ratingOverall": 4.7,
+      "rating": {
+        "overall": 4.7,
+        "tier": "rising",
+        "kind": "component",
+        "scores": {
+          "completeness": 4.5,
+          "modernity": 4.8,
+          "maintenance": 4.8
+        },
+        "axes": [
+          {
+            "key": "completeness",
+            "label": "Components & A11y",
+            "score": 4.5
+          },
+          {
+            "key": "modernity",
+            "label": "Modern Architecture",
+            "score": 4.8
+          },
+          {
+            "key": "maintenance",
+            "label": "Maintenance",
+            "score": 4.8
+          }
+        ]
+      },
+      "cardThumb": {
+        "url": "/screenshots/shadcn-ui-flutter/card-thumb.webp",
+        "width": 640,
+        "height": 400,
+        "alt": "shadcn_ui official demo page preview"
+      }
     },
     {
       "id": "fluent-ui-flutter",
@@ -4210,7 +5208,43 @@
           "alt": "Fluent UI for Flutter example app showcase"
         }
       ],
-      "icon": "/library-icons/fluent-ui-flutter.png"
+      "icon": "/library-icons/fluent-ui-flutter.png",
+      "kind": "component",
+      "publisherId": "bdlukaa",
+      "ratingOverall": 4.5,
+      "rating": {
+        "overall": 4.5,
+        "tier": "solid",
+        "kind": "component",
+        "scores": {
+          "completeness": 4.6,
+          "modernity": 4.4,
+          "maintenance": 4.6
+        },
+        "axes": [
+          {
+            "key": "completeness",
+            "label": "Components & A11y",
+            "score": 4.6
+          },
+          {
+            "key": "modernity",
+            "label": "Modern Architecture",
+            "score": 4.4
+          },
+          {
+            "key": "maintenance",
+            "label": "Maintenance",
+            "score": 4.6
+          }
+        ]
+      },
+      "cardThumb": {
+        "url": "/screenshots/fluent-ui-flutter/card-thumb.webp",
+        "width": 640,
+        "height": 440,
+        "alt": "Fluent UI for Flutter example app showcase"
+      }
     },
     {
       "id": "macos-ui",
@@ -4345,7 +5379,43 @@
           "alt": "macos_ui official demo page preview"
         }
       ],
-      "icon": "/library-icons/macos-ui.ico"
+      "icon": "/library-icons/macos-ui.ico",
+      "kind": "component",
+      "publisherId": "macosui",
+      "ratingOverall": 3.8,
+      "rating": {
+        "overall": 3.8,
+        "tier": null,
+        "kind": "component",
+        "scores": {
+          "completeness": 4.1,
+          "modernity": 3.9,
+          "maintenance": 3.4
+        },
+        "axes": [
+          {
+            "key": "completeness",
+            "label": "Components & A11y",
+            "score": 4.1
+          },
+          {
+            "key": "modernity",
+            "label": "Modern Architecture",
+            "score": 3.9
+          },
+          {
+            "key": "maintenance",
+            "label": "Maintenance",
+            "score": 3.4
+          }
+        ]
+      },
+      "cardThumb": {
+        "url": "/screenshots/macos-ui/card-thumb.webp",
+        "width": 640,
+        "height": 400,
+        "alt": "macos_ui official demo page preview"
+      }
     },
     {
       "id": "forui",
@@ -4480,7 +5550,43 @@
           "alt": "Forui minimalist Flutter UI library showcase"
         }
       ],
-      "icon": "/library-icons/forui.ico"
+      "icon": "/library-icons/forui.ico",
+      "kind": "component",
+      "publisherId": "duobaseio",
+      "ratingOverall": 4.6,
+      "rating": {
+        "overall": 4.6,
+        "tier": "rising",
+        "kind": "component",
+        "scores": {
+          "completeness": 4.3,
+          "modernity": 4.8,
+          "maintenance": 4.8
+        },
+        "axes": [
+          {
+            "key": "completeness",
+            "label": "Components & A11y",
+            "score": 4.3
+          },
+          {
+            "key": "modernity",
+            "label": "Modern Architecture",
+            "score": 4.8
+          },
+          {
+            "key": "maintenance",
+            "label": "Maintenance",
+            "score": 4.8
+          }
+        ]
+      },
+      "cardThumb": {
+        "url": "/screenshots/forui/card-thumb.webp",
+        "width": 640,
+        "height": 320,
+        "alt": "Forui minimalist Flutter UI library showcase"
+      }
     },
     {
       "id": "getwidget",
@@ -4625,7 +5731,43 @@
           "alt": "GetWidget Flutter UI widgets showcase"
         }
       ],
-      "icon": ""
+      "icon": "",
+      "kind": "component",
+      "publisherId": "ionicfirebaseapp",
+      "ratingOverall": 3.7,
+      "rating": {
+        "overall": 3.7,
+        "tier": null,
+        "kind": "component",
+        "scores": {
+          "completeness": 4.2,
+          "modernity": 3.4,
+          "maintenance": 3.5
+        },
+        "axes": [
+          {
+            "key": "completeness",
+            "label": "Components & A11y",
+            "score": 4.2
+          },
+          {
+            "key": "modernity",
+            "label": "Modern Architecture",
+            "score": 3.4
+          },
+          {
+            "key": "maintenance",
+            "label": "Maintenance",
+            "score": 3.5
+          }
+        ]
+      },
+      "cardThumb": {
+        "url": "/screenshots/getwidget/card-thumb.webp",
+        "width": 640,
+        "height": 400,
+        "alt": "GetWidget official demo page preview"
+      }
     },
     {
       "id": "yaru",
@@ -4761,7 +5903,43 @@
           "alt": "Yaru Ubuntu-style Flutter widgets"
         }
       ],
-      "icon": "/library-icons/yaru.svg"
+      "icon": "/library-icons/yaru.svg",
+      "kind": "component",
+      "publisherId": "ubuntu",
+      "ratingOverall": 4.6,
+      "rating": {
+        "overall": 4.6,
+        "tier": "solid",
+        "kind": "component",
+        "scores": {
+          "completeness": 4.6,
+          "modernity": 4.5,
+          "maintenance": 4.6
+        },
+        "axes": [
+          {
+            "key": "completeness",
+            "label": "Components & A11y",
+            "score": 4.6
+          },
+          {
+            "key": "modernity",
+            "label": "Modern Architecture",
+            "score": 4.5
+          },
+          {
+            "key": "maintenance",
+            "label": "Maintenance",
+            "score": 4.6
+          }
+        ]
+      },
+      "cardThumb": {
+        "url": "/screenshots/yaru/card-thumb.webp",
+        "width": 640,
+        "height": 440,
+        "alt": "Yaru Ubuntu-style Flutter widgets"
+      }
     },
     {
       "id": "fluentui-qml",
@@ -4889,7 +6067,43 @@
           "alt": "FluentUI for QML demo application"
         }
       ],
-      "icon": ""
+      "icon": "",
+      "kind": "gui-engine",
+      "publisherId": "zhuzichu520",
+      "ratingOverall": 3.4,
+      "rating": {
+        "overall": 3.4,
+        "tier": null,
+        "kind": "gui-engine",
+        "scores": {
+          "completeness": 4.1,
+          "modernity": 3.6,
+          "maintenance": 2.6
+        },
+        "axes": [
+          {
+            "key": "completeness",
+            "label": "Toolkit & Widgets",
+            "score": 4.1
+          },
+          {
+            "key": "modernity",
+            "label": "Rendering & API",
+            "score": 3.6
+          },
+          {
+            "key": "maintenance",
+            "label": "Maintenance",
+            "score": 2.6
+          }
+        ]
+      },
+      "cardThumb": {
+        "url": "/screenshots/fluentui-qml/card-thumb.webp",
+        "width": 640,
+        "height": 415,
+        "alt": "FluentUI for QML demo application"
+      }
     },
     {
       "id": "kirigami",
@@ -5014,7 +6228,43 @@
           "alt": "Kirigami official demo page preview"
         }
       ],
-      "icon": "/library-icons/kirigami.png"
+      "icon": "/library-icons/kirigami.png",
+      "kind": "gui-engine",
+      "publisherId": "kde",
+      "ratingOverall": 4.7,
+      "rating": {
+        "overall": 4.7,
+        "tier": "solid",
+        "kind": "gui-engine",
+        "scores": {
+          "completeness": 4.8,
+          "modernity": 4.5,
+          "maintenance": 4.9
+        },
+        "axes": [
+          {
+            "key": "completeness",
+            "label": "Toolkit & Widgets",
+            "score": 4.8
+          },
+          {
+            "key": "modernity",
+            "label": "Rendering & API",
+            "score": 4.5
+          },
+          {
+            "key": "maintenance",
+            "label": "Maintenance",
+            "score": 4.9
+          }
+        ]
+      },
+      "cardThumb": {
+        "url": "/screenshots/kirigami/card-thumb.webp",
+        "width": 640,
+        "height": 400,
+        "alt": "Kirigami official demo page preview"
+      }
     },
     {
       "id": "lirios-fluid",
@@ -5127,7 +6377,43 @@
           "alt": "Liri Fluid Material Design QML components demo"
         }
       ],
-      "icon": ""
+      "icon": "",
+      "kind": "gui-engine",
+      "publisherId": "lirios",
+      "ratingOverall": 2.9,
+      "rating": {
+        "overall": 2.9,
+        "tier": null,
+        "kind": "gui-engine",
+        "scores": {
+          "completeness": 3.7,
+          "modernity": 3,
+          "maintenance": 2.1
+        },
+        "axes": [
+          {
+            "key": "completeness",
+            "label": "Toolkit & Widgets",
+            "score": 3.7
+          },
+          {
+            "key": "modernity",
+            "label": "Rendering & API",
+            "score": 3
+          },
+          {
+            "key": "maintenance",
+            "label": "Maintenance",
+            "score": 2.1
+          }
+        ]
+      },
+      "cardThumb": {
+        "url": "/screenshots/lirios-fluid/card-thumb.webp",
+        "width": 640,
+        "height": 440,
+        "alt": "Liri Fluid Material Design QML components demo"
+      }
     },
     {
       "id": "qaterial",
@@ -5255,7 +6541,43 @@
           "alt": "Qaterial official demo page preview"
         }
       ],
-      "icon": "/library-icons/qaterial.ico"
+      "icon": "/library-icons/qaterial.ico",
+      "kind": "gui-engine",
+      "publisherId": "olivierldff",
+      "ratingOverall": 4,
+      "rating": {
+        "overall": 4,
+        "tier": null,
+        "kind": "gui-engine",
+        "scores": {
+          "completeness": 4,
+          "modernity": 3.9,
+          "maintenance": 4.1
+        },
+        "axes": [
+          {
+            "key": "completeness",
+            "label": "Toolkit & Widgets",
+            "score": 4
+          },
+          {
+            "key": "modernity",
+            "label": "Rendering & API",
+            "score": 3.9
+          },
+          {
+            "key": "maintenance",
+            "label": "Maintenance",
+            "score": 4.1
+          }
+        ]
+      },
+      "cardThumb": {
+        "url": "/screenshots/qaterial/card-thumb.webp",
+        "width": 640,
+        "height": 400,
+        "alt": "Qaterial official demo page preview"
+      }
     },
     {
       "id": "dew",
@@ -5400,7 +6722,43 @@
           "alt": "dew rendered via headless SoftwareBackend"
         }
       ],
-      "icon": ""
+      "icon": "",
+      "kind": "gui-engine",
+      "publisherId": "dlang-supplemental",
+      "ratingOverall": 4.6,
+      "rating": {
+        "overall": 4.6,
+        "tier": "rising",
+        "kind": "gui-engine",
+        "scores": {
+          "completeness": 3.9,
+          "modernity": 4.9,
+          "maintenance": 4.9
+        },
+        "axes": [
+          {
+            "key": "completeness",
+            "label": "Toolkit & Widgets",
+            "score": 3.9
+          },
+          {
+            "key": "modernity",
+            "label": "Rendering & API",
+            "score": 4.9
+          },
+          {
+            "key": "maintenance",
+            "label": "Maintenance",
+            "score": 4.9
+          }
+        ]
+      },
+      "cardThumb": {
+        "url": "/screenshots/dew/card-thumb.webp",
+        "width": 640,
+        "height": 197,
+        "alt": "dew rendered via headless SoftwareBackend"
+      }
     },
     {
       "id": "dui",
@@ -5545,7 +6903,43 @@
           "alt": "dui rendered via headless SoftwareBackend"
         }
       ],
-      "icon": ""
+      "icon": "",
+      "kind": "gui-engine",
+      "publisherId": "dlang-supplemental",
+      "ratingOverall": 4.7,
+      "rating": {
+        "overall": 4.7,
+        "tier": "rising",
+        "kind": "gui-engine",
+        "scores": {
+          "completeness": 4.2,
+          "modernity": 4.9,
+          "maintenance": 4.9
+        },
+        "axes": [
+          {
+            "key": "completeness",
+            "label": "Toolkit & Widgets",
+            "score": 4.2
+          },
+          {
+            "key": "modernity",
+            "label": "Rendering & API",
+            "score": 4.9
+          },
+          {
+            "key": "maintenance",
+            "label": "Maintenance",
+            "score": 4.9
+          }
+        ]
+      },
+      "cardThumb": {
+        "url": "/screenshots/dui/card-thumb.webp",
+        "width": 640,
+        "height": 197,
+        "alt": "dui rendered via headless SoftwareBackend"
+      }
     },
     {
       "id": "fluid",
@@ -5690,7 +7084,43 @@
           "alt": "Hello Fluid declarative D GUI showcase"
         }
       ],
-      "icon": "/library-icons/fluid.svg"
+      "icon": "/library-icons/fluid.svg",
+      "kind": "gui-engine",
+      "publisherId": "samerion",
+      "ratingOverall": 4.4,
+      "rating": {
+        "overall": 4.4,
+        "tier": "rising",
+        "kind": "gui-engine",
+        "scores": {
+          "completeness": 4.1,
+          "modernity": 4.6,
+          "maintenance": 4.5
+        },
+        "axes": [
+          {
+            "key": "completeness",
+            "label": "Toolkit & Widgets",
+            "score": 4.1
+          },
+          {
+            "key": "modernity",
+            "label": "Rendering & API",
+            "score": 4.6
+          },
+          {
+            "key": "maintenance",
+            "label": "Maintenance",
+            "score": 4.5
+          }
+        ]
+      },
+      "cardThumb": {
+        "url": "/screenshots/fluid/card-thumb.webp",
+        "width": 640,
+        "height": 440,
+        "alt": "Hello Fluid declarative D GUI showcase"
+      }
     },
     {
       "id": "dlangui",
@@ -5829,7 +7259,43 @@
           "alt": "DlangUI widget showcase on Windows"
         }
       ],
-      "icon": ""
+      "icon": "",
+      "kind": "gui-engine",
+      "publisherId": "buggins",
+      "ratingOverall": 4,
+      "rating": {
+        "overall": 4,
+        "tier": "solid",
+        "kind": "gui-engine",
+        "scores": {
+          "completeness": 4.5,
+          "modernity": 3.4,
+          "maintenance": 4.2
+        },
+        "axes": [
+          {
+            "key": "completeness",
+            "label": "Toolkit & Widgets",
+            "score": 4.5
+          },
+          {
+            "key": "modernity",
+            "label": "Rendering & API",
+            "score": 3.4
+          },
+          {
+            "key": "maintenance",
+            "label": "Maintenance",
+            "score": 4.2
+          }
+        ]
+      },
+      "cardThumb": {
+        "url": "/screenshots/dlangui/card-thumb.webp",
+        "width": 640,
+        "height": 440,
+        "alt": "DlangUI widget showcase on Windows"
+      }
     }
   ]
 }

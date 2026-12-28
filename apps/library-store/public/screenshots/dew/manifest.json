@@ -6,6 +6,9 @@
     "height": 290,
     "alt": "dew rendered via headless SoftwareBackend",
     "sourceUrl": "local:dew",
-    "capturedAt": "2026-12-28T07:27:30.448Z"
+    "capturedAt": "2026-12-28T07:27:30.448Z",
+    "thumbUrl": "/screenshots/dew/card-thumb.webp",
+    "thumbWidth": 640,
+    "thumbHeight": 197
   }
 ]

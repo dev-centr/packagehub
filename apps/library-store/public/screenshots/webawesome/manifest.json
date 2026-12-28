@@ -6,6 +6,9 @@
     "height": 800,
     "alt": "Web Awesome official demo page preview",
     "sourceUrl": "https://webawesome.com/",
-    "capturedAt": "2026-12-28T07:24:02.479Z"
+    "capturedAt": "2026-12-28T07:24:02.479Z",
+    "thumbUrl": "/screenshots/webawesome/card-thumb.webp",
+    "thumbWidth": 640,
+    "thumbHeight": 400
   }
 ]

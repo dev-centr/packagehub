@@ -6,6 +6,9 @@
     "height": 503,
     "alt": "Hello Fluid declarative D GUI showcase",
     "sourceUrl": "https://raw.githubusercontent.com/Samerion/Fluid/6ec33e272fa9800f522651d0a13e2dd79180a97a/resources/hello-fluid.png",
-    "capturedAt": "2026-12-28T07:25:58.216Z"
+    "capturedAt": "2026-12-28T07:25:58.216Z",
+    "thumbUrl": "/screenshots/fluid/card-thumb.webp",
+    "thumbWidth": 640,
+    "thumbHeight": 440
   }
 ]

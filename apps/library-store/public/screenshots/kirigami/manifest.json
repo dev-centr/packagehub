@@ -6,6 +6,9 @@
     "height": 800,
     "alt": "Kirigami official demo page preview",
     "sourceUrl": "https://develop.kde.org/frameworks/kirigami/",
-    "capturedAt": "2026-12-28T07:25:27.163Z"
+    "capturedAt": "2026-12-28T07:25:27.163Z",
+    "thumbUrl": "/screenshots/kirigami/card-thumb.webp",
+    "thumbWidth": 640,
+    "thumbHeight": 400
   }
 ]

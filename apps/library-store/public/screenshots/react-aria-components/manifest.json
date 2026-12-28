@@ -6,6 +6,9 @@
     "height": 800,
     "alt": "React Aria Components official demo page preview",
     "sourceUrl": "https://react-aria.adobe.com/",
-    "capturedAt": "2026-12-28T07:25:09.875Z"
+    "capturedAt": "2026-12-28T07:25:09.875Z",
+    "thumbUrl": "/screenshots/react-aria-components/card-thumb.webp",
+    "thumbWidth": 640,
+    "thumbHeight": 400
   }
 ]

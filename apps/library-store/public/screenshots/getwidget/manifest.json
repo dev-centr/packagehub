@@ -6,6 +6,9 @@
     "height": 800,
     "alt": "GetWidget official demo page preview",
     "sourceUrl": "https://docs.getwidget.dev/",
-    "capturedAt": "2026-12-28T07:25:22.613Z"
+    "capturedAt": "2026-12-28T07:25:22.613Z",
+    "thumbUrl": "/screenshots/getwidget/card-thumb.webp",
+    "thumbWidth": 640,
+    "thumbHeight": 400
   }
 ]

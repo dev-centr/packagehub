@@ -6,6 +6,9 @@
     "height": 800,
     "alt": "Material UI official demo page preview",
     "sourceUrl": "https://mui.com/material-ui/all-components/",
-    "capturedAt": "2026-12-28T07:24:48.355Z"
+    "capturedAt": "2026-12-28T07:24:48.355Z",
+    "thumbUrl": "/screenshots/mui-material/card-thumb.webp",
+    "thumbWidth": 640,
+    "thumbHeight": 400
   }
 ]

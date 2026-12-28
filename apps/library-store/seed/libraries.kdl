@@ -1,12 +1,22 @@
 // PackageHub Library Store seed list.
 // Only curation lives here: which libraries, their display names, shelves, tags,
-// official demo/example links, and optional screenshot overrides.
+// package kind, publisher icon sources, curated ratings, official demo/example links,
+// and optional screenshot overrides.
 // Every fact (summary, license, versions, dates, download URLs) is read from the
 // library's registry and repository by scripts/seed.mjs. Never type a fact into this file.
+//
+// publisher "<publisher id>" name="<display name>" url="<homepage>" {
+//   identity "<https://org/.well-known/identity.json>" role="mark"   (preferred)
+//   icon "<https://direct-url-to-official-icon>"                      (fallback / GitHub)
+//   fallback-icon "<https://raw.githubusercontent.com/...>"           (optional offline fallback)
+// }
 //
 // library "<catalog id>" display="<name>" ecosystem="<ecosystem id>" {
 //   npm "<package>" | pub "<package>" | dub "<package>"   (registry source, optional)
 //   github "<owner>/<repo>"                                (repository; the only source for Qt/QML)
+//   kind "component" | "gui-engine" | "utility"            (visual kinds show screenshots on cards)
+//   publisher "<publisher id>"                             (defaults to github owner slug)
+//   rating completeness=4.5 modernity=4.6 maintenance=4.8 tier="solid"
 //   collections "<collection id>" ...
 //   tags "<tag>" ...
 //   demo "<label>" "<url>"                                 (official demo / playground / docs)
@@ -28,10 +38,107 @@ collection "flutter-ui" ecosystem="flutter" name="Flutter widget kits" summary="
 collection "qml-components" ecosystem="qt" name="QML component sets" summary="Controls and styles for Qt Quick" sort=1
 collection "d-gui" ecosystem="d" name="D GUI toolkits" summary="Native GUI for D; dew and dui come first" sort=1
 
+// Publishers (preferred: Identity /.well-known/identity.json; fallback: official direct URL / GitHub avatar)
+publisher "dlang-supplemental" name="dlang-supplemental" url="https://dlang-supplemental.github.io" {
+  identity "https://dlang-supplemental.github.io/.well-known/identity.json" role="mark"
+  fallback-icon "https://raw.githubusercontent.com/dlang-supplemental/.github/main/profile/logo.svg"
+}
+publisher "dev-centr" name="DevCentr" url="https://devcentr.org" {
+  identity "https://devcentr.org/.well-known/identity.json" role="mark"
+  fallback-icon "https://raw.githubusercontent.com/dev-centr/.github/main/profile/logo.svg"
+}
+publisher "adobe" name="Adobe" url="https://github.com/adobe" {
+  icon "https://github.com/adobe.png?size=128"
+}
+publisher "microsoft" name="Microsoft" url="https://github.com/microsoft" {
+  icon "https://github.com/microsoft.png?size=128"
+}
+publisher "kde" name="KDE" url="https://kde.org" {
+  icon "https://github.com/KDE.png?size=128"
+}
+publisher "ubuntu" name="Ubuntu" url="https://ubuntu.com" {
+  icon "https://github.com/ubuntu.png?size=128"
+}
+publisher "mui" name="MUI" url="https://mui.com" {
+  icon "https://github.com/mui.png?size=128"
+}
+publisher "shoelace-style" name="Shoelace / Web Awesome" url="https://webawesome.com" {
+  icon "https://github.com/shoelace-style.png?size=128"
+}
+publisher "material-components" name="Material Components" url="https://github.com/material-components" {
+  icon "https://github.com/material-components.png?size=128"
+}
+publisher "ionic-team" name="Ionic" url="https://ionicframework.com" {
+  icon "https://github.com/ionic-team.png?size=128"
+}
+publisher "ui5" name="UI5 (SAP)" url="https://ui5.github.io/webcomponents/" {
+  icon "https://github.com/UI5.png?size=128"
+}
+publisher "carbon-design-system" name="Carbon Design System" url="https://carbondesignsystem.com" {
+  icon "https://github.com/carbon-design-system.png?size=128"
+}
+publisher "chakra-ui" name="Chakra UI" url="https://chakra-ui.com" {
+  icon "https://github.com/chakra-ui.png?size=128"
+}
+publisher "radix-ui" name="WorkOS / Radix" url="https://www.radix-ui.com" {
+  icon "https://github.com/radix-ui.png?size=128"
+}
+publisher "mantinedev" name="Mantine" url="https://mantine.dev" {
+  icon "https://github.com/mantinedev.png?size=128"
+}
+publisher "ant-design" name="Ant Design" url="https://ant.design" {
+  icon "https://github.com/ant-design.png?size=128"
+}
+publisher "kobaltedev" name="Kobalte" url="https://kobalte.dev" {
+  icon "https://github.com/kobaltedev.png?size=128"
+}
+publisher "corvudev" name="corvu" url="https://corvu.dev" {
+  icon "https://github.com/corvudev.png?size=128"
+}
+publisher "swordev" name="SUID" url="https://suid.dev" {
+  icon "https://github.com/swordev.png?size=128"
+}
+publisher "no42-org" name="no42-org" url="https://github.com/no42-org" {
+  icon "https://github.com/no42-org.png?size=128"
+}
+publisher "nank1ro" name="nank1ro" url="https://github.com/nank1ro" {
+  icon "https://github.com/nank1ro.png?size=128"
+}
+publisher "bdlukaa" name="bdlukaa" url="https://github.com/bdlukaa" {
+  icon "https://github.com/bdlukaa.png?size=128"
+}
+publisher "macosui" name="macos_ui" url="https://macosui.dev" {
+  icon "https://github.com/macosui.png?size=128"
+}
+publisher "duobaseio" name="Forus Labs" url="https://forui.dev" {
+  icon "https://github.com/duobaseio.png?size=128"
+}
+publisher "ionicfirebaseapp" name="GetWidget" url="https://www.getwidget.dev" {
+  icon "https://github.com/ionicfirebaseapp.png?size=128"
+}
+publisher "zhuzichu520" name="zhuzichu520" url="https://github.com/zhuzichu520" {
+  icon "https://github.com/zhuzichu520.png?size=128"
+}
+publisher "lirios" name="Liri" url="https://liri.io" {
+  icon "https://github.com/lirios.png?size=128"
+}
+publisher "olivierldff" name="OlivierLDff" url="https://github.com/OlivierLDff" {
+  icon "https://github.com/OlivierLDff.png?size=128"
+}
+publisher "samerion" name="Samerion" url="https://libfluid.org" {
+  icon "https://github.com/Samerion.png?size=128"
+}
+publisher "buggins" name="buggins" url="https://github.com/buggins" {
+  icon "https://github.com/buggins.png?size=128"
+}
+
 // Web components
 library "shoelace" display="Shoelace" ecosystem="web" {
   npm "@shoelace-style/shoelace"
   github "shoelace-style/shoelace"
+  kind "component"
+  publisher "shoelace-style"
+  rating completeness=4.5 modernity=3.9 maintenance=3.0 tier="solid"
   collections "web-components"
   tags "web-components" "lit" "design-system"
   demo "Official Demo" "https://shoelace.style/"
@@ -39,6 +146,9 @@ library "shoelace" display="Shoelace" ecosystem="web" {
 library "webawesome" display="Web Awesome" ecosystem="web" {
   npm "@awesome.me/webawesome"
   github "shoelace-style/webawesome"
+  kind "component"
+  publisher "shoelace-style"
+  rating completeness=4.6 modernity=4.9 maintenance=4.9 tier="rising"
   collections "web-components"
   tags "web-components" "lit" "design-system"
   demo "Official Demo" "https://webawesome.com/"
@@ -46,6 +156,9 @@ library "webawesome" display="Web Awesome" ecosystem="web" {
 library "material-web" display="Material Web" ecosystem="web" {
   npm "@material/web"
   github "material-components/material-web"
+  kind "component"
+  publisher "material-components"
+  rating completeness=3.9 modernity=4.3 maintenance=3.4
   collections "web-components"
   tags "web-components" "lit" "material"
   demo "Official Demo" "https://material-web.dev/"
@@ -55,6 +168,9 @@ library "material-web" display="Material Web" ecosystem="web" {
 library "spectrum-web-components" display="Spectrum Web Components" ecosystem="web" {
   npm "@spectrum-web-components/bundle"
   github "adobe/spectrum-web-components"
+  kind "component"
+  publisher "adobe"
+  rating completeness=4.8 modernity=4.6 maintenance=4.7 tier="solid"
   collections "web-components"
   tags "web-components" "lit" "design-system"
   demo "Official Demo" "https://opensource.adobe.com/spectrum-web-components/"
@@ -62,6 +178,9 @@ library "spectrum-web-components" display="Spectrum Web Components" ecosystem="w
 library "ionic-core" display="Ionic Core" ecosystem="web" {
   npm "@ionic/core"
   github "ionic-team/ionic-framework"
+  kind "component"
+  publisher "ionic-team"
+  rating completeness=4.8 modernity=4.3 maintenance=4.8 tier="solid"
   collections "web-components"
   tags "web-components" "stencil" "mobile"
   demo "Component Gallery" "https://ionicframework.com/docs/components"
@@ -69,6 +188,9 @@ library "ionic-core" display="Ionic Core" ecosystem="web" {
 library "fluentui-web-components" display="Fluent UI Web Components" ecosystem="web" {
   npm "@fluentui/web-components"
   github "microsoft/fluentui"
+  kind "component"
+  publisher "microsoft"
+  rating completeness=4.4 modernity=4.6 maintenance=4.7 tier="solid"
   collections "web-components"
   tags "web-components" "fluent" "design-system"
   demo "Storybook" "https://storybooks.fluentui.dev/web-components/"
@@ -78,6 +200,9 @@ library "fluentui-web-components" display="Fluent UI Web Components" ecosystem="
 library "ui5-webcomponents" display="UI5 Web Components" ecosystem="web" {
   npm "@ui5/webcomponents"
   github "UI5/webcomponents"
+  kind "component"
+  publisher "ui5"
+  rating completeness=4.7 modernity=4.3 maintenance=4.8 tier="solid"
   collections "web-components"
   tags "web-components" "enterprise" "design-system"
   demo "Official Playground" "https://ui5.github.io/webcomponents/"
@@ -85,6 +210,9 @@ library "ui5-webcomponents" display="UI5 Web Components" ecosystem="web" {
 library "carbon-web-components" display="Carbon Web Components" ecosystem="web" {
   npm "@carbon/web-components"
   github "carbon-design-system/carbon"
+  kind "component"
+  publisher "carbon-design-system"
+  rating completeness=4.7 modernity=4.4 maintenance=4.8 tier="solid"
   collections "web-components"
   tags "web-components" "lit" "design-system"
   demo "Storybook" "https://web-components.carbondesignsystem.com/"
@@ -93,6 +221,9 @@ library "carbon-web-components" display="Carbon Web Components" ecosystem="web" 
 library "lcars-47" display="LCARS-47" ecosystem="web" {
   npm "@no42-org/lcars-47"
   github "no42-org/lcars-47"
+  kind "component"
+  publisher "no42-org"
+  rating completeness=3.3 modernity=4.6 maintenance=4.3 tier="rising"
   collections "web-components"
   tags "web-components" "themes" "design-tokens"
   demo "Live Workbench" "https://lcars-47.no42.org/"
@@ -103,6 +234,9 @@ library "lcars-47" display="LCARS-47" ecosystem="web" {
 library "kobalte" display="Kobalte" ecosystem="web" {
   npm "@kobalte/core"
   github "kobaltedev/kobalte"
+  kind "component"
+  publisher "kobaltedev"
+  rating completeness=4.4 modernity=4.8 maintenance=4.7 tier="rising"
   collections "solid-ui"
   tags "solid" "headless" "accessible"
   demo "Docs & Demos" "https://kobalte.dev/docs/core/overview/introduction"
@@ -110,6 +244,9 @@ library "kobalte" display="Kobalte" ecosystem="web" {
 library "ark-ui-solid" display="Ark UI for Solid" ecosystem="web" {
   npm "@ark-ui/solid"
   github "chakra-ui/ark"
+  kind "component"
+  publisher "chakra-ui"
+  rating completeness=4.6 modernity=4.9 maintenance=4.9 tier="rising"
   collections "solid-ui"
   tags "solid" "headless" "accessible"
   demo "Official Demo" "https://ark-ui.com/"
@@ -117,6 +254,9 @@ library "ark-ui-solid" display="Ark UI for Solid" ecosystem="web" {
 library "corvu" display="corvu" ecosystem="web" {
   npm "corvu"
   github "corvudev/corvu"
+  kind "component"
+  publisher "corvudev"
+  rating completeness=3.4 modernity=4.3 maintenance=2.9
   collections "solid-ui"
   tags "solid" "headless" "accessible"
   demo "Official Demo" "https://corvu.dev/"
@@ -125,6 +265,9 @@ library "corvu" display="corvu" ecosystem="web" {
 library "suid-material" display="SUID Material" ecosystem="web" {
   npm "@suid/material"
   github "swordev/suid"
+  kind "component"
+  publisher "swordev"
+  rating completeness=3.8 modernity=3.6 maintenance=3.1
   collections "solid-ui"
   tags "solid" "material"
   demo "Official Demo" "https://suid.dev/"
@@ -134,6 +277,9 @@ library "suid-material" display="SUID Material" ecosystem="web" {
 library "mui-material" display="Material UI" ecosystem="web" {
   npm "@mui/material"
   github "mui/material-ui"
+  kind "component"
+  publisher "mui"
+  rating completeness=4.9 modernity=4.6 maintenance=4.9 tier="solid"
   collections "react-ui"
   tags "react" "material" "design-system"
   demo "All Components" "https://mui.com/material-ui/all-components/"
@@ -141,6 +287,9 @@ library "mui-material" display="Material UI" ecosystem="web" {
 library "radix-themes" display="Radix Themes" ecosystem="web" {
   npm "@radix-ui/themes"
   github "radix-ui/themes"
+  kind "component"
+  publisher "radix-ui"
+  rating completeness=4.4 modernity=4.6 maintenance=4.1 tier="solid"
   collections "react-ui"
   tags "react" "themes" "accessible"
   demo "Themes Playground" "https://www.radix-ui.com/themes/playground"
@@ -149,6 +298,9 @@ library "radix-themes" display="Radix Themes" ecosystem="web" {
 library "chakra-ui" display="Chakra UI" ecosystem="web" {
   npm "@chakra-ui/react"
   github "chakra-ui/chakra-ui"
+  kind "component"
+  publisher "chakra-ui"
+  rating completeness=4.8 modernity=4.7 maintenance=4.8 tier="solid"
   collections "react-ui"
   tags "react" "design-system" "accessible"
   demo "Official Demo" "https://chakra-ui.com/"
@@ -156,6 +308,9 @@ library "chakra-ui" display="Chakra UI" ecosystem="web" {
 library "mantine" display="Mantine" ecosystem="web" {
   npm "@mantine/core"
   github "mantinedev/mantine"
+  kind "component"
+  publisher "mantinedev"
+  rating completeness=4.9 modernity=4.8 maintenance=5.0 tier="solid"
   collections "react-ui"
   tags "react" "design-system"
   demo "Official Demo" "https://mantine.dev/"
@@ -163,6 +318,9 @@ library "mantine" display="Mantine" ecosystem="web" {
 library "antd" display="Ant Design" ecosystem="web" {
   npm "antd"
   github "ant-design/ant-design"
+  kind "component"
+  publisher "ant-design"
+  rating completeness=5.0 modernity=4.5 maintenance=4.9 tier="solid"
   collections "react-ui"
   tags "react" "enterprise" "design-system"
   demo "Components Overview" "https://ant.design/components/overview/"
@@ -171,6 +329,9 @@ library "antd" display="Ant Design" ecosystem="web" {
 library "react-aria-components" display="React Aria Components" ecosystem="web" {
   npm "react-aria-components"
   github "adobe/react-spectrum"
+  kind "component"
+  publisher "adobe"
+  rating completeness=4.9 modernity=4.9 maintenance=4.9 tier="solid"
   collections "react-ui"
   tags "react" "headless" "accessible"
   demo "Official Demo" "https://react-aria.adobe.com/"
@@ -179,12 +340,18 @@ library "react-aria-components" display="React Aria Components" ecosystem="web" 
 // Flutter (facts from pub.dev)
 library "shadcn-ui-flutter" display="shadcn_ui" ecosystem="flutter" {
   pub "shadcn_ui"
+  kind "component"
+  publisher "nank1ro"
+  rating completeness=4.5 modernity=4.8 maintenance=4.8 tier="rising"
   collections "flutter-ui"
   tags "flutter" "design-system"
   demo "Docs & Showcase" "https://mariuti.com/flutter-shadcn-ui/"
 }
 library "fluent-ui-flutter" display="fluent_ui" ecosystem="flutter" {
   pub "fluent_ui"
+  kind "component"
+  publisher "bdlukaa"
+  rating completeness=4.6 modernity=4.4 maintenance=4.6 tier="solid"
   collections "flutter-ui"
   tags "flutter" "fluent" "windows"
   demo "Live Flutter Web Demo" "https://bdlukaa.github.io/fluent_ui/"
@@ -192,12 +359,18 @@ library "fluent-ui-flutter" display="fluent_ui" ecosystem="flutter" {
 }
 library "macos-ui" display="macos_ui" ecosystem="flutter" {
   pub "macos_ui"
+  kind "component"
+  publisher "macosui"
+  rating completeness=4.1 modernity=3.9 maintenance=3.4
   collections "flutter-ui"
   tags "flutter" "macos"
   demo "Official Showcase" "https://macosui.dev/"
 }
 library "forui" display="Forui" ecosystem="flutter" {
   pub "forui"
+  kind "component"
+  publisher "duobaseio"
+  rating completeness=4.3 modernity=4.8 maintenance=4.8 tier="rising"
   collections "flutter-ui"
   tags "flutter" "design-system"
   demo "Official Demo" "https://forui.dev/"
@@ -205,6 +378,9 @@ library "forui" display="Forui" ecosystem="flutter" {
 }
 library "getwidget" display="GetWidget" ecosystem="flutter" {
   pub "getwidget"
+  kind "component"
+  publisher "ionicfirebaseapp"
+  rating completeness=4.2 modernity=3.4 maintenance=3.5
   collections "flutter-ui"
   tags "flutter" "widgets"
   demo "Official Docs" "https://docs.getwidget.dev/"
@@ -213,6 +389,9 @@ library "getwidget" display="GetWidget" ecosystem="flutter" {
 }
 library "yaru" display="Yaru" ecosystem="flutter" {
   pub "yaru"
+  kind "component"
+  publisher "ubuntu"
+  rating completeness=4.6 modernity=4.5 maintenance=4.6 tier="solid"
   collections "flutter-ui"
   tags "flutter" "linux" "themes"
   demo "Flutter Web Demo" "https://ubuntu.github.io/yaru.dart/"
@@ -222,6 +401,9 @@ library "yaru" display="Yaru" ecosystem="flutter" {
 // Qt and QML (no central registry: facts come from the GitHub repository)
 library "fluentui-qml" display="FluentUI for QML" ecosystem="qt" {
   github "zhuzichu520/FluentUI"
+  kind "gui-engine"
+  publisher "zhuzichu520"
+  rating completeness=4.1 modernity=3.6 maintenance=2.6
   collections "qml-components"
   tags "qml" "fluent"
   demo "Repository & Previews" "https://github.com/zhuzichu520/FluentUI"
@@ -229,6 +411,9 @@ library "fluentui-qml" display="FluentUI for QML" ecosystem="qt" {
 }
 library "kirigami" display="Kirigami" ecosystem="qt" {
   github "KDE/kirigami"
+  kind "gui-engine"
+  publisher "kde"
+  rating completeness=4.8 modernity=4.5 maintenance=4.9 tier="solid"
   collections "qml-components"
   tags "qml" "kde" "convergent"
   demo "KDE Developer Docs" "https://develop.kde.org/frameworks/kirigami/"
@@ -236,6 +421,9 @@ library "kirigami" display="Kirigami" ecosystem="qt" {
 }
 library "lirios-fluid" display="Liri Fluid" ecosystem="qt" {
   github "lirios/fluid"
+  kind "gui-engine"
+  publisher "lirios"
+  rating completeness=3.7 modernity=3.0 maintenance=2.1
   collections "qml-components"
   tags "qml" "material"
   demo "Official Docs" "https://docs.liri.io/sdk/fluid/develop/"
@@ -243,6 +431,9 @@ library "lirios-fluid" display="Liri Fluid" ecosystem="qt" {
 }
 library "qaterial" display="Qaterial" ecosystem="qt" {
   github "OlivierLDff/Qaterial"
+  kind "gui-engine"
+  publisher "olivierldff"
+  rating completeness=4.0 modernity=3.9 maintenance=4.1
   collections "qml-components"
   tags "qml" "material"
   demo "Qaterial Docs" "https://olivierldff.github.io/Qaterial/"
@@ -252,6 +443,9 @@ library "qaterial" display="Qaterial" ecosystem="qt" {
 library "dew" display="dew" ecosystem="d" {
   dub "dew"
   github "dlang-supplemental/dew"
+  kind "gui-engine"
+  publisher "dlang-supplemental"
+  rating completeness=3.9 modernity=4.9 maintenance=4.9 tier="rising"
   collections "d-gui"
   tags "dlang" "retained-mode" "devcentr"
   demo "DUB Package" "https://code.dlang.org/packages/dew"
@@ -262,6 +456,9 @@ library "dew" display="dew" ecosystem="d" {
 library "dui" display="dui" ecosystem="d" {
   dub "dui"
   github "dlang-supplemental/dui"
+  kind "gui-engine"
+  publisher "dlang-supplemental"
+  rating completeness=4.2 modernity=4.9 maintenance=4.9 tier="rising"
   collections "d-gui"
   tags "dlang" "app-kit" "devcentr"
   demo "DUB Package" "https://code.dlang.org/packages/dui"
@@ -272,6 +469,9 @@ library "dui" display="dui" ecosystem="d" {
 library "fluid" display="Fluid" ecosystem="d" {
   dub "fluid"
   github "Samerion/fluid"
+  kind "gui-engine"
+  publisher "samerion"
+  rating completeness=4.1 modernity=4.6 maintenance=4.5 tier="rising"
   collections "d-gui"
   tags "dlang" "declarative" "raylib"
   demo "Official Docs" "https://libfluid.org/docs/main"
@@ -281,6 +481,9 @@ library "fluid" display="Fluid" ecosystem="d" {
 library "dlangui" display="DlangUI" ecosystem="d" {
   dub "dlangui"
   github "buggins/dlangui"
+  kind "gui-engine"
+  publisher "buggins"
+  rating completeness=4.5 modernity=3.4 maintenance=4.2 tier="solid"
   collections "d-gui"
   tags "dlang" "widgets"
   demo "Official Docs & Screenshots" "https://buggins.github.io/dlangui/"

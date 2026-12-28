@@ -5,15 +5,19 @@ import {
   listCollections,
   listEcosystems,
   listIndexedImageHashes,
+  listPublishers,
   listTags,
+  normalizeSort,
   searchLibraries,
+  type SortMode,
 } from "./db";
 import { ID_PATTERN } from "./deeplink";
 import type { Env } from "./env";
 import { esc, htmlResponse, qs } from "./html";
 import { layout } from "./layout";
 import { readmeImageHash } from "./media";
-import type { Ecosystem, LibraryCard, LibraryDetails, ReadmeVariantContent, ReadmeVariantMeta } from "./model";
+import type { Ecosystem, LibraryCard, LibraryDetails, PublisherSummary, ReadmeVariantContent, ReadmeVariantMeta } from "./model";
+import { isVisualKind, ratingSummaryTitle, renderStarsSvg, tierLabel } from "./ratings";
 import {
   detectForge,
   effectiveLocale,
@@ -28,6 +32,14 @@ import {
 const PAGE_SIZE = 48;
 
 const ORG = { "@type": "Organization", name: "DevCentr", url: "https://devcentr.org" };
+
+const SORT_OPTIONS: { id: SortMode; label: string }[] = [
+  { id: "featured", label: "Featured" },
+  { id: "rating", label: "Top rated" },
+  { id: "rising", label: "New & Rising" },
+  { id: "solid", label: "Solid Picks" },
+  { id: "recent", label: "Recently updated" },
+];
 
 function ecoName(ecos: Ecosystem[], id: string): string {
   return ecos.find((e) => e.id === id)?.name ?? id;
@@ -58,21 +70,50 @@ function libraryIcon(icon: string, size: "card" | "detail"): string {
   return `<span class="lib-icon lib-icon-${size} lib-icon-empty" aria-hidden="true" title="No icon yet"></span>`;
 }
 
+function orgBadge(pub: PublisherSummary | null): string {
+  if (!pub || !pub.iconUrl) return "";
+  const label = pub.identityVerified ? `Published by ${pub.name} (Identity verified)` : `Published by ${pub.name}`;
+  return `<a class="org-badge${pub.identityVerified ? " is-verified" : ""}" href="/${qs({ publisher: pub.id })}" title="${esc(label)}" aria-label="${esc(label)}"><img src="${esc(pub.iconUrl)}" alt="" width="24" height="24" loading="lazy" decoding="async"></a>`;
+}
+
+function cardRatingRow(lib: LibraryCard): string {
+  if (!lib.rating) return "";
+  const title = ratingSummaryTitle(lib.rating);
+  const tier = lib.rating.tier
+    ? `<span class="tier-pill tier-${esc(lib.rating.tier)}">${esc(tierLabel(lib.rating.tier))}</span>`
+    : "";
+  return `<div class="card-rating" title="${esc(title)}">
+    ${renderStarsSvg(lib.rating.overall, `card-${lib.id}`, "sm")}
+    <span class="rating-num">${esc(lib.rating.overall.toFixed(1))}</span>
+    ${tier}
+  </div>`;
+}
+
 function card(lib: LibraryCard, ecos: Ecosystem[]): string {
   const tags = lib.tags.slice(0, 4).map((t) => `<li><a href="/${qs({ tag: t })}">${esc(t)}</a></li>`).join("");
-  return `<li class="card">
+  const showPreview = isVisualKind(lib.kind) && Boolean(lib.preview?.url);
+  const isWide = Boolean(lib.preview && lib.preview.width / Math.max(1, lib.preview.height) > 1.85);
+  const bodyHtml =
+    showPreview && lib.preview
+      ? `<a class="card-preview${isWide ? " is-wide" : ""}" href="/libraries/${esc(lib.id)}" aria-label="${esc(lib.name)} screenshot preview"><img src="${esc(lib.preview.url)}" alt="${esc(lib.preview.alt)}" width="${lib.preview.width}" height="${lib.preview.height}" loading="lazy" decoding="async"></a>`
+      : `<p class="card-summary">${esc(lib.summary)}</p>`;
+  return `<li class="card${showPreview ? " card-visual" : ""}">
   <div class="card-head">
     ${libraryIcon(lib.icon, "card")}
     <div class="card-head-body">
       <div class="card-top">
         <h3><a href="/libraries/${esc(lib.id)}">${esc(lib.name)}</a></h3>
-        ${lib.featured ? '<span class="badge badge-accent">Featured</span>' : ""}
       </div>
       <p class="card-meta"><span>${esc(ecoName(ecos, lib.ecosystem))}</span>${lib.latestVersion ? `<span>v${esc(lib.latestVersion)}</span>` : ""}${lib.license ? `<span>${esc(lib.license)}</span>` : ""}</p>
     </div>
+    ${orgBadge(lib.publisher)}
   </div>
-  <p class="card-summary">${esc(lib.summary)}</p>
-  ${tags ? `<ul class="tags" aria-label="Tags">${tags}</ul>` : ""}
+  ${cardRatingRow(lib)}
+  ${bodyHtml}
+  <div class="card-foot">
+    ${tags ? `<ul class="tags" aria-label="Tags">${tags}</ul>` : "<span></span>"}
+    ${lib.featured ? '<span class="badge badge-accent">Featured</span>' : ""}
+  </div>
 </li>`;
 }
 
@@ -81,15 +122,20 @@ export async function homePage(env: Env, url: URL): Promise<Response> {
   const ecosystem = url.searchParams.get("ecosystem")?.trim() || undefined;
   const collection = url.searchParams.get("collection")?.trim() || undefined;
   const tag = url.searchParams.get("tag")?.trim() || undefined;
+  const publisher = url.searchParams.get("publisher")?.trim() || undefined;
+  const sort = normalizeSort(url.searchParams.get("sort"));
   const page = Math.max(1, Number(url.searchParams.get("page") ?? "1") || 1);
-  const [ecos, collections, tags, found] = await Promise.all([
+  const [ecos, collections, tags, publishers, found] = await Promise.all([
     listEcosystems(env.DB),
     listCollections(env.DB, ecosystem),
     listTags(env.DB, ecosystem),
-    searchLibraries(env.DB, { q, ecosystem, collection, tag, offset: (page - 1) * PAGE_SIZE, limit: PAGE_SIZE }),
+    listPublishers(env.DB),
+    searchLibraries(env.DB, { q, ecosystem, collection, tag, publisher, sort, offset: (page - 1) * PAGE_SIZE, limit: PAGE_SIZE }),
   ]);
-  const filtered = Boolean(q || ecosystem || collection || tag);
-  const link = (over: Record<string, string | undefined>) => `/${qs({ q, ecosystem, collection, tag, ...over })}`;
+  const activePublisher = publisher ? publishers.find((p) => p.id === publisher) : undefined;
+  const filtered = Boolean(q || ecosystem || collection || tag || publisher || sort !== "featured");
+  const link = (over: Record<string, string | undefined>) =>
+    `/${qs({ q, ecosystem, collection, tag, publisher, sort: sort === "featured" ? undefined : sort, ...over })}`;
   const pill = (label: string, href: string, current: boolean, count?: number) =>
     `<li><a class="pill${current ? " is-current" : ""}" href="${esc(href)}"${current ? ' aria-current="true"' : ""}>${esc(label)}${count !== undefined ? ` <span class="count">${count}</span>` : ""}</a></li>`;
 
@@ -105,12 +151,16 @@ export async function homePage(env: Env, url: URL): Promise<Response> {
     .slice(0, 24)
     .map((t) => pill(t.tag, link({ tag: tag === t.tag ? undefined : t.tag }), tag === t.tag, t.libraries))
     .join("");
+  const sortPills = SORT_OPTIONS.map((opt) =>
+    pill(opt.label, link({ sort: opt.id === "featured" ? undefined : opt.id, page: undefined }), sort === opt.id),
+  ).join("");
 
   const active: string[] = [];
   if (q) active.push(`matching “${esc(q)}”`);
   if (ecosystem) active.push(`in ${esc(ecoName(ecos, ecosystem))}`);
   if (collection) active.push(`on the ${esc(collections.find((c) => c.id === collection)?.name ?? collection)} shelf`);
   if (tag) active.push(`tagged ${esc(tag)}`);
+  if (publisher) active.push(`published by ${esc(activePublisher?.name ?? publisher)}`);
   const heading = `${found.total} ${found.total === 1 ? "library" : "libraries"}${active.length ? " " + active.join(", ") : ""}`;
 
   const pages = Math.ceil(found.total / PAGE_SIZE);
@@ -121,16 +171,32 @@ export async function homePage(env: Env, url: URL): Promise<Response> {
 
   const ecoOptions = ['<option value="">All ecosystems</option>', ...ecos.map((e) => `<option value="${esc(e.id)}"${ecosystem === e.id ? " selected" : ""}>${esc(e.name)}</option>`)].join("");
 
+  const publisherBanner = activePublisher
+    ? `<div class="publisher-banner">
+        ${activePublisher.iconUrl ? `<img class="publisher-banner-icon" src="${esc(activePublisher.iconUrl)}" alt="" width="36" height="36" decoding="async">` : ""}
+        <div>
+          <p class="publisher-banner-title"><strong>${esc(activePublisher.name)}</strong>${activePublisher.identityVerified ? ' <span class="badge badge-verified">Identity verified</span>' : ""}</p>
+          <p class="publisher-banner-sub">${activePublisher.url ? `<a href="${esc(activePublisher.url)}" rel="noopener noreferrer">${esc(activePublisher.url.replace(/^https?:\/\//, "").replace(/\/$/, ""))}</a> · ` : ""}<a href="/icons#org-icons">How publisher icons work</a></p>
+        </div>
+        <a class="clear" href="${esc(link({ publisher: undefined, page: undefined }))}">All publishers</a>
+      </div>`
+    : "";
+
   const body = `<section class="hero">
   <h1>Library Store</h1>
-  <p class="lede">Component libraries from many ecosystems in one catalog. Open any of them in Library Toolbox to keep reading offline.</p>
-  <form class="search" action="/" method="get" role="search" toolname="search_libraries" tooldescription="Search the PackageHub Library Store for component libraries by keyword and ecosystem.">
+  <p class="lede">Component libraries and GUI engines from many ecosystems in one catalog. Open any of them in Library Toolbox to keep reading offline.</p>
+  <form class="search" action="/" method="get" role="search" toolname="search_libraries" tooldescription="Search the PackageHub Library Store for component libraries by keyword, ecosystem, publisher and sort order.">
     <label class="sr-only" for="q">Search libraries</label>
     <input id="q" name="q" type="search" value="${esc(q ?? "")}" placeholder="Search libraries" autocomplete="off" toolparamdescription="Keywords such as a library name, framework or tag">
     <label class="sr-only" for="ecosystem">Ecosystem</label>
-    <select id="ecosystem" name="ecosystem" toolparamdescription="Ecosystem id: web, flutter, qt or d">${ecoOptions}</select>
+    <span class="select-wrap">
+      <select id="ecosystem" name="ecosystem" toolparamdescription="Ecosystem id: web, flutter, qt or d">${ecoOptions}</select>
+      <svg class="select-caret" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </span>
     ${tag ? `<input type="hidden" name="tag" value="${esc(tag)}">` : ""}
     ${collection ? `<input type="hidden" name="collection" value="${esc(collection)}">` : ""}
+    ${publisher ? `<input type="hidden" name="publisher" value="${esc(publisher)}">` : ""}
+    ${sort !== "featured" ? `<input type="hidden" name="sort" value="${esc(sort)}">` : ""}
     <button type="submit" class="btn btn-primary">Search</button>
   </form>
 </section>
@@ -142,12 +208,16 @@ export async function homePage(env: Env, url: URL): Promise<Response> {
     </details>
     ${colPills ? `<details class="filter-group" open><summary>Shelves</summary><ul class="pills">${colPills}</ul></details>` : ""}
     ${tagPills ? `<details class="filter-group" open><summary>Tags</summary><ul class="pills">${tagPills}</ul></details>` : ""}
-    <p class="icon-nudge">Maintaining a library without an icon? <a href="/icons">See the icon guide</a>.</p>
+    <p class="icon-nudge">Maintaining a library or org icon? <a href="/icons">See the icon guide</a> (supports <code>/.well-known/identity.json</code>).</p>
   </aside>
   <section class="results" aria-labelledby="results-heading">
+    ${publisherBanner}
     <div class="results-head">
       <h2 id="results-heading">${heading}</h2>
-      ${filtered ? '<a class="clear" href="/">Clear filters</a>' : ""}
+      <div class="results-tools">
+        <nav class="sort-bar" aria-label="Sort libraries"><ul class="pills">${sortPills}</ul></nav>
+        ${filtered ? '<a class="clear" href="/">Clear filters</a>' : ""}
+      </div>
     </div>
     ${found.items.length ? `<ul class="cards" data-ui-check-card-group="libraries">${found.items.map((l) => card(l, ecos)).join("")}</ul>` : '<p class="empty">No libraries match. Try fewer words or another ecosystem.</p>'}
     ${pager}
@@ -174,8 +244,8 @@ export async function homePage(env: Env, url: URL): Promise<Response> {
       env,
       {
         title: filtered ? `${heading} | PackageHub Library Store` : "PackageHub Library Store: component libraries for every ecosystem",
-        description: "Browse and download component libraries for the web, Flutter, Qt and D, and open them in Library Toolbox.",
-        path: filtered ? `/${qs({ q, ecosystem, collection, tag })}` : "/",
+        description: "Browse and download component libraries and GUI engines for the web, Flutter, Qt and D, and open them in Library Toolbox.",
+        path: filtered ? `/${qs({ q, ecosystem, collection, tag, publisher, sort: sort === "featured" ? undefined : sort })}` : "/",
         pageClass: "directory",
         jsonLd,
         noindex: Boolean(q || page > 1),
@@ -183,6 +253,33 @@ export async function homePage(env: Env, url: URL): Promise<Response> {
       body,
     ),
   );
+}
+
+function ratingsPanel(lib: LibraryDetails): string {
+  if (!lib.rating) return "";
+  const tier = lib.rating.tier
+    ? `<span class="tier-pill tier-${esc(lib.rating.tier)}">${esc(tierLabel(lib.rating.tier))}</span>`
+    : "";
+  const axesHtml = lib.rating.axes
+    .map(
+      (a) => `<div class="rating-axis">
+        <div class="rating-axis-head"><span>${esc(a.label)}</span><strong>${esc(a.score.toFixed(1))}</strong></div>
+        <meter class="axis-meter" min="0" max="5" low="3" high="4.3" optimum="5" value="${esc(a.score.toFixed(1))}">${esc(a.score.toFixed(1))} out of 5</meter>
+      </div>`,
+    )
+    .join("");
+  return `<section class="rating-card" aria-labelledby="rating-h">
+  <div class="rating-card-head">
+    <h2 id="rating-h">Rating</h2>
+    ${tier}
+  </div>
+  <div class="rating-card-score">
+    ${renderStarsSvg(lib.rating.overall, `detail-${lib.id}`, "md")}
+    <span class="rating-big">${esc(lib.rating.overall.toFixed(1))}</span>
+    <span class="rating-outof">/ 5</span>
+  </div>
+  <div class="rating-axes">${axesHtml}</div>
+</section>`;
 }
 
 function screenshotsBlock(lib: LibraryDetails): string {
@@ -385,9 +482,24 @@ export async function libraryPage(env: Env, id: string, req?: Request, url?: URL
   const facts = lib.facts as { sources?: string[]; fetchedAt?: string };
   const factRows: [string, string][] = [
     ["Ecosystem", `<a href="/${qs({ ecosystem: lib.ecosystem })}">${esc(eco)}</a>`],
+  ];
+  if (lib.publisher) {
+    const p = lib.publisher;
+    const iconHtml = p.iconUrl
+      ? `<img class="fact-org-icon" src="${esc(p.iconUrl)}" alt="" width="20" height="20" decoding="async">`
+      : "";
+    const verifyBadge = p.identityVerified
+      ? ' <a class="badge badge-verified" href="/icons#org-icons" title="Icon verified via /.well-known/identity.json">Identity</a>'
+      : "";
+    factRows.push([
+      "Publisher",
+      `<span class="fact-publisher">${iconHtml}<a href="/${qs({ publisher: p.id })}">${esc(p.name)}</a>${verifyBadge}</span>`,
+    ]);
+  }
+  factRows.push(
     ["License", lib.license ? esc(lib.license) : "Not stated by the registry; see the repository"],
     ["Latest version", lib.latestVersion ? esc(lib.latestVersion) : "No tagged release"],
-  ];
+  );
   if (lib.latestPublishedAt) factRows.push(["Published", `<time datetime="${esc(lib.latestPublishedAt)}">${esc(lib.latestPublishedAt.slice(0, 10))}</time>`]);
   for (const r of lib.registries) factRows.push([`Registry: ${esc(r.registry)}`, r.url ? `<a href="${esc(r.url)}">${esc(r.name)}</a>` : esc(r.name)]);
   if (lib.repo) factRows.push(["Repository", `<a href="${esc(lib.repo)}">${esc(lib.repo.replace(/^https:\/\//, ""))}</a>`]);
@@ -446,6 +558,7 @@ export async function libraryPage(env: Env, id: string, req?: Request, url?: URL
       ${versionsBlock(lib)}
     </div>
     <aside class="library-facts" aria-label="Facts">
+      ${ratingsPanel(lib)}
       <dl>${factRows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>
     </aside>
   </div>

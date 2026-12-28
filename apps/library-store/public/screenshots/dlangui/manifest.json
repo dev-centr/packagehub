@@ -6,6 +6,9 @@
     "height": 1111,
     "alt": "DlangUI widget showcase on Windows",
     "sourceUrl": "https://buggins.github.io/dlangui/screenshots/screenshot-example1-windows.png",
-    "capturedAt": "2026-12-28T07:25:58.349Z"
+    "capturedAt": "2026-12-28T07:25:58.349Z",
+    "thumbUrl": "/screenshots/dlangui/card-thumb.webp",
+    "thumbWidth": 640,
+    "thumbHeight": 440
   }
 ]

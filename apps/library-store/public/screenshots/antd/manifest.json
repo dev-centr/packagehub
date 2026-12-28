@@ -6,6 +6,9 @@
     "height": 800,
     "alt": "Ant Design official demo page preview",
     "sourceUrl": "https://ant.design/components/overview/",
-    "capturedAt": "2026-12-28T07:25:05.893Z"
+    "capturedAt": "2026-12-28T07:25:05.893Z",
+    "thumbUrl": "/screenshots/antd/card-thumb.webp",
+    "thumbWidth": 640,
+    "thumbHeight": 400
   }
 ]

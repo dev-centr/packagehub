@@ -1,8 +1,8 @@
-import { listEcosystems, listIconCoverage } from "./db";
+import { listEcosystems, listIconCoverage, listPublishers } from "./db";
 import type { Env } from "./env";
 import { esc, htmlResponse } from "./html";
 import { layout } from "./layout";
-import type { Ecosystem } from "./model";
+import type { Ecosystem, PublisherRecord } from "./model";
 
 interface ResourceItem {
   name: string;
@@ -235,6 +235,48 @@ const KDL_SNIPPET = `library "your-library" display="Your Library" ecosystem="we
   icon "https://raw.githubusercontent.com/owner/your-library/main/icon.svg"
 }`;
 
+const IDENTITY_JSON_SNIPPET = `{
+  "spec": "1",
+  "name": "Your Org",
+  "url": "https://your-org.example",
+  "use": { "default": "mark" },
+  "resources": [
+    {
+      "id": "mark",
+      "role": "mark",
+      "colorway": "full",
+      "variants": [
+        {
+          "id": "mark",
+          "tag": "1",
+          "mediaType": "image/svg+xml",
+          "url": "https://your-org.example/.well-known/identity/mark/1.svg",
+          "sha256": "<lowercase 64-char sha256>",
+          "default": true
+        }
+      ]
+    }
+  ]
+}`;
+
+const PUBLISHER_KDL_SNIPPET = `publisher "your-org" name="Your Org" url="https://your-org.example" {
+  // Preferred: Identity manifest with SHA-256 verification
+  identity "https://your-org.example/.well-known/identity.json" role="mark"
+}
+
+// Or point straight to an official GitHub repo file or org avatar:
+publisher "your-org" name="Your Org" url="https://github.com/your-org" {
+  icon "https://raw.githubusercontent.com/your-org/.github/main/profile/logo.svg"
+  // Or: icon "https://github.com/your-org.png?size=128"
+}`;
+
+function publisherSourceLabel(p: PublisherRecord): string {
+  if (p.iconSourceKind === "identity") return "Identity";
+  if (p.iconSourceKind === "github-avatar") return "GitHub avatar";
+  if (p.iconSourceKind === "url") return "Direct URL";
+  return "Unset";
+}
+
 const EXAMPLE_MARK_SVG =
   '<svg class="example-mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect x="4" y="4" width="11" height="11" rx="3" fill="currentColor" opacity="0.9"/><rect x="17" y="4" width="11" height="11" rx="5.5" fill="currentColor" opacity="0.45"/><rect x="4" y="17" width="11" height="11" rx="5.5" fill="currentColor" opacity="0.45"/><rect x="17" y="17" width="11" height="11" rx="3" fill="currentColor" opacity="0.9"/></svg>';
 
@@ -257,10 +299,25 @@ function ecoName(ecos: Ecosystem[], id: string): string {
 }
 
 export async function iconGuidePage(env: Env): Promise<Response> {
-  const [rows, ecos] = await Promise.all([listIconCoverage(env.DB), listEcosystems(env.DB)]);
+  const [rows, ecos, publishers] = await Promise.all([listIconCoverage(env.DB), listEcosystems(env.DB), listPublishers(env.DB)]);
   const total = rows.length;
   const withIcon = rows.filter((r) => r.icon && (r.icon.startsWith("/") || /^https?:\/\//i.test(r.icon))).length;
   const missing = rows.filter((r) => !r.icon || !(r.icon.startsWith("/") || /^https?:\/\//i.test(r.icon)));
+
+  const publisherListHtml = publishers.length
+    ? `<ul class="publisher-grid">${publishers
+        .map(
+          (p) => `<li class="publisher-item${p.identityVerified ? " is-verified" : ""}">
+        ${p.iconUrl ? `<img class="publisher-item-icon" src="${esc(p.iconUrl)}" alt="" width="32" height="32" loading="lazy" decoding="async">` : '<span class="lib-icon lib-icon-mini lib-icon-empty" aria-hidden="true"></span>'}
+        <div class="publisher-item-body">
+          <a class="publisher-item-name" href="/?publisher=${encodeURIComponent(p.id)}">${esc(p.name)}</a>
+          <span class="publisher-item-meta">${p.libraries} ${p.libraries === 1 ? "library" : "libraries"}</span>
+        </div>
+        <span class="badge${p.identityVerified ? " badge-verified" : ""}">${esc(publisherSourceLabel(p))}</span>
+      </li>`,
+        )
+        .join("")}</ul>`
+    : '<p class="empty">No publishers indexed yet.</p>';
 
   const missingSection = missing.length
     ? `<details class="missing-icons-list" open>
@@ -279,6 +336,7 @@ export async function iconGuidePage(env: Env): Promise<Response> {
     : `<p class="empty">Every library currently in the catalog has an icon. Check back as new libraries are added.</p>`;
 
   const jumpLinks = [
+    ["Org icons & Identity", "#org-icons"],
     ["Free icons & editors", "#free-icons"],
     ["Free AI generators", "#free-ai"],
     ["Paid services", "#paid-services"],
@@ -318,6 +376,39 @@ export async function iconGuidePage(env: Env): Promise<Response> {
   <nav class="icon-jump" aria-label="Sections">
     <ul class="pills">${jumpLinks}</ul>
   </nav>
+
+  <section class="res-section" id="org-icons" aria-labelledby="org-icons-h">
+    <h2 id="org-icons-h">Organization &amp; publisher icons (passive caching)</h2>
+    <p class="res-intro">Organizations don’t upload icons to PackageHub. Instead, point your publisher record at an official HTTPS resource you already control—we fetch, validate, and edge-cache it passively at <code>/media/org-icon/&lt;publisher&gt;</code>.</p>
+    <div class="icon-spec-grid">
+      <div class="res-card res-card-featured">
+        <div class="res-card-head">
+          <h3>Preferred: Identity manifest</h3>
+          <span class="badge badge-verified">Recommended</span>
+        </div>
+        <p>Serve a standard JSON catalog at <code>/.well-known/identity.json</code> on your domain (<a href="https://docs.devcentr.org/identity/" target="_blank" rel="noopener noreferrer">DevCentr Identity spec ↗</a> · <a href="https://github.com/dev-centr/identity" target="_blank" rel="noopener noreferrer">GitHub ↗</a>). PackageHub resolves the <code>mark</code> slot and verifies the variant’s lowercase hex <code>sha256</code> before caching.</p>
+      </div>
+      <div class="res-card">
+        <div class="res-card-head">
+          <h3>Fallback: Direct official URL</h3>
+          <span class="res-tier">GitHub / HTTPS</span>
+        </div>
+        <p>If your org doesn’t publish <code>/.well-known/identity.json</code> yet, point to a raw file in your GitHub repo (such as <code>https://raw.githubusercontent.com/&lt;org&gt;/.github/main/profile/logo.svg</code>) or your GitHub org avatar (<code>https://github.com/&lt;org&gt;.png?size=128</code>).</p>
+      </div>
+    </div>
+    <div class="snippet">
+      <p class="snippet-label" id="identity-json-label">Minimal <code>/.well-known/identity.json</code> (serve over HTTPS with CORS <code>*</code>)</p>
+      <div class="snippet-body"><pre aria-labelledby="identity-json-label"><code>${esc(IDENTITY_JSON_SNIPPET)}</code></pre><button type="button" class="btn btn-small copy" data-copy="${esc(IDENTITY_JSON_SNIPPET)}">Copy</button></div>
+    </div>
+    <div class="snippet">
+      <p class="snippet-label" id="publisher-kdl-label">Register your publisher source in <code>apps/library-store/seed/libraries.kdl</code></p>
+      <div class="snippet-body"><pre aria-labelledby="publisher-kdl-label"><code>${esc(PUBLISHER_KDL_SNIPPET)}</code></pre><button type="button" class="btn btn-small copy" data-copy="${esc(PUBLISHER_KDL_SNIPPET)}">Copy</button></div>
+    </div>
+    <details class="missing-icons-list" open>
+      <summary>${publishers.length} ${publishers.length === 1 ? "publisher" : "publishers"} in the catalog</summary>
+      ${publisherListHtml}
+    </details>
+  </section>
 
   <section class="res-section" id="free-icons" aria-labelledby="free-icons-h">
     <h2 id="free-icons-h">Free icon libraries &amp; SVG editors</h2>

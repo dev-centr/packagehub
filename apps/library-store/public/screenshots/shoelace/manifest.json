@@ -6,6 +6,9 @@
     "height": 800,
     "alt": "Shoelace official demo page preview",
     "sourceUrl": "https://shoelace.style/",
-    "capturedAt": "2026-12-28T07:26:57.400Z"
+    "capturedAt": "2026-12-28T07:26:57.400Z",
+    "thumbUrl": "/screenshots/shoelace/card-thumb.webp",
+    "thumbWidth": 640,
+    "thumbHeight": 400
   }
 ]

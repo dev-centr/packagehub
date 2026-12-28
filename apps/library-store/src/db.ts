@@ -1,5 +1,18 @@
 import { libtoolboxLink, packagehubLink } from "./deeplink";
-import type { Collection, Ecosystem, LibraryCard, LibraryDetails, ReadmeFormat, ReadmeVariantContent, ReadmeVariantMeta } from "./model";
+import type {
+  CardPreview,
+  Collection,
+  Ecosystem,
+  LibraryCard,
+  LibraryDetails,
+  PublisherIconKind,
+  PublisherRecord,
+  PublisherSummary,
+  ReadmeFormat,
+  ReadmeVariantContent,
+  ReadmeVariantMeta,
+} from "./model";
+import { normalizeRating } from "./ratings";
 
 type Row = Record<string, unknown>;
 
@@ -12,18 +25,61 @@ function json<T>(v: unknown, fallback: T): T {
   }
 }
 
-const CARD_COLUMNS =
-  "id, name, summary, ecosystem, collections_json, tags_json, icon, registries_json, latest_version, license, featured";
+const CARD_SELECT = `l.id, l.name, l.summary, l.ecosystem, l.kind, l.collections_json, l.tags_json,
+  l.icon, l.card_thumb_json, l.rating_overall, l.rating_json, l.publisher_id,
+  l.registries_json, l.latest_version, l.license, l.featured,
+  p.name AS pub_name, p.url AS pub_url, p.icon_source_kind AS pub_icon_kind,
+  p.icon_source_url AS pub_icon_source_url, p.icon_resolved_url AS pub_icon_resolved_url`;
+
+const CARD_FROM = "FROM libraries l LEFT JOIN publishers p ON p.id = l.publisher_id";
+
+function buildPublisher(r: Row): PublisherSummary | null {
+  const id = String(r.publisher_id ?? "").trim();
+  if (!id) return null;
+  const kind = String(r.pub_icon_kind ?? "") as PublisherIconKind;
+  const sourceUrl = String(r.pub_icon_source_url ?? "");
+  const resolvedUrl = String(r.pub_icon_resolved_url ?? "");
+  const hasIcon = Boolean(sourceUrl || resolvedUrl);
+  return {
+    id,
+    name: String(r.pub_name ?? id),
+    url: String(r.pub_url ?? ""),
+    iconUrl: hasIcon ? `/media/org-icon/${encodeURIComponent(id)}` : "",
+    iconSourceKind: kind,
+    iconSourceUrl: sourceUrl,
+    identityVerified: kind === "identity" && Boolean(sourceUrl),
+  };
+}
+
+function buildPreview(r: Row): CardPreview | null {
+  const raw = json<Partial<CardPreview> | null>(r.card_thumb_json, null);
+  if (!raw || typeof raw.url !== "string" || !raw.url) return null;
+  return {
+    url: raw.url,
+    width: Number(raw.width) || 640,
+    height: Number(raw.height) || 400,
+    alt: String(raw.alt ?? `${String(r.name ?? "")} screenshot preview`),
+  };
+}
 
 export function toCard(r: Row): LibraryCard {
+  const ratingRaw = json<Record<string, unknown> | null>(r.rating_json, null);
+  const kind = String(r.kind ?? "component");
+  const rating = normalizeRating(
+    ratingRaw ? { kind, ...ratingRaw } : Number(r.rating_overall) > 0 ? { overall: Number(r.rating_overall), kind } : null,
+  );
   return {
     id: String(r.id),
     name: String(r.name),
     summary: String(r.summary ?? ""),
     ecosystem: String(r.ecosystem),
+    kind,
     collections: json<string[]>(r.collections_json, []),
     tags: json<string[]>(r.tags_json, []),
     icon: String(r.icon ?? ""),
+    preview: buildPreview(r),
+    rating,
+    publisher: buildPublisher(r),
     registries: json(r.registries_json, []),
     latestVersion: String(r.latest_version ?? ""),
     license: String(r.license ?? ""),
@@ -44,7 +100,6 @@ export function toDetails(r: Row, siteUrl: string): LibraryDetails {
     examples: json(r.examples_json, []),
     related: json(r.related_json, []),
     demoRun: json(r.demo_run_json, null),
-    kind: String(r.kind ?? "component"),
     latestPublishedAt: String(r.latest_published_at ?? ""),
     download: json(r.download_json, null),
     versions: json(r.versions_json, []),
@@ -99,10 +154,59 @@ export async function listTags(db: D1Database, ecosystem?: string): Promise<{ ta
   return results.map((r) => ({ tag: String(r.tag), libraries: Number(r.libraries) }));
 }
 
+export async function listPublishers(db: D1Database): Promise<PublisherRecord[]> {
+  const { results } = await db
+    .prepare(
+      `SELECT p.id, p.name, p.url, p.icon_source_kind, p.icon_source_url, p.icon_resolved_url,
+         (SELECT COUNT(*) FROM libraries l WHERE l.publisher_id = p.id) AS libraries
+       FROM publishers p
+       ORDER BY (CASE p.icon_source_kind WHEN 'identity' THEN 0 WHEN 'url' THEN 1 ELSE 2 END), libraries DESC, lower(p.name) ASC`,
+    )
+    .all<Row>();
+  return results.map((r) => {
+    const id = String(r.id);
+    const kind = String(r.icon_source_kind ?? "") as PublisherIconKind;
+    const sourceUrl = String(r.icon_source_url ?? "");
+    const resolvedUrl = String(r.icon_resolved_url ?? "");
+    return {
+      id,
+      name: String(r.name ?? id),
+      url: String(r.url ?? ""),
+      iconUrl: sourceUrl || resolvedUrl ? `/media/org-icon/${encodeURIComponent(id)}` : "",
+      iconSourceKind: kind,
+      iconSourceUrl: sourceUrl,
+      iconResolvedUrl: resolvedUrl,
+      identityVerified: kind === "identity" && Boolean(sourceUrl),
+      libraries: Number(r.libraries ?? 0),
+    };
+  });
+}
+
+export type SortMode = "featured" | "rating" | "rising" | "solid" | "recent" | "name";
+
+const ORDER_BY_MAP: Record<SortMode, string> = {
+  featured: "l.featured DESC, l.rating_overall DESC, lower(l.name) ASC",
+  rating: "l.rating_overall DESC, l.featured DESC, lower(l.name) ASC",
+  rising:
+    "(CASE WHEN json_extract(l.rating_json, '$.tier') = 'rising' THEN 1 ELSE 0 END) DESC, (COALESCE(json_extract(l.rating_json, '$.scores.modernity'), 0) * 0.6 + COALESCE(json_extract(l.rating_json, '$.scores.maintenance'), 0) * 0.4) DESC, lower(l.name) ASC",
+  solid:
+    "(CASE WHEN json_extract(l.rating_json, '$.tier') = 'solid' THEN 1 ELSE 0 END) DESC, (COALESCE(json_extract(l.rating_json, '$.scores.completeness'), 0) * 0.6 + l.rating_overall * 0.4) DESC, lower(l.name) ASC",
+  recent: "l.latest_published_at DESC, lower(l.name) ASC",
+  name: "lower(l.name) ASC",
+};
+
+export function normalizeSort(raw?: string | null): SortMode {
+  if (raw === "rating" || raw === "rising" || raw === "solid" || raw === "recent" || raw === "name") return raw;
+  return "featured";
+}
+
 export interface LibraryQuery {
   ecosystem?: string;
   collection?: string;
   tag?: string;
+  publisher?: string;
+  kind?: string;
+  sort?: SortMode;
   q?: string;
   offset: number;
   limit: number;
@@ -115,37 +219,53 @@ export async function searchLibraries(db: D1Database, query: LibraryQuery): Prom
     args.push(v);
     return `?${args.length}`;
   };
-  if (query.ecosystem) where.push(`ecosystem = ${arg(query.ecosystem)}`);
+  if (query.ecosystem) where.push(`l.ecosystem = ${arg(query.ecosystem)}`);
   if (query.collection)
-    where.push(`EXISTS (SELECT 1 FROM json_each(collections_json) WHERE value = ${arg(query.collection)})`);
-  if (query.tag) where.push(`EXISTS (SELECT 1 FROM json_each(tags_json) WHERE value = ${arg(query.tag)})`);
+    where.push(`EXISTS (SELECT 1 FROM json_each(l.collections_json) WHERE value = ${arg(query.collection)})`);
+  if (query.tag) where.push(`EXISTS (SELECT 1 FROM json_each(l.tags_json) WHERE value = ${arg(query.tag)})`);
+  if (query.publisher) where.push(`l.publisher_id = ${arg(query.publisher)}`);
+  if (query.kind) where.push(`l.kind = ${arg(query.kind)}`);
   if (query.q) {
     for (const word of query.q.toLowerCase().split(/\s+/).filter(Boolean).slice(0, 6)) {
-      where.push(`instr(search_text, ${arg(word)}) > 0`);
+      where.push(`instr(l.search_text, ${arg(word)}) > 0`);
     }
   }
   const clause = where.length ? `WHERE ${where.join(" AND ")}` : "";
   const filterArgs = [...args];
   const total = await db
-    .prepare(`SELECT COUNT(*) AS n FROM libraries ${clause}`)
+    .prepare(`SELECT COUNT(*) AS n FROM libraries l ${clause}`)
     .bind(...filterArgs)
     .first<{ n: number }>();
+  const orderBy = ORDER_BY_MAP[normalizeSort(query.sort)];
   const { results } = await db
-    .prepare(
-      `SELECT ${CARD_COLUMNS} FROM libraries ${clause} ORDER BY featured DESC, lower(name) ASC LIMIT ${arg(query.limit)} OFFSET ${arg(query.offset)}`,
-    )
+    .prepare(`SELECT ${CARD_SELECT} ${CARD_FROM} ${clause} ORDER BY ${orderBy} LIMIT ${arg(query.limit)} OFFSET ${arg(query.offset)}`)
     .bind(...args)
     .all<Row>();
   return { items: results.map(toCard), total: Number(total?.n ?? 0) };
 }
 
 export async function getLibrary(db: D1Database, id: string, siteUrl: string): Promise<LibraryDetails | null> {
-  const row = await db.prepare("SELECT * FROM libraries WHERE id = ?1").bind(id).first<Row>();
+  const row = await db
+    .prepare(
+      `SELECT l.*, p.name AS pub_name, p.url AS pub_url, p.icon_source_kind AS pub_icon_kind,
+         p.icon_source_url AS pub_icon_source_url, p.icon_resolved_url AS pub_icon_resolved_url
+       FROM libraries l LEFT JOIN publishers p ON p.id = l.publisher_id
+       WHERE l.id = ?1`,
+    )
+    .bind(id)
+    .first<Row>();
   return row ? toDetails(row, siteUrl) : null;
 }
 
 export async function allLibraries(db: D1Database, siteUrl: string): Promise<LibraryDetails[]> {
-  const { results } = await db.prepare("SELECT * FROM libraries ORDER BY featured DESC, lower(name) ASC").all<Row>();
+  const { results } = await db
+    .prepare(
+      `SELECT l.*, p.name AS pub_name, p.url AS pub_url, p.icon_source_kind AS pub_icon_kind,
+         p.icon_source_url AS pub_icon_source_url, p.icon_resolved_url AS pub_icon_resolved_url
+       FROM libraries l LEFT JOIN publishers p ON p.id = l.publisher_id
+       ORDER BY l.featured DESC, l.rating_overall DESC, lower(l.name) ASC`,
+    )
+    .all<Row>();
   return results.map((r) => toDetails(r, siteUrl));
 }
 
@@ -227,7 +347,6 @@ export async function listIndexedImageHashes(db: D1Database, hashes: string[]): 
   const unique = [...new Set(hashes.filter((h) => /^[0-9a-f]{24}$/.test(h)))];
   if (!unique.length) return new Set();
   const found = new Set<string>();
-  // Query in chunks well under SQLite's bound-parameter limit.
   const CHUNK = 80;
   for (let i = 0; i < unique.length; i += CHUNK) {
     const slice = unique.slice(i, i + CHUNK);

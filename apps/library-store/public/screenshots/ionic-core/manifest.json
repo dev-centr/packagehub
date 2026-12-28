@@ -6,6 +6,9 @@
     "height": 800,
     "alt": "Ionic Core official demo page preview",
     "sourceUrl": "https://ionicframework.com/docs/components",
-    "capturedAt": "2026-12-28T07:24:10.229Z"
+    "capturedAt": "2026-12-28T07:24:10.229Z",
+    "thumbUrl": "/screenshots/ionic-core/card-thumb.webp",
+    "thumbWidth": 640,
+    "thumbHeight": 400
   }
 ]

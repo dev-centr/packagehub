@@ -6,6 +6,9 @@
     "height": 800,
     "alt": "Mantine official demo page preview",
     "sourceUrl": "https://mantine.dev/",
-    "capturedAt": "2026-12-28T07:25:01.040Z"
+    "capturedAt": "2026-12-28T07:25:01.040Z",
+    "thumbUrl": "/screenshots/mantine/card-thumb.webp",
+    "thumbWidth": 640,
+    "thumbHeight": 400
   }
 ]

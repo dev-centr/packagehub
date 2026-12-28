@@ -6,6 +6,9 @@
     "height": 900,
     "alt": "Animated preview of the LCARS-47 component workbench",
     "sourceUrl": "https://raw.githubusercontent.com/no42-org/lcars-47/main/docs/workbench.gif",
-    "capturedAt": "2026-12-28T07:24:25.419Z"
+    "capturedAt": "2026-12-28T07:24:25.419Z",
+    "thumbUrl": "/screenshots/lcars-47/card-thumb.webp",
+    "thumbWidth": 640,
+    "thumbHeight": 400
   }
 ]
