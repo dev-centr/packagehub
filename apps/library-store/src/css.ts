@@ -38,7 +38,7 @@ export const SITE_CSS = `
   color-scheme: light;
   --bg: #f6f7f9; --surface: #ffffff; --surface-2: #eef1f6; --text: #16191f; --muted: #545c6b;
   --paper: #ffffff; --hero-bg: rgb(255 255 255 / 0.88); --surface-featured: #ffffff; --footer-bg: #efece6;
-  --hero-edge: linear-gradient(180deg, #1d3e9f 0%, #3567e0 22%, #2449b8 46%, #7a0e19 59%, #e11d2e 63.5%, #8b111e 68%, #1e46b5 75%, #4778eb 90%, #1a388c 100%);
+  --hero-edge: linear-gradient(180deg, hsl(232.4 72.3% 53.6%) 0%, hsl(227.1 65.6% 52.7%) 12.5%, hsl(229.9 81.2% 41.2%) 20.9%, hsl(227.7 81.8% 32.2%) 31.4%, hsl(229.5 79.9% 44.4%) 32.5%, hsl(351.1 82.5% 22%) 37%, hsl(358.6 90.8% 51.3%) 42.1%, hsl(348.6 83.3% 26.7%) 47.2%, hsl(216.4 81.7% 42.2%) 51.7%, hsl(232.4 76.9% 30%) 57%, hsl(224.2 69.9% 52.6%) 66.2%, hsl(232.4 70.8% 35.3%) 100%);
   --border: #d5dae3; --border-strong: #c4cad4; --accent: #2f5bd3; --accent-text: #ffffff; --accent-soft: #e4ebfc; --link: #234bb8;
   --code-bg: #f0f2f6; --focus: #1d4ed8; --warn-bg: #fff6e0; --warn-border: #e0b347;
   --icon-empty-border: #c4cad4; --icon-bg: #ffffff;
@@ -54,7 +54,7 @@ export const SITE_CSS = `
   color-scheme: dark;
   --bg: #0f1218; --surface: #171b23; --surface-2: #1f2530; --text: #e8ebf1; --muted: #a3abba;
   --paper: #151922; --hero-bg: rgb(23 27 35 / 0.88); --surface-featured: #191e27; --footer-bg: #171513;
-  --hero-edge: linear-gradient(180deg, #3e68d8 0%, #7aa2ff 24%, #4a76e8 48%, #991422 59%, #ff3347 63.5%, #9e1624 68%, #4f7df0 75%, #82a8ff 90%, #3a62cc 100%);
+  --hero-edge: linear-gradient(180deg, hsl(232.4 80% 68%) 0%, hsl(227.1 73% 67%) 12.5%, hsl(229.9 88% 57%) 20.9%, hsl(227.7 89% 49%) 31.4%, hsl(229.5 87% 60%) 32.5%, hsl(351.1 85% 30%) 37%, hsl(358.6 95% 59%) 42.1%, hsl(348.6 85% 33%) 47.2%, hsl(216.4 89% 58%) 51.7%, hsl(232.4 84% 47%) 57%, hsl(224.2 77% 67%) 66.2%, hsl(232.4 78% 52%) 100%);
   --border: #2e3544; --border-strong: #3e4758; --accent: #6d93f2; --accent-text: #0b1020; --accent-soft: #1f2b4a; --link: #8fb0ff;
   --code-bg: #121620; --focus: #9db8ff; --warn-bg: #2b2414; --warn-border: #8a6d22;
   --icon-empty-border: #3a4354; --icon-bg: #1f2530;

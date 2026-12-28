@@ -677,7 +677,7 @@ describe("Library Store pages", () => {
     expect(js).toContain("iconsGuide");
     expect(js).toContain("get_library_readme");
     expect(js).toContain("syncThemePictures");
-    expect(js).toContain("--hero-edge");
+    expect(js).not.toContain("--hero-edge");
     expect(js).toContain("--footer-fade-angle");
     expect(js).toContain('localStorage.removeItem("ph-theme")');
   });

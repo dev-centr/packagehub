@@ -34,62 +34,8 @@ export const SITE_JS = `(function () {
     toggle.setAttribute("aria-label", "Switch to " + next + " theme");
     toggle.title = "Switch to " + next + " theme";
   }
-  // Randomized vertical blue gradient with a narrow blood-red -> bright-red -> blood-red vein on the hero left edge.
-  var heroEls = document.querySelectorAll('body[data-ui-check-page="directory"] .hero, .icon-guide .hero');
-  var heroRecipe = null;
-  function buildHeroRecipe() {
-    var r = function (a, b) { return a + Math.random() * (b - a); };
-    var stops = [];
-    var redPos = r(20, 80);
-    var hw = r(3.5, 6.5);
-    var addBlue = function (pos) {
-      stops.push({ pos: Math.max(0, Math.min(100, pos)), kind: "blue", h: r(214, 234), s: Math.random(), l: Math.random() });
-    };
-    addBlue(0);
-    addBlue(100);
-    addBlue(redPos - hw - 4.5);
-    addBlue(redPos + hw + 4.5);
-    var count = 4 + Math.floor(Math.random() * 5);
-    for (var i = 0; i < count; i++) {
-      var p = r(6, 94);
-      if (Math.abs(p - redPos) < hw + 5.5) continue;
-      addBlue(p);
-    }
-    stops.push({ pos: redPos - hw, kind: "blood", h: r(348, 356), s: Math.random(), l: Math.random() });
-    stops.push({ pos: redPos, kind: "bright", h: r(353, 359), s: Math.random(), l: Math.random() });
-    stops.push({ pos: redPos + hw, kind: "blood", h: r(348, 356), s: Math.random(), l: Math.random() });
-    stops.sort(function (a, b) { return a.pos - b.pos; });
-    return stops;
-  }
-  function applyHeroEdge() {
-    if (!heroEls.length) return;
-    if (!heroRecipe) heroRecipe = buildHeroRecipe();
-    var isDark = root.dataset.theme === "dark";
-    var parts = [];
-    for (var i = 0; i < heroRecipe.length; i++) {
-      var st = heroRecipe[i];
-      var s, l;
-      if (st.kind === "blue") {
-        s = isDark ? 68 + st.s * 24 : 62 + st.s * 22;
-        l = isDark ? 46 + st.l * 26 : 28 + st.l * 28;
-      } else if (st.kind === "blood") {
-        s = isDark ? 80 + st.s * 8 : 76 + st.s * 10;
-        l = isDark ? 29 + st.l * 6 : 22 + st.l * 6;
-      } else {
-        s = isDark ? 94 + st.s * 6 : 90 + st.s * 8;
-        l = isDark ? 56 + st.l * 6 : 48 + st.l * 6;
-      }
-      parts.push("hsl(" + st.h.toFixed(1) + " " + s.toFixed(1) + "% " + l.toFixed(1) + "%) " + st.pos.toFixed(1) + "%");
-    }
-    var grad = "linear-gradient(180deg, " + parts.join(", ") + ")";
-    for (var j = 0; j < heroEls.length; j++) {
-      heroEls[j].style.setProperty("--hero-edge", grad);
-    }
-  }
-
   label();
   syncThemePictures();
-  applyHeroEdge();
   var footerEl = document.querySelector(".site-footer");
   if (footerEl) footerEl.style.setProperty("--footer-fade-angle", Math.floor(Math.random() * 360) + "deg");
   if (toggle) toggle.addEventListener("click", function () {
@@ -98,7 +44,6 @@ export const SITE_JS = `(function () {
     try { localStorage.setItem("ph-theme", next); } catch (e) {}
     label();
     syncThemePictures();
-    applyHeroEdge();
   });
   // An OS theme change clears the manual choice so the page follows the system again.
   media.addEventListener("change", function (e) {
@@ -106,7 +51,6 @@ export const SITE_JS = `(function () {
     root.dataset.theme = e.matches ? "dark" : "light";
     label();
     syncThemePictures();
-    applyHeroEdge();
   });
 
   // Copy buttons on install snippets.
