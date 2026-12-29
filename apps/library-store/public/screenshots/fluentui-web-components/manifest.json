@@ -5,49 +5,49 @@
     "width": 1280,
     "height": 800,
     "alt": "Fluent UI Web Components official demo page preview",
-    "sourceUrl": "https://learn.microsoft.com/en-us/fluent-ui/web-components/",
-    "capturedAt": "2026-12-28T07:24:14.915Z",
+    "sourceUrl": "https://storybooks.fluentui.dev/web-components/?path=/docs/components-button-button--docs",
+    "capturedAt": "2026-12-29T02:04:49.968Z",
+    "thumbPipelineVersion": 2,
     "thumbUrl": "/screenshots/fluentui-web-components/card-thumb.webp",
     "thumbWidth": 640,
     "thumbHeight": 400,
-    "thumbHash": "b0d9139b",
-    "thumbPipelineVersion": 2,
+    "thumbHash": "0d0077a4",
     "thumbVariants": [
       {
         "staticPath": "/screenshots/fluentui-web-components/card-thumb-264.webp",
         "width": 264,
         "height": 165,
-        "hash": "3c7a107c"
+        "hash": "0fd72bb8"
       },
       {
         "staticPath": "/screenshots/fluentui-web-components/card-thumb-320.webp",
         "width": 320,
         "height": 200,
-        "hash": "e5fb45b8"
+        "hash": "6e3ca74e"
       },
       {
         "staticPath": "/screenshots/fluentui-web-components/card-thumb-400.webp",
         "width": 400,
         "height": 250,
-        "hash": "0ca95c71"
+        "hash": "7748639e"
       },
       {
         "staticPath": "/screenshots/fluentui-web-components/card-thumb-520.webp",
         "width": 520,
         "height": 325,
-        "hash": "59af42f6"
+        "hash": "9fd5d7bb"
       },
       {
         "staticPath": "/screenshots/fluentui-web-components/card-thumb.webp",
         "width": 640,
         "height": 400,
-        "hash": "b0d9139b"
+        "hash": "0d0077a4"
       },
       {
         "staticPath": "/screenshots/fluentui-web-components/card-thumb-960.webp",
         "width": 960,
         "height": 600,
-        "hash": "21eeb825"
+        "hash": "f9373647"
       }
     ]
   }

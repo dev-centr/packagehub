@@ -5,49 +5,49 @@
     "width": 1280,
     "height": 800,
     "alt": "Chakra UI official demo page preview",
-    "sourceUrl": "https://chakra-ui.com/",
-    "capturedAt": "2026-12-28T07:24:56.691Z",
+    "sourceUrl": "https://chakra-ui.com/docs/components/card",
+    "capturedAt": "2026-12-29T02:05:26.438Z",
+    "thumbPipelineVersion": 2,
     "thumbUrl": "/screenshots/chakra-ui/card-thumb.webp",
     "thumbWidth": 640,
     "thumbHeight": 400,
-    "thumbHash": "0bf12517",
-    "thumbPipelineVersion": 2,
+    "thumbHash": "5037a81c",
     "thumbVariants": [
       {
         "staticPath": "/screenshots/chakra-ui/card-thumb-264.webp",
         "width": 264,
         "height": 165,
-        "hash": "8f31c2cc"
+        "hash": "e4792b6e"
       },
       {
         "staticPath": "/screenshots/chakra-ui/card-thumb-320.webp",
         "width": 320,
         "height": 200,
-        "hash": "e4589d10"
+        "hash": "9e1dfe2d"
       },
       {
         "staticPath": "/screenshots/chakra-ui/card-thumb-400.webp",
         "width": 400,
         "height": 250,
-        "hash": "320a6ae3"
+        "hash": "a4c71b39"
       },
       {
         "staticPath": "/screenshots/chakra-ui/card-thumb-520.webp",
         "width": 520,
         "height": 325,
-        "hash": "c578cb03"
+        "hash": "c2604989"
       },
       {
         "staticPath": "/screenshots/chakra-ui/card-thumb.webp",
         "width": 640,
         "height": 400,
-        "hash": "0bf12517"
+        "hash": "5037a81c"
       },
       {
         "staticPath": "/screenshots/chakra-ui/card-thumb-960.webp",
         "width": 960,
         "height": 600,
-        "hash": "aa374944"
+        "hash": "fcb1f17f"
       }
     ]
   }

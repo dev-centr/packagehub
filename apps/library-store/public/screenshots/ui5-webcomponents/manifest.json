@@ -5,49 +5,49 @@
     "width": 1280,
     "height": 800,
     "alt": "UI5 Web Components official demo page preview",
-    "sourceUrl": "https://ui5.github.io/webcomponents/",
-    "capturedAt": "2026-12-28T07:24:18.310Z",
+    "sourceUrl": "https://ui5.github.io/webcomponents/components/",
+    "capturedAt": "2026-12-29T02:07:23.101Z",
+    "thumbPipelineVersion": 2,
     "thumbUrl": "/screenshots/ui5-webcomponents/card-thumb.webp",
     "thumbWidth": 640,
     "thumbHeight": 400,
-    "thumbHash": "f6117e1e",
-    "thumbPipelineVersion": 2,
+    "thumbHash": "08346f17",
     "thumbVariants": [
       {
         "staticPath": "/screenshots/ui5-webcomponents/card-thumb-264.webp",
         "width": 264,
         "height": 165,
-        "hash": "30c3b28c"
+        "hash": "4e85f98c"
       },
       {
         "staticPath": "/screenshots/ui5-webcomponents/card-thumb-320.webp",
         "width": 320,
         "height": 200,
-        "hash": "16bf84d5"
+        "hash": "6ac56238"
       },
       {
         "staticPath": "/screenshots/ui5-webcomponents/card-thumb-400.webp",
         "width": 400,
         "height": 250,
-        "hash": "80f34735"
+        "hash": "29d310ab"
       },
       {
         "staticPath": "/screenshots/ui5-webcomponents/card-thumb-520.webp",
         "width": 520,
         "height": 325,
-        "hash": "d8f55f85"
+        "hash": "397d1a35"
       },
       {
         "staticPath": "/screenshots/ui5-webcomponents/card-thumb.webp",
         "width": 640,
         "height": 400,
-        "hash": "f6117e1e"
+        "hash": "08346f17"
       },
       {
         "staticPath": "/screenshots/ui5-webcomponents/card-thumb-960.webp",
         "width": 960,
         "height": 600,
-        "hash": "9703391b"
+        "hash": "2a6bb8b8"
       }
     ]
   }

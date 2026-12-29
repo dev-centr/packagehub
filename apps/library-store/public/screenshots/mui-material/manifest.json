@@ -6,48 +6,48 @@
     "height": 800,
     "alt": "Material UI official demo page preview",
     "sourceUrl": "https://mui.com/material-ui/all-components/",
-    "capturedAt": "2026-12-28T07:24:48.355Z",
+    "capturedAt": "2026-12-29T02:06:38.510Z",
+    "thumbPipelineVersion": 2,
     "thumbUrl": "/screenshots/mui-material/card-thumb.webp",
     "thumbWidth": 640,
     "thumbHeight": 400,
-    "thumbHash": "377d51f9",
-    "thumbPipelineVersion": 2,
+    "thumbHash": "3bef88b1",
     "thumbVariants": [
       {
         "staticPath": "/screenshots/mui-material/card-thumb-264.webp",
         "width": 264,
         "height": 165,
-        "hash": "12da494b"
+        "hash": "270d977b"
       },
       {
         "staticPath": "/screenshots/mui-material/card-thumb-320.webp",
         "width": 320,
         "height": 200,
-        "hash": "6e112b9b"
+        "hash": "7fc19c69"
       },
       {
         "staticPath": "/screenshots/mui-material/card-thumb-400.webp",
         "width": 400,
         "height": 250,
-        "hash": "a78f4826"
+        "hash": "fb2fc680"
       },
       {
         "staticPath": "/screenshots/mui-material/card-thumb-520.webp",
         "width": 520,
         "height": 325,
-        "hash": "c592748c"
+        "hash": "3ff8bb7b"
       },
       {
         "staticPath": "/screenshots/mui-material/card-thumb.webp",
         "width": 640,
         "height": 400,
-        "hash": "377d51f9"
+        "hash": "3bef88b1"
       },
       {
         "staticPath": "/screenshots/mui-material/card-thumb-960.webp",
         "width": 960,
         "height": 600,
-        "hash": "c32caf55"
+        "hash": "c4756a78"
       }
     ]
   }

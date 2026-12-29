@@ -1,53 +1,53 @@
 [
   {
-    "label": "Kirigami official demo",
-    "url": "/screenshots/kirigami/showcase.png",
-    "width": 1280,
-    "height": 800,
-    "alt": "Kirigami official demo page preview",
-    "sourceUrl": "https://develop.kde.org/frameworks/kirigami/",
-    "capturedAt": "2026-12-28T07:25:27.163Z",
+    "label": "Kirigami Gallery",
+    "url": "/screenshots/kirigami/kirigami-gallery.png",
+    "width": 1051,
+    "height": 889,
+    "alt": "KDE Kirigami Gallery desktop widget showcase",
+    "sourceUrl": "https://cdn.kde.org/screenshots/kirigami-gallery/kirigami-gallery.png",
+    "capturedAt": "2026-12-29T02:06:00.601Z",
+    "thumbPipelineVersion": 2,
     "thumbUrl": "/screenshots/kirigami/card-thumb.webp",
     "thumbWidth": 640,
-    "thumbHeight": 400,
-    "thumbHash": "d9018b5d",
-    "thumbPipelineVersion": 2,
+    "thumbHeight": 440,
+    "thumbHash": "02fdc33d",
     "thumbVariants": [
       {
         "staticPath": "/screenshots/kirigami/card-thumb-264.webp",
         "width": 264,
-        "height": 165,
-        "hash": "138634b7"
+        "height": 182,
+        "hash": "efc71e75"
       },
       {
         "staticPath": "/screenshots/kirigami/card-thumb-320.webp",
         "width": 320,
-        "height": 200,
-        "hash": "8c58e337"
+        "height": 220,
+        "hash": "f8b1d0ae"
       },
       {
         "staticPath": "/screenshots/kirigami/card-thumb-400.webp",
         "width": 400,
-        "height": 250,
-        "hash": "b63369b2"
+        "height": 275,
+        "hash": "df965f19"
       },
       {
         "staticPath": "/screenshots/kirigami/card-thumb-520.webp",
         "width": 520,
-        "height": 325,
-        "hash": "d2456535"
+        "height": 358,
+        "hash": "709a5994"
       },
       {
         "staticPath": "/screenshots/kirigami/card-thumb.webp",
         "width": 640,
-        "height": 400,
-        "hash": "d9018b5d"
+        "height": 440,
+        "hash": "02fdc33d"
       },
       {
         "staticPath": "/screenshots/kirigami/card-thumb-960.webp",
         "width": 960,
-        "height": 600,
-        "hash": "9cf06b0f"
+        "height": 660,
+        "hash": "e95346c0"
       }
     ]
   }

@@ -147,6 +147,8 @@ library "shoelace" display="Shoelace" ecosystem="web" {
   collections "web-components"
   tags "web-components" "lit" "design-system"
   demo "Official Demo" "https://shoelace.style/"
+  example "Component Demos" "https://shoelace.style/components/card"
+  screenshot-capture url="https://shoelace.style/components/card" wait=2500
 }
 library "webawesome" display="Web Awesome" ecosystem="web" {
   npm "@awesome.me/webawesome"
@@ -158,7 +160,9 @@ library "webawesome" display="Web Awesome" ecosystem="web" {
   takeaway "Modern Lit-based Web Component successor to Shoelace with strong theming and SSR."
   collections "web-components"
   tags "web-components" "lit" "design-system"
-  demo "Official Demo" "https://webawesome.com/"
+  demo "Components" "https://webawesome.com/docs/components/"
+  example "Web Awesome Home" "https://webawesome.com/"
+  screenshot-capture url="https://webawesome.com/docs/components/card/" wait=2500
 }
 library "material-web" display="Material Web" ecosystem="web" {
   npm "@material/web"
@@ -186,6 +190,8 @@ library "spectrum-web-components" display="Spectrum Web Components" ecosystem="w
   collections "web-components"
   tags "web-components" "lit" "design-system"
   demo "Official Demo" "https://opensource.adobe.com/spectrum-web-components/"
+  example "Storybook" "https://opensource.adobe.com/spectrum-web-components/storybook/?path=/story/card--gallery"
+  screenshot-capture url="https://opensource.adobe.com/spectrum-web-components/storybook/?path=/story/card--gallery" wait=4500
 }
 library "ionic-core" display="Ionic Core" ecosystem="web" {
   npm "@ionic/core"
@@ -211,7 +217,7 @@ library "fluentui-web-components" display="Fluent UI Web Components" ecosystem="
   tags "web-components" "fluent" "design-system"
   demo "Storybook" "https://storybooks.fluentui.dev/web-components/"
   example "Microsoft Learn Docs" "https://learn.microsoft.com/en-us/fluent-ui/web-components/"
-  screenshot-capture url="https://learn.microsoft.com/en-us/fluent-ui/web-components/" wait=2500
+  screenshot-capture url="https://storybooks.fluentui.dev/web-components/?path=/docs/components-button-button--docs" wait=4000
 }
 library "ui5-webcomponents" display="UI5 Web Components" ecosystem="web" {
   npm "@ui5/webcomponents"
@@ -223,7 +229,9 @@ library "ui5-webcomponents" display="UI5 Web Components" ecosystem="web" {
   takeaway "Enterprise-dense Web Components with deep i18n, RTL, and keyboard navigation coverage."
   collections "web-components"
   tags "web-components" "enterprise" "design-system"
-  demo "Official Playground" "https://ui5.github.io/webcomponents/"
+  demo "Components Gallery" "https://ui5.github.io/webcomponents/components/"
+  example "UI5 Home" "https://ui5.github.io/webcomponents/"
+  screenshot-capture url="https://ui5.github.io/webcomponents/components/" wait=2500
 }
 library "carbon-web-components" display="Carbon Web Components" ecosystem="web" {
   npm "@carbon/web-components"
@@ -236,7 +244,7 @@ library "carbon-web-components" display="Carbon Web Components" ecosystem="web" 
   collections "web-components"
   tags "web-components" "lit" "design-system"
   demo "Storybook" "https://web-components.carbondesignsystem.com/"
-  screenshot-capture url="https://web-components.carbondesignsystem.com/" wait=4000
+  screenshot-capture url="https://web-components.carbondesignsystem.com/?path=/story/components-datatable-batch-actions--default" wait=4500
 }
 library "lcars-47" display="LCARS-47" ecosystem="web" {
   npm "@no42-org/lcars-47"
@@ -266,6 +274,8 @@ library "kobalte" display="Kobalte" ecosystem="web" {
   collections "solid-ui"
   tags "solid" "headless" "accessible"
   demo "Docs & Demos" "https://kobalte.dev/docs/core/overview/introduction"
+  example "Calendar Demo" "https://kobalte.dev/docs/core/components/calendar"
+  screenshot-capture url="https://kobalte.dev/docs/core/components/calendar" wait=2500
 }
 library "ark-ui-solid" display="Ark UI for Solid" ecosystem="web" {
   npm "@ark-ui/solid"
@@ -278,6 +288,8 @@ library "ark-ui-solid" display="Ark UI for Solid" ecosystem="web" {
   collections "solid-ui"
   tags "solid" "headless" "accessible"
   demo "Official Demo" "https://ark-ui.com/"
+  example "Accordion Demo" "https://ark-ui.com/docs/components/accordion"
+  screenshot-capture url="https://ark-ui.com/docs/components/accordion" wait=2500
 }
 library "corvu" display="corvu" ecosystem="web" {
   npm "corvu"
@@ -291,7 +303,8 @@ library "corvu" display="corvu" ecosystem="web" {
   collections "solid-ui"
   tags "solid" "headless" "accessible"
   demo "Official Demo" "https://corvu.dev/"
-  screenshot "corvu showcase banner" "https://corvu.dev/readme/corvu.png" alt="corvu unstyled UI primitives for SolidJS"
+  example "Calendar Primitive" "https://corvu.dev/docs/primitives/calendar/"
+  screenshot-capture url="https://corvu.dev/docs/primitives/calendar/" wait=2500
 }
 library "suid-material" display="SUID Material" ecosystem="web" {
   npm "@suid/material"
@@ -305,6 +318,8 @@ library "suid-material" display="SUID Material" ecosystem="web" {
   collections "solid-ui"
   tags "solid" "material"
   demo "Official Demo" "https://suid.dev/"
+  example "Button Demos" "https://suid.dev/components/button"
+  screenshot-capture url="https://suid.dev/components/button" wait=2500
 }
 
 // React
@@ -346,6 +361,8 @@ library "chakra-ui" display="Chakra UI" ecosystem="web" {
   collections "react-ui"
   tags "react" "design-system" "accessible"
   demo "Official Demo" "https://chakra-ui.com/"
+  example "Card Component" "https://chakra-ui.com/docs/components/card"
+  screenshot-capture url="https://chakra-ui.com/docs/components/card" wait=2500
 }
 library "mantine" display="Mantine" ecosystem="web" {
   npm "@mantine/core"
@@ -357,7 +374,9 @@ library "mantine" display="Mantine" ecosystem="web" {
   takeaway "Zero-runtime CSS Modules + variables, extraordinary breadth, hooks, and active maintenance."
   collections "react-ui"
   tags "react" "design-system"
-  demo "Official Demo" "https://mantine.dev/"
+  demo "Mantine UI Showcase" "https://ui.mantine.dev/"
+  example "Mantine Home" "https://mantine.dev/"
+  screenshot-capture url="https://ui.mantine.dev/category/app-cards/" wait=3000
 }
 library "antd" display="Ant Design" ecosystem="web" {
   npm "antd"
@@ -384,6 +403,8 @@ library "react-aria-components" display="React Aria Components" ecosystem="web" 
   collections "react-ui"
   tags "react" "headless" "accessible"
   demo "Official Demo" "https://react-aria.adobe.com/"
+  example "DatePicker Demo" "https://react-aria.adobe.com/DatePicker"
+  screenshot-capture url="https://react-aria.adobe.com/DatePicker" wait=2500
 }
 
 // Flutter (facts from pub.dev)
@@ -397,6 +418,8 @@ library "shadcn-ui-flutter" display="shadcn_ui" ecosystem="flutter" {
   collections "flutter-ui"
   tags "flutter" "design-system"
   demo "Docs & Showcase" "https://mariuti.com/flutter-shadcn-ui/"
+  example "Card Component" "https://mariuti.com/flutter-shadcn-ui/components/card/"
+  screenshot-capture url="https://mariuti.com/flutter-shadcn-ui/components/card/" wait=2500
 }
 library "fluent-ui-flutter" display="fluent_ui" ecosystem="flutter" {
   pub "fluent_ui"
@@ -419,7 +442,9 @@ library "macos-ui" display="macos_ui" ecosystem="flutter" {
   takeaway "Focused macOS-native visual fidelity for Flutter desktop; moderate update velocity."
   collections "flutter-ui"
   tags "flutter" "macos"
-  demo "Official Showcase" "https://macosui.dev/"
+  demo "Interactive Widget Gallery" "https://macosui.github.io/macos_ui/"
+  example "Docs & Guides" "https://macosui.dev/"
+  screenshot-capture url="https://macosui.github.io/macos_ui/" wait=7000
 }
 library "forui" display="Forui" ecosystem="flutter" {
   pub "forui"
@@ -443,9 +468,9 @@ library "getwidget" display="GetWidget" ecosystem="flutter" {
   caveat "Customization requires overriding widget internals instead of clean design tokens."
   collections "flutter-ui"
   tags "flutter" "widgets"
-  demo "Official Docs" "https://docs.getwidget.dev/"
-  example "GetWidget Home" "https://www.getwidget.dev/"
-  screenshot "GetWidget components preview" "https://ik.imagekit.io/h9hq9qdx8/getwidget/GitHub_Image.webp" alt="GetWidget Flutter UI widgets showcase"
+  demo "Flutter UI Kit Showcase" "https://www.getwidget.dev/flutter-ui-kit/"
+  example "Official Docs" "https://docs.getwidget.dev/"
+  screenshot-capture url="https://www.getwidget.dev/flutter-ui-kit/" wait=2500
 }
 library "yaru" display="Yaru" ecosystem="flutter" {
   pub "yaru"
@@ -485,7 +510,8 @@ library "kirigami" display="Kirigami" ecosystem="qt" {
   collections "qml-components"
   tags "qml" "kde" "convergent"
   demo "KDE Developer Docs" "https://develop.kde.org/frameworks/kirigami/"
-  example "KDE GitLab Repo" "https://invent.kde.org/frameworks/kirigami"
+  example "Kirigami Gallery" "https://invent.kde.org/sdk/kirigami-gallery"
+  screenshot "Kirigami Gallery" "https://cdn.kde.org/screenshots/kirigami-gallery/kirigami-gallery.png" alt="KDE Kirigami Gallery desktop widget showcase"
 }
 library "lirios-fluid" display="Liri Fluid" ecosystem="qt" {
   github "lirios/fluid"
@@ -509,7 +535,10 @@ library "qaterial" display="Qaterial" ecosystem="qt" {
   takeaway "Well-documented Material components on Qt Quick SceneGraph with active steady upkeep."
   collections "qml-components"
   tags "qml" "material"
-  demo "Qaterial Docs" "https://olivierldff.github.io/Qaterial/"
+  demo "Qaterial Online" "https://olivierldff.github.io/QaterialOnline/"
+  example "Qaterial Gallery" "https://olivierldff.github.io/QaterialGallery/"
+  example "Qaterial Docs" "https://olivierldff.github.io/Qaterial/"
+  screenshot-capture url="https://olivierldff.github.io/QaterialOnline/" wait=6000
 }
 
 // D: dew, dui, and dui-material first (DevCentr's own GUI stack), then other toolkits

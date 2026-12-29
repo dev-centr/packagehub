@@ -5,49 +5,49 @@
     "width": 1280,
     "height": 800,
     "alt": "SUID Material official demo page preview",
-    "sourceUrl": "https://suid.dev/",
-    "capturedAt": "2026-12-28T07:24:43.071Z",
+    "sourceUrl": "https://suid.dev/components/button",
+    "capturedAt": "2026-12-29T02:07:16.279Z",
+    "thumbPipelineVersion": 2,
     "thumbUrl": "/screenshots/suid-material/card-thumb.webp",
     "thumbWidth": 640,
     "thumbHeight": 400,
-    "thumbHash": "b9216b52",
-    "thumbPipelineVersion": 2,
+    "thumbHash": "d8ecee0d",
     "thumbVariants": [
       {
         "staticPath": "/screenshots/suid-material/card-thumb-264.webp",
         "width": 264,
         "height": 165,
-        "hash": "058bd3a1"
+        "hash": "c2b9fde2"
       },
       {
         "staticPath": "/screenshots/suid-material/card-thumb-320.webp",
         "width": 320,
         "height": 200,
-        "hash": "fb3b65c7"
+        "hash": "d9666c20"
       },
       {
         "staticPath": "/screenshots/suid-material/card-thumb-400.webp",
         "width": 400,
         "height": 250,
-        "hash": "0a2186bf"
+        "hash": "20501aee"
       },
       {
         "staticPath": "/screenshots/suid-material/card-thumb-520.webp",
         "width": 520,
         "height": 325,
-        "hash": "0d4b4d43"
+        "hash": "e0d6a9bd"
       },
       {
         "staticPath": "/screenshots/suid-material/card-thumb.webp",
         "width": 640,
         "height": 400,
-        "hash": "b9216b52"
+        "hash": "d8ecee0d"
       },
       {
         "staticPath": "/screenshots/suid-material/card-thumb-960.webp",
         "width": 960,
         "height": 600,
-        "hash": "5d3b6328"
+        "hash": "705166f5"
       }
     ]
   }

@@ -1,53 +1,53 @@
 [
   {
-    "label": "corvu showcase banner",
-    "url": "/screenshots/corvu/corvu-showcase-banner.png",
-    "width": 1877,
-    "height": 376,
-    "alt": "corvu unstyled UI primitives for SolidJS",
-    "sourceUrl": "https://corvu.dev/readme/corvu.png",
-    "capturedAt": "2026-12-28T07:24:39.690Z",
+    "label": "corvu official demo",
+    "url": "/screenshots/corvu/showcase.png",
+    "width": 1280,
+    "height": 800,
+    "alt": "corvu official demo page preview",
+    "sourceUrl": "https://corvu.dev/docs/primitives/calendar/",
+    "capturedAt": "2026-12-29T02:05:52.352Z",
+    "thumbPipelineVersion": 2,
     "thumbUrl": "/screenshots/corvu/card-thumb.webp",
     "thumbWidth": 640,
-    "thumbHeight": 128,
-    "thumbHash": "d957d35a",
-    "thumbPipelineVersion": 2,
+    "thumbHeight": 400,
+    "thumbHash": "d47f0878",
     "thumbVariants": [
       {
         "staticPath": "/screenshots/corvu/card-thumb-264.webp",
         "width": 264,
-        "height": 53,
-        "hash": "8da8820d"
+        "height": 165,
+        "hash": "a852edb0"
       },
       {
         "staticPath": "/screenshots/corvu/card-thumb-320.webp",
         "width": 320,
-        "height": 64,
-        "hash": "cec1cc6e"
+        "height": 200,
+        "hash": "88055ea0"
       },
       {
         "staticPath": "/screenshots/corvu/card-thumb-400.webp",
         "width": 400,
-        "height": 80,
-        "hash": "b5c386a3"
+        "height": 250,
+        "hash": "3bc0c0fa"
       },
       {
         "staticPath": "/screenshots/corvu/card-thumb-520.webp",
         "width": 520,
-        "height": 104,
-        "hash": "b42d5690"
+        "height": 325,
+        "hash": "a2a47f1f"
       },
       {
         "staticPath": "/screenshots/corvu/card-thumb.webp",
         "width": 640,
-        "height": 128,
-        "hash": "d957d35a"
+        "height": 400,
+        "hash": "d47f0878"
       },
       {
         "staticPath": "/screenshots/corvu/card-thumb-960.webp",
         "width": 960,
-        "height": 192,
-        "hash": "9a5e4af7"
+        "height": 600,
+        "hash": "56847c9b"
       }
     ]
   }

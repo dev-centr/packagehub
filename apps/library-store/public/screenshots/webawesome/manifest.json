@@ -5,49 +5,49 @@
     "width": 1280,
     "height": 800,
     "alt": "Web Awesome official demo page preview",
-    "sourceUrl": "https://webawesome.com/",
-    "capturedAt": "2026-12-28T07:24:02.479Z",
+    "sourceUrl": "https://webawesome.com/docs/components/card/",
+    "capturedAt": "2026-12-29T02:07:30.579Z",
+    "thumbPipelineVersion": 2,
     "thumbUrl": "/screenshots/webawesome/card-thumb.webp",
     "thumbWidth": 640,
     "thumbHeight": 400,
-    "thumbHash": "3fc29b87",
-    "thumbPipelineVersion": 2,
+    "thumbHash": "786e6328",
     "thumbVariants": [
       {
         "staticPath": "/screenshots/webawesome/card-thumb-264.webp",
         "width": 264,
         "height": 165,
-        "hash": "a1fe89eb"
+        "hash": "2e555d6e"
       },
       {
         "staticPath": "/screenshots/webawesome/card-thumb-320.webp",
         "width": 320,
         "height": 200,
-        "hash": "7227e80c"
+        "hash": "26757247"
       },
       {
         "staticPath": "/screenshots/webawesome/card-thumb-400.webp",
         "width": 400,
         "height": 250,
-        "hash": "713e3496"
+        "hash": "c77a3032"
       },
       {
         "staticPath": "/screenshots/webawesome/card-thumb-520.webp",
         "width": 520,
         "height": 325,
-        "hash": "9269f9fd"
+        "hash": "2786d1f7"
       },
       {
         "staticPath": "/screenshots/webawesome/card-thumb.webp",
         "width": 640,
         "height": 400,
-        "hash": "3fc29b87"
+        "hash": "786e6328"
       },
       {
         "staticPath": "/screenshots/webawesome/card-thumb-960.webp",
         "width": 960,
         "height": 600,
-        "hash": "3ceb6971"
+        "hash": "5243ec23"
       }
     ]
   }

@@ -5,49 +5,49 @@
     "width": 1280,
     "height": 800,
     "alt": "Qaterial official demo page preview",
-    "sourceUrl": "https://olivierldff.github.io/Qaterial/",
-    "capturedAt": "2026-12-28T07:25:30.649Z",
+    "sourceUrl": "https://olivierldff.github.io/QaterialOnline/",
+    "capturedAt": "2026-12-29T02:04:41.416Z",
+    "thumbPipelineVersion": 2,
     "thumbUrl": "/screenshots/qaterial/card-thumb.webp",
     "thumbWidth": 640,
     "thumbHeight": 400,
-    "thumbHash": "c1c2be13",
-    "thumbPipelineVersion": 2,
+    "thumbHash": "61398354",
     "thumbVariants": [
       {
         "staticPath": "/screenshots/qaterial/card-thumb-264.webp",
         "width": 264,
         "height": 165,
-        "hash": "b9c1400e"
+        "hash": "5d796570"
       },
       {
         "staticPath": "/screenshots/qaterial/card-thumb-320.webp",
         "width": 320,
         "height": 200,
-        "hash": "23a2d426"
+        "hash": "cee86f6c"
       },
       {
         "staticPath": "/screenshots/qaterial/card-thumb-400.webp",
         "width": 400,
         "height": 250,
-        "hash": "8e9e1fcc"
+        "hash": "173334c2"
       },
       {
         "staticPath": "/screenshots/qaterial/card-thumb-520.webp",
         "width": 520,
         "height": 325,
-        "hash": "71f07b07"
+        "hash": "289fd334"
       },
       {
         "staticPath": "/screenshots/qaterial/card-thumb.webp",
         "width": 640,
         "height": 400,
-        "hash": "c1c2be13"
+        "hash": "61398354"
       },
       {
         "staticPath": "/screenshots/qaterial/card-thumb-960.webp",
         "width": 960,
         "height": 600,
-        "hash": "7fcafe1e"
+        "hash": "a135f931"
       }
     ]
   }

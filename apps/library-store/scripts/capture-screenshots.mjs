@@ -255,7 +255,7 @@ async function captureWebScreenshot(browser, lib, targetUrl) {
     }).catch(() => {});
     // Dismiss common cookie banners and migration announcement modals unobtrusively
     await page.evaluate(() => {
-      const cookieWords = /^(accept|accept all|got it|agree|ok|dismiss|i understand|allow all)$/i;
+      const cookieWords = /^(accept|accept all|got it|agree|ok|dismiss|i understand|allow all|essential only|reject all|decline)$/i;
       const btns = document.querySelectorAll("button, [role=button]");
       for (const b of btns) {
         const txt = (b.textContent || "").trim();
@@ -264,7 +264,7 @@ async function captureWebScreenshot(browser, lib, targetUrl) {
           continue;
         }
         if (cookieWords.test(txt) && b.offsetParent !== null) {
-          const parent = b.closest("[class*=cookie i], [id*=cookie i], [class*=consent i], [id*=consent i]");
+          const parent = b.closest("[class*=cookie i], [id*=cookie i], [class*=consent i], [id*=consent i], [role=dialog], [class*=banner i]");
           if (parent) {
             b.click();
             break;

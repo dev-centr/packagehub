@@ -5,49 +5,49 @@
     "width": 1280,
     "height": 800,
     "alt": "Ark UI for Solid official demo page preview",
-    "sourceUrl": "https://ark-ui.com/",
-    "capturedAt": "2026-12-28T07:24:39.420Z",
+    "sourceUrl": "https://ark-ui.com/docs/components/accordion",
+    "capturedAt": "2026-12-29T02:05:18.569Z",
+    "thumbPipelineVersion": 2,
     "thumbUrl": "/screenshots/ark-ui-solid/card-thumb.webp",
     "thumbWidth": 640,
     "thumbHeight": 400,
-    "thumbHash": "e2f52945",
-    "thumbPipelineVersion": 2,
+    "thumbHash": "98a8dfd6",
     "thumbVariants": [
       {
         "staticPath": "/screenshots/ark-ui-solid/card-thumb-264.webp",
         "width": 264,
         "height": 165,
-        "hash": "bdf48d37"
+        "hash": "90a103d8"
       },
       {
         "staticPath": "/screenshots/ark-ui-solid/card-thumb-320.webp",
         "width": 320,
         "height": 200,
-        "hash": "7e7b05de"
+        "hash": "81c23d1d"
       },
       {
         "staticPath": "/screenshots/ark-ui-solid/card-thumb-400.webp",
         "width": 400,
         "height": 250,
-        "hash": "20ed533f"
+        "hash": "ca8ea077"
       },
       {
         "staticPath": "/screenshots/ark-ui-solid/card-thumb-520.webp",
         "width": 520,
         "height": 325,
-        "hash": "8e787ccb"
+        "hash": "08724337"
       },
       {
         "staticPath": "/screenshots/ark-ui-solid/card-thumb.webp",
         "width": 640,
         "height": 400,
-        "hash": "e2f52945"
+        "hash": "98a8dfd6"
       },
       {
         "staticPath": "/screenshots/ark-ui-solid/card-thumb-960.webp",
         "width": 960,
         "height": 600,
-        "hash": "c3a4daf6"
+        "hash": "40cf8aa2"
       }
     ]
   }

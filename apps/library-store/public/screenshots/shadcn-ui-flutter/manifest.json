@@ -5,49 +5,49 @@
     "width": 1280,
     "height": 800,
     "alt": "shadcn_ui official demo page preview",
-    "sourceUrl": "https://mariuti.com/flutter-shadcn-ui/",
-    "capturedAt": "2026-12-28T07:25:13.518Z",
+    "sourceUrl": "https://mariuti.com/flutter-shadcn-ui/components/card/",
+    "capturedAt": "2026-12-29T02:06:53.466Z",
+    "thumbPipelineVersion": 2,
     "thumbUrl": "/screenshots/shadcn-ui-flutter/card-thumb.webp",
     "thumbWidth": 640,
     "thumbHeight": 400,
-    "thumbHash": "aa4ea2a4",
-    "thumbPipelineVersion": 2,
+    "thumbHash": "e65f1d72",
     "thumbVariants": [
       {
         "staticPath": "/screenshots/shadcn-ui-flutter/card-thumb-264.webp",
         "width": 264,
         "height": 165,
-        "hash": "0698f62a"
+        "hash": "87f93452"
       },
       {
         "staticPath": "/screenshots/shadcn-ui-flutter/card-thumb-320.webp",
         "width": 320,
         "height": 200,
-        "hash": "cf234073"
+        "hash": "c9b7fd2e"
       },
       {
         "staticPath": "/screenshots/shadcn-ui-flutter/card-thumb-400.webp",
         "width": 400,
         "height": 250,
-        "hash": "b6564801"
+        "hash": "391df842"
       },
       {
         "staticPath": "/screenshots/shadcn-ui-flutter/card-thumb-520.webp",
         "width": 520,
         "height": 325,
-        "hash": "2914becd"
+        "hash": "125d7ccc"
       },
       {
         "staticPath": "/screenshots/shadcn-ui-flutter/card-thumb.webp",
         "width": 640,
         "height": 400,
-        "hash": "aa4ea2a4"
+        "hash": "e65f1d72"
       },
       {
         "staticPath": "/screenshots/shadcn-ui-flutter/card-thumb-960.webp",
         "width": 960,
         "height": 600,
-        "hash": "3eb4f4e1"
+        "hash": "4d27a68c"
       }
     ]
   }

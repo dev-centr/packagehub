@@ -5,49 +5,49 @@
     "width": 1280,
     "height": 800,
     "alt": "macos_ui official demo page preview",
-    "sourceUrl": "https://macosui.dev/",
-    "capturedAt": "2026-12-28T07:25:17.959Z",
+    "sourceUrl": "https://macosui.github.io/macos_ui/",
+    "capturedAt": "2026-12-29T02:06:24.263Z",
+    "thumbPipelineVersion": 2,
     "thumbUrl": "/screenshots/macos-ui/card-thumb.webp",
     "thumbWidth": 640,
     "thumbHeight": 400,
-    "thumbHash": "ea3d6d05",
-    "thumbPipelineVersion": 2,
+    "thumbHash": "f967ea21",
     "thumbVariants": [
       {
         "staticPath": "/screenshots/macos-ui/card-thumb-264.webp",
         "width": 264,
         "height": 165,
-        "hash": "e52a2dbc"
+        "hash": "16ac1369"
       },
       {
         "staticPath": "/screenshots/macos-ui/card-thumb-320.webp",
         "width": 320,
         "height": 200,
-        "hash": "128d4da2"
+        "hash": "4c154214"
       },
       {
         "staticPath": "/screenshots/macos-ui/card-thumb-400.webp",
         "width": 400,
         "height": 250,
-        "hash": "f40cb728"
+        "hash": "f1458a22"
       },
       {
         "staticPath": "/screenshots/macos-ui/card-thumb-520.webp",
         "width": 520,
         "height": 325,
-        "hash": "a3e439fc"
+        "hash": "0c0611d1"
       },
       {
         "staticPath": "/screenshots/macos-ui/card-thumb.webp",
         "width": 640,
         "height": 400,
-        "hash": "ea3d6d05"
+        "hash": "f967ea21"
       },
       {
         "staticPath": "/screenshots/macos-ui/card-thumb-960.webp",
         "width": 960,
         "height": 600,
-        "hash": "6ef0784d"
+        "hash": "5ba2aae3"
       }
     ]
   }
