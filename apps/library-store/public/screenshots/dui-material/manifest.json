@@ -1,11 +1,17 @@
 [
   {
-    "label": "DUI Material Demo (Light)",
-    "url": "/screenshots/dui-material/showcase.png",
+    "label": "Violet — Light (Buttons & FABs)",
+    "url": "/screenshots/dui-material/violet-light.png",
     "width": 1080,
     "height": 740,
-    "alt": "DUI Material Demo in light violet Material Design 3 theme showing buttons, FABs, shadows, and OKLCH palette swatches",
+    "alt": "DUI Material Demo in light Violet Material Design 3 theme showing buttons, FABs, and elevation shadows",
     "sourceUrl": "local:dui-material",
+    "mode": "light",
+    "theme": "violet",
+    "themeName": "Violet",
+    "swatches": [
+      "#6750A4"
+    ],
     "thumbPipelineVersion": 2,
     "thumbUrl": "/screenshots/dui-material/card-thumb.webp",
     "thumbWidth": 640,
@@ -51,11 +57,154 @@
     ]
   },
   {
-    "label": "DUI Material Demo (Dark)",
-    "url": "/screenshots/dui-material/showcase-dark.png",
+    "label": "Violet — Dark (Buttons & FABs)",
+    "url": "/screenshots/dui-material/violet-dark.png",
     "width": 1080,
     "height": 740,
-    "alt": "DUI Material Demo in dark cobalt Material Design 3 theme",
-    "sourceUrl": "local:dui-material"
+    "alt": "DUI Material Demo in dark Violet Material Design 3 theme showing buttons, FABs, and elevation shadows",
+    "sourceUrl": "local:dui-material",
+    "mode": "dark",
+    "theme": "violet",
+    "themeName": "Violet",
+    "swatches": [
+      "#6750A4"
+    ],
+    "thumbPipelineVersion": 2,
+    "thumbUrl": "/screenshots/dui-material/card-thumb-dark.webp",
+    "thumbWidth": 640,
+    "thumbHeight": 439,
+    "thumbHash": "7b2782af",
+    "thumbVariants": [
+      {
+        "staticPath": "/screenshots/dui-material/card-thumb-dark-264.webp",
+        "width": 264,
+        "height": 181,
+        "hash": "e1af5e4e"
+      },
+      {
+        "staticPath": "/screenshots/dui-material/card-thumb-dark-320.webp",
+        "width": 320,
+        "height": 219,
+        "hash": "49491160"
+      },
+      {
+        "staticPath": "/screenshots/dui-material/card-thumb-dark-400.webp",
+        "width": 400,
+        "height": 274,
+        "hash": "a8304849"
+      },
+      {
+        "staticPath": "/screenshots/dui-material/card-thumb-dark-520.webp",
+        "width": 520,
+        "height": 356,
+        "hash": "c9cf3ad4"
+      },
+      {
+        "staticPath": "/screenshots/dui-material/card-thumb-dark.webp",
+        "width": 640,
+        "height": 439,
+        "hash": "7b2782af"
+      },
+      {
+        "staticPath": "/screenshots/dui-material/card-thumb-dark-960.webp",
+        "width": 960,
+        "height": 658,
+        "hash": "736b2403"
+      }
+    ]
+  },
+  {
+    "label": "Cobalt — Light (Buttons & FABs)",
+    "url": "/screenshots/dui-material/cobalt-light.png",
+    "width": 1080,
+    "height": 740,
+    "alt": "DUI Material Demo in light Cobalt Material Design 3 theme showing buttons and ink feedback",
+    "sourceUrl": "local:dui-material",
+    "mode": "light",
+    "theme": "cobalt",
+    "themeName": "Cobalt",
+    "swatches": [
+      "#4B8BFF",
+      "#1B2A4A"
+    ]
+  },
+  {
+    "label": "Cobalt — Dark (Buttons & FABs)",
+    "url": "/screenshots/dui-material/cobalt-dark.png",
+    "width": 1080,
+    "height": 740,
+    "alt": "DUI Material Demo in dark Cobalt Material Design 3 theme showing buttons and ink feedback",
+    "sourceUrl": "local:dui-material",
+    "mode": "dark",
+    "theme": "cobalt",
+    "themeName": "Cobalt",
+    "swatches": [
+      "#4B8BFF",
+      "#1B2A4A"
+    ]
+  },
+  {
+    "label": "Emerald — Light (Colors & Cards)",
+    "url": "/screenshots/dui-material/emerald-light.png",
+    "width": 1080,
+    "height": 740,
+    "alt": "DUI Material Demo in light Emerald Material Design 3 theme showing OKLCH color scheme and surface ladder",
+    "sourceUrl": "local:dui-material",
+    "mode": "light",
+    "theme": "emerald",
+    "themeName": "Emerald",
+    "swatches": [
+      "#0F9D58",
+      "#B7F3C9",
+      "#00391C"
+    ]
+  },
+  {
+    "label": "Emerald — Dark (Colors & Cards)",
+    "url": "/screenshots/dui-material/emerald-dark.png",
+    "width": 1080,
+    "height": 740,
+    "alt": "DUI Material Demo in dark Emerald Material Design 3 theme showing OKLCH color scheme and surface ladder",
+    "sourceUrl": "local:dui-material",
+    "mode": "dark",
+    "theme": "emerald",
+    "themeName": "Emerald",
+    "swatches": [
+      "#0F9D58",
+      "#B7F3C9",
+      "#00391C"
+    ]
+  },
+  {
+    "label": "Rose — Light (Controls & Inputs)",
+    "url": "/screenshots/dui-material/rose-light.png",
+    "width": 1080,
+    "height": 740,
+    "alt": "DUI Material Demo in light Rose Material Design 3 theme showing spring switches, segmented controls, chips, and sliders",
+    "sourceUrl": "local:dui-material",
+    "mode": "light",
+    "theme": "rose",
+    "themeName": "Rose",
+    "swatches": [
+      "#E91E63",
+      "#FFD8E4",
+      "#3E001D"
+    ]
+  },
+  {
+    "label": "Rose — Dark (Controls & Inputs)",
+    "url": "/screenshots/dui-material/rose-dark.png",
+    "width": 1080,
+    "height": 740,
+    "alt": "DUI Material Demo in dark Rose Material Design 3 theme showing spring switches, segmented controls, chips, and sliders",
+    "sourceUrl": "local:dui-material",
+    "mode": "dark",
+    "theme": "rose",
+    "themeName": "Rose",
+    "swatches": [
+      "#E91E63",
+      "#FFD8E4",
+      "#3E001D"
+    ]
   }
 ]

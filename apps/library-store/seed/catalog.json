@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T01:39:40.606Z",
+  "generatedAt": "2026-12-29T01:53:33.413Z",
   "site": "https://packagehub.dev",
   "ecosystems": [
     {
@@ -1927,7 +1927,7 @@
           "npm",
           "GitHub"
         ],
-        "fetchedAt": "2026-12-29T01:23:43.482Z",
+        "fetchedAt": "2026-12-29T01:52:36.065Z",
         "archived": true,
         "defaultBranch": "next"
       }
@@ -2200,7 +2200,7 @@
           "npm",
           "GitHub"
         ],
-        "fetchedAt": "2026-12-29T01:23:45.144Z",
+        "fetchedAt": "2026-12-29T01:52:38.063Z",
         "archived": false,
         "defaultBranch": "next"
       }
@@ -2470,7 +2470,7 @@
           "npm",
           "GitHub"
         ],
-        "fetchedAt": "2026-12-29T01:23:46.252Z",
+        "fetchedAt": "2026-12-29T01:52:39.126Z",
         "archived": false,
         "defaultBranch": "main"
       }
@@ -2743,7 +2743,7 @@
           "npm",
           "GitHub"
         ],
-        "fetchedAt": "2026-12-29T01:23:47.762Z",
+        "fetchedAt": "2026-12-29T01:52:40.612Z",
         "archived": false,
         "defaultBranch": "main"
       }
@@ -3016,7 +3016,7 @@
           "npm",
           "GitHub"
         ],
-        "fetchedAt": "2026-12-29T01:23:49.207Z",
+        "fetchedAt": "2026-12-29T01:52:42.062Z",
         "archived": false,
         "defaultBranch": "main"
       }
@@ -3294,7 +3294,7 @@
           "npm",
           "GitHub"
         ],
-        "fetchedAt": "2026-12-29T01:23:50.542Z",
+        "fetchedAt": "2026-12-29T01:52:43.407Z",
         "archived": false,
         "defaultBranch": "master"
       }
@@ -3567,7 +3567,7 @@
           "npm",
           "GitHub"
         ],
-        "fetchedAt": "2026-12-29T01:23:51.929Z",
+        "fetchedAt": "2026-12-29T01:52:44.919Z",
         "archived": false,
         "defaultBranch": "main"
       }
@@ -3840,7 +3840,7 @@
           "npm",
           "GitHub"
         ],
-        "fetchedAt": "2026-12-29T01:23:53.172Z",
+        "fetchedAt": "2026-12-29T01:52:46.302Z",
         "archived": false,
         "defaultBranch": "main"
       }
@@ -4130,7 +4130,7 @@
           "npm",
           "GitHub"
         ],
-        "fetchedAt": "2026-12-29T01:23:54.782Z",
+        "fetchedAt": "2026-12-29T01:52:48.001Z",
         "archived": false,
         "defaultBranch": "main"
       }
@@ -4403,7 +4403,7 @@
           "npm",
           "GitHub"
         ],
-        "fetchedAt": "2026-12-29T01:23:56.254Z",
+        "fetchedAt": "2026-12-29T01:52:49.567Z",
         "archived": false,
         "defaultBranch": "main"
       }
@@ -4676,7 +4676,7 @@
           "npm",
           "GitHub"
         ],
-        "fetchedAt": "2026-12-29T01:23:57.213Z",
+        "fetchedAt": "2026-12-29T01:52:50.703Z",
         "archived": false,
         "defaultBranch": "main"
       }
@@ -4951,7 +4951,7 @@
           "npm",
           "GitHub"
         ],
-        "fetchedAt": "2026-12-29T01:23:58.597Z",
+        "fetchedAt": "2026-12-29T01:52:51.770Z",
         "archived": false,
         "defaultBranch": "main"
       }
@@ -5240,7 +5240,7 @@
           "npm",
           "GitHub"
         ],
-        "fetchedAt": "2026-12-29T01:23:59.762Z",
+        "fetchedAt": "2026-12-29T01:52:53.508Z",
         "archived": false,
         "defaultBranch": "main"
       }
@@ -5523,7 +5523,7 @@
           "npm",
           "GitHub"
         ],
-        "fetchedAt": "2026-12-29T01:24:01.103Z",
+        "fetchedAt": "2026-12-29T01:52:54.824Z",
         "archived": false,
         "defaultBranch": "master"
       }
@@ -5816,7 +5816,7 @@
           "npm",
           "GitHub"
         ],
-        "fetchedAt": "2026-12-29T01:24:02.106Z",
+        "fetchedAt": "2026-12-29T01:52:56.188Z",
         "archived": false,
         "defaultBranch": "main"
       }
@@ -6089,7 +6089,7 @@
           "npm",
           "GitHub"
         ],
-        "fetchedAt": "2026-12-29T01:24:03.277Z",
+        "fetchedAt": "2026-12-29T01:52:57.490Z",
         "archived": false,
         "defaultBranch": "main"
       }
@@ -6361,7 +6361,7 @@
           "npm",
           "GitHub"
         ],
-        "fetchedAt": "2026-12-29T01:24:04.375Z",
+        "fetchedAt": "2026-12-29T01:52:59.169Z",
         "archived": false,
         "defaultBranch": "master"
       }
@@ -6649,7 +6649,7 @@
           "npm",
           "GitHub"
         ],
-        "fetchedAt": "2026-12-29T01:24:05.512Z",
+        "fetchedAt": "2026-12-29T01:53:00.236Z",
         "archived": false,
         "defaultBranch": "master"
       }
@@ -6922,7 +6922,7 @@
           "npm",
           "GitHub"
         ],
-        "fetchedAt": "2026-12-29T01:24:06.556Z",
+        "fetchedAt": "2026-12-29T01:53:01.558Z",
         "archived": false,
         "defaultBranch": "main"
       }
@@ -7195,7 +7195,7 @@
           "pub.dev",
           "GitHub"
         ],
-        "fetchedAt": "2026-12-29T01:24:07.811Z",
+        "fetchedAt": "2026-12-29T01:53:02.868Z",
         "archived": false,
         "defaultBranch": "main"
       }
@@ -7469,7 +7469,7 @@
           "pub.dev",
           "GitHub"
         ],
-        "fetchedAt": "2026-12-29T01:24:08.709Z",
+        "fetchedAt": "2026-12-29T01:53:03.759Z",
         "archived": false,
         "defaultBranch": "master"
       }
@@ -7750,7 +7750,7 @@
           "pub.dev",
           "GitHub"
         ],
-        "fetchedAt": "2026-12-29T01:24:09.539Z",
+        "fetchedAt": "2026-12-29T01:53:04.553Z",
         "archived": false,
         "defaultBranch": "dev"
       }
@@ -8023,7 +8023,7 @@
           "pub.dev",
           "GitHub"
         ],
-        "fetchedAt": "2026-12-29T01:24:11.620Z",
+        "fetchedAt": "2026-12-29T01:53:06.475Z",
         "archived": false,
         "defaultBranch": "main"
       }
@@ -8323,7 +8323,7 @@
           "pub.dev",
           "GitHub"
         ],
-        "fetchedAt": "2026-12-29T01:24:12.460Z",
+        "fetchedAt": "2026-12-29T01:53:07.448Z",
         "archived": false,
         "defaultBranch": "master"
       }
@@ -8604,7 +8604,7 @@
           "pub.dev",
           "GitHub"
         ],
-        "fetchedAt": "2026-12-29T01:24:13.291Z",
+        "fetchedAt": "2026-12-29T01:53:08.553Z",
         "archived": false,
         "defaultBranch": "main"
       }
@@ -8901,7 +8901,7 @@
         "sources": [
           "GitHub"
         ],
-        "fetchedAt": "2026-12-29T01:24:14.158Z",
+        "fetchedAt": "2026-12-29T01:53:09.805Z",
         "archived": false,
         "defaultBranch": "main"
       }
@@ -9184,7 +9184,7 @@
         "sources": [
           "GitHub"
         ],
-        "fetchedAt": "2026-12-29T01:24:15.319Z",
+        "fetchedAt": "2026-12-29T01:53:10.998Z",
         "archived": false,
         "defaultBranch": "master"
       }
@@ -9500,7 +9500,7 @@
         "sources": [
           "GitHub"
         ],
-        "fetchedAt": "2026-12-29T01:24:16.764Z",
+        "fetchedAt": "2026-12-29T01:53:12.539Z",
         "archived": false,
         "defaultBranch": "develop"
       }
@@ -9809,7 +9809,7 @@
         "sources": [
           "GitHub"
         ],
-        "fetchedAt": "2026-12-29T01:24:17.800Z",
+        "fetchedAt": "2026-12-29T01:53:13.740Z",
         "archived": false,
         "defaultBranch": "master"
       }
@@ -10125,7 +10125,7 @@
           "DUB",
           "GitHub"
         ],
-        "fetchedAt": "2026-12-29T01:24:18.721Z",
+        "fetchedAt": "2026-12-29T01:53:14.792Z",
         "archived": false,
         "defaultBranch": "main"
       }
@@ -10278,40 +10278,83 @@
         "reviewed": "2026-12"
       },
       "cardThumb": {
-        "url": "/screenshots/dui/card-thumb.webp?v=c9cfda33",
+        "url": "/screenshots/dui/card-thumb.webp?v=7678ac67",
         "staticPath": "/screenshots/dui/card-thumb.webp",
         "width": 640,
-        "height": 197,
-        "alt": "dui rendered via headless SoftwareBackend",
+        "height": 410,
+        "alt": "DUI Demo 0.8.6 overview showcase in light mode",
         "sourceUrl": "local:dui",
-        "sourceHash": "a4fb65396c7d2daf59ba1d89",
+        "sourceHash": "2c64f6ca91730d87786bbb9c",
         "variants": [
           {
-            "url": "/screenshots/dui/card-thumb-264.webp?v=9563948e",
+            "url": "/screenshots/dui/card-thumb-264.webp?v=3da2dc8c",
             "width": 264,
-            "height": 81
+            "height": 169
           },
           {
-            "url": "/screenshots/dui/card-thumb-320.webp?v=8ea678f1",
+            "url": "/screenshots/dui/card-thumb-320.webp?v=babcfff0",
             "width": 320,
-            "height": 99
+            "height": 205
           },
           {
-            "url": "/screenshots/dui/card-thumb-400.webp?v=ff9e7522",
+            "url": "/screenshots/dui/card-thumb-400.webp?v=62a943c0",
             "width": 400,
-            "height": 123
+            "height": 256
           },
           {
-            "url": "/screenshots/dui/card-thumb-520.webp?v=19182c6c",
+            "url": "/screenshots/dui/card-thumb-520.webp?v=e8a41872",
             "width": 520,
-            "height": 160
+            "height": 333
           },
           {
-            "url": "/screenshots/dui/card-thumb.webp?v=c9cfda33",
+            "url": "/screenshots/dui/card-thumb.webp?v=7678ac67",
             "width": 640,
-            "height": 197
+            "height": 410
+          },
+          {
+            "url": "/screenshots/dui/card-thumb-960.webp?v=495f0c9b",
+            "width": 960,
+            "height": 615
           }
-        ]
+        ],
+        "dark": {
+          "url": "/screenshots/dui/card-thumb-dark.webp?v=531b01e5",
+          "width": 640,
+          "height": 410,
+          "alt": "DUI Demo 0.8.6 overview showcase in dark mode",
+          "variants": [
+            {
+              "url": "/screenshots/dui/card-thumb-dark-264.webp?v=2fb96be4",
+              "width": 264,
+              "height": 169
+            },
+            {
+              "url": "/screenshots/dui/card-thumb-dark-320.webp?v=ac3dada2",
+              "width": 320,
+              "height": 205
+            },
+            {
+              "url": "/screenshots/dui/card-thumb-dark-400.webp?v=86f15ca4",
+              "width": 400,
+              "height": 256
+            },
+            {
+              "url": "/screenshots/dui/card-thumb-dark-520.webp?v=9fc2553e",
+              "width": 520,
+              "height": 333
+            },
+            {
+              "url": "/screenshots/dui/card-thumb-dark.webp?v=531b01e5",
+              "width": 640,
+              "height": 410
+            },
+            {
+              "url": "/screenshots/dui/card-thumb-dark-960.webp?v=46615d3d",
+              "width": 960,
+              "height": 615
+            }
+          ]
+        }
       },
       "featured": true,
       "collections": [
@@ -10411,11 +10454,36 @@
       ],
       "screenshots": [
         {
-          "label": "dui headless render",
-          "url": "/screenshots/dui/showcase.png",
-          "width": 940,
-          "height": 290,
-          "alt": "dui rendered via headless SoftwareBackend"
+          "label": "DUI Demo — Overview (Light)",
+          "url": "/screenshots/dui/01-demo-overview-light.png",
+          "width": 1280,
+          "height": 820,
+          "alt": "DUI Demo 0.8.6 overview showcase in light mode",
+          "mode": "light"
+        },
+        {
+          "label": "DUI Demo — Overview (Dark)",
+          "url": "/screenshots/dui/01-demo-overview-dark.png",
+          "width": 1280,
+          "height": 820,
+          "alt": "DUI Demo 0.8.6 overview showcase in dark mode",
+          "mode": "dark"
+        },
+        {
+          "label": "DUI Demo — Buttons & Actions (Light)",
+          "url": "/screenshots/dui/02-demo-buttons-light.png",
+          "width": 1280,
+          "height": 820,
+          "alt": "DUI Demo 0.8.6 buttons and actions screen in light mode",
+          "mode": "light"
+        },
+        {
+          "label": "DUI Demo — Buttons & Actions (Dark)",
+          "url": "/screenshots/dui/02-demo-buttons-dark.png",
+          "width": 1280,
+          "height": 820,
+          "alt": "DUI Demo 0.8.6 buttons and actions screen in dark mode",
+          "mode": "dark"
         }
       ],
       "demos": [
@@ -10450,7 +10518,7 @@
           "DUB",
           "GitHub"
         ],
-        "fetchedAt": "2026-12-29T01:24:19.635Z",
+        "fetchedAt": "2026-12-29T01:53:15.689Z",
         "archived": false,
         "defaultBranch": "main"
       }
@@ -10569,7 +10637,7 @@
         "staticPath": "/screenshots/dui-material/card-thumb.webp",
         "width": 640,
         "height": 439,
-        "alt": "DUI Material Demo in light violet Material Design 3 theme showing buttons, FABs, shadows, and OKLCH palette swatches",
+        "alt": "DUI Material Demo in light Violet Material Design 3 theme showing buttons, FABs, and elevation shadows",
         "sourceUrl": "local:dui-material",
         "sourceHash": "9bf08f34e8b46051a2312952",
         "variants": [
@@ -10603,7 +10671,45 @@
             "width": 960,
             "height": 658
           }
-        ]
+        ],
+        "dark": {
+          "url": "/screenshots/dui-material/card-thumb-dark.webp?v=7b2782af",
+          "width": 640,
+          "height": 439,
+          "alt": "DUI Material Demo in dark Violet Material Design 3 theme showing buttons, FABs, and elevation shadows",
+          "variants": [
+            {
+              "url": "/screenshots/dui-material/card-thumb-dark-264.webp?v=e1af5e4e",
+              "width": 264,
+              "height": 181
+            },
+            {
+              "url": "/screenshots/dui-material/card-thumb-dark-320.webp?v=49491160",
+              "width": 320,
+              "height": 219
+            },
+            {
+              "url": "/screenshots/dui-material/card-thumb-dark-400.webp?v=a8304849",
+              "width": 400,
+              "height": 274
+            },
+            {
+              "url": "/screenshots/dui-material/card-thumb-dark-520.webp?v=c9cf3ad4",
+              "width": 520,
+              "height": 356
+            },
+            {
+              "url": "/screenshots/dui-material/card-thumb-dark.webp?v=7b2782af",
+              "width": 640,
+              "height": 439
+            },
+            {
+              "url": "/screenshots/dui-material/card-thumb-dark-960.webp?v=736b2403",
+              "width": 960,
+              "height": 658
+            }
+          ]
+        }
       },
       "featured": true,
       "collections": [
@@ -10614,11 +10720,12 @@
         "material",
         "themes",
         "design-system",
-        "devcentr"
+        "devcentr",
+        "oss"
       ],
       "summary": "Material Design 3 theme pack, OKLCH ColorScheme.fromSeed, and M3 widget wrappers for DUI",
       "description": "",
-      "license": "",
+      "license": "BSL-1.0",
       "repo": "https://github.com/dlang-supplemental/dui-material",
       "homepage": "",
       "icon": "",
@@ -10649,18 +10756,118 @@
       ],
       "screenshots": [
         {
-          "label": "DUI Material Demo (Light)",
-          "url": "/screenshots/dui-material/showcase.png",
+          "label": "Violet — Light (Buttons & FABs)",
+          "url": "/screenshots/dui-material/violet-light.png",
           "width": 1080,
           "height": 740,
-          "alt": "DUI Material Demo in light violet Material Design 3 theme showing buttons, FABs, shadows, and OKLCH palette swatches"
+          "alt": "DUI Material Demo in light Violet Material Design 3 theme showing buttons, FABs, and elevation shadows",
+          "mode": "light",
+          "theme": "violet",
+          "themeName": "Violet",
+          "swatches": [
+            "#6750A4"
+          ]
         },
         {
-          "label": "DUI Material Demo (Dark)",
-          "url": "/screenshots/dui-material/showcase-dark.png",
+          "label": "Violet — Dark (Buttons & FABs)",
+          "url": "/screenshots/dui-material/violet-dark.png",
           "width": 1080,
           "height": 740,
-          "alt": "DUI Material Demo in dark cobalt Material Design 3 theme"
+          "alt": "DUI Material Demo in dark Violet Material Design 3 theme showing buttons, FABs, and elevation shadows",
+          "mode": "dark",
+          "theme": "violet",
+          "themeName": "Violet",
+          "swatches": [
+            "#6750A4"
+          ]
+        },
+        {
+          "label": "Cobalt — Light (Buttons & FABs)",
+          "url": "/screenshots/dui-material/cobalt-light.png",
+          "width": 1080,
+          "height": 740,
+          "alt": "DUI Material Demo in light Cobalt Material Design 3 theme showing buttons and ink feedback",
+          "mode": "light",
+          "theme": "cobalt",
+          "themeName": "Cobalt",
+          "swatches": [
+            "#4B8BFF",
+            "#1B2A4A"
+          ]
+        },
+        {
+          "label": "Cobalt — Dark (Buttons & FABs)",
+          "url": "/screenshots/dui-material/cobalt-dark.png",
+          "width": 1080,
+          "height": 740,
+          "alt": "DUI Material Demo in dark Cobalt Material Design 3 theme showing buttons and ink feedback",
+          "mode": "dark",
+          "theme": "cobalt",
+          "themeName": "Cobalt",
+          "swatches": [
+            "#4B8BFF",
+            "#1B2A4A"
+          ]
+        },
+        {
+          "label": "Emerald — Light (Colors & Cards)",
+          "url": "/screenshots/dui-material/emerald-light.png",
+          "width": 1080,
+          "height": 740,
+          "alt": "DUI Material Demo in light Emerald Material Design 3 theme showing OKLCH color scheme and surface ladder",
+          "mode": "light",
+          "theme": "emerald",
+          "themeName": "Emerald",
+          "swatches": [
+            "#0F9D58",
+            "#B7F3C9",
+            "#00391C"
+          ]
+        },
+        {
+          "label": "Emerald — Dark (Colors & Cards)",
+          "url": "/screenshots/dui-material/emerald-dark.png",
+          "width": 1080,
+          "height": 740,
+          "alt": "DUI Material Demo in dark Emerald Material Design 3 theme showing OKLCH color scheme and surface ladder",
+          "mode": "dark",
+          "theme": "emerald",
+          "themeName": "Emerald",
+          "swatches": [
+            "#0F9D58",
+            "#B7F3C9",
+            "#00391C"
+          ]
+        },
+        {
+          "label": "Rose — Light (Controls & Inputs)",
+          "url": "/screenshots/dui-material/rose-light.png",
+          "width": 1080,
+          "height": 740,
+          "alt": "DUI Material Demo in light Rose Material Design 3 theme showing spring switches, segmented controls, chips, and sliders",
+          "mode": "light",
+          "theme": "rose",
+          "themeName": "Rose",
+          "swatches": [
+            "#E91E63",
+            "#FFD8E4",
+            "#3E001D"
+          ]
+        },
+        {
+          "label": "Rose — Dark (Controls & Inputs)",
+          "url": "/screenshots/dui-material/rose-dark.png",
+          "width": 1080,
+          "height": 740,
+          "alt": "DUI Material Demo in dark Rose Material Design 3 theme showing spring switches, segmented controls, chips, and sliders",
+          "mode": "dark",
+          "theme": "rose",
+          "themeName": "Rose",
+          "swatches": [
+            "#E91E63",
+            "#FFD8E4",
+            "#3E001D"
+          ]
         }
       ],
       "demos": [
@@ -10700,7 +10907,7 @@
         "sources": [
           "GitHub"
         ],
-        "fetchedAt": "2026-12-29T01:24:20.458Z",
+        "fetchedAt": "2026-12-29T01:53:19.971Z",
         "archived": false,
         "defaultBranch": "main"
       }
@@ -11037,7 +11244,7 @@
           "DUB",
           "GitHub"
         ],
-        "fetchedAt": "2026-12-29T01:24:23.502Z",
+        "fetchedAt": "2026-12-29T01:53:24.354Z",
         "archived": false,
         "defaultBranch": "main"
       }
@@ -11401,7 +11608,7 @@
           "DUB",
           "GitHub"
         ],
-        "fetchedAt": "2026-12-29T01:24:24.409Z",
+        "fetchedAt": "2026-12-29T01:53:25.336Z",
         "archived": false,
         "defaultBranch": "master"
       }

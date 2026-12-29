@@ -1,7 +1,7 @@
 import { GRAIN_HASH } from "../src/assets";
 import { SITE_CSS_HASH } from "../src/css";
 import { env } from "cloudflare:workers";
-import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
+import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import type { Env } from "../src/env";
 import { sha256Hex } from "../src/identity";
 import worker from "../src/index";
@@ -722,5 +722,161 @@ describe("Library Store pages", () => {
     const missHtml = await missRes.text();
     expect(missHtml).toContain('class="readme-fallback-note"');
     expect(missHtml).toContain("默认中文说明");
+  });
+});
+
+describe("Light/dark and theme variant screenshot switching", () => {
+  beforeAll(async () => {
+    const db = E.DB;
+    const multiShots = [
+      { label: "Violet Light", url: "/screenshots/m3/violet-light.png", width: 1080, height: 740, alt: "Violet light", mode: "light", theme: "violet", themeName: "Violet", swatches: ["#6750A4"] },
+      { label: "Violet Dark", url: "/screenshots/m3/violet-dark.png", width: 1080, height: 740, alt: "Violet dark", mode: "dark", theme: "violet", themeName: "Violet", swatches: ["#6750A4"] },
+      { label: "Cobalt Light", url: "/screenshots/m3/cobalt-light.png", width: 1080, height: 740, alt: "Cobalt light", mode: "light", theme: "cobalt", themeName: "Cobalt", swatches: ["#4B8BFF", "#1B2A4A"] },
+      { label: "Cobalt Dark", url: "/screenshots/m3/cobalt-dark.png", width: 1080, height: 740, alt: "Cobalt dark", mode: "dark", theme: "cobalt", themeName: "Cobalt", swatches: ["#4B8BFF", "#1B2A4A"] },
+      { label: "Emerald Light", url: "/screenshots/m3/emerald-light.png", width: 1080, height: 740, alt: "Emerald light", mode: "light", theme: "emerald", themeName: "Emerald", swatches: ["#0F9D58", "#B7F3C9", "#00391C"] },
+    ];
+    const modeOnlyShots = [
+      { label: "Overview Light", url: "/screenshots/dui-mode/light.png", width: 1280, height: 820, alt: "Overview light", mode: "light" },
+      { label: "Overview Dark", url: "/screenshots/dui-mode/dark.png", width: 1280, height: 820, alt: "Overview dark", mode: "dark" },
+    ];
+    const rows = [
+      lib("m3-themes", {
+        name: "M3 Themes",
+        ecosystem: "d",
+        kind: "theme",
+        collections_json: JSON.stringify(["d-gui"]),
+        card_thumb_json: JSON.stringify({
+          url: "/screenshots/m3/card-thumb.webp?v=l1",
+          width: 640,
+          height: 439,
+          alt: "M3 light preview",
+          variants: [
+            { url: "/screenshots/m3/card-thumb-264.webp?v=l2", width: 264, height: 181 },
+            { url: "/screenshots/m3/card-thumb.webp?v=l1", width: 640, height: 439 },
+          ],
+          dark: {
+            url: "/screenshots/m3/card-thumb-dark.webp?v=d1",
+            width: 640,
+            height: 439,
+            alt: "M3 dark preview",
+            variants: [
+              { url: "/screenshots/m3/card-thumb-dark-264.webp?v=d2", width: 264, height: 181 },
+              { url: "/screenshots/m3/card-thumb-dark.webp?v=d1", width: 640, height: 439 },
+            ],
+          },
+        }),
+        screenshots_json: JSON.stringify(multiShots),
+      }),
+      lib("dui-mode-only", {
+        name: "DUI Mode Only",
+        ecosystem: "d",
+        kind: "gui-engine",
+        collections_json: JSON.stringify(["d-gui"]),
+        card_thumb_json: JSON.stringify({
+          url: "/screenshots/dui-mode/card-thumb.webp",
+          width: 640,
+          height: 410,
+          alt: "DUI mode light",
+          dark: {
+            url: "/screenshots/dui-mode/card-thumb-dark.webp",
+            width: 640,
+            height: 410,
+            alt: "DUI mode dark",
+          },
+        }),
+        screenshots_json: JSON.stringify(modeOnlyShots),
+      }),
+    ];
+    for (const r of rows) {
+      const search = [r.id, r.name, r.summary, r.ecosystem].join(" ").toLowerCase();
+      const cols = Object.keys(r);
+      await db
+        .prepare(`INSERT INTO libraries (${cols.join(", ")}, search_text, updated_at) VALUES (${cols.map(() => "?").join(", ")}, ?, ?)`)
+        .bind(...cols.map((c) => (r as Record<string, unknown>)[c]), search, "2026-12-28T00:00:00.000Z")
+        .run();
+    }
+  });
+
+  afterAll(async () => {
+    await E.DB.prepare("DELETE FROM libraries WHERE id IN ('m3-themes', 'dui-mode-only')").run();
+  });
+
+  it("renders light/dark + mono/duo/trio swatch dot switcher and name readout on details page with zero inline styles", async () => {
+    const html = await (await get("/libraries/m3-themes")).text();
+    expect(html).toContain('data-shot-controls');
+    expect(html).toContain('class="shot-mode-switch"');
+    expect(html).toContain('class="shot-theme-picker"');
+    expect(html).toContain('class="theme-dot theme-dot-mono is-active"');
+    expect(html).toContain('class="theme-dot theme-dot-duo"');
+    expect(html).toContain('class="theme-dot theme-dot-trio"');
+    expect(html).toContain('data-theme-name="Violet"');
+    expect(html).toContain('data-theme-name="Cobalt"');
+    expect(html).toContain('data-theme-name="Emerald"');
+    expect(html).toContain('<output class="shot-theme-name" data-shot-theme-name aria-live="polite">Violet</output>');
+    expect(html).toContain('class="shot-card is-filtered-out"');
+    expect(html).toContain('data-shot-mode="dark"');
+    expect(html).not.toMatch(/\sstyle="/i);
+  });
+
+  it("renders light/dark switcher without theme picker for mode-only libraries", async () => {
+    const html = await (await get("/libraries/dui-mode-only")).text();
+    expect(html).toContain('data-shot-controls');
+    expect(html).toContain('class="shot-mode-switch"');
+    expect(html).not.toContain('class="shot-theme-picker"');
+    expect(html).not.toContain("theme-dot");
+    expect(html).not.toMatch(/\sstyle="/i);
+  });
+
+  it("omits shot controls for single-screenshot libraries", async () => {
+    const html = await (await get("/libraries/shoelace")).text();
+    expect(html).not.toContain("data-shot-controls");
+    expect(html).not.toContain("shot-theme-picker");
+    expect(html).not.toContain("shot-mode-switch");
+  });
+
+  it("renders light/dark-only preview toggle on directory page and swaps dual-mode cards on ?preview=dark", async () => {
+    const lightHtml = await (await get("/")).text();
+    expect(lightHtml).toContain('class="preview-mode-switch"');
+    expect(lightHtml).toContain("data-preview-switch");
+    expect(lightHtml).toContain('data-preview-mode="light"');
+    expect(lightHtml).toContain('data-preview-mode="dark"');
+    expect(lightHtml).not.toContain("theme-dot");
+    expect(lightHtml).toContain('data-preview-dual="true"');
+    expect(lightHtml).toContain('data-dark-src="/screenshots/m3/card-thumb-dark.webp?v=d1"');
+    expect(lightHtml).toContain('data-dark-srcset="/screenshots/m3/card-thumb-dark-264.webp?v=d2 264w, /screenshots/m3/card-thumb-dark.webp?v=d1 640w"');
+    // Single-mode card (shoelace) stays untouched without dual attributes
+    const shoelaceIdx = lightHtml.indexOf('src="/screenshots/shoelace/card-thumb.webp"');
+    expect(shoelaceIdx).toBeGreaterThan(-1);
+    const shoelaceTag = lightHtml.slice(shoelaceIdx, lightHtml.indexOf(">", shoelaceIdx));
+    expect(shoelaceTag).not.toContain("data-preview-dual");
+    expect(lightHtml).not.toMatch(/\sstyle="/i);
+
+    const darkHtml = await (await get("/?preview=dark")).text();
+    expect(darkHtml).toContain('data-explicit-preview="dark"');
+    expect(darkHtml).toContain('src="/screenshots/m3/card-thumb-dark.webp?v=d1"');
+    expect(darkHtml).toContain('src="/screenshots/dui-mode/card-thumb-dark.webp"');
+    expect(darkHtml).toContain('src="/screenshots/shoelace/card-thumb.webp"');
+  });
+
+  it("exposes preview.dark and screenshot theme metadata via catalog API", async () => {
+    const d = (await (await get("/api/catalog/v1/libraries/m3-themes")).json()) as Record<string, any>;
+    expect(d.preview.dark.url).toBe("/screenshots/m3/card-thumb-dark.webp?v=d1");
+    expect(d.preview.dark.variants).toHaveLength(2);
+    expect(d.screenshots[2]).toMatchObject({
+      mode: "light",
+      theme: "cobalt",
+      themeName: "Cobalt",
+      swatches: ["#4B8BFF", "#1B2A4A"],
+    });
+  });
+
+  it("serves JS boot and site scripts with screenshot and preview switcher hooks", async () => {
+    const boot = await (await get("/assets/theme-boot.js")).text();
+    expect(boot).toContain('classList.add("js")');
+    const js = await (await get("/assets/site.js")).text();
+    expect(js).toContain("data-preview-switch");
+    expect(js).toContain("data-shot-controls");
+    expect(js).toContain("is-filtered-out");
+    expect(js).toContain("is-previewing");
   });
 });

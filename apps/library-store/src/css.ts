@@ -152,6 +152,11 @@ body[data-ui-check-page="directory"] .hero .search { margin-bottom: 2px; }
 .results-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
 .sort-bar .pills { margin: 0; gap: 5px; }
 .sort-bar .pill { min-height: 28px; padding: 3px 9px; font-size: 0.84rem; }
+.preview-mode-switch, .shot-mode-switch { display: inline-flex; align-items: center; padding: 2px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface-2); gap: 2px; }
+.preview-mode-btn, .shot-mode-btn { display: inline-flex; align-items: center; gap: 5px; min-height: 24px; padding: 2px 9px; border: 1px solid transparent; border-radius: 999px; background: transparent; color: var(--muted); font: inherit; font-size: 0.82rem; font-weight: 550; line-height: 1.2; cursor: pointer; transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease; }
+.preview-mode-btn:hover, .shot-mode-btn:hover { color: var(--text); }
+.preview-mode-btn.is-current, .shot-mode-btn.is-active { background: var(--surface); border-color: var(--accent); color: var(--text); font-weight: 650; box-shadow: 0 1px 2px rgb(0 0 0 / 0.08); }
+.preview-icon { width: 14px; height: 14px; flex-shrink: 0; }
 .publisher-banner { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 12px 16px; margin-bottom: 14px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
 .publisher-banner-icon { width: 36px; height: 36px; border-radius: 8px; border: 1px solid var(--border); background: var(--icon-bg); object-fit: contain; padding: 2px; flex-shrink: 0; }
 .publisher-banner-title { margin: 0; font-size: 1rem; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
@@ -274,9 +279,23 @@ th { font-size: 0.88rem; color: var(--muted); }
 /* Screenshots gallery & lightbox */
 .shots-section { margin: 16px 0 24px; }
 .shots-section h2 { margin-top: 0; }
+.shots-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin-bottom: 12px; }
+.shots-head h2 { margin: 0; }
+.shot-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.shot-theme-picker { display: inline-flex; align-items: center; gap: 8px; padding: 2px 4px 2px 6px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); }
+.shot-theme-dots { display: inline-flex; align-items: center; gap: 2px; }
+.theme-dot { width: 28px; height: 28px; padding: 0; border: 0; border-radius: 999px; background: transparent; display: inline-grid; place-items: center; cursor: pointer; }
+.theme-dot-svg { width: 20px; height: 20px; display: block; border-radius: 999px; transition: transform 0.14s ease, box-shadow 0.14s ease; }
+.theme-dot-ring { stroke: rgb(0 0 0 / 0.22); stroke-width: 1; }
+:root[data-theme="dark"] .theme-dot-ring { stroke: rgb(255 255 255 / 0.3); }
+.theme-dot:hover .theme-dot-svg, .theme-dot:focus-visible .theme-dot-svg { transform: scale(1.14); }
+.theme-dot.is-active .theme-dot-svg { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent); }
+.shot-theme-name { display: inline-block; min-width: 78px; text-align: center; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-size: 0.82rem; font-weight: 600; line-height: 1.3; transition: border-color 0.12s ease, color 0.12s ease; }
+.shot-theme-name.is-previewing { border-color: var(--accent); color: var(--link); }
 .shot-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
 .shot-solo { display: block; }
 .shot-card { margin: 0; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+:root.js .shot-card.is-filtered-out, .shot-card[hidden] { display: none; }
 .shot-link { display: block; background: var(--surface-2); line-height: 0; overflow: hidden; }
 .shot-link img { width: 100%; height: auto; display: block; object-fit: cover; transition: transform 0.18s ease; }
 .shot-link:hover img { transform: scale(1.015); }

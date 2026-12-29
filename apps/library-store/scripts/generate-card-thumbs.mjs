@@ -41,9 +41,16 @@ function main() {
     const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
     if (!Array.isArray(manifest) || manifest.length === 0) continue;
 
-    const info = ensureCardThumb(id, manifest[0], { appDir, force });
+    const lightIdx = (() => {
+      const iLight = manifest.findIndex((s) => s?.mode === "light");
+      if (iLight >= 0) return iLight;
+      const iNonDark = manifest.findIndex((s) => s?.mode !== "dark");
+      return iNonDark >= 0 ? iNonDark : 0;
+    })();
+    const primaryShot = manifest[lightIdx];
+    const info = ensureCardThumb(id, primaryShot, { appDir, force, prefix: "card-thumb", manifestIndex: lightIdx });
     if (!info) {
-      console.warn(`miss  ${id.padEnd(26)} missing source ${manifest[0]?.url ?? "(none)"}`);
+      console.warn(`miss  ${id.padEnd(26)} missing source ${primaryShot?.url ?? "(none)"}`);
       continue;
     }
     totalBytes += info.bytes;
@@ -56,6 +63,30 @@ function main() {
     } else {
       skipped++;
       console.log(`kept  ${id.padEnd(26)} ${range.padEnd(20)} v=${info.hash}`);
+    }
+
+    const darkIdx = (() => {
+      if (primaryShot?.theme) {
+        const sameTheme = manifest.findIndex((s, i) => i !== lightIdx && s?.mode === "dark" && s?.theme === primaryShot.theme);
+        if (sameTheme >= 0) return sameTheme;
+      }
+      return manifest.findIndex((s, i) => i !== lightIdx && s?.mode === "dark");
+    })();
+    if (darkIdx >= 0) {
+      const darkInfo = ensureCardThumb(id, manifest[darkIdx], { appDir, force, prefix: "card-thumb-dark", manifestIndex: darkIdx });
+      if (darkInfo) {
+        totalBytes += darkInfo.bytes;
+        const dRange = darkInfo.variants?.length
+          ? `${darkInfo.variants.length} tiers ${darkInfo.variants[0].width}..${darkInfo.variants.at(-1).width}w`
+          : `${darkInfo.width}x${darkInfo.height}`;
+        if (darkInfo.generated) {
+          built++;
+          console.log(`ok    ${(id + " (dark)").padEnd(26)} ${dRange.padEnd(20)} ${Math.round(darkInfo.bytes / 1024)} KB v=${darkInfo.hash}`);
+        } else {
+          skipped++;
+          console.log(`kept  ${(id + " (dark)").padEnd(26)} ${dRange.padEnd(20)} v=${darkInfo.hash}`);
+        }
+      }
     }
   }
 

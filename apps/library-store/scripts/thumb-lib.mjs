@@ -25,18 +25,18 @@ function identifyDims(inputSpec) {
   return { width: w || 0, height: h || 0 };
 }
 
-function tierFilename(width, fallbackW) {
-  return width === fallbackW ? "card-thumb.webp" : `card-thumb-${width}.webp`;
+function tierFilename(width, fallbackW, prefix = "card-thumb") {
+  return width === fallbackW ? `${prefix}.webp` : `${prefix}-${width}.webp`;
 }
 
 /**
- * Ensure `public/screenshots/<libId>/card-thumb*.webp` resting-lanczos tiers exist
+ * Ensure `public/screenshots/<libId>/<prefix>*.webp` resting-lanczos tiers exist
  * and are up to date with `primaryShot`. Always resamples directly from the master
  * screenshot in linear RGB with 3-lobe Lanczos and Sharp YUV WebP encoding.
- * Updates `manifest.json` (`manifest[0]`) when present.
+ * Updates `manifest.json` (`manifest[manifestIndex]`) when present.
  * Returns null if no local source file exists.
  */
-export function ensureCardThumb(libId, primaryShot, { appDir, force = false }) {
+export function ensureCardThumb(libId, primaryShot, { appDir, force = false, prefix = "card-thumb", manifestIndex = 0 }) {
   if (!primaryShot?.url || !String(primaryShot.url).startsWith("/")) return null;
   const publicDir = join(appDir, "public");
   const shotsDir = join(publicDir, "screenshots", libId);
@@ -56,13 +56,14 @@ export function ensureCardThumb(libId, primaryShot, { appDir, force = false }) {
     } catch {}
   }
 
-  const existing = manifest?.[0];
+  const fallbackStaticPath = `/screenshots/${libId}/${prefix}.webp`;
+  const existing = manifest?.[manifestIndex];
   if (
     !force &&
     existing?.thumbPipelineVersion === THUMB_PIPELINE_VERSION &&
+    existing?.thumbUrl === fallbackStaticPath &&
     Array.isArray(existing?.thumbVariants) &&
     existing.thumbVariants.length > 0 &&
-    existing?.thumbUrl &&
     existing?.thumbWidth &&
     existing?.thumbHeight &&
     existing?.thumbHash
@@ -118,7 +119,7 @@ export function ensureCardThumb(libId, primaryShot, { appDir, force = false }) {
   let totalBytes = 0;
 
   for (const w of targetWidths) {
-    const file = tierFilename(w, fallbackW);
+    const file = tierFilename(w, fallbackW, prefix);
     const outPath = join(shotsDir, file);
     const staticPath = `/screenshots/${libId}/${file}`;
     const maxH = Math.max(1, Math.round((w * THUMB_MAX_HEIGHT) / THUMB_FALLBACK_WIDTH));
@@ -160,14 +161,13 @@ export function ensureCardThumb(libId, primaryShot, { appDir, force = false }) {
   }
 
   variants.sort((a, b) => a.width - b.width);
-  const fallbackStaticPath = `/screenshots/${libId}/card-thumb.webp`;
   const fallbackEntry = variants.find((v) => v.staticPath === fallbackStaticPath) ?? variants[variants.length - 1];
   const sourceHash = sha256Hex(readFileSync(srcPath)).slice(0, 24);
   const alt = String(primaryShot.alt ?? primaryShot.label ?? `${libId} screenshot preview`);
 
-  if (manifest) {
-    manifest[0] = {
-      ...manifest[0],
+  if (manifest && manifestIndex >= 0 && manifestIndex < manifest.length) {
+    manifest[manifestIndex] = {
+      ...manifest[manifestIndex],
       thumbPipelineVersion: THUMB_PIPELINE_VERSION,
       thumbUrl: fallbackEntry.staticPath,
       thumbWidth: fallbackEntry.width,

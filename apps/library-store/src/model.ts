@@ -26,12 +26,30 @@ export interface CardPreviewVariant {
   width: number;
   height: number;
 }
-export interface CardPreview {
+export interface CardPreviewMode {
   url: string;
   width: number;
   height: number;
   alt: string;
   variants?: CardPreviewVariant[];
+}
+export interface CardPreview extends CardPreviewMode {
+  dark?: CardPreviewMode;
+}
+export type ScreenshotMode = "light" | "dark";
+export interface Screenshot {
+  label: string;
+  url: string;
+  width?: number;
+  height?: number;
+  alt: string;
+  mode?: ScreenshotMode;
+  theme?: string;
+  themeName?: string;
+  swatches?: string[];
+  thumbUrl?: string;
+  thumbWidth?: number;
+  thumbHeight?: number;
 }
 export type RatingTier = "solid" | "rising" | "niche" | "legacy" | "caution";
 export type MetricColorKey = "arch" | "cap" | "int" | "cov" | "mnt";
@@ -133,7 +151,7 @@ export interface LibraryDetails extends LibraryCard {
   repo: string;
   homepage: string;
   packagehubUrl: string;
-  screenshots: { label: string; url: string; width?: number; height?: number; alt: string; thumbUrl?: string; thumbWidth?: number; thumbHeight?: number }[];
+  screenshots: Screenshot[];
   demos: { label: string; url: string }[];
   examples: { label: string; url: string }[];
   related: { id: string; relation: string; note: string }[];

@@ -3,6 +3,7 @@ import { shortHash } from "./hash";
 /** Static assets served by the Worker itself (no build step, no assets binding needed). */
 
 export const THEME_BOOT_JS = `(function () {
+  document.documentElement.classList.add("js");
   try {
     var saved = localStorage.getItem("ph-theme");
     var sys = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
@@ -72,6 +73,173 @@ export const SITE_JS = `(function () {
     });
   }
 
+  // Directory preview light/dark toggle (strictly Light/Dark, never theme variants).
+  var previewSwitch = document.querySelector("[data-preview-switch]");
+  var previewBtns = previewSwitch ? Array.prototype.slice.call(previewSwitch.querySelectorAll("button[data-preview-mode]")) : [];
+  var previewImgs = Array.prototype.slice.call(document.querySelectorAll('img[data-preview-dual="true"]'));
+  function readSavedPreviewMode() {
+    try {
+      var v = localStorage.getItem("ph-preview-mode");
+      return v === "dark" || v === "light" ? v : "";
+    } catch (e) {
+      return "";
+    }
+  }
+  function applyPreviewMode(mode, persist) {
+    var isDark = mode === "dark";
+    previewBtns.forEach(function (btn) {
+      var active = btn.getAttribute("data-preview-mode") === mode;
+      btn.classList.toggle("is-current", active);
+      btn.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+    previewImgs.forEach(function (img) {
+      var src = img.getAttribute(isDark ? "data-dark-src" : "data-light-src") || "";
+      var srcset = img.getAttribute(isDark ? "data-dark-srcset" : "data-light-srcset") || "";
+      var alt = img.getAttribute(isDark ? "data-dark-alt" : "data-light-alt") || "";
+      if (src) img.setAttribute("src", src);
+      if (srcset) img.setAttribute("srcset", srcset);
+      else img.removeAttribute("srcset");
+      if (alt) img.setAttribute("alt", alt);
+    });
+    if (persist) {
+      try { localStorage.setItem("ph-preview-mode", mode); } catch (e) {}
+    }
+  }
+  if (previewSwitch && previewBtns.length) {
+    var explicitPreview = previewSwitch.getAttribute("data-explicit-preview") || "";
+    var savedPreview = readSavedPreviewMode();
+    var initPreview = explicitPreview === "dark" || explicitPreview === "light"
+      ? explicitPreview
+      : (savedPreview || (root.dataset.theme === "dark" ? "dark" : "light"));
+    applyPreviewMode(initPreview, false);
+    previewBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var next = btn.getAttribute("data-preview-mode") === "dark" ? "dark" : "light";
+        applyPreviewMode(next, true);
+      });
+    });
+  }
+
+  // Details page screenshot light/dark & arbitrary theme variant switcher.
+  var shotControls = document.querySelector("[data-shot-controls]");
+  var shotGallery = document.querySelector("[data-shot-gallery]");
+  if (shotControls && shotGallery) {
+    var shotCards = Array.prototype.slice.call(shotGallery.querySelectorAll(".shot-card"));
+    var modeBtns = Array.prototype.slice.call(shotControls.querySelectorAll("button[data-shot-mode]"));
+    var themeDots = Array.prototype.slice.call(shotControls.querySelectorAll("button[data-shot-theme]"));
+    var dotsWrap = shotControls.querySelector(".shot-theme-dots");
+    var themeNameOut = shotControls.querySelector("[data-shot-theme-name]");
+    var activeMode = shotControls.getAttribute("data-default-mode") || "";
+    var activeTheme = shotControls.getAttribute("data-default-theme") || "";
+    if (modeBtns.length) {
+      var prefMode = readSavedPreviewMode() || (root.dataset.theme === "dark" ? "dark" : "light");
+      if (prefMode === "dark" || prefMode === "light") activeMode = prefMode;
+    }
+
+    function themeDisplayName(id) {
+      for (var i = 0; i < themeDots.length; i++) {
+        if (themeDots[i].getAttribute("data-shot-theme") === id) {
+          return themeDots[i].getAttribute("data-theme-name") || id;
+        }
+      }
+      return id;
+    }
+
+    function cardMatches(card, mode, theme) {
+      var cm = card.getAttribute("data-shot-mode") || "";
+      var ct = card.getAttribute("data-shot-theme") || "";
+      var okMode = !mode || !cm || cm === mode;
+      var okTheme = !theme || !ct || ct === theme;
+      return okMode && okTheme;
+    }
+
+    function applyShotFilter(lastChanged) {
+      var matches = shotCards.filter(function (c) { return cardMatches(c, activeMode, activeTheme); });
+      if (!matches.length && shotCards.length) {
+        if (lastChanged === "theme" && activeTheme) {
+          var byTheme = shotCards.find(function (c) { return (c.getAttribute("data-shot-theme") || "") === activeTheme; });
+          if (byTheme) activeMode = byTheme.getAttribute("data-shot-mode") || activeMode;
+        } else if (lastChanged === "mode" && activeMode) {
+          var byMode = shotCards.find(function (c) { return (c.getAttribute("data-shot-mode") || "") === activeMode; });
+          if (byMode) activeTheme = byMode.getAttribute("data-shot-theme") || activeTheme;
+        }
+        matches = shotCards.filter(function (c) { return cardMatches(c, activeMode, activeTheme); });
+        if (!matches.length) matches = [shotCards[0]];
+      }
+      var matchSet = matches;
+      shotCards.forEach(function (c) {
+        var visible = matchSet.indexOf(c) >= 0;
+        c.classList.toggle("is-filtered-out", !visible);
+      });
+      shotGallery.classList.toggle("shot-solo", matches.length === 1);
+      shotGallery.classList.toggle("shot-grid", matches.length !== 1);
+      modeBtns.forEach(function (btn) {
+        var isOn = btn.getAttribute("data-shot-mode") === activeMode;
+        btn.classList.toggle("is-active", isOn);
+        btn.setAttribute("aria-pressed", isOn ? "true" : "false");
+      });
+      themeDots.forEach(function (dot) {
+        var isOn = dot.getAttribute("data-shot-theme") === activeTheme;
+        dot.classList.toggle("is-active", isOn);
+        dot.setAttribute("aria-checked", isOn ? "true" : "false");
+      });
+      if (themeNameOut && activeTheme) {
+        themeNameOut.textContent = themeDisplayName(activeTheme);
+        themeNameOut.classList.remove("is-previewing");
+      }
+    }
+
+    modeBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        activeMode = btn.getAttribute("data-shot-mode") || activeMode;
+        applyShotFilter("mode");
+      });
+    });
+
+    function previewDotName(dot) {
+      if (!themeNameOut) return;
+      themeNameOut.textContent = dot.getAttribute("data-theme-name") || "";
+      themeNameOut.classList.add("is-previewing");
+    }
+    function restoreDotName() {
+      if (!themeNameOut || !activeTheme) return;
+      themeNameOut.textContent = themeDisplayName(activeTheme);
+      themeNameOut.classList.remove("is-previewing");
+    }
+
+    themeDots.forEach(function (dot, idx) {
+      dot.addEventListener("click", function () {
+        activeTheme = dot.getAttribute("data-shot-theme") || activeTheme;
+        applyShotFilter("theme");
+      });
+      dot.addEventListener("mouseenter", function () { previewDotName(dot); });
+      dot.addEventListener("focus", function () { previewDotName(dot); });
+      dot.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowRight" || e.key === "ArrowDown") {
+          e.preventDefault();
+          var next = themeDots[(idx + 1) % themeDots.length];
+          activeTheme = next.getAttribute("data-shot-theme") || activeTheme;
+          applyShotFilter("theme");
+          next.focus();
+        } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
+          e.preventDefault();
+          var prev = themeDots[(idx - 1 + themeDots.length) % themeDots.length];
+          activeTheme = prev.getAttribute("data-shot-theme") || activeTheme;
+          applyShotFilter("theme");
+          prev.focus();
+        }
+      });
+    });
+    if (dotsWrap) {
+      dotsWrap.addEventListener("mouseleave", restoreDotName);
+      dotsWrap.addEventListener("focusout", function (e) {
+        if (!dotsWrap.contains(e.relatedTarget)) restoreDotName();
+      });
+    }
+
+    applyShotFilter("init");
+  }
+
   // Screenshot gallery lightbox (<dialog>).
   var dialog = document.getElementById("shot-lightbox");
   var shotLinks = Array.prototype.slice.call(document.querySelectorAll("a[data-lightbox-idx]"));
@@ -84,23 +252,36 @@ export const SITE_JS = `(function () {
     var closeBtn = document.getElementById("shot-close");
     var curIdx = 0;
 
+    function visibleLinks() {
+      return shotLinks.filter(function (a) {
+        var card = a.closest(".shot-card");
+        return !card || (!card.hidden && !card.classList.contains("is-filtered-out"));
+      });
+    }
+
     function showShot(idx) {
-      curIdx = (idx + shotLinks.length) % shotLinks.length;
-      var a = shotLinks[curIdx];
+      var vis = visibleLinks();
+      if (!vis.length) return;
+      curIdx = (idx + vis.length) % vis.length;
+      var a = vis[curIdx];
       var href = a.getAttribute("href") || "";
       var lbl = a.getAttribute("data-shot-label") || "";
       var alt = a.getAttribute("data-shot-alt") || lbl;
       imgEl.src = href;
       imgEl.alt = alt;
-      capEl.textContent = shotLinks.length > 1 ? lbl + " (" + (curIdx + 1) + "/" + shotLinks.length + ")" : lbl;
+      capEl.textContent = vis.length > 1 ? lbl + " (" + (curIdx + 1) + "/" + vis.length + ")" : lbl;
       rawEl.href = href;
+      if (prevBtn) prevBtn.hidden = vis.length <= 1;
+      if (nextBtn) nextBtn.hidden = vis.length <= 1;
     }
 
-    shotLinks.forEach(function (a, idx) {
+    shotLinks.forEach(function (a) {
       a.addEventListener("click", function (e) {
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
         e.preventDefault();
-        showShot(idx);
+        var vis = visibleLinks();
+        var idx = vis.indexOf(a);
+        showShot(idx >= 0 ? idx : 0);
         dialog.showModal();
       });
     });
@@ -111,8 +292,8 @@ export const SITE_JS = `(function () {
       if (e.target === dialog) dialog.close();
     });
     dialog.addEventListener("keydown", function (e) {
-      if (e.key === "ArrowLeft" && shotLinks.length > 1) showShot(curIdx - 1);
-      else if (e.key === "ArrowRight" && shotLinks.length > 1) showShot(curIdx + 1);
+      if (e.key === "ArrowLeft" && visibleLinks().length > 1) showShot(curIdx - 1);
+      else if (e.key === "ArrowRight" && visibleLinks().length > 1) showShot(curIdx + 1);
     });
   }
 

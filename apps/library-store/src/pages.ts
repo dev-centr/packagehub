@@ -18,7 +18,7 @@ import type { Env } from "./env";
 import { esc, htmlResponse, qs } from "./html";
 import { layout } from "./layout";
 import { readmeImageHash } from "./media";
-import type { Ecosystem, LibraryCard, LibraryDetails, PublisherSummary, RatingScope, ReadmeVariantContent, ReadmeVariantMeta } from "./model";
+import type { Ecosystem, LibraryCard, LibraryDetails, PublisherSummary, RatingScope, ReadmeVariantContent, ReadmeVariantMeta, Screenshot, ScreenshotMode } from "./model";
 import {
   confidenceLabel,
   isVisualKind,
@@ -118,7 +118,10 @@ function cardRatingRow(lib: LibraryCard, scope: RatingScope): string {
   </div>`;
 }
 
-function card(lib: LibraryCard, ecos: Ecosystem[], scope: RatingScope): string {
+const PREVIEW_SUN_SVG = '<svg class="preview-icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="2.9" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5v1.7M8 12.8v1.7M1.5 8h1.7M12.8 8h1.7M3.4 3.4l1.2 1.2M11.4 11.4l1.2 1.2M3.4 12.6l1.2-1.2M11.4 4.6l1.2-1.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
+const PREVIEW_MOON_SVG = '<svg class="preview-icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M13.2 9.8A5.4 5.4 0 0 1 6.2 2.8a5.4 5.4 0 1 0 7 7z" fill="currentColor"/></svg>';
+
+function card(lib: LibraryCard, ecos: Ecosystem[], scope: RatingScope, previewMode?: ScreenshotMode): string {
   const tags = lib.tags
     .slice(0, 4)
     .map((t) =>
@@ -138,13 +141,31 @@ function card(lib: LibraryCard, ecos: Ecosystem[], scope: RatingScope): string {
     .join("");
   const showPreview = isVisualKind(lib.kind) && Boolean(lib.preview?.url);
   const isWide = Boolean(lib.preview && lib.preview.width / Math.max(1, lib.preview.height) > 1.85);
-  const srcsetAttr =
+  const lightSrc = lib.preview?.url ?? "";
+  const lightSrcset =
     showPreview && lib.preview?.variants && lib.preview.variants.length > 0
-      ? ` srcset="${esc(lib.preview.variants.map((v) => `${v.url} ${v.width}w`).join(", "))}" sizes="${CARD_PREVIEW_SIZES}"`
+      ? lib.preview.variants.map((v) => `${v.url} ${v.width}w`).join(", ")
       : "";
+  const lightAlt = lib.preview?.alt ?? `${lib.name} screenshot preview`;
+  const darkPreview = showPreview ? lib.preview?.dark : undefined;
+  const hasDark = Boolean(darkPreview?.url);
+  const darkSrc = darkPreview?.url ?? "";
+  const darkSrcset =
+    darkPreview?.variants && darkPreview.variants.length > 0
+      ? darkPreview.variants.map((v) => `${v.url} ${v.width}w`).join(", ")
+      : "";
+  const darkAlt = darkPreview?.alt ?? `${lib.name} dark screenshot preview`;
+  const useDarkInitially = hasDark && previewMode === "dark";
+  const initialSrc = useDarkInitially ? darkSrc : lightSrc;
+  const initialSrcset = useDarkInitially ? darkSrcset : lightSrcset;
+  const initialAlt = useDarkInitially ? darkAlt : lightAlt;
+  const srcsetAttr = initialSrcset ? ` srcset="${esc(initialSrcset)}" sizes="${CARD_PREVIEW_SIZES}"` : "";
+  const dualAttrs = hasDark
+    ? ` data-preview-dual="true" data-light-src="${esc(lightSrc)}" data-light-srcset="${esc(lightSrcset)}" data-light-alt="${esc(lightAlt)}" data-dark-src="${esc(darkSrc)}" data-dark-srcset="${esc(darkSrcset)}" data-dark-alt="${esc(darkAlt)}"`
+    : "";
   const bodyHtml =
     showPreview && lib.preview
-      ? `<a class="card-preview${isWide ? " is-wide" : ""}" href="/libraries/${esc(lib.id)}" aria-label="${esc(lib.name)} screenshot preview"><img src="${esc(lib.preview.url)}"${srcsetAttr} alt="${esc(lib.preview.alt)}" width="${lib.preview.width}" height="${lib.preview.height}" loading="lazy" decoding="async"></a>`
+      ? `<a class="card-preview${isWide ? " is-wide" : ""}" href="/libraries/${esc(lib.id)}" aria-label="${esc(lib.name)} screenshot preview"><img src="${esc(initialSrc)}"${srcsetAttr} alt="${esc(initialAlt)}" width="${lib.preview.width}" height="${lib.preview.height}" loading="lazy" decoding="async"${dualAttrs}></a>`
       : `<p class="card-summary">${esc(lib.summary)}</p>`;
   return `<li class="card${showPreview ? " card-visual" : ""}${lib.featured ? " card-featured" : ""}">
   <div class="card-head">
@@ -176,6 +197,8 @@ export async function homePage(env: Env, url: URL): Promise<Response> {
   const publisher = url.searchParams.get("publisher")?.trim() || undefined;
   const sort = normalizeSort(url.searchParams.get("sort"));
   const scope = normalizeScope(url.searchParams.get("scope"));
+  const rawPreview = url.searchParams.get("preview");
+  const previewMode: ScreenshotMode | undefined = rawPreview === "dark" ? "dark" : rawPreview === "light" ? "light" : undefined;
   const page = Math.max(1, Number(url.searchParams.get("page") ?? "1") || 1);
   const [ecos, collections, tags, publishers, found] = await Promise.all([
     listEcosystems(env.DB),
@@ -195,6 +218,7 @@ export async function homePage(env: Env, url: URL): Promise<Response> {
       publisher,
       sort: sort === "featured" ? undefined : sort,
       scope: scope === "global" ? undefined : scope,
+      preview: previewMode,
       ...over,
     })}`;
   const pill = (label: string, href: string, current: boolean, count?: number) =>
@@ -262,6 +286,7 @@ export async function homePage(env: Env, url: URL): Promise<Response> {
     ${publisher ? `<input type="hidden" name="publisher" value="${esc(publisher)}">` : ""}
     ${sort !== "featured" ? `<input type="hidden" name="sort" value="${esc(sort)}">` : ""}
     ${scope !== "global" ? `<input type="hidden" name="scope" value="${esc(scope)}">` : ""}
+    ${previewMode ? `<input type="hidden" name="preview" value="${esc(previewMode)}">` : ""}
     <button type="submit" class="btn btn-primary">Search</button>
   </form>
 </section>
@@ -282,10 +307,18 @@ export async function homePage(env: Env, url: URL): Promise<Response> {
       <div class="results-tools">
         <nav class="sort-bar" aria-label="Sort libraries"><ul class="pills">${sortPills}</ul></nav>
         <nav class="scope-switch" aria-label="Rating context"><ul class="pills">${scopePills}</ul></nav>
+        ${
+          found.items.length
+            ? `<div class="preview-mode-switch" role="group" aria-label="Preview appearance" data-preview-switch data-explicit-preview="${previewMode ?? ""}">
+          <button type="button" class="preview-mode-btn${previewMode !== "dark" ? " is-current" : ""}" data-preview-mode="light" aria-pressed="${previewMode !== "dark" ? "true" : "false"}" title="Show light screenshot previews">${PREVIEW_SUN_SVG}<span>Light</span></button>
+          <button type="button" class="preview-mode-btn${previewMode === "dark" ? " is-current" : ""}" data-preview-mode="dark" aria-pressed="${previewMode === "dark" ? "true" : "false"}" title="Show dark screenshot previews where available">${PREVIEW_MOON_SVG}<span>Dark</span></button>
+        </div>`
+            : ""
+        }
         ${filtered ? '<a class="clear" href="/">Clear filters</a>' : ""}
       </div>
     </div>
-    ${found.items.length ? `<ul class="cards" data-ui-check-card-group="libraries">${found.items.map((l) => card(l, ecos, scope)).join("")}</ul>` : '<p class="empty">No libraries match. Try fewer words or another ecosystem.</p>'}
+    ${found.items.length ? `<ul class="cards" data-ui-check-card-group="libraries">${found.items.map((l) => card(l, ecos, scope, previewMode)).join("")}</ul>` : '<p class="empty">No libraries match. Try fewer words or another ecosystem.</p>'}
     ${pager}
   </section>
 </div>`;
@@ -484,14 +517,97 @@ function analyticsSection(lib: LibraryDetails): string {
 </section>`;
 }
 
+const HEX_COLOR_RE = /^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/;
+
+function sanitizeSwatches(raw?: string[]): string[] {
+  if (!Array.isArray(raw)) return [];
+  return raw
+    .map((c) => String(c ?? "").trim())
+    .filter((c) => HEX_COLOR_RE.test(c))
+    .slice(0, 3);
+}
+
+function slugThemeId(raw: string): string {
+  return raw
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+}
+
+function titleThemeName(id: string): string {
+  return id
+    .split(/[-_]+/)
+    .filter(Boolean)
+    .map((p) => p.charAt(0).toUpperCase() + p.slice(1))
+    .join(" ");
+}
+
+function themeDotSvg(swatches: string[], uid: string): string {
+  const colors = swatches.length ? swatches : ["#6d93f2"];
+  const clipId = `td-${uid.replace(/[^a-zA-Z0-9_-]/g, "")}`;
+  if (colors.length === 1) {
+    return `<svg class="theme-dot-svg" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="${esc(colors[0])}"/><circle class="theme-dot-ring" cx="10" cy="10" r="8.5" fill="none"/></svg>`;
+  }
+  if (colors.length === 2) {
+    return `<svg class="theme-dot-svg" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><defs><clipPath id="${esc(clipId)}"><circle cx="10" cy="10" r="9"/></clipPath></defs><g clip-path="url(#${esc(clipId)})"><path d="M0 0 H20 L0 20 Z" fill="${esc(colors[0])}"/><path d="M20 0 V20 H0 Z" fill="${esc(colors[1])}"/></g><circle class="theme-dot-ring" cx="10" cy="10" r="8.5" fill="none"/></svg>`;
+  }
+  return `<svg class="theme-dot-svg" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><defs><clipPath id="${esc(clipId)}"><circle cx="10" cy="10" r="9"/></clipPath></defs><g clip-path="url(#${esc(clipId)})"><path d="M10 10 L10 -1 A11 11 0 0 1 19.53 15.5 Z" fill="${esc(colors[0])}"/><path d="M10 10 L19.53 15.5 A11 11 0 0 1 0.47 15.5 Z" fill="${esc(colors[1])}"/><path d="M10 10 L0.47 15.5 A11 11 0 0 1 10 -1 Z" fill="${esc(colors[2])}"/></g><circle class="theme-dot-ring" cx="10" cy="10" r="8.5" fill="none"/></svg>`;
+}
+
+interface ThemeVariantOption {
+  id: string;
+  name: string;
+  swatches: string[];
+}
+
+function screenshotThemeId(s: Screenshot): string {
+  const raw = s.theme?.trim() || (s.themeName?.trim() ? slugThemeId(s.themeName.trim()) : "");
+  return raw ? slugThemeId(raw) : "";
+}
+
 function screenshotsBlock(lib: LibraryDetails): string {
   if (!lib.screenshots.length) return "";
-  const isSingle = lib.screenshots.length === 1;
+  const hasLight = lib.screenshots.some((s) => s.mode === "light");
+  const hasDark = lib.screenshots.some((s) => s.mode === "dark");
+  const hasModes = hasLight && hasDark;
+
+  const themeMap = new Map<string, ThemeVariantOption>();
+  for (const s of lib.screenshots) {
+    const id = screenshotThemeId(s);
+    if (!id) continue;
+    const sw = sanitizeSwatches(s.swatches);
+    const existing = themeMap.get(id);
+    if (existing) {
+      if (!existing.swatches.length && sw.length) existing.swatches = sw;
+    } else {
+      themeMap.set(id, {
+        id,
+        name: s.themeName?.trim() || titleThemeName(id),
+        swatches: sw,
+      });
+    }
+  }
+  const themes = [...themeMap.values()];
+  const hasThemes = themes.length >= 2;
+  const hasControls = hasModes || hasThemes;
+  const defaultMode: "" | ScreenshotMode = hasModes ? "light" : "";
+  const defaultTheme = hasThemes ? themes[0].id : "";
+
+  const isSingleAll = lib.screenshots.length === 1;
+  let visibleInitial = 0;
+
   const items = lib.screenshots
     .map((s, i) => {
       const dims = `${s.width ? ` width="${esc(s.width)}"` : ""}${s.height ? ` height="${esc(s.height)}"` : ""}`;
       const alt = s.alt || s.label || `${lib.name} screenshot`;
-      return `<figure class="shot-card${isSingle ? " shot-single" : ""}">
+      const modeVal = s.mode === "light" || s.mode === "dark" ? s.mode : "";
+      const themeVal = screenshotThemeId(s);
+      const matchesMode = !defaultMode || !modeVal || modeVal === defaultMode;
+      const matchesTheme = !defaultTheme || !themeVal || themeVal === defaultTheme;
+      const filteredOut = hasControls && !(matchesMode && matchesTheme);
+      if (!filteredOut) visibleInitial++;
+      const attrs = hasControls ? ` data-shot-mode="${esc(modeVal)}" data-shot-theme="${esc(themeVal)}"` : "";
+      return `<figure class="shot-card${isSingleAll ? " shot-single" : ""}${filteredOut ? " is-filtered-out" : ""}"${attrs}>
   <a class="shot-link" href="${esc(s.url)}" data-lightbox-idx="${i}" data-shot-label="${esc(s.label)}" data-shot-alt="${esc(alt)}">
     <img src="${esc(s.url)}" alt="${esc(alt)}"${dims} loading="lazy" decoding="async">
   </a>
@@ -499,12 +615,43 @@ function screenshotsBlock(lib: LibraryDetails): string {
 </figure>`;
     })
     .join("");
+
+  const galleryClass = (hasControls ? visibleInitial === 1 : isSingleAll) ? "shot-solo" : "shot-grid";
+  const controlsHtml = hasControls
+    ? `<div class="shot-controls" data-shot-controls data-default-mode="${esc(defaultMode)}" data-default-theme="${esc(defaultTheme)}">
+      ${
+        hasModes
+          ? `<div class="shot-mode-switch" role="group" aria-label="Screenshot appearance">
+        <button type="button" class="shot-mode-btn is-active" data-shot-mode="light" aria-pressed="true">${PREVIEW_SUN_SVG}<span>Light</span></button>
+        <button type="button" class="shot-mode-btn" data-shot-mode="dark" aria-pressed="false">${PREVIEW_MOON_SVG}<span>Dark</span></button>
+      </div>`
+          : ""
+      }
+      ${
+        hasThemes
+          ? `<div class="shot-theme-picker" role="group" aria-label="Theme variants">
+        <div class="shot-theme-dots" role="radiogroup" aria-label="Theme variant">
+          ${themes
+            .map((t, idx) => {
+              const tone = t.swatches.length >= 3 ? "trio" : t.swatches.length === 2 ? "duo" : "mono";
+              const active = t.id === defaultTheme;
+              return `<button type="button" role="radio" class="theme-dot theme-dot-${tone}${active ? " is-active" : ""}" data-shot-theme="${esc(t.id)}" data-theme-name="${esc(t.name)}" aria-label="${esc(t.name)}" title="${esc(t.name)}" aria-checked="${active ? "true" : "false"}">${themeDotSvg(t.swatches, `${lib.id}-${idx}`)}</button>`;
+            })
+            .join("")}
+        </div>
+        <output class="shot-theme-name" data-shot-theme-name aria-live="polite">${esc(themes[0].name)}</output>
+      </div>`
+          : ""
+      }
+    </div>`
+    : "";
+
   const lightbox = `<dialog id="shot-lightbox" class="shot-lightbox" aria-label="Screenshot viewer">
   <div class="shot-lightbox-bar">
     <span id="shot-lightbox-caption" class="shot-lightbox-caption"></span>
     <div class="shot-lightbox-actions">
-      <button type="button" class="btn btn-small" id="shot-prev" aria-label="Previous screenshot"${isSingle ? " hidden" : ""}>Prev</button>
-      <button type="button" class="btn btn-small" id="shot-next" aria-label="Next screenshot"${isSingle ? " hidden" : ""}>Next</button>
+      <button type="button" class="btn btn-small" id="shot-prev" aria-label="Previous screenshot"${isSingleAll ? " hidden" : ""}>Prev</button>
+      <button type="button" class="btn btn-small" id="shot-next" aria-label="Next screenshot"${isSingleAll ? " hidden" : ""}>Next</button>
       <a class="btn btn-small" id="shot-open-raw" href="#" target="_blank" rel="noopener noreferrer">Open image</a>
       <button type="button" class="btn btn-small" id="shot-close" aria-label="Close">Close</button>
     </div>
@@ -512,8 +659,8 @@ function screenshotsBlock(lib: LibraryDetails): string {
   <div class="shot-lightbox-stage"><img id="shot-lightbox-img" src="" alt=""></div>
 </dialog>`;
   return `<section class="shots-section" aria-labelledby="shots-h">
-  <h2 id="shots-h">Screenshots</h2>
-  <div class="${isSingle ? "shot-solo" : "shot-grid"}">${items}</div>
+  ${hasControls ? `<div class="shots-head"><h2 id="shots-h">Screenshots</h2>${controlsHtml}</div>` : '<h2 id="shots-h">Screenshots</h2>'}
+  <div class="${galleryClass}"${hasControls ? " data-shot-gallery" : ""}>${items}</div>
   ${lightbox}
 </section>`;
 }

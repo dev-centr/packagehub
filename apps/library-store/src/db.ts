@@ -1,6 +1,7 @@
 import { libtoolboxLink, packagehubLink } from "./deeplink";
 import type {
   CardPreview,
+  CardPreviewMode,
   Collection,
   Ecosystem,
   LibraryCard,
@@ -54,28 +55,44 @@ function buildPublisher(r: Row): PublisherSummary | null {
 
 const PREVIEW_TIERS = [264, 320, 400, 520, 640, 960];
 
+function parsePreviewMode(raw: unknown, fallbackAlt: string): CardPreviewMode | null {
+  if (!raw || typeof raw !== "object") return null;
+  const obj = raw as Partial<CardPreviewMode>;
+  if (typeof obj.url !== "string" || !obj.url) return null;
+  const variants = Array.isArray(obj.variants)
+    ? obj.variants
+        .filter((v): v is { url: string; width: number; height: number } =>
+          Boolean(v && typeof v.url === "string" && v.url && Number(v.width) > 0 && Number(v.height) > 0),
+        )
+        .map((v) => ({ url: String(v.url), width: Number(v.width), height: Number(v.height) }))
+    : undefined;
+  return {
+    url: obj.url,
+    width: Number(obj.width) || 640,
+    height: Number(obj.height) || 400,
+    alt: String(obj.alt ?? fallbackAlt),
+    ...(variants && variants.length > 0 ? { variants } : {}),
+  };
+}
+
 function buildPreview(r: Row): CardPreview | null {
+  const defaultAlt = `${String(r.name ?? "")} screenshot preview`;
   const raw = json<Partial<CardPreview> | null>(r.card_thumb_json, null);
-  if (raw && typeof raw.url === "string" && raw.url) {
-    const variants = Array.isArray(raw.variants)
-      ? raw.variants
-          .filter((v): v is { url: string; width: number; height: number } =>
-            Boolean(v && typeof v.url === "string" && v.url && Number(v.width) > 0 && Number(v.height) > 0),
-          )
-          .map((v) => ({ url: String(v.url), width: Number(v.width), height: Number(v.height) }))
-      : undefined;
+  const primary = parsePreviewMode(raw, defaultAlt);
+  if (primary) {
+    const dark = parsePreviewMode(raw?.dark, `${String(r.name ?? "")} dark screenshot preview`);
     return {
-      url: raw.url,
-      width: Number(raw.width) || 640,
-      height: Number(raw.height) || 400,
-      alt: String(raw.alt ?? `${String(r.name ?? "")} screenshot preview`),
-      ...(variants && variants.length > 0 ? { variants } : {}),
+      ...primary,
+      ...(dark ? { dark } : {}),
     };
   }
   const kind = String(r.kind ?? "component");
   if (!isVisualKind(kind)) return null;
-  const shots = json<{ url?: string; width?: number; height?: number; alt?: string; label?: string }[]>(r.screenshots_json, []);
-  const first = shots.find((s) => s && typeof s.url === "string" && s.url);
+  const shots = json<{ url?: string; width?: number; height?: number; alt?: string; label?: string; mode?: string }[]>(r.screenshots_json, []);
+  const first =
+    shots.find((s) => s && typeof s.url === "string" && s.url && s.mode === "light") ??
+    shots.find((s) => s && typeof s.url === "string" && s.url && s.mode !== "dark") ??
+    shots.find((s) => s && typeof s.url === "string" && s.url);
   if (!first?.url) return null;
   const srcW = Number(first.width) || 640;
   const srcH = Number(first.height) || 400;
@@ -86,12 +103,22 @@ function buildPreview(r: Row): CardPreview | null {
     width: w,
     height: Math.max(1, Math.round((w * srcH) / srcW)),
   }));
+  const darkShot = shots.find((s) => s && typeof s.url === "string" && s.url.startsWith("/") && s.mode === "dark" && s !== first);
+  const dark: CardPreviewMode | undefined = darkShot?.url
+    ? {
+        url: darkShot.url,
+        width: Number(darkShot.width) || 640,
+        height: Number(darkShot.height) || 400,
+        alt: String(darkShot.alt ?? darkShot.label ?? `${String(r.name ?? "")} dark screenshot preview`),
+      }
+    : undefined;
   return {
     url: `/media/preview/${encodedId}`,
     width: srcW,
     height: srcH,
-    alt: String(first.alt ?? first.label ?? `${String(r.name ?? "")} screenshot preview`),
+    alt: String(first.alt ?? first.label ?? defaultAlt),
     ...(variants.length > 0 ? { variants } : {}),
+    ...(dark ? { dark } : {}),
   };
 }
 

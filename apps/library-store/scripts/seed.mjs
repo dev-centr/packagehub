@@ -154,12 +154,22 @@ function readCuration() {
         } else if (c.name === "screenshot") {
           const [label, url] = c.args.length >= 2 ? [c.args[0], c.args[1]] : [`${lib.name} screenshot`, c.args[0]];
           if (url) {
+            const rawMode = String(c.props.mode ?? "").toLowerCase();
+            const mode = rawMode === "light" || rawMode === "dark" ? rawMode : undefined;
+            const theme = c.props.theme ? String(c.props.theme).trim() : undefined;
+            const rawThemeName = c.props["theme-name"] ?? c.props.themeName;
+            const themeName = rawThemeName ? String(rawThemeName).trim() : undefined;
+            const rawSwatches = c.props.swatches ? String(c.props.swatches).split(/[,\s]+/).map((s) => s.trim()).filter((s) => /^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/.test(s)).slice(0, 3) : [];
             lib.screenshots.push({
               label: String(label),
               url: String(url),
               alt: String(c.props.alt ?? label ?? `${lib.name} screenshot`),
               ...(c.props.width ? { width: Number(c.props.width) } : {}),
               ...(c.props.height ? { height: Number(c.props.height) } : {}),
+              ...(mode ? { mode } : {}),
+              ...(theme ? { theme } : {}),
+              ...(themeName ? { themeName } : {}),
+              ...(rawSwatches.length ? { swatches: rawSwatches } : {}),
             });
           }
         } else if (c.name === "screenshot-capture") {
@@ -651,11 +661,96 @@ function applyHostEnvelopes(libraries, curById) {
   for (const lib of libraries) resolveOne(lib);
 }
 
+function buildCardThumbEntryFromShot(shot, name) {
+  if (!shot) return null;
+  if (shot.thumbUrl) {
+    const v = shot.thumbHash ? `?v=${shot.thumbHash}` : "";
+    const variants = Array.isArray(shot.thumbVariants)
+      ? shot.thumbVariants
+          .filter((t) => t?.staticPath && t?.width && t?.height)
+          .map((t) => ({
+            url: `${t.staticPath}${t.hash ? `?v=${t.hash}` : ""}`,
+            width: Number(t.width),
+            height: Number(t.height),
+          }))
+      : [];
+    return {
+      url: `${shot.thumbUrl}${v}`,
+      staticPath: String(shot.thumbUrl),
+      width: Number(shot.thumbWidth) || 640,
+      height: Number(shot.thumbHeight) || 400,
+      alt: String(shot.alt ?? shot.label ?? `${name} screenshot preview`),
+      sourceUrl: String(shot.sourceUrl ?? shot.url ?? ""),
+      sourceHash: String(shot.thumbHash ?? ""),
+      ...(variants.length ? { variants } : {}),
+    };
+  }
+  if (shot.url) {
+    return {
+      url: String(shot.url),
+      staticPath: String(shot.url).startsWith("/") ? String(shot.url) : "",
+      width: Number(shot.width) || 640,
+      height: Number(shot.height) || 400,
+      alt: String(shot.alt ?? shot.label ?? `${name} screenshot preview`),
+      sourceUrl: String(shot.sourceUrl ?? shot.url ?? ""),
+      sourceHash: "",
+    };
+  }
+  return null;
+}
+
 function buildCardThumb(libId, captured, curatedScreenshots, name) {
-  const firstCap = captured[0];
+  const lightIdx = (() => {
+    const iLight = captured.findIndex((s) => s?.mode === "light");
+    if (iLight >= 0) return iLight;
+    const iNonDark = captured.findIndex((s) => s?.mode !== "dark");
+    return iNonDark >= 0 ? iNonDark : 0;
+  })();
+  const firstCap = captured[lightIdx];
+  const darkIdx = (() => {
+    if (firstCap?.theme) {
+      const sameTheme = captured.findIndex((s, i) => i !== lightIdx && s?.mode === "dark" && s?.theme === firstCap.theme);
+      if (sameTheme >= 0) return sameTheme;
+    }
+    return captured.findIndex((s, i) => i !== lightIdx && s?.mode === "dark");
+  })();
+  const darkCap = darkIdx >= 0 ? captured[darkIdx] : null;
+
+  let darkThumb = null;
+  if (darkCap?.url && String(darkCap.url).startsWith("/")) {
+    try {
+      const ensuredDark = ensureCardThumb(libId, darkCap, { appDir, prefix: "card-thumb-dark", manifestIndex: darkIdx });
+      if (ensuredDark) {
+        darkThumb = {
+          url: ensuredDark.url,
+          width: ensuredDark.width,
+          height: ensuredDark.height,
+          alt: String(darkCap.alt ?? darkCap.label ?? `${name} dark screenshot preview`),
+          ...(ensuredDark.variants?.length
+            ? { variants: ensuredDark.variants.map(({ url, width, height }) => ({ url, width, height })) }
+            : {}),
+        };
+      }
+    } catch (err) {
+      console.warn(`warn  ${libId.padEnd(26)} auto dark thumb skipped: ${err.message}`);
+    }
+  }
+  if (!darkThumb && darkCap) {
+    const fallbackDark = buildCardThumbEntryFromShot(darkCap, name);
+    if (fallbackDark) {
+      darkThumb = {
+        url: fallbackDark.url,
+        width: fallbackDark.width,
+        height: fallbackDark.height,
+        alt: fallbackDark.alt,
+        ...(fallbackDark.variants?.length ? { variants: fallbackDark.variants } : {}),
+      };
+    }
+  }
+
   if (firstCap?.url && String(firstCap.url).startsWith("/")) {
     try {
-      const ensured = ensureCardThumb(libId, firstCap, { appDir });
+      const ensured = ensureCardThumb(libId, firstCap, { appDir, prefix: "card-thumb", manifestIndex: lightIdx });
       if (ensured) {
         return {
           url: ensured.url,
@@ -666,47 +761,16 @@ function buildCardThumb(libId, captured, curatedScreenshots, name) {
           sourceUrl: ensured.sourceUrl,
           sourceHash: ensured.sourceHash,
           variants: (ensured.variants ?? []).map(({ url, width, height }) => ({ url, width, height })),
+          ...(darkThumb ? { dark: darkThumb } : {}),
         };
       }
     } catch (err) {
       console.warn(`warn  ${libId.padEnd(26)} auto thumb skipped: ${err.message}`);
     }
   }
-  if (firstCap?.thumbUrl) {
-    const v = firstCap.thumbHash ? `?v=${firstCap.thumbHash}` : "";
-    const variants = Array.isArray(firstCap.thumbVariants)
-      ? firstCap.thumbVariants
-          .filter((t) => t?.staticPath && t?.width && t?.height)
-          .map((t) => ({
-            url: `${t.staticPath}${t.hash ? `?v=${t.hash}` : ""}`,
-            width: Number(t.width),
-            height: Number(t.height),
-          }))
-      : [];
-    return {
-      url: `${firstCap.thumbUrl}${v}`,
-      staticPath: String(firstCap.thumbUrl),
-      width: Number(firstCap.thumbWidth) || 640,
-      height: Number(firstCap.thumbHeight) || 400,
-      alt: String(firstCap.alt ?? firstCap.label ?? `${name} screenshot preview`),
-      sourceUrl: String(firstCap.sourceUrl ?? firstCap.url ?? ""),
-      sourceHash: String(firstCap.thumbHash ?? ""),
-      ...(variants.length ? { variants } : {}),
-    };
-  }
-  const fallback = firstCap || curatedScreenshots?.[0];
-  if (fallback?.url) {
-    return {
-      url: String(fallback.url),
-      staticPath: String(fallback.url).startsWith("/") ? String(fallback.url) : "",
-      width: Number(fallback.width) || 640,
-      height: Number(fallback.height) || 400,
-      alt: String(fallback.alt ?? fallback.label ?? `${name} screenshot preview`),
-      sourceUrl: String(fallback.sourceUrl ?? fallback.url ?? ""),
-      sourceHash: "",
-    };
-  }
-  return null;
+  const primary = buildCardThumbEntryFromShot(firstCap || curatedScreenshots?.[0], name);
+  if (!primary) return null;
+  return darkThumb ? { ...primary, dark: darkThumb } : primary;
 }
 
 function inferPublisherId(curLib, repoUrl) {
@@ -759,6 +823,32 @@ function loadMirroredIcons() {
   }
 }
 
+function sanitizeSwatches(raw) {
+  if (!Array.isArray(raw)) return [];
+  return raw
+    .map((c) => String(c ?? "").trim())
+    .filter((c) => /^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/.test(c))
+    .slice(0, 3);
+}
+
+function normalizeShotEntry(s) {
+  const mode = s?.mode === "light" || s?.mode === "dark" ? s.mode : undefined;
+  const theme = s?.theme ? String(s.theme).trim() : undefined;
+  const themeName = s?.themeName ? String(s.themeName).trim() : undefined;
+  const swatches = sanitizeSwatches(s?.swatches);
+  return {
+    label: String(s.label ?? ""),
+    url: String(s.url),
+    ...(s.width ? { width: Number(s.width) } : {}),
+    ...(s.height ? { height: Number(s.height) } : {}),
+    alt: String(s.alt ?? s.label ?? ""),
+    ...(mode ? { mode } : {}),
+    ...(theme ? { theme } : {}),
+    ...(themeName ? { themeName } : {}),
+    ...(swatches.length ? { swatches } : {}),
+  };
+}
+
 function mergeScreenshots(curated, captured) {
   // Prefer local mirrored/captured screenshots over raw external URLs with the same sourceUrl.
   const mirroredSources = new Set(captured.map((s) => s.sourceUrl).filter(Boolean));
@@ -767,24 +857,12 @@ function mergeScreenshots(curated, captured) {
   for (const s of captured) {
     if (!s?.url || seenUrls.has(s.url)) continue;
     seenUrls.add(s.url);
-    out.push({
-      label: String(s.label ?? ""),
-      url: String(s.url),
-      ...(s.width ? { width: Number(s.width) } : {}),
-      ...(s.height ? { height: Number(s.height) } : {}),
-      alt: String(s.alt ?? s.label ?? ""),
-    });
+    out.push(normalizeShotEntry(s));
   }
   for (const s of curated ?? []) {
     if (!s?.url || seenUrls.has(s.url) || mirroredSources.has(s.url)) continue;
     seenUrls.add(s.url);
-    out.push({
-      label: String(s.label ?? ""),
-      url: String(s.url),
-      ...(s.width ? { width: Number(s.width) } : {}),
-      ...(s.height ? { height: Number(s.height) } : {}),
-      alt: String(s.alt ?? s.label ?? ""),
-    });
+    out.push(normalizeShotEntry(s));
   }
   return out;
 }
