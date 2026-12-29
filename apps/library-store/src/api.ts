@@ -8,6 +8,7 @@ import {
   listEcosystems,
   listPublishers,
   listTags,
+  normalizeScope,
   normalizeSort,
   searchLibraries,
 } from "./db";
@@ -113,6 +114,7 @@ export async function handleApi(req: Request, env: Env, url: URL): Promise<Respo
     const limit = Math.min(MAX_LIMIT, Math.max(1, Number(param(url, "limit") ?? DEFAULT_LIMIT) || DEFAULT_LIMIT));
     const offset = decodeCursor(url.searchParams.get("cursor"));
     const sort = normalizeSort(param(url, "sort"));
+    const scope = normalizeScope(param(url, "scope"));
     const { items, total } = await searchLibraries(db, {
       ecosystem: param(url, "ecosystem"),
       collection: param(url, "collection"),
@@ -120,6 +122,7 @@ export async function handleApi(req: Request, env: Env, url: URL): Promise<Respo
       publisher: param(url, "publisher"),
       kind: param(url, "kind"),
       sort,
+      scope,
       q: param(url, "q"),
       offset,
       limit,

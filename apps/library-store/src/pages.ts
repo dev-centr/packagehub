@@ -7,6 +7,7 @@ import {
   listIndexedImageHashes,
   listPublishers,
   listTags,
+  normalizeScope,
   normalizeSort,
   searchLibraries,
   type SortMode,
@@ -17,8 +18,18 @@ import type { Env } from "./env";
 import { esc, htmlResponse, qs } from "./html";
 import { layout } from "./layout";
 import { readmeImageHash } from "./media";
-import type { Ecosystem, LibraryCard, LibraryDetails, PublisherSummary, ReadmeVariantContent, ReadmeVariantMeta } from "./model";
-import { isVisualKind, ratingSummaryTitle, renderStarsSvg, tierLabel } from "./ratings";
+import type { Ecosystem, LibraryCard, LibraryDetails, PublisherSummary, RatingScope, ReadmeVariantContent, ReadmeVariantMeta } from "./model";
+import {
+  confidenceLabel,
+  isVisualKind,
+  ratingSummaryTitle,
+  renderHostEnvelopeSvg,
+  renderSegmentedRatingBarSvg,
+  renderSpiderChartSvg,
+  renderStarsSvg,
+  tierLabel,
+  weakestAxisFlag,
+} from "./ratings";
 import {
   detectForge,
   effectiveLocale,
@@ -38,6 +49,7 @@ const ORG = { "@type": "Organization", name: "DevCentr", url: "https://devcentr.
 const SORT_OPTIONS: { id: SortMode; label: string }[] = [
   { id: "featured", label: "Featured" },
   { id: "rating", label: "Top rated" },
+  { id: "architecture", label: "Best architecture" },
   { id: "rising", label: "New & Rising" },
   { id: "solid", label: "Solid Picks" },
   { id: "recent", label: "Recently updated" },
@@ -78,20 +90,35 @@ function orgBadge(pub: PublisherSummary | null): string {
   return `<a class="org-badge${pub.identityVerified ? " is-verified" : ""}" href="/${qs({ publisher: pub.id })}" title="${esc(label)}" aria-label="${esc(label)}"><img src="${esc(pub.iconUrl)}" alt="" width="24" height="24" loading="lazy" decoding="async"></a>`;
 }
 
-function cardRatingRow(lib: LibraryCard): string {
+function cardRatingRow(lib: LibraryCard, scope: RatingScope): string {
   if (!lib.rating) return "";
   const title = ratingSummaryTitle(lib.rating);
+  const displayScore = scope === "local" ? lib.rating.intrinsic : lib.rating.overall;
   const tier = lib.rating.tier
     ? `<span class="tier-pill tier-${esc(lib.rating.tier)}">${esc(tierLabel(lib.rating.tier))}</span>`
     : "";
+  let envPill = "";
+  if (lib.rating.host && Math.abs(lib.rating.intrinsic - lib.rating.overall) >= 0.3) {
+    const envText =
+      scope === "local"
+        ? `${lib.rating.overall.toFixed(1)} global`
+        : `${lib.rating.intrinsic.toFixed(1)} in ${lib.rating.host.name}`;
+    envPill = `<span class="card-env-pill" title="Intrinsic craft ${esc(lib.rating.intrinsic.toFixed(1))} in ${esc(lib.rating.host.name)} (${esc(lib.rating.host.overall.toFixed(1))} engine envelope)">${esc(envText)}</span>`;
+  }
+  const weak = weakestAxisFlag(lib.rating);
+  const warnPill = weak
+    ? `<span class="card-warn-pill" title="Weakest metric: ${esc(weak.label)} ${esc(weak.score.toFixed(1))}/5">${esc(weak.shortLabel)} ${esc(weak.score.toFixed(1))}</span>`
+    : "";
   return `<div class="card-rating" title="${esc(title)}">
-    ${renderStarsSvg(lib.rating.overall, `card-${lib.id}`, "sm")}
-    <span class="rating-num">${esc(lib.rating.overall.toFixed(1))}</span>
+    ${renderStarsSvg(displayScore, `card-${lib.id}`, "sm")}
+    <span class="rating-num">${esc(displayScore.toFixed(1))}</span>
     ${tier}
+    ${warnPill}
+    ${envPill}
   </div>`;
 }
 
-function card(lib: LibraryCard, ecos: Ecosystem[]): string {
+function card(lib: LibraryCard, ecos: Ecosystem[], scope: RatingScope): string {
   const tags = lib.tags
     .slice(0, 4)
     .map((t) =>
@@ -130,7 +157,7 @@ function card(lib: LibraryCard, ecos: Ecosystem[]): string {
       <p class="card-meta">${metaParts}</p>
     </div>
   </div>
-  ${cardRatingRow(lib)}
+  ${cardRatingRow(lib, scope)}
   ${bodyHtml}
   <div class="card-foot">
     <div class="card-tags-wrap">
@@ -148,18 +175,28 @@ export async function homePage(env: Env, url: URL): Promise<Response> {
   const tag = url.searchParams.get("tag")?.trim() || undefined;
   const publisher = url.searchParams.get("publisher")?.trim() || undefined;
   const sort = normalizeSort(url.searchParams.get("sort"));
+  const scope = normalizeScope(url.searchParams.get("scope"));
   const page = Math.max(1, Number(url.searchParams.get("page") ?? "1") || 1);
   const [ecos, collections, tags, publishers, found] = await Promise.all([
     listEcosystems(env.DB),
     listCollections(env.DB, ecosystem),
     listTags(env.DB, ecosystem),
     listPublishers(env.DB),
-    searchLibraries(env.DB, { q, ecosystem, collection, tag, publisher, sort, offset: (page - 1) * PAGE_SIZE, limit: PAGE_SIZE }),
+    searchLibraries(env.DB, { q, ecosystem, collection, tag, publisher, sort, scope, offset: (page - 1) * PAGE_SIZE, limit: PAGE_SIZE }),
   ]);
   const activePublisher = publisher ? publishers.find((p) => p.id === publisher) : undefined;
-  const filtered = Boolean(q || ecosystem || collection || tag || publisher || sort !== "featured");
+  const filtered = Boolean(q || ecosystem || collection || tag || publisher || sort !== "featured" || scope !== "global");
   const link = (over: Record<string, string | undefined>) =>
-    `/${qs({ q, ecosystem, collection, tag, publisher, sort: sort === "featured" ? undefined : sort, ...over })}`;
+    `/${qs({
+      q,
+      ecosystem,
+      collection,
+      tag,
+      publisher,
+      sort: sort === "featured" ? undefined : sort,
+      scope: scope === "global" ? undefined : scope,
+      ...over,
+    })}`;
   const pill = (label: string, href: string, current: boolean, count?: number) =>
     `<li><a class="pill${current ? " is-current" : ""}" href="${esc(href)}"${current ? ' aria-current="true"' : ""}>${esc(label)}${count !== undefined ? ` <span class="count">${count}</span>` : ""}</a></li>`;
 
@@ -178,6 +215,9 @@ export async function homePage(env: Env, url: URL): Promise<Response> {
   const sortPills = SORT_OPTIONS.map((opt) =>
     pill(opt.label, link({ sort: opt.id === "featured" ? undefined : opt.id, page: undefined }), sort === opt.id),
   ).join("");
+  const scopePills =
+    pill("Global", link({ scope: undefined, page: undefined }), scope === "global") +
+    pill("In-context", link({ scope: "local", page: undefined }), scope === "local");
 
   const active: string[] = [];
   if (q) active.push(`matching “${esc(q)}”`);
@@ -221,6 +261,7 @@ export async function homePage(env: Env, url: URL): Promise<Response> {
     ${collection ? `<input type="hidden" name="collection" value="${esc(collection)}">` : ""}
     ${publisher ? `<input type="hidden" name="publisher" value="${esc(publisher)}">` : ""}
     ${sort !== "featured" ? `<input type="hidden" name="sort" value="${esc(sort)}">` : ""}
+    ${scope !== "global" ? `<input type="hidden" name="scope" value="${esc(scope)}">` : ""}
     <button type="submit" class="btn btn-primary">Search</button>
   </form>
 </section>
@@ -240,10 +281,11 @@ export async function homePage(env: Env, url: URL): Promise<Response> {
       <h2 id="results-heading">${heading}</h2>
       <div class="results-tools">
         <nav class="sort-bar" aria-label="Sort libraries"><ul class="pills">${sortPills}</ul></nav>
+        <nav class="scope-switch" aria-label="Rating context"><ul class="pills">${scopePills}</ul></nav>
         ${filtered ? '<a class="clear" href="/">Clear filters</a>' : ""}
       </div>
     </div>
-    ${found.items.length ? `<ul class="cards" data-ui-check-card-group="libraries">${found.items.map((l) => card(l, ecos)).join("")}</ul>` : '<p class="empty">No libraries match. Try fewer words or another ecosystem.</p>'}
+    ${found.items.length ? `<ul class="cards" data-ui-check-card-group="libraries">${found.items.map((l) => card(l, ecos, scope)).join("")}</ul>` : '<p class="empty">No libraries match. Try fewer words or another ecosystem.</p>'}
     ${pager}
   </section>
 </div>`;
@@ -281,27 +323,164 @@ export async function homePage(env: Env, url: URL): Promise<Response> {
 
 function ratingsPanel(lib: LibraryDetails): string {
   if (!lib.rating) return "";
-  const tier = lib.rating.tier
-    ? `<span class="tier-pill tier-${esc(lib.rating.tier)}">${esc(tierLabel(lib.rating.tier))}</span>`
+  const r = lib.rating;
+  const tier = r.tier
+    ? `<span class="tier-pill tier-${esc(r.tier)}">${esc(tierLabel(r.tier))}</span>`
     : "";
-  const axesHtml = lib.rating.axes
+  const hostNote = r.host
+    ? `<p class="rating-env-note"><strong>${esc(r.intrinsic.toFixed(1))}</strong> intrinsic in ${
+        r.host.inCatalog
+          ? `<a href="/libraries/${esc(r.host.id)}">${esc(r.host.name)}</a>`
+          : esc(r.host.name)
+      } (<span>${esc(r.host.overall.toFixed(1))}</span> engine)</p>`
+    : "";
+  const axesHtml = r.axes
     .map(
       (a) => `<div class="rating-axis">
-        <div class="rating-axis-head"><span>${esc(a.label)}</span> <strong>${esc(a.score.toFixed(1))}</strong></div>
+        <div class="rating-axis-head"><span>${esc(a.label)}${a.multiplier < 0.99 ? ` <span class="axis-mult">×${esc(a.multiplier.toFixed(2))}</span>` : ""}</span> <strong>${esc(a.score.toFixed(1))}</strong></div>
         <meter class="axis-meter" min="0" max="5" low="3" high="4.3" optimum="5" value="${esc(a.score.toFixed(1))}">${esc(a.score.toFixed(1))} out of 5</meter>
       </div>`,
     )
     .join("");
   return `<section class="rating-card" aria-labelledby="rating-h">
   <div class="rating-card-head">
-    <h2 id="rating-h">Rating</h2>
+    <h2 id="rating-h">Global Rating</h2>
     ${tier}
   </div>
   <div class="rating-card-score">
-    ${renderStarsSvg(lib.rating.overall, `detail-${lib.id}`, "md")}
-    <span class="rating-value"><span class="rating-big">${esc(lib.rating.overall.toFixed(1))}</span> <span class="rating-outof">/ 5</span></span>
+    ${renderStarsSvg(r.overall, `detail-${lib.id}`, "md")}
+    <span class="rating-value"><span class="rating-big">${esc(r.overall.toFixed(1))}</span> <span class="rating-outof">/ 5</span></span>
   </div>
+  ${hostNote}
+  <p class="rating-area-note">Fitness area: <strong>${esc(String(r.areaPct))}%</strong>${r.rawAreaPct > r.areaPct ? ` <span class="rating-raw-area">(from ${esc(String(r.rawAreaPct))}% raw)</span>` : ""}</p>
   <div class="rating-axes">${axesHtml}</div>
+  <p class="rating-jump"><a href="#analytics">Inspect architecture &amp; weights ↓</a></p>
+</section>`;
+}
+
+function analyticsSection(lib: LibraryDetails): string {
+  if (!lib.rating) return "";
+  const r = lib.rating;
+  const tier = r.tier
+    ? `<span class="tier-pill tier-${esc(r.tier)}">${esc(tierLabel(r.tier))}</span>`
+    : "";
+  const confText = confidenceLabel(r.confidence);
+  const confBadge = confText
+    ? `<span class="badge">${esc(confText)}${r.reviewed ? ` · ${esc(r.reviewed)}` : ""}</span>`
+    : "";
+  const areaBadge = `<span class="badge badge-area">Fitness area ${esc(String(r.areaPct))}%</span>`;
+
+  const legendItems = r.axes
+    .map((a) => {
+      const pct = Math.round(a.weight * 100);
+      const delta =
+        a.multiplier < 0.99
+          ? `<span class="seg-delta">${esc(a.raw.toFixed(1))} → ${esc(a.score.toFixed(1))} (×${esc(a.multiplier.toFixed(2))})</span>`
+          : `<span class="seg-delta is-clean">1.00×</span>`;
+      return `<li class="seg-legend-item">
+        <span class="seg-swatch seg-swatch-${a.colorKey}" aria-hidden="true"></span>
+        <span class="seg-legend-label">${esc(a.label)} <span class="seg-legend-w">${pct}%</span></span>
+        <span class="seg-legend-val">${esc(a.score.toFixed(1))}</span>
+        ${delta}
+      </li>`;
+    })
+    .join("");
+
+  const hasPenalty = r.axes.some((a) => a.multiplier < 0.99);
+  const envBlock = r.host
+    ? `<div class="envelope-card">
+        <div class="envelope-head">
+          <h3>Host Engine Envelope</h3>
+          <span class="envelope-factor">×${esc(r.host.factor.toFixed(2))} envelope</span>
+        </div>
+        <p class="envelope-copy"><strong>${esc(r.intrinsic.toFixed(1))}★</strong> intrinsic craft running inside <strong>${
+          r.host.inCatalog
+            ? `<a href="/libraries/${esc(r.host.id)}">${esc(r.host.name)}</a>`
+            : esc(r.host.name)
+        }</strong> (${esc(r.host.overall.toFixed(1))}★ envelope) yields a <strong>${esc(r.overall.toFixed(1))}★</strong> global composite score.</p>
+        ${renderHostEnvelopeSvg(r, lib.id)}
+      </div>`
+    : "";
+
+  const capsHtml = r.capabilities.length
+    ? `<div class="arch-block">
+        <h3>Architectural Capabilities</h3>
+        <ul class="cap-chips">${r.capabilities
+          .map((c) => `<li class="cap-chip cap-${esc(c.status)}"><span class="cap-k">${esc(c.label)}</span> <span class="cap-v">${esc(c.display)}</span></li>`)
+          .join("")}</ul>
+      </div>`
+    : "";
+
+  const modsHtml = r.modifiers.length
+    ? `<div class="arch-block">
+        <h3>Weight Down-Scaling</h3>
+        <ul class="modifiers-list">${r.modifiers
+          .map(
+            (m) => `<li><span class="mod-factor">×${esc(m.factor.toFixed(2))}</span> <span class="mod-axis">${esc(m.axis)}</span> — ${esc(m.reason)}</li>`,
+          )
+          .join("")}</ul>
+      </div>`
+    : `<div class="arch-block">
+        <h3>Weight Down-Scaling</h3>
+        <p class="mod-clean">Full weight (1.00×) — no architectural capability penalties applied.</p>
+      </div>`;
+
+  const caveatsHtml = r.caveats.length
+    ? `<div class="arch-block">
+        <h3>Caveats &amp; Watch-outs</h3>
+        <ul class="caveats-list">${r.caveats.map((c) => `<li>${esc(c)}</li>`).join("")}</ul>
+      </div>`
+    : "";
+
+  const relatedHtml = lib.related.length
+    ? `<div class="arch-block">
+        <h3>Related &amp; Alternatives</h3>
+        <ul class="related-list">${lib.related
+          .map(
+            (rel) => `<li><span class="badge">${esc(rel.relation.replace(/-/g, " "))}</span> <a href="/libraries/${esc(rel.id)}">${esc(rel.id)}</a>${rel.note ? ` — ${esc(rel.note)}` : ""}</li>`,
+          )
+          .join("")}</ul>
+      </div>`
+    : "";
+
+  return `<section id="analytics" class="analytics-deck" aria-labelledby="analytics-h">
+  <div class="analytics-head">
+    <div class="analytics-title-group">
+      <h2 id="analytics-h">Architectural Analytics</h2>
+      ${tier}
+      ${areaBadge}
+      ${confBadge}
+    </div>
+    <div class="analytics-score-summary">
+      <span class="analytics-big">${esc(r.overall.toFixed(1))}</span><span class="analytics-outof"> / 5</span>
+      <span class="analytics-scope-tag">${r.host ? "global composite" : "fitness score"}</span>
+    </div>
+  </div>
+  <div class="seg-bar-wrap">
+    <p class="seg-bar-caption">Weighted metric contribution — saturated fills show effective scores over low-saturation potential tracks.${hasPenalty ? " Muted bands show weight lost to architectural penalties." : ""}</p>
+    ${renderSegmentedRatingBarSvg(r, lib.id)}
+    <ul class="seg-legend">${legendItems}</ul>
+  </div>
+  ${envBlock}
+  <div class="analytics-grid">
+    <div class="radar-panel">
+      <h3>Fitness Polygon</h3>
+      ${renderSpiderChartSvg(r, lib.id)}
+      <ul class="radar-legend">
+        <li><span class="rl-swatch rl-eff" aria-hidden="true"></span>Effective (${esc(String(r.areaPct))}% area)</li>
+        ${hasPenalty ? `<li><span class="rl-swatch rl-raw" aria-hidden="true"></span>Pre-penalty (${esc(String(r.rawAreaPct))}%)</li>` : ""}
+        ${r.host ? `<li><span class="rl-swatch rl-host" aria-hidden="true"></span>Host envelope (${esc(r.host.overall.toFixed(1))})</li>` : ""}
+      </ul>
+      <p class="radar-note">Weighted polygon area equals overall intrinsic fitness (${esc(r.intrinsic.toFixed(1))}/5). Missing vectors, WebView, chrome, or token support pulls vertices inward.</p>
+    </div>
+    <div class="arch-details-panel">
+      ${r.takeaway ? `<p class="arch-takeaway">${esc(r.takeaway)}</p>` : ""}
+      ${capsHtml}
+      ${modsHtml}
+      ${caveatsHtml}
+      ${relatedHtml}
+    </div>
+  </div>
 </section>`;
 }
 
@@ -575,6 +754,7 @@ export async function libraryPage(env: Env, id: string, req?: Request, url?: URL
   <div class="library-body">
     <div class="library-main">
       ${lib.description && lib.description !== lib.summary ? `<section aria-labelledby="about-h"><h2 id="about-h">About</h2><p>${esc(lib.description)}</p></section>` : ""}
+      ${analyticsSection(lib)}
       ${screenshotsBlock(lib)}
       ${installBlock(lib)}
       ${readmeSection}

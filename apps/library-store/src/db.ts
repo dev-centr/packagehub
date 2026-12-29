@@ -8,6 +8,7 @@ import type {
   PublisherIconKind,
   PublisherRecord,
   PublisherSummary,
+  RatingScope,
   ReadmeFormat,
   ReadmeVariantContent,
   ReadmeVariantMeta,
@@ -214,22 +215,28 @@ export async function listPublishers(db: D1Database): Promise<PublisherRecord[]>
   });
 }
 
-export type SortMode = "featured" | "rating" | "rising" | "solid" | "recent" | "name";
+export type SortMode = "featured" | "rating" | "architecture" | "rising" | "solid" | "recent" | "name";
 
 const ORDER_BY_MAP: Record<SortMode, string> = {
   featured: "l.featured DESC, l.rating_overall DESC, lower(l.name) ASC",
   rating: "l.rating_overall DESC, l.featured DESC, lower(l.name) ASC",
+  architecture:
+    "COALESCE(json_extract(l.rating_json, '$.scores.architecture'), json_extract(l.rating_json, '$.scores.modernity'), 0) DESC, l.rating_overall DESC, lower(l.name) ASC",
   rising:
-    "(CASE WHEN json_extract(l.rating_json, '$.tier') = 'rising' THEN 1 ELSE 0 END) DESC, (COALESCE(json_extract(l.rating_json, '$.scores.modernity'), 0) * 0.6 + COALESCE(json_extract(l.rating_json, '$.scores.maintenance'), 0) * 0.4) DESC, lower(l.name) ASC",
+    "(CASE WHEN json_extract(l.rating_json, '$.tier') = 'rising' THEN 1 ELSE 0 END) DESC, (COALESCE(json_extract(l.rating_json, '$.scores.architecture'), json_extract(l.rating_json, '$.scores.modernity'), 0) * 0.6 + COALESCE(json_extract(l.rating_json, '$.scores.maintenance'), 0) * 0.4) DESC, lower(l.name) ASC",
   solid:
-    "(CASE WHEN json_extract(l.rating_json, '$.tier') = 'solid' THEN 1 ELSE 0 END) DESC, (COALESCE(json_extract(l.rating_json, '$.scores.completeness'), 0) * 0.6 + l.rating_overall * 0.4) DESC, lower(l.name) ASC",
+    "(CASE WHEN json_extract(l.rating_json, '$.tier') = 'solid' THEN 1 ELSE 0 END) DESC, (COALESCE(json_extract(l.rating_json, '$.scores.architecture'), json_extract(l.rating_json, '$.scores.modernity'), 0) * 0.5 + l.rating_overall * 0.5) DESC, lower(l.name) ASC",
   recent: "l.latest_published_at DESC, lower(l.name) ASC",
   name: "lower(l.name) ASC",
 };
 
 export function normalizeSort(raw?: string | null): SortMode {
-  if (raw === "rating" || raw === "rising" || raw === "solid" || raw === "recent" || raw === "name") return raw;
+  if (raw === "rating" || raw === "architecture" || raw === "rising" || raw === "solid" || raw === "recent" || raw === "name") return raw;
   return "featured";
+}
+
+export function normalizeScope(raw?: string | null): RatingScope {
+  return raw === "local" ? "local" : "global";
 }
 
 export interface LibraryQuery {
@@ -239,6 +246,7 @@ export interface LibraryQuery {
   publisher?: string;
   kind?: string;
   sort?: SortMode;
+  scope?: RatingScope;
   q?: string;
   offset: number;
   limit: number;
@@ -268,7 +276,12 @@ export async function searchLibraries(db: D1Database, query: LibraryQuery): Prom
     .prepare(`SELECT COUNT(*) AS n FROM libraries l ${clause}`)
     .bind(...filterArgs)
     .first<{ n: number }>();
-  const orderBy = ORDER_BY_MAP[normalizeSort(query.sort)];
+  const sort = normalizeSort(query.sort);
+  const scope = normalizeScope(query.scope);
+  const orderBy =
+    scope === "local" && sort === "rating"
+      ? "COALESCE(json_extract(l.rating_json, '$.intrinsic'), l.rating_overall) DESC, l.featured DESC, lower(l.name) ASC"
+      : ORDER_BY_MAP[sort];
   const { results } = await db
     .prepare(`SELECT ${CARD_SELECT} ${CARD_FROM} ${clause} ORDER BY ${orderBy} LIMIT ${arg(query.limit)} OFFSET ${arg(query.offset)}`)
     .bind(...args)

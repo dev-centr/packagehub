@@ -267,6 +267,10 @@ describe("catalog API", () => {
     expect(bySolid.items[0].id).toBe("shoelace");
     const byRecent = (await (await get("/api/catalog/v1/libraries?sort=recent")).json()) as { items: { id: string }[] };
     expect(byRecent.items[0].id).toBe("dew");
+    const byArch = await get("/api/catalog/v1/libraries?sort=architecture");
+    expect(byArch.status).toBe(200);
+    const byLocal = await get("/api/catalog/v1/libraries?sort=rating&scope=local");
+    expect(byLocal.status).toBe(200);
     const byCol = (await (await get("/api/catalog/v1/libraries?collection=web-components")).json()) as { total: number };
     expect(byCol.total).toBe(3);
     const byQ = (await (await get("/api/catalog/v1/libraries?q=forward%20thinking")).json()) as { items: { id: string }[] };
@@ -575,6 +579,10 @@ describe("Library Store pages", () => {
     expect(html).toContain('class="rating-card"');
     expect(html).toContain('<meter class="axis-meter"');
     expect(html).toContain("Components &amp; A11y");
+    expect(html).toContain('class="analytics-deck"');
+    expect(html).toContain('class="seg-bar-svg"');
+    expect(html).toContain('class="radar-svg"');
+    expect(html).not.toMatch(/\sstyle="/i);
     expect(html).toContain('href="https://shoelace.style/getting-started/overview"');
     expect(html).toContain("https://packagehub.dev/screenshots/shoelace/showcase.png");
     expect(html).toContain('class="lib-icon lib-icon-detail lib-icon-img"');
@@ -591,6 +599,9 @@ describe("Library Store pages", () => {
     expect(dewHtml).toContain('class="lib-icon lib-icon-detail lib-icon-empty"');
     expect(dewHtml).toContain('class="lib-icon-x"');
     expect(dewHtml).toContain("Toolkit &amp; Widgets");
+    expect(dewHtml).toContain('class="analytics-deck"');
+    expect(dewHtml).toContain('class="seg-bar-svg"');
+    expect(dewHtml).toContain('class="radar-svg"');
     expect(dewHtml).toContain('badge-verified" href="/icons#org-icons"');
     expect(dewHtml).toContain('None yet — <a href="/icons">how to add or create one</a>');
     expect(dewHtml).toContain("&lt;b&gt;bold&lt;/b&gt;");

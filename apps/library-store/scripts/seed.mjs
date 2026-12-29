@@ -81,6 +81,11 @@ function readCuration() {
         kind: "component",
         publisherId: "",
         rating: null,
+        capabilities: null,
+        host: null,
+        takeaway: "",
+        caveats: [],
+        supersededBy: "",
         collections: [],
         tags: [],
         demos: [],
@@ -100,12 +105,42 @@ function readCuration() {
         else if (c.name === "kind") lib.kind = String(c.args[0] ?? "component");
         else if (c.name === "publisher") lib.publisherId = String(c.args[0] ?? "");
         else if (c.name === "rating") {
+          const has5 = ["architecture", "capabilities", "integration", "coverage"].some((k) => c.props[k] !== undefined);
           lib.rating = {
-            completeness: Number(c.props.completeness ?? 0),
-            modernity: Number(c.props.modernity ?? 0),
-            maintenance: Number(c.props.maintenance ?? 0),
-            tier: c.props.tier === "rising" || c.props.tier === "solid" ? c.props.tier : null,
+            ...(has5
+              ? {
+                  architecture: Number(c.props.architecture ?? 0),
+                  capabilities: Number(c.props.capabilities ?? 0),
+                  integration: Number(c.props.integration ?? 0),
+                  coverage: Number(c.props.coverage ?? 0),
+                  maintenance: Number(c.props.maintenance ?? 0),
+                }
+              : {
+                  completeness: Number(c.props.completeness ?? 0),
+                  modernity: Number(c.props.modernity ?? 0),
+                  maintenance: Number(c.props.maintenance ?? 0),
+                }),
+            tier: ["solid", "rising", "niche", "legacy", "caution"].includes(String(c.props.tier ?? "")) ? String(c.props.tier) : null,
+            confidence: ["hands-on", "code-audit", "registry-review"].includes(String(c.props.confidence ?? ""))
+              ? String(c.props.confidence)
+              : "",
+            reviewed: c.props.reviewed ? String(c.props.reviewed) : "",
           };
+        } else if (c.name === "capabilities") {
+          lib.capabilities = Object.fromEntries(Object.entries(c.props).map(([k, v]) => [k, v]));
+        } else if (c.name === "host" && c.args[0]) {
+          lib.host = {
+            id: String(c.args[0]),
+            ...(c.props.name ? { name: String(c.props.name) } : {}),
+            ...(c.props.score !== undefined ? { score: Number(c.props.score) } : {}),
+            ...(c.props.architecture !== undefined ? { architecture: Number(c.props.architecture) } : {}),
+          };
+        } else if (c.name === "takeaway" && c.args[0]) {
+          lib.takeaway = String(c.args[0]);
+        } else if (c.name === "caveat" && c.args[0]) {
+          lib.caveats.push(String(c.args[0]));
+        } else if (c.name === "superseded-by" && c.args[0]) {
+          lib.supersededBy = String(c.args[0]);
         } else if (c.name === "collections") lib.collections = c.args;
         else if (c.name === "tags") lib.tags = c.args;
         else if (c.name === "featured") lib.featured = c.args[0] === true;
@@ -177,35 +212,443 @@ function readCuration() {
   return { ecosystems, collections, publishers, libraries };
 }
 
-const AXIS_LABELS_BY_KIND = {
-  component: { completeness: "Components & A11y", modernity: "Modern Architecture", maintenance: "Maintenance" },
-  "gui-engine": { completeness: "Toolkit & Widgets", modernity: "Rendering & API", maintenance: "Maintenance" },
-  default: { completeness: "Completeness", modernity: "Modernity", maintenance: "Maintenance" },
+const AXIS_SPECS = {
+  "gui-engine": [
+    { key: "architecture", label: "Architecture", weight: 0.25, colorKey: "arch" },
+    { key: "capabilities", label: "Graphics & Rendering", weight: 0.25, colorKey: "cap" },
+    { key: "integration", label: "OS & Embedding", weight: 0.20, colorKey: "int" },
+    { key: "coverage", label: "Widgets & Toolkit", weight: 0.15, colorKey: "cov" },
+    { key: "maintenance", label: "Maintenance", weight: 0.15, colorKey: "mnt" },
+  ],
+  component: [
+    { key: "architecture", label: "Architecture", weight: 0.25, colorKey: "arch" },
+    { key: "capabilities", label: "Accessibility & UX", weight: 0.25, colorKey: "cap" },
+    { key: "integration", label: "Theming & Escape", weight: 0.15, colorKey: "int" },
+    { key: "coverage", label: "Components", weight: 0.20, colorKey: "cov" },
+    { key: "maintenance", label: "Maintenance", weight: 0.15, colorKey: "mnt" },
+  ],
+  theme: [
+    { key: "architecture", label: "Token System", weight: 0.25, colorKey: "arch" },
+    { key: "capabilities", label: "Visual Craft", weight: 0.25, colorKey: "cap" },
+    { key: "integration", label: "Host Coverage", weight: 0.20, colorKey: "int" },
+    { key: "coverage", label: "Modes & Density", weight: 0.15, colorKey: "cov" },
+    { key: "maintenance", label: "Sync & Maintenance", weight: 0.15, colorKey: "mnt" },
+  ],
+  default: [
+    { key: "architecture", label: "Architecture", weight: 0.25, colorKey: "arch" },
+    { key: "capabilities", label: "Capabilities", weight: 0.20, colorKey: "cap" },
+    { key: "integration", label: "Integration", weight: 0.15, colorKey: "int" },
+    { key: "coverage", label: "Completeness", weight: 0.25, colorKey: "cov" },
+    { key: "maintenance", label: "Maintenance", weight: 0.15, colorKey: "mnt" },
+  ],
 };
 
-function computeRating(raw, kind) {
-  if (!raw) return { overall: 0, json: null };
-  const c = Math.min(5, Math.max(0, Number(raw.completeness) || 0));
-  const m = Math.min(5, Math.max(0, Number(raw.modernity) || 0));
-  const k = Math.min(5, Math.max(0, Number(raw.maintenance) || 0));
-  if (c <= 0 && m <= 0 && k <= 0) return { overall: 0, json: null };
-  const overall = Math.round(((c + m + k) / 3) * 10) / 10;
-  const labels = AXIS_LABELS_BY_KIND[kind] ?? AXIS_LABELS_BY_KIND.default;
-  const tier = raw.tier === "rising" || raw.tier === "solid" ? raw.tier : null;
+const CAPABILITY_RULES = {
+  "gui-engine": {
+    vectors: {
+      label: "Vectors",
+      values: {
+        "gpu-vector": { display: "GPU vector", status: "good" },
+        "gpu-basic": {
+          display: "Basic GPU",
+          status: "mid",
+          penalties: [{ axis: "capabilities", factor: 0.82, reason: "Basic GPU primitives lack full vector scene pipeline" }],
+        },
+        "raster-legacy": {
+          display: "Legacy raster/GL",
+          status: "bad",
+          penalties: [
+            { axis: "capabilities", factor: 0.52, reason: "Software/GDI or legacy GL rasterization lacks modern vector rendering" },
+            { axis: "architecture", factor: 0.78, reason: "Widget tree coupled to legacy raster DrawBuf pipeline" },
+          ],
+        },
+      },
+    },
+    chrome: {
+      label: "Chrome",
+      values: {
+        "native-csd": { display: "Native CSD/DWM", status: "good" },
+        "os-only": {
+          display: "OS frame only",
+          status: "warn",
+          penalties: [{ axis: "integration", factor: 0.76, reason: "No custom caption-drag/snap/CSD window chrome path" }],
+        },
+      },
+    },
+    webview: {
+      label: "WebView",
+      values: {
+        "native-host": { display: "Native host", status: "good" },
+        none: {
+          display: "No WebView host",
+          status: "warn",
+          penalties: [{ axis: "integration", factor: 0.78, reason: "Cannot embed native WebView or external child surfaces" }],
+        },
+      },
+    },
+    hidpi: {
+      label: "HiDPI",
+      values: {
+        "per-monitor": { display: "Per-monitor", status: "good" },
+        basic: {
+          display: "Basic scaling",
+          status: "mid",
+          penalties: [{ axis: "capabilities", factor: 0.85, reason: "Limited multi-monitor DPI scaling and glyph sharpness" }],
+        },
+        broken: {
+          display: "Blurry/broken",
+          status: "bad",
+          penalties: [{ axis: "capabilities", factor: 0.65, reason: "Severe HiDPI clipping or blurry raster scaling" }],
+        },
+      },
+    },
+    theming: {
+      label: "Theming",
+      values: {
+        tokens: { display: "Design tokens", status: "good" },
+        "css-like": {
+          display: "CSS-like",
+          status: "good",
+          penalties: [{ axis: "architecture", factor: 0.95, reason: "Stylesheet theming adds minor coupling vs pure tokens" }],
+        },
+        "xml-static": {
+          display: "Static XML",
+          status: "warn",
+          penalties: [{ axis: "architecture", factor: 0.78, reason: "Static XML theme resources resist modern token evolution" }],
+        },
+        hardcoded: {
+          display: "Hardcoded",
+          status: "bad",
+          penalties: [{ axis: "architecture", factor: 0.68, reason: "Hardcoded widget styling blocks consistent theming" }],
+        },
+      },
+    },
+    a11y: {
+      label: "A11y",
+      values: {
+        "native-tree": { display: "Native tree", status: "good" },
+        partial: {
+          display: "Partial",
+          status: "mid",
+          penalties: [{ axis: "integration", factor: 0.88, reason: "Incomplete OS accessibility tree coverage" }],
+        },
+        none: {
+          display: "None",
+          status: "bad",
+          penalties: [{ axis: "integration", factor: 0.72, reason: "Missing platform accessibility bridge" }],
+        },
+      },
+    },
+  },
+  component: {
+    styling: {
+      label: "Styling",
+      values: {
+        headless: { display: "Headless", status: "good" },
+        "css-tokens": { display: "CSS tokens", status: "good" },
+        utility: {
+          display: "Utility classes",
+          status: "good",
+          penalties: [{ axis: "integration", factor: 0.96, reason: "Utility coupling slightly narrows drop-in escape hatches" }],
+        },
+        "css-in-js": {
+          display: "CSS-in-JS runtime",
+          status: "warn",
+          penalties: [{ axis: "architecture", factor: 0.76, reason: "Runtime CSS-in-JS adds hydration and bundle overhead" }],
+        },
+        rigid: {
+          display: "Rigid theme",
+          status: "bad",
+          penalties: [{ axis: "integration", factor: 0.72, reason: "Limited styling escape hatches require overrides" }],
+        },
+      },
+    },
+    ssr: {
+      label: "SSR",
+      values: {
+        "first-class": { display: "First-class", status: "good" },
+        "client-only": {
+          display: "Client-only",
+          status: "warn",
+          penalties: [{ axis: "architecture", factor: 0.75, reason: "Client-only rendering lacks SSR/islands support" }],
+        },
+      },
+    },
+    a11y: {
+      label: "A11y",
+      values: {
+        "full-aria": { display: "Full ARIA", status: "good" },
+        partial: {
+          display: "Partial",
+          status: "warn",
+          penalties: [{ axis: "capabilities", factor: 0.78, reason: "Incomplete ARIA semantics or keyboard navigation" }],
+        },
+        minimal: {
+          display: "Minimal",
+          status: "bad",
+          penalties: [{ axis: "capabilities", factor: 0.55, reason: "Minimal accessibility support requires manual rework" }],
+        },
+      },
+    },
+    superseded: {
+      label: "Lifecycle",
+      values: {
+        true: {
+          display: "Superseded",
+          status: "bad",
+          penalties: [{ axis: "maintenance", factor: 0.65, reason: "Superseded by an official successor package" }],
+        },
+        false: { display: "Active line", status: "good" },
+      },
+    },
+  },
+  theme: {
+    tokens: {
+      label: "Tokens",
+      values: {
+        semantic: { display: "Semantic", status: "good" },
+        flat: {
+          display: "Flat palette",
+          status: "warn",
+          penalties: [{ axis: "architecture", factor: 0.72, reason: "Flat palette lacks semantic role/surface tokens" }],
+        },
+      },
+    },
+    modes: {
+      label: "Modes",
+      values: {
+        "light+dark+hc": { display: "Light + Dark + HC", status: "good" },
+        "light+dark": {
+          display: "Light + Dark",
+          status: "good",
+          penalties: [{ axis: "coverage", factor: 0.94, reason: "No dedicated high-contrast mode" }],
+        },
+        single: {
+          display: "Single mode",
+          status: "warn",
+          penalties: [{ axis: "coverage", factor: 0.65, reason: "Missing light/dark polarity pair" }],
+        },
+      },
+    },
+    contrast: {
+      label: "Contrast",
+      values: {
+        "wcag-aaa": { display: "WCAG AAA", status: "good" },
+        "wcag-aa": { display: "WCAG AA", status: "good" },
+        unverified: {
+          display: "Unverified",
+          status: "mid",
+          penalties: [{ axis: "capabilities", factor: 0.88, reason: "Contrast ratios not systematically verified" }],
+        },
+      },
+    },
+  },
+};
+
+const TIER_RANK = { solid: 5, rising: 4, niche: 3, legacy: 2, caution: 1 };
+const round1 = (n) => Math.round(n * 10) / 10;
+const clamp5 = (n) => Math.min(5, Math.max(0, Number.isFinite(n) ? n : 0));
+
+function evalCapabilities(kind, caps, supersededFlag) {
+  const rules = CAPABILITY_RULES[kind] ?? {};
+  const merged = { ...(caps ?? {}) };
+  if (supersededFlag && merged.superseded === undefined) merged.superseded = true;
+  const capabilities = [];
+  const modifiers = [];
+  const multipliers = {};
+  let superseded = Boolean(supersededFlag);
+  for (const [key, rawVal] of Object.entries(merged)) {
+    if (rawVal === undefined || rawVal === null || rawVal === "") continue;
+    const value = String(rawVal);
+    if (key === "superseded" && value === "true") superseded = true;
+    const trait = rules[key];
+    if (!trait) {
+      capabilities.push({ key, label: key, value, display: value, status: "mid" });
+      continue;
+    }
+    const rule = trait.values[value];
+    if (!rule) {
+      capabilities.push({ key, label: trait.label, value, display: value, status: "mid" });
+      continue;
+    }
+    capabilities.push({ key, label: trait.label, value, display: rule.display, status: rule.status });
+    for (const p of rule.penalties ?? []) {
+      modifiers.push({ trait: trait.label, value: rule.display, axis: p.axis, factor: p.factor, reason: p.reason });
+      multipliers[p.axis] = (multipliers[p.axis] ?? 1) * p.factor;
+    }
+  }
+  for (const axis of Object.keys(multipliers)) {
+    multipliers[axis] = Math.round(Math.min(1, Math.max(0.3, multipliers[axis])) * 100) / 100;
+  }
+  return { capabilities, modifiers, multipliers, superseded };
+}
+
+function areaRatioFor(axes, useRaw = false) {
+  const n = axes.length;
+  if (!n) return 0;
+  const totalW = axes.reduce((s, a) => s + (a.weight > 0 ? a.weight : 1), 0) || 1;
+  let ratio = 0;
+  for (let i = 0; i < n; i++) {
+    const a = axes[i];
+    const b = axes[(i + 1) % n];
+    const wa = (a.weight > 0 ? a.weight : 1) / totalW;
+    const wb = (b.weight > 0 ? b.weight : 1) / totalW;
+    const ra = clamp5(useRaw ? a.raw : a.score) / 5;
+    const rb = clamp5(useRaw ? b.raw : b.score) / 5;
+    ratio += ((wa + wb) / 2) * ra * rb;
+  }
+  return Math.min(1, Math.max(0, ratio));
+}
+
+function deriveTier(kind, overall, axes, superseded, host, manualTier) {
+  const byKey = new Map(axes.map((a) => [a.key, a.score]));
+  const arch = byKey.get("architecture") ?? overall;
+  const cap = byKey.get("capabilities") ?? overall;
+  const cov = byKey.get("coverage") ?? overall;
+  const mnt = byKey.get("maintenance") ?? overall;
+  const minAxis = axes.length ? Math.min(...axes.map((a) => a.score)) : overall;
+  let derived = null;
+  if (superseded) derived = "legacy";
+  else if (mnt < 2.8) derived = "caution";
+  else if (
+    arch < 3.2 ||
+    (kind === "gui-engine" && cap < 2.6) ||
+    (host && (host.tier === "legacy" || host.overall < 2.8))
+  ) {
+    derived = "legacy";
+  } else if (overall >= 4.2 && arch >= 4.0 && cov >= 4.0 && mnt >= 4.0 && minAxis >= 3.5) {
+    derived = "solid";
+  } else if (arch >= 4.2 && mnt >= 4.2 && overall >= 3.8) {
+    derived = "rising";
+  } else if (arch >= 3.4 && mnt >= 3.0) {
+    derived = "niche";
+  } else if (overall < 3.0) {
+    derived = "legacy";
+  }
+  if (manualTier && derived && TIER_RANK[manualTier] < TIER_RANK[derived]) return manualTier;
+  return derived;
+}
+
+function computeIntrinsicRating(curLib, kind) {
+  const raw = curLib?.rating;
+  if (!raw) return { overall: 0, json: null, superseded: false };
+  const specs = AXIS_SPECS[kind] ?? AXIS_SPECS.default;
+  const { capabilities, modifiers, multipliers, superseded } = evalCapabilities(
+    kind,
+    curLib.capabilities,
+    Boolean(curLib.supersededBy || curLib.capabilities?.superseded === true),
+  );
+  const rawByKey = {
+    architecture: Number(raw.architecture ?? raw.modernity ?? 0),
+    capabilities: Number(raw.capabilities ?? raw.completeness ?? raw.modernity ?? 0),
+    integration: Number(raw.integration ?? raw.modernity ?? raw.completeness ?? 0),
+    coverage: Number(raw.coverage ?? raw.completeness ?? 0),
+    maintenance: Number(raw.maintenance ?? 0),
+  };
+  if (Object.values(rawByKey).every((v) => v <= 0)) return { overall: 0, json: null, superseded };
+  const axes = specs.map((spec) => {
+    const r = round1(clamp5(rawByKey[spec.key] ?? 0));
+    const multiplier = Math.round(Math.min(1, Math.max(0.3, multipliers[spec.key] ?? 1)) * 100) / 100;
+    const score = round1(clamp5(r * multiplier));
+    return { key: spec.key, label: spec.label, score, raw: r, multiplier, weight: spec.weight, colorKey: spec.colorKey };
+  });
+  const effRatio = areaRatioFor(axes, false);
+  const areaPct = Math.round(effRatio * 100);
+  const rawAreaPct = Math.round(areaRatioFor(axes, true) * 100);
+  const intrinsic = round1(5 * Math.sqrt(effRatio));
+  const byKey = new Map(axes.map((a) => [a.key, a.score]));
+  const tier = deriveTier(kind, intrinsic, axes, superseded, null, raw.tier);
   return {
-    overall,
+    overall: intrinsic,
+    superseded,
     json: {
-      overall,
+      overall: intrinsic,
+      intrinsic,
+      areaPct,
+      rawAreaPct,
       tier,
       kind,
-      scores: { completeness: c, modernity: m, maintenance: k },
-      axes: [
-        { key: "completeness", label: labels.completeness, score: c },
-        { key: "modernity", label: labels.modernity, score: m },
-        { key: "maintenance", label: labels.maintenance, score: k },
-      ],
+      scores: {
+        completeness: byKey.get("coverage") ?? intrinsic,
+        modernity: byKey.get("architecture") ?? intrinsic,
+        maintenance: byKey.get("maintenance") ?? intrinsic,
+        architecture: byKey.get("architecture") ?? intrinsic,
+        capabilities: byKey.get("capabilities") ?? intrinsic,
+        integration: byKey.get("integration") ?? intrinsic,
+        coverage: byKey.get("coverage") ?? intrinsic,
+      },
+      axes,
+      capabilities,
+      modifiers,
+      host: null,
+      takeaway: curLib.takeaway ?? "",
+      caveats: curLib.caveats ?? [],
+      confidence: raw.confidence ?? "",
+      reviewed: raw.reviewed ?? "",
     },
   };
+}
+
+function applyHostEnvelopes(libraries, curById) {
+  const libById = new Map(libraries.map((l) => [l.id, l]));
+  const resolved = new Set();
+  const visiting = new Set();
+
+  function resolveOne(lib) {
+    if (!lib || resolved.has(lib.id) || visiting.has(lib.id)) return;
+    visiting.add(lib.id);
+    const cur = curById.get(lib.id);
+    const hostSpec = cur?.host;
+    if (hostSpec && lib.rating) {
+      let hostInfo = null;
+      const target = libById.get(hostSpec.id);
+      if (target && target.rating) {
+        resolveOne(target);
+        hostInfo = {
+          id: target.id,
+          name: hostSpec.name ?? target.name,
+          overall: target.rating.overall,
+          architecture: target.rating.scores?.architecture ?? target.rating.overall,
+          areaPct: target.rating.areaPct,
+          tier: target.rating.tier ?? null,
+          inCatalog: true,
+        };
+      } else if (hostSpec.score !== undefined && Number.isFinite(hostSpec.score)) {
+        hostInfo = {
+          id: hostSpec.id,
+          name: hostSpec.name ?? hostSpec.id,
+          overall: round1(clamp5(hostSpec.score)),
+          ...(hostSpec.architecture !== undefined ? { architecture: round1(clamp5(hostSpec.architecture)) } : {}),
+          tier: null,
+          inCatalog: false,
+        };
+      }
+      if (hostInfo) {
+        const factor = Math.pow(Math.min(5, Math.max(0.5, hostInfo.overall)) / 5, 0.75);
+        const overall = round1(Math.min(lib.rating.intrinsic, lib.rating.intrinsic * factor));
+        const host = {
+          id: hostInfo.id,
+          name: hostInfo.name,
+          overall: hostInfo.overall,
+          ...(hostInfo.architecture !== undefined ? { architecture: hostInfo.architecture } : {}),
+          ...(hostInfo.areaPct !== undefined ? { areaPct: hostInfo.areaPct } : {}),
+          tier: hostInfo.tier,
+          factor: Math.round(factor * 1000) / 1000,
+          inCatalog: hostInfo.inCatalog,
+        };
+        const superseded = Boolean(cur?.supersededBy || cur?.capabilities?.superseded === true);
+        const tier = deriveTier(lib.kind, overall, lib.rating.axes, superseded, host, cur?.rating?.tier ?? null);
+        lib.rating.overall = overall;
+        lib.rating.host = host;
+        lib.rating.tier = tier;
+        lib.ratingOverall = overall;
+      }
+    }
+    visiting.delete(lib.id);
+    resolved.add(lib.id);
+  }
+
+  for (const lib of libraries) resolveOne(lib);
 }
 
 function buildCardThumb(libId, captured, curatedScreenshots, name) {
@@ -968,7 +1411,7 @@ async function readLibrary(lib, mirroredIcons = {}) {
   const icon = mirroredIcons[lib.id]?.url || lib.icon || "";
   const mergedShots = mergeScreenshots(lib.screenshots, captured);
   const kind = lib.kind || "component";
-  const ratingInfo = computeRating(lib.rating, kind);
+  const ratingInfo = computeIntrinsicRating(lib, kind);
   const publisherId = inferPublisherId(lib, repo?.url ?? "");
   const license = (reg?.source === "DUB" && repo?.license) || reg?.license || repo?.license || "";
   return {
@@ -1119,7 +1562,7 @@ if (offline) {
     const captured = loadCapturedScreenshots(old.id);
     const mergedShots = mergeScreenshots(c.screenshots, captured);
     const kind = c.kind || old.kind || "component";
-    const ratingInfo = computeRating(c.rating, kind);
+    const ratingInfo = computeIntrinsicRating(c, kind);
     const publisherId = inferPublisherId(c, old.repo);
     return {
       ...old,
@@ -1140,6 +1583,7 @@ if (offline) {
       screenshots: mergedShots,
     };
   });
+  applyHostEnvelopes(libraries, curById);
   const publishers = mergePublishers(cur.publishers, libraries);
   const readmeImages = collectCatalogReadmeImages(libraries);
   catalog = {
@@ -1169,7 +1613,7 @@ if (offline) {
       const captured = loadCapturedScreenshots(lib.id);
       const mergedShots = mergeScreenshots(lib.screenshots, captured);
       const kind = lib.kind || old.kind || "component";
-      const ratingInfo = computeRating(lib.rating, kind);
+      const ratingInfo = computeIntrinsicRating(lib, kind);
       const publisherId = inferPublisherId(lib, old.repo);
       libraries.push({
         ...old,
@@ -1189,6 +1633,7 @@ if (offline) {
       console.warn(`kept  ${lib.id}: ${err.message}; reusing facts from ${old.facts.fetchedAt}`);
     }
   }
+  applyHostEnvelopes(libraries, new Map(cur.libraries.map((l) => [l.id, l])));
   const publishers = mergePublishers(cur.publishers, libraries);
   const readmeImages = collectCatalogReadmeImages(libraries);
   catalog = { generatedAt: new Date().toISOString(), site: SITE_URL, ecosystems: cur.ecosystems, collections: cur.collections, publishers, readmeImages, libraries };

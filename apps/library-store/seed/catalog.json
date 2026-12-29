@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T01:24:44.709Z",
+  "generatedAt": "2026-12-29T01:39:40.606Z",
   "site": "https://packagehub.dev",
   "ecosystems": [
     {
@@ -1645,30 +1645,113 @@
       "ratingOverall": 3.8,
       "rating": {
         "overall": 3.8,
-        "tier": "solid",
+        "intrinsic": 3.8,
+        "areaPct": 58,
+        "rawAreaPct": 65,
+        "tier": "legacy",
         "kind": "component",
         "scores": {
           "completeness": 4.5,
-          "modernity": 3.9,
-          "maintenance": 3
+          "modernity": 4,
+          "maintenance": 2.1,
+          "architecture": 4,
+          "capabilities": 4.3,
+          "integration": 4.2,
+          "coverage": 4.5
         },
         "axes": [
           {
-            "key": "completeness",
-            "label": "Components & A11y",
-            "score": 4.5
+            "key": "architecture",
+            "label": "Architecture",
+            "score": 4,
+            "raw": 4,
+            "multiplier": 1,
+            "weight": 0.25,
+            "colorKey": "arch"
           },
           {
-            "key": "modernity",
-            "label": "Modern Architecture",
-            "score": 3.9
+            "key": "capabilities",
+            "label": "Accessibility & UX",
+            "score": 4.3,
+            "raw": 4.3,
+            "multiplier": 1,
+            "weight": 0.25,
+            "colorKey": "cap"
+          },
+          {
+            "key": "integration",
+            "label": "Theming & Escape",
+            "score": 4.2,
+            "raw": 4.2,
+            "multiplier": 1,
+            "weight": 0.15,
+            "colorKey": "int"
+          },
+          {
+            "key": "coverage",
+            "label": "Components",
+            "score": 4.5,
+            "raw": 4.5,
+            "multiplier": 1,
+            "weight": 0.2,
+            "colorKey": "cov"
           },
           {
             "key": "maintenance",
             "label": "Maintenance",
-            "score": 3
+            "score": 2.1,
+            "raw": 3.2,
+            "multiplier": 0.65,
+            "weight": 0.15,
+            "colorKey": "mnt"
           }
-        ]
+        ],
+        "capabilities": [
+          {
+            "key": "styling",
+            "label": "Styling",
+            "value": "css-tokens",
+            "display": "CSS tokens",
+            "status": "good"
+          },
+          {
+            "key": "ssr",
+            "label": "SSR",
+            "value": "first-class",
+            "display": "First-class",
+            "status": "good"
+          },
+          {
+            "key": "a11y",
+            "label": "A11y",
+            "value": "full-aria",
+            "display": "Full ARIA",
+            "status": "good"
+          },
+          {
+            "key": "superseded",
+            "label": "Lifecycle",
+            "value": "true",
+            "display": "Superseded",
+            "status": "bad"
+          }
+        ],
+        "modifiers": [
+          {
+            "trait": "Lifecycle",
+            "value": "Superseded",
+            "axis": "maintenance",
+            "factor": 0.65,
+            "reason": "Superseded by an official successor package"
+          }
+        ],
+        "host": null,
+        "takeaway": "Mature Web Component kit now succeeded by Web Awesome from the same team.",
+        "caveats": [
+          "Maintenance shifted to Web Awesome; start new projects there."
+        ],
+        "confidence": "code-audit",
+        "reviewed": "2026-12"
       },
       "cardThumb": {
         "url": "/screenshots/shoelace/card-thumb.webp?v=fdd5a364",
@@ -1818,7 +1901,13 @@
         }
       ],
       "examples": [],
-      "related": [],
+      "related": [
+        {
+          "id": "webawesome",
+          "relation": "successor",
+          "note": "Official successor from the same team"
+        }
+      ],
       "demoRun": null,
       "readmes": [
         {
@@ -1852,30 +1941,96 @@
       "ratingOverall": 4.8,
       "rating": {
         "overall": 4.8,
-        "tier": "rising",
+        "intrinsic": 4.8,
+        "areaPct": 92,
+        "rawAreaPct": 92,
+        "tier": "solid",
         "kind": "component",
         "scores": {
           "completeness": 4.6,
           "modernity": 4.9,
-          "maintenance": 4.9
+          "maintenance": 4.9,
+          "architecture": 4.9,
+          "capabilities": 4.8,
+          "integration": 4.8,
+          "coverage": 4.6
         },
         "axes": [
           {
-            "key": "completeness",
-            "label": "Components & A11y",
-            "score": 4.6
+            "key": "architecture",
+            "label": "Architecture",
+            "score": 4.9,
+            "raw": 4.9,
+            "multiplier": 1,
+            "weight": 0.25,
+            "colorKey": "arch"
           },
           {
-            "key": "modernity",
-            "label": "Modern Architecture",
-            "score": 4.9
+            "key": "capabilities",
+            "label": "Accessibility & UX",
+            "score": 4.8,
+            "raw": 4.8,
+            "multiplier": 1,
+            "weight": 0.25,
+            "colorKey": "cap"
+          },
+          {
+            "key": "integration",
+            "label": "Theming & Escape",
+            "score": 4.8,
+            "raw": 4.8,
+            "multiplier": 1,
+            "weight": 0.15,
+            "colorKey": "int"
+          },
+          {
+            "key": "coverage",
+            "label": "Components",
+            "score": 4.6,
+            "raw": 4.6,
+            "multiplier": 1,
+            "weight": 0.2,
+            "colorKey": "cov"
           },
           {
             "key": "maintenance",
             "label": "Maintenance",
-            "score": 4.9
+            "score": 4.9,
+            "raw": 4.9,
+            "multiplier": 1,
+            "weight": 0.15,
+            "colorKey": "mnt"
           }
-        ]
+        ],
+        "capabilities": [
+          {
+            "key": "styling",
+            "label": "Styling",
+            "value": "css-tokens",
+            "display": "CSS tokens",
+            "status": "good"
+          },
+          {
+            "key": "ssr",
+            "label": "SSR",
+            "value": "first-class",
+            "display": "First-class",
+            "status": "good"
+          },
+          {
+            "key": "a11y",
+            "label": "A11y",
+            "value": "full-aria",
+            "display": "Full ARIA",
+            "status": "good"
+          }
+        ],
+        "modifiers": [],
+        "host": null,
+        "takeaway": "Modern Lit-based Web Component successor to Shoelace with strong theming and SSR.",
+        "caveats": [],
+        "confidence": "code-audit",
+        "reviewed": "2026-12"
       },
       "cardThumb": {
         "url": "/screenshots/webawesome/card-thumb.webp?v=3fc29b87",
@@ -2056,33 +2211,101 @@
       "ecosystem": "web",
       "kind": "component",
       "publisherId": "material-components",
-      "ratingOverall": 3.9,
+      "ratingOverall": 4.1,
       "rating": {
-        "overall": 3.9,
-        "tier": null,
+        "overall": 4.1,
+        "intrinsic": 4.1,
+        "areaPct": 66,
+        "rawAreaPct": 66,
+        "tier": "niche",
         "kind": "component",
         "scores": {
           "completeness": 3.9,
-          "modernity": 4.3,
-          "maintenance": 3.4
+          "modernity": 4.4,
+          "maintenance": 3.4,
+          "architecture": 4.4,
+          "capabilities": 4.3,
+          "integration": 4.2,
+          "coverage": 3.9
         },
         "axes": [
           {
-            "key": "completeness",
-            "label": "Components & A11y",
-            "score": 3.9
+            "key": "architecture",
+            "label": "Architecture",
+            "score": 4.4,
+            "raw": 4.4,
+            "multiplier": 1,
+            "weight": 0.25,
+            "colorKey": "arch"
           },
           {
-            "key": "modernity",
-            "label": "Modern Architecture",
-            "score": 4.3
+            "key": "capabilities",
+            "label": "Accessibility & UX",
+            "score": 4.3,
+            "raw": 4.3,
+            "multiplier": 1,
+            "weight": 0.25,
+            "colorKey": "cap"
+          },
+          {
+            "key": "integration",
+            "label": "Theming & Escape",
+            "score": 4.2,
+            "raw": 4.2,
+            "multiplier": 1,
+            "weight": 0.15,
+            "colorKey": "int"
+          },
+          {
+            "key": "coverage",
+            "label": "Components",
+            "score": 3.9,
+            "raw": 3.9,
+            "multiplier": 1,
+            "weight": 0.2,
+            "colorKey": "cov"
           },
           {
             "key": "maintenance",
             "label": "Maintenance",
-            "score": 3.4
+            "score": 3.4,
+            "raw": 3.4,
+            "multiplier": 1,
+            "weight": 0.15,
+            "colorKey": "mnt"
           }
-        ]
+        ],
+        "capabilities": [
+          {
+            "key": "styling",
+            "label": "Styling",
+            "value": "css-tokens",
+            "display": "CSS tokens",
+            "status": "good"
+          },
+          {
+            "key": "ssr",
+            "label": "SSR",
+            "value": "first-class",
+            "display": "First-class",
+            "status": "good"
+          },
+          {
+            "key": "a11y",
+            "label": "A11y",
+            "value": "full-aria",
+            "display": "Full ARIA",
+            "status": "good"
+          }
+        ],
+        "modifiers": [],
+        "host": null,
+        "takeaway": "Official Material 3 custom elements with clean tokens, though slower community maintenance cadence.",
+        "caveats": [
+          "Limited complex data components compared with full app suites."
+        ],
+        "confidence": "registry-review",
+        "reviewed": "2026-12"
       },
       "cardThumb": {
         "url": "/screenshots/material-web/card-thumb.webp?v=e4edbc56",
@@ -2261,30 +2484,96 @@
       "ratingOverall": 4.7,
       "rating": {
         "overall": 4.7,
+        "intrinsic": 4.7,
+        "areaPct": 88,
+        "rawAreaPct": 88,
         "tier": "solid",
         "kind": "component",
         "scores": {
           "completeness": 4.8,
           "modernity": 4.6,
-          "maintenance": 4.7
+          "maintenance": 4.7,
+          "architecture": 4.6,
+          "capabilities": 4.8,
+          "integration": 4.5,
+          "coverage": 4.8
         },
         "axes": [
           {
-            "key": "completeness",
-            "label": "Components & A11y",
-            "score": 4.8
+            "key": "architecture",
+            "label": "Architecture",
+            "score": 4.6,
+            "raw": 4.6,
+            "multiplier": 1,
+            "weight": 0.25,
+            "colorKey": "arch"
           },
           {
-            "key": "modernity",
-            "label": "Modern Architecture",
-            "score": 4.6
+            "key": "capabilities",
+            "label": "Accessibility & UX",
+            "score": 4.8,
+            "raw": 4.8,
+            "multiplier": 1,
+            "weight": 0.25,
+            "colorKey": "cap"
+          },
+          {
+            "key": "integration",
+            "label": "Theming & Escape",
+            "score": 4.5,
+            "raw": 4.5,
+            "multiplier": 1,
+            "weight": 0.15,
+            "colorKey": "int"
+          },
+          {
+            "key": "coverage",
+            "label": "Components",
+            "score": 4.8,
+            "raw": 4.8,
+            "multiplier": 1,
+            "weight": 0.2,
+            "colorKey": "cov"
           },
           {
             "key": "maintenance",
             "label": "Maintenance",
-            "score": 4.7
+            "score": 4.7,
+            "raw": 4.7,
+            "multiplier": 1,
+            "weight": 0.15,
+            "colorKey": "mnt"
           }
-        ]
+        ],
+        "capabilities": [
+          {
+            "key": "styling",
+            "label": "Styling",
+            "value": "css-tokens",
+            "display": "CSS tokens",
+            "status": "good"
+          },
+          {
+            "key": "ssr",
+            "label": "SSR",
+            "value": "first-class",
+            "display": "First-class",
+            "status": "good"
+          },
+          {
+            "key": "a11y",
+            "label": "A11y",
+            "value": "full-aria",
+            "display": "Full ARIA",
+            "status": "good"
+          }
+        ],
+        "modifiers": [],
+        "host": null,
+        "takeaway": "Production-grade Adobe design system built as standards-compliant Web Components.",
+        "caveats": [],
+        "confidence": "registry-review",
+        "reviewed": "2026-12"
       },
       "cardThumb": {
         "url": "/screenshots/spectrum-web-components/card-thumb.webp?v=0f50b160",
@@ -2465,33 +2754,99 @@
       "ecosystem": "web",
       "kind": "component",
       "publisherId": "ionic-team",
-      "ratingOverall": 4.6,
+      "ratingOverall": 4.5,
       "rating": {
-        "overall": 4.6,
+        "overall": 4.5,
+        "intrinsic": 4.5,
+        "areaPct": 81,
+        "rawAreaPct": 81,
         "tier": "solid",
         "kind": "component",
         "scores": {
           "completeness": 4.8,
           "modernity": 4.3,
-          "maintenance": 4.8
+          "maintenance": 4.8,
+          "architecture": 4.3,
+          "capabilities": 4.5,
+          "integration": 4.2,
+          "coverage": 4.8
         },
         "axes": [
           {
-            "key": "completeness",
-            "label": "Components & A11y",
-            "score": 4.8
+            "key": "architecture",
+            "label": "Architecture",
+            "score": 4.3,
+            "raw": 4.3,
+            "multiplier": 1,
+            "weight": 0.25,
+            "colorKey": "arch"
           },
           {
-            "key": "modernity",
-            "label": "Modern Architecture",
-            "score": 4.3
+            "key": "capabilities",
+            "label": "Accessibility & UX",
+            "score": 4.5,
+            "raw": 4.5,
+            "multiplier": 1,
+            "weight": 0.25,
+            "colorKey": "cap"
+          },
+          {
+            "key": "integration",
+            "label": "Theming & Escape",
+            "score": 4.2,
+            "raw": 4.2,
+            "multiplier": 1,
+            "weight": 0.15,
+            "colorKey": "int"
+          },
+          {
+            "key": "coverage",
+            "label": "Components",
+            "score": 4.8,
+            "raw": 4.8,
+            "multiplier": 1,
+            "weight": 0.2,
+            "colorKey": "cov"
           },
           {
             "key": "maintenance",
             "label": "Maintenance",
-            "score": 4.8
+            "score": 4.8,
+            "raw": 4.8,
+            "multiplier": 1,
+            "weight": 0.15,
+            "colorKey": "mnt"
           }
-        ]
+        ],
+        "capabilities": [
+          {
+            "key": "styling",
+            "label": "Styling",
+            "value": "css-tokens",
+            "display": "CSS tokens",
+            "status": "good"
+          },
+          {
+            "key": "ssr",
+            "label": "SSR",
+            "value": "first-class",
+            "display": "First-class",
+            "status": "good"
+          },
+          {
+            "key": "a11y",
+            "label": "A11y",
+            "value": "full-aria",
+            "display": "Full ARIA",
+            "status": "good"
+          }
+        ],
+        "modifiers": [],
+        "host": null,
+        "takeaway": "Broad, battle-tested mobile-first custom elements with strong adaptive platform styling.",
+        "caveats": [],
+        "confidence": "registry-review",
+        "reviewed": "2026-12"
       },
       "cardThumb": {
         "url": "/screenshots/ionic-core/card-thumb.webp?v=8ee07106",
@@ -2672,33 +3027,99 @@
       "ecosystem": "web",
       "kind": "component",
       "publisherId": "microsoft",
-      "ratingOverall": 4.6,
+      "ratingOverall": 4.5,
       "rating": {
-        "overall": 4.6,
+        "overall": 4.5,
+        "intrinsic": 4.5,
+        "areaPct": 82,
+        "rawAreaPct": 82,
         "tier": "solid",
         "kind": "component",
         "scores": {
           "completeness": 4.4,
           "modernity": 4.6,
-          "maintenance": 4.7
+          "maintenance": 4.7,
+          "architecture": 4.6,
+          "capabilities": 4.5,
+          "integration": 4.4,
+          "coverage": 4.4
         },
         "axes": [
           {
-            "key": "completeness",
-            "label": "Components & A11y",
-            "score": 4.4
+            "key": "architecture",
+            "label": "Architecture",
+            "score": 4.6,
+            "raw": 4.6,
+            "multiplier": 1,
+            "weight": 0.25,
+            "colorKey": "arch"
           },
           {
-            "key": "modernity",
-            "label": "Modern Architecture",
-            "score": 4.6
+            "key": "capabilities",
+            "label": "Accessibility & UX",
+            "score": 4.5,
+            "raw": 4.5,
+            "multiplier": 1,
+            "weight": 0.25,
+            "colorKey": "cap"
+          },
+          {
+            "key": "integration",
+            "label": "Theming & Escape",
+            "score": 4.4,
+            "raw": 4.4,
+            "multiplier": 1,
+            "weight": 0.15,
+            "colorKey": "int"
+          },
+          {
+            "key": "coverage",
+            "label": "Components",
+            "score": 4.4,
+            "raw": 4.4,
+            "multiplier": 1,
+            "weight": 0.2,
+            "colorKey": "cov"
           },
           {
             "key": "maintenance",
             "label": "Maintenance",
-            "score": 4.7
+            "score": 4.7,
+            "raw": 4.7,
+            "multiplier": 1,
+            "weight": 0.15,
+            "colorKey": "mnt"
           }
-        ]
+        ],
+        "capabilities": [
+          {
+            "key": "styling",
+            "label": "Styling",
+            "value": "css-tokens",
+            "display": "CSS tokens",
+            "status": "good"
+          },
+          {
+            "key": "ssr",
+            "label": "SSR",
+            "value": "first-class",
+            "display": "First-class",
+            "status": "good"
+          },
+          {
+            "key": "a11y",
+            "label": "A11y",
+            "value": "full-aria",
+            "display": "Full ARIA",
+            "status": "good"
+          }
+        ],
+        "modifiers": [],
+        "host": null,
+        "takeaway": "Framework-agnostic Fluent 2 custom elements backed by Microsoft's FAST architecture.",
+        "caveats": [],
+        "confidence": "registry-review",
+        "reviewed": "2026-12"
       },
       "cardThumb": {
         "url": "/screenshots/fluentui-web-components/card-thumb.webp?v=b0d9139b",
@@ -2884,33 +3305,99 @@
       "ecosystem": "web",
       "kind": "component",
       "publisherId": "ui5",
-      "ratingOverall": 4.6,
+      "ratingOverall": 4.4,
       "rating": {
-        "overall": 4.6,
+        "overall": 4.4,
+        "intrinsic": 4.4,
+        "areaPct": 79,
+        "rawAreaPct": 79,
         "tier": "solid",
         "kind": "component",
         "scores": {
           "completeness": 4.7,
           "modernity": 4.3,
-          "maintenance": 4.8
+          "maintenance": 4.8,
+          "architecture": 4.3,
+          "capabilities": 4.4,
+          "integration": 4.1,
+          "coverage": 4.7
         },
         "axes": [
           {
-            "key": "completeness",
-            "label": "Components & A11y",
-            "score": 4.7
+            "key": "architecture",
+            "label": "Architecture",
+            "score": 4.3,
+            "raw": 4.3,
+            "multiplier": 1,
+            "weight": 0.25,
+            "colorKey": "arch"
           },
           {
-            "key": "modernity",
-            "label": "Modern Architecture",
-            "score": 4.3
+            "key": "capabilities",
+            "label": "Accessibility & UX",
+            "score": 4.4,
+            "raw": 4.4,
+            "multiplier": 1,
+            "weight": 0.25,
+            "colorKey": "cap"
+          },
+          {
+            "key": "integration",
+            "label": "Theming & Escape",
+            "score": 4.1,
+            "raw": 4.1,
+            "multiplier": 1,
+            "weight": 0.15,
+            "colorKey": "int"
+          },
+          {
+            "key": "coverage",
+            "label": "Components",
+            "score": 4.7,
+            "raw": 4.7,
+            "multiplier": 1,
+            "weight": 0.2,
+            "colorKey": "cov"
           },
           {
             "key": "maintenance",
             "label": "Maintenance",
-            "score": 4.8
+            "score": 4.8,
+            "raw": 4.8,
+            "multiplier": 1,
+            "weight": 0.15,
+            "colorKey": "mnt"
           }
-        ]
+        ],
+        "capabilities": [
+          {
+            "key": "styling",
+            "label": "Styling",
+            "value": "css-tokens",
+            "display": "CSS tokens",
+            "status": "good"
+          },
+          {
+            "key": "ssr",
+            "label": "SSR",
+            "value": "first-class",
+            "display": "First-class",
+            "status": "good"
+          },
+          {
+            "key": "a11y",
+            "label": "A11y",
+            "value": "full-aria",
+            "display": "Full ARIA",
+            "status": "good"
+          }
+        ],
+        "modifiers": [],
+        "host": null,
+        "takeaway": "Enterprise-dense Web Components with deep i18n, RTL, and keyboard navigation coverage.",
+        "caveats": [],
+        "confidence": "registry-review",
+        "reviewed": "2026-12"
       },
       "cardThumb": {
         "url": "/screenshots/ui5-webcomponents/card-thumb.webp?v=f6117e1e",
@@ -3094,30 +3581,96 @@
       "ratingOverall": 4.6,
       "rating": {
         "overall": 4.6,
+        "intrinsic": 4.6,
+        "areaPct": 83,
+        "rawAreaPct": 83,
         "tier": "solid",
         "kind": "component",
         "scores": {
           "completeness": 4.7,
           "modernity": 4.4,
-          "maintenance": 4.8
+          "maintenance": 4.8,
+          "architecture": 4.4,
+          "capabilities": 4.7,
+          "integration": 4.2,
+          "coverage": 4.7
         },
         "axes": [
           {
-            "key": "completeness",
-            "label": "Components & A11y",
-            "score": 4.7
+            "key": "architecture",
+            "label": "Architecture",
+            "score": 4.4,
+            "raw": 4.4,
+            "multiplier": 1,
+            "weight": 0.25,
+            "colorKey": "arch"
           },
           {
-            "key": "modernity",
-            "label": "Modern Architecture",
-            "score": 4.4
+            "key": "capabilities",
+            "label": "Accessibility & UX",
+            "score": 4.7,
+            "raw": 4.7,
+            "multiplier": 1,
+            "weight": 0.25,
+            "colorKey": "cap"
+          },
+          {
+            "key": "integration",
+            "label": "Theming & Escape",
+            "score": 4.2,
+            "raw": 4.2,
+            "multiplier": 1,
+            "weight": 0.15,
+            "colorKey": "int"
+          },
+          {
+            "key": "coverage",
+            "label": "Components",
+            "score": 4.7,
+            "raw": 4.7,
+            "multiplier": 1,
+            "weight": 0.2,
+            "colorKey": "cov"
           },
           {
             "key": "maintenance",
             "label": "Maintenance",
-            "score": 4.8
+            "score": 4.8,
+            "raw": 4.8,
+            "multiplier": 1,
+            "weight": 0.15,
+            "colorKey": "mnt"
           }
-        ]
+        ],
+        "capabilities": [
+          {
+            "key": "styling",
+            "label": "Styling",
+            "value": "css-tokens",
+            "display": "CSS tokens",
+            "status": "good"
+          },
+          {
+            "key": "ssr",
+            "label": "SSR",
+            "value": "first-class",
+            "display": "First-class",
+            "status": "good"
+          },
+          {
+            "key": "a11y",
+            "label": "A11y",
+            "value": "full-aria",
+            "display": "Full ARIA",
+            "status": "good"
+          }
+        ],
+        "modifiers": [],
+        "host": null,
+        "takeaway": "High-contrast IBM Carbon design system delivered as accessible Lit Web Components.",
+        "caveats": [],
+        "confidence": "registry-review",
+        "reviewed": "2026-12"
       },
       "cardThumb": {
         "url": "/screenshots/carbon-web-components/card-thumb.webp?v=7e5b9e74",
@@ -3296,35 +3849,118 @@
       "id": "lcars-47",
       "name": "LCARS-47",
       "ecosystem": "web",
-      "kind": "component",
+      "kind": "theme",
       "publisherId": "no42-org",
-      "ratingOverall": 4.1,
+      "ratingOverall": 3.9,
       "rating": {
-        "overall": 4.1,
+        "overall": 3.9,
+        "intrinsic": 4.1,
+        "areaPct": 67,
+        "rawAreaPct": 74,
         "tier": "rising",
-        "kind": "component",
+        "kind": "theme",
         "scores": {
-          "completeness": 3.3,
-          "modernity": 4.6,
-          "maintenance": 4.3
+          "completeness": 2.5,
+          "modernity": 4.5,
+          "maintenance": 4.3,
+          "architecture": 4.5,
+          "capabilities": 4.7,
+          "integration": 4,
+          "coverage": 2.5
         },
         "axes": [
           {
-            "key": "completeness",
-            "label": "Components & A11y",
-            "score": 3.3
+            "key": "architecture",
+            "label": "Token System",
+            "score": 4.5,
+            "raw": 4.5,
+            "multiplier": 1,
+            "weight": 0.25,
+            "colorKey": "arch"
           },
           {
-            "key": "modernity",
-            "label": "Modern Architecture",
-            "score": 4.6
+            "key": "capabilities",
+            "label": "Visual Craft",
+            "score": 4.7,
+            "raw": 4.7,
+            "multiplier": 1,
+            "weight": 0.25,
+            "colorKey": "cap"
+          },
+          {
+            "key": "integration",
+            "label": "Host Coverage",
+            "score": 4,
+            "raw": 4,
+            "multiplier": 1,
+            "weight": 0.2,
+            "colorKey": "int"
+          },
+          {
+            "key": "coverage",
+            "label": "Modes & Density",
+            "score": 2.5,
+            "raw": 3.8,
+            "multiplier": 0.65,
+            "weight": 0.15,
+            "colorKey": "cov"
           },
           {
             "key": "maintenance",
-            "label": "Maintenance",
-            "score": 4.3
+            "label": "Sync & Maintenance",
+            "score": 4.3,
+            "raw": 4.3,
+            "multiplier": 1,
+            "weight": 0.15,
+            "colorKey": "mnt"
           }
-        ]
+        ],
+        "capabilities": [
+          {
+            "key": "tokens",
+            "label": "Tokens",
+            "value": "semantic",
+            "display": "Semantic",
+            "status": "good"
+          },
+          {
+            "key": "modes",
+            "label": "Modes",
+            "value": "single",
+            "display": "Single mode",
+            "status": "warn"
+          },
+          {
+            "key": "contrast",
+            "label": "Contrast",
+            "value": "wcag-aa",
+            "display": "WCAG AA",
+            "status": "good"
+          }
+        ],
+        "modifiers": [
+          {
+            "trait": "Modes",
+            "value": "Single mode",
+            "axis": "coverage",
+            "factor": 0.65,
+            "reason": "Missing light/dark polarity pair"
+          }
+        ],
+        "host": {
+          "id": "web-platform",
+          "name": "Web Standards / Custom Elements",
+          "overall": 4.7,
+          "tier": null,
+          "factor": 0.955,
+          "inCatalog": false
+        },
+        "takeaway": "Distinctive stylized LCARS design token & component theme with clean custom element packaging.",
+        "caveats": [
+          "Intentionally single dark polarity matching the LCARS aesthetic."
+        ],
+        "confidence": "registry-review",
+        "reviewed": "2026-12"
       },
       "cardThumb": {
         "url": "/screenshots/lcars-47/card-thumb.webp?v=664be4b7",
@@ -3505,33 +4141,99 @@
       "ecosystem": "web",
       "kind": "component",
       "publisherId": "kobaltedev",
-      "ratingOverall": 4.6,
+      "ratingOverall": 4.7,
       "rating": {
-        "overall": 4.6,
-        "tier": "rising",
+        "overall": 4.7,
+        "intrinsic": 4.7,
+        "areaPct": 89,
+        "rawAreaPct": 89,
+        "tier": "solid",
         "kind": "component",
         "scores": {
           "completeness": 4.4,
           "modernity": 4.8,
-          "maintenance": 4.7
+          "maintenance": 4.7,
+          "architecture": 4.8,
+          "capabilities": 4.8,
+          "integration": 4.9,
+          "coverage": 4.4
         },
         "axes": [
           {
-            "key": "completeness",
-            "label": "Components & A11y",
-            "score": 4.4
+            "key": "architecture",
+            "label": "Architecture",
+            "score": 4.8,
+            "raw": 4.8,
+            "multiplier": 1,
+            "weight": 0.25,
+            "colorKey": "arch"
           },
           {
-            "key": "modernity",
-            "label": "Modern Architecture",
-            "score": 4.8
+            "key": "capabilities",
+            "label": "Accessibility & UX",
+            "score": 4.8,
+            "raw": 4.8,
+            "multiplier": 1,
+            "weight": 0.25,
+            "colorKey": "cap"
+          },
+          {
+            "key": "integration",
+            "label": "Theming & Escape",
+            "score": 4.9,
+            "raw": 4.9,
+            "multiplier": 1,
+            "weight": 0.15,
+            "colorKey": "int"
+          },
+          {
+            "key": "coverage",
+            "label": "Components",
+            "score": 4.4,
+            "raw": 4.4,
+            "multiplier": 1,
+            "weight": 0.2,
+            "colorKey": "cov"
           },
           {
             "key": "maintenance",
             "label": "Maintenance",
-            "score": 4.7
+            "score": 4.7,
+            "raw": 4.7,
+            "multiplier": 1,
+            "weight": 0.15,
+            "colorKey": "mnt"
           }
-        ]
+        ],
+        "capabilities": [
+          {
+            "key": "styling",
+            "label": "Styling",
+            "value": "headless",
+            "display": "Headless",
+            "status": "good"
+          },
+          {
+            "key": "ssr",
+            "label": "SSR",
+            "value": "first-class",
+            "display": "First-class",
+            "status": "good"
+          },
+          {
+            "key": "a11y",
+            "label": "A11y",
+            "value": "full-aria",
+            "display": "Full ARIA",
+            "status": "good"
+          }
+        ],
+        "modifiers": [],
+        "host": null,
+        "takeaway": "Clean headless accessible primitives engineered specifically for SolidJS reactivity.",
+        "caveats": [],
+        "confidence": "hands-on",
+        "reviewed": "2026-12"
       },
       "cardThumb": {
         "url": "/screenshots/kobalte/card-thumb.webp?v=81c2ba67",
@@ -3715,30 +4417,96 @@
       "ratingOverall": 4.8,
       "rating": {
         "overall": 4.8,
-        "tier": "rising",
+        "intrinsic": 4.8,
+        "areaPct": 94,
+        "rawAreaPct": 94,
+        "tier": "solid",
         "kind": "component",
         "scores": {
           "completeness": 4.6,
           "modernity": 4.9,
-          "maintenance": 4.9
+          "maintenance": 4.9,
+          "architecture": 4.9,
+          "capabilities": 4.9,
+          "integration": 4.9,
+          "coverage": 4.6
         },
         "axes": [
           {
-            "key": "completeness",
-            "label": "Components & A11y",
-            "score": 4.6
+            "key": "architecture",
+            "label": "Architecture",
+            "score": 4.9,
+            "raw": 4.9,
+            "multiplier": 1,
+            "weight": 0.25,
+            "colorKey": "arch"
           },
           {
-            "key": "modernity",
-            "label": "Modern Architecture",
-            "score": 4.9
+            "key": "capabilities",
+            "label": "Accessibility & UX",
+            "score": 4.9,
+            "raw": 4.9,
+            "multiplier": 1,
+            "weight": 0.25,
+            "colorKey": "cap"
+          },
+          {
+            "key": "integration",
+            "label": "Theming & Escape",
+            "score": 4.9,
+            "raw": 4.9,
+            "multiplier": 1,
+            "weight": 0.15,
+            "colorKey": "int"
+          },
+          {
+            "key": "coverage",
+            "label": "Components",
+            "score": 4.6,
+            "raw": 4.6,
+            "multiplier": 1,
+            "weight": 0.2,
+            "colorKey": "cov"
           },
           {
             "key": "maintenance",
             "label": "Maintenance",
-            "score": 4.9
+            "score": 4.9,
+            "raw": 4.9,
+            "multiplier": 1,
+            "weight": 0.15,
+            "colorKey": "mnt"
           }
-        ]
+        ],
+        "capabilities": [
+          {
+            "key": "styling",
+            "label": "Styling",
+            "value": "headless",
+            "display": "Headless",
+            "status": "good"
+          },
+          {
+            "key": "ssr",
+            "label": "SSR",
+            "value": "first-class",
+            "display": "First-class",
+            "status": "good"
+          },
+          {
+            "key": "a11y",
+            "label": "A11y",
+            "value": "full-aria",
+            "display": "Full ARIA",
+            "status": "good"
+          }
+        ],
+        "modifiers": [],
+        "host": null,
+        "takeaway": "State-machine-driven (Zag) headless primitives with top-tier accessibility and Solid parity.",
+        "caveats": [],
+        "confidence": "code-audit",
+        "reviewed": "2026-12"
       },
       "cardThumb": {
         "url": "/screenshots/ark-ui-solid/card-thumb.webp?v=e2f52945",
@@ -3919,33 +4687,101 @@
       "ecosystem": "web",
       "kind": "component",
       "publisherId": "corvudev",
-      "ratingOverall": 3.5,
+      "ratingOverall": 4,
       "rating": {
-        "overall": 3.5,
+        "overall": 4,
+        "intrinsic": 4,
+        "areaPct": 64,
+        "rawAreaPct": 64,
         "tier": null,
         "kind": "component",
         "scores": {
           "completeness": 3.4,
-          "modernity": 4.3,
-          "maintenance": 2.9
+          "modernity": 4.4,
+          "maintenance": 2.9,
+          "architecture": 4.4,
+          "capabilities": 4.4,
+          "integration": 4.6,
+          "coverage": 3.4
         },
         "axes": [
           {
-            "key": "completeness",
-            "label": "Components & A11y",
-            "score": 3.4
+            "key": "architecture",
+            "label": "Architecture",
+            "score": 4.4,
+            "raw": 4.4,
+            "multiplier": 1,
+            "weight": 0.25,
+            "colorKey": "arch"
           },
           {
-            "key": "modernity",
-            "label": "Modern Architecture",
-            "score": 4.3
+            "key": "capabilities",
+            "label": "Accessibility & UX",
+            "score": 4.4,
+            "raw": 4.4,
+            "multiplier": 1,
+            "weight": 0.25,
+            "colorKey": "cap"
+          },
+          {
+            "key": "integration",
+            "label": "Theming & Escape",
+            "score": 4.6,
+            "raw": 4.6,
+            "multiplier": 1,
+            "weight": 0.15,
+            "colorKey": "int"
+          },
+          {
+            "key": "coverage",
+            "label": "Components",
+            "score": 3.4,
+            "raw": 3.4,
+            "multiplier": 1,
+            "weight": 0.2,
+            "colorKey": "cov"
           },
           {
             "key": "maintenance",
             "label": "Maintenance",
-            "score": 2.9
+            "score": 2.9,
+            "raw": 2.9,
+            "multiplier": 1,
+            "weight": 0.15,
+            "colorKey": "mnt"
           }
-        ]
+        ],
+        "capabilities": [
+          {
+            "key": "styling",
+            "label": "Styling",
+            "value": "headless",
+            "display": "Headless",
+            "status": "good"
+          },
+          {
+            "key": "ssr",
+            "label": "SSR",
+            "value": "first-class",
+            "display": "First-class",
+            "status": "good"
+          },
+          {
+            "key": "a11y",
+            "label": "A11y",
+            "value": "full-aria",
+            "display": "Full ARIA",
+            "status": "good"
+          }
+        ],
+        "modifiers": [],
+        "host": null,
+        "takeaway": "Thoughtful unstyled drawer/dialog/tooltip primitives for SolidJS, narrow component set.",
+        "caveats": [
+          "Slower recent release cadence and fewer primitives than Kobalte or Ark UI."
+        ],
+        "confidence": "registry-review",
+        "reviewed": "2026-12"
       },
       "cardThumb": {
         "url": "/screenshots/corvu/card-thumb.webp?v=d957d35a",
@@ -4126,33 +4962,116 @@
       "ecosystem": "web",
       "kind": "component",
       "publisherId": "swordev",
-      "ratingOverall": 3.5,
+      "ratingOverall": 3.2,
       "rating": {
-        "overall": 3.5,
-        "tier": null,
+        "overall": 3.2,
+        "intrinsic": 3.2,
+        "areaPct": 42,
+        "rawAreaPct": 52,
+        "tier": "legacy",
         "kind": "component",
         "scores": {
           "completeness": 3.8,
-          "modernity": 3.6,
-          "maintenance": 3.1
+          "modernity": 2.8,
+          "maintenance": 3.1,
+          "architecture": 2.8,
+          "capabilities": 3,
+          "integration": 3.6,
+          "coverage": 3.8
         },
         "axes": [
           {
-            "key": "completeness",
-            "label": "Components & A11y",
-            "score": 3.8
+            "key": "architecture",
+            "label": "Architecture",
+            "score": 2.8,
+            "raw": 3.7,
+            "multiplier": 0.76,
+            "weight": 0.25,
+            "colorKey": "arch"
           },
           {
-            "key": "modernity",
-            "label": "Modern Architecture",
-            "score": 3.6
+            "key": "capabilities",
+            "label": "Accessibility & UX",
+            "score": 3,
+            "raw": 3.8,
+            "multiplier": 0.78,
+            "weight": 0.25,
+            "colorKey": "cap"
+          },
+          {
+            "key": "integration",
+            "label": "Theming & Escape",
+            "score": 3.6,
+            "raw": 3.6,
+            "multiplier": 1,
+            "weight": 0.15,
+            "colorKey": "int"
+          },
+          {
+            "key": "coverage",
+            "label": "Components",
+            "score": 3.8,
+            "raw": 3.8,
+            "multiplier": 1,
+            "weight": 0.2,
+            "colorKey": "cov"
           },
           {
             "key": "maintenance",
             "label": "Maintenance",
-            "score": 3.1
+            "score": 3.1,
+            "raw": 3.1,
+            "multiplier": 1,
+            "weight": 0.15,
+            "colorKey": "mnt"
           }
-        ]
+        ],
+        "capabilities": [
+          {
+            "key": "styling",
+            "label": "Styling",
+            "value": "css-in-js",
+            "display": "CSS-in-JS runtime",
+            "status": "warn"
+          },
+          {
+            "key": "ssr",
+            "label": "SSR",
+            "value": "first-class",
+            "display": "First-class",
+            "status": "good"
+          },
+          {
+            "key": "a11y",
+            "label": "A11y",
+            "value": "partial",
+            "display": "Partial",
+            "status": "warn"
+          }
+        ],
+        "modifiers": [
+          {
+            "trait": "Styling",
+            "value": "CSS-in-JS runtime",
+            "axis": "architecture",
+            "factor": 0.76,
+            "reason": "Runtime CSS-in-JS adds hydration and bundle overhead"
+          },
+          {
+            "trait": "A11y",
+            "value": "Partial",
+            "axis": "capabilities",
+            "factor": 0.78,
+            "reason": "Incomplete ARIA semantics or keyboard navigation"
+          }
+        ],
+        "host": null,
+        "takeaway": "Direct MUI port for SolidJS; convenient for migration but inherits runtime CSS-in-JS overhead.",
+        "caveats": [
+          "Runtime styling and partial parity with upstream MUI v5/v6."
+        ],
+        "confidence": "registry-review",
+        "reviewed": "2026-12"
       },
       "cardThumb": {
         "url": "/screenshots/suid-material/card-thumb.webp?v=b9216b52",
@@ -4332,33 +5251,109 @@
       "ecosystem": "web",
       "kind": "component",
       "publisherId": "mui",
-      "ratingOverall": 4.8,
+      "ratingOverall": 4.4,
       "rating": {
-        "overall": 4.8,
-        "tier": "solid",
+        "overall": 4.4,
+        "intrinsic": 4.4,
+        "areaPct": 77,
+        "rawAreaPct": 85,
+        "tier": null,
         "kind": "component",
         "scores": {
           "completeness": 4.9,
-          "modernity": 4.6,
-          "maintenance": 4.9
+          "modernity": 3.2,
+          "maintenance": 4.9,
+          "architecture": 3.2,
+          "capabilities": 4.7,
+          "integration": 4.5,
+          "coverage": 4.9
         },
         "axes": [
           {
-            "key": "completeness",
-            "label": "Components & A11y",
-            "score": 4.9
+            "key": "architecture",
+            "label": "Architecture",
+            "score": 3.2,
+            "raw": 4.2,
+            "multiplier": 0.76,
+            "weight": 0.25,
+            "colorKey": "arch"
           },
           {
-            "key": "modernity",
-            "label": "Modern Architecture",
-            "score": 4.6
+            "key": "capabilities",
+            "label": "Accessibility & UX",
+            "score": 4.7,
+            "raw": 4.7,
+            "multiplier": 1,
+            "weight": 0.25,
+            "colorKey": "cap"
+          },
+          {
+            "key": "integration",
+            "label": "Theming & Escape",
+            "score": 4.5,
+            "raw": 4.5,
+            "multiplier": 1,
+            "weight": 0.15,
+            "colorKey": "int"
+          },
+          {
+            "key": "coverage",
+            "label": "Components",
+            "score": 4.9,
+            "raw": 4.9,
+            "multiplier": 1,
+            "weight": 0.2,
+            "colorKey": "cov"
           },
           {
             "key": "maintenance",
             "label": "Maintenance",
-            "score": 4.9
+            "score": 4.9,
+            "raw": 4.9,
+            "multiplier": 1,
+            "weight": 0.15,
+            "colorKey": "mnt"
           }
-        ]
+        ],
+        "capabilities": [
+          {
+            "key": "styling",
+            "label": "Styling",
+            "value": "css-in-js",
+            "display": "CSS-in-JS runtime",
+            "status": "warn"
+          },
+          {
+            "key": "ssr",
+            "label": "SSR",
+            "value": "first-class",
+            "display": "First-class",
+            "status": "good"
+          },
+          {
+            "key": "a11y",
+            "label": "A11y",
+            "value": "full-aria",
+            "display": "Full ARIA",
+            "status": "good"
+          }
+        ],
+        "modifiers": [
+          {
+            "trait": "Styling",
+            "value": "CSS-in-JS runtime",
+            "axis": "architecture",
+            "factor": 0.76,
+            "reason": "Runtime CSS-in-JS adds hydration and bundle overhead"
+          }
+        ],
+        "host": null,
+        "takeaway": "Massive React ecosystem and component coverage, trading off runtime Emotion CSS-in-JS overhead.",
+        "caveats": [
+          "Default styling layer uses runtime CSS-in-JS; evaluate Pigment CSS or Base UI for zero-runtime apps."
+        ],
+        "confidence": "code-audit",
+        "reviewed": "2026-12"
       },
       "cardThumb": {
         "url": "/screenshots/mui-material/card-thumb.webp?v=377d51f9",
@@ -4537,35 +5532,116 @@
       "id": "radix-themes",
       "name": "Radix Themes",
       "ecosystem": "web",
-      "kind": "component",
+      "kind": "theme",
       "publisherId": "radix-ui",
-      "ratingOverall": 4.4,
+      "ratingOverall": 4.3,
       "rating": {
-        "overall": 4.4,
+        "overall": 4.3,
+        "intrinsic": 4.5,
+        "areaPct": 82,
+        "rawAreaPct": 83,
         "tier": "solid",
-        "kind": "component",
+        "kind": "theme",
         "scores": {
-          "completeness": 4.4,
-          "modernity": 4.6,
-          "maintenance": 4.1
+          "completeness": 4.2,
+          "modernity": 4.7,
+          "maintenance": 4.1,
+          "architecture": 4.7,
+          "capabilities": 4.8,
+          "integration": 4.6,
+          "coverage": 4.2
         },
         "axes": [
           {
-            "key": "completeness",
-            "label": "Components & A11y",
-            "score": 4.4
+            "key": "architecture",
+            "label": "Token System",
+            "score": 4.7,
+            "raw": 4.7,
+            "multiplier": 1,
+            "weight": 0.25,
+            "colorKey": "arch"
           },
           {
-            "key": "modernity",
-            "label": "Modern Architecture",
-            "score": 4.6
+            "key": "capabilities",
+            "label": "Visual Craft",
+            "score": 4.8,
+            "raw": 4.8,
+            "multiplier": 1,
+            "weight": 0.25,
+            "colorKey": "cap"
+          },
+          {
+            "key": "integration",
+            "label": "Host Coverage",
+            "score": 4.6,
+            "raw": 4.6,
+            "multiplier": 1,
+            "weight": 0.2,
+            "colorKey": "int"
+          },
+          {
+            "key": "coverage",
+            "label": "Modes & Density",
+            "score": 4.2,
+            "raw": 4.5,
+            "multiplier": 0.94,
+            "weight": 0.15,
+            "colorKey": "cov"
           },
           {
             "key": "maintenance",
-            "label": "Maintenance",
-            "score": 4.1
+            "label": "Sync & Maintenance",
+            "score": 4.1,
+            "raw": 4.1,
+            "multiplier": 1,
+            "weight": 0.15,
+            "colorKey": "mnt"
           }
-        ]
+        ],
+        "capabilities": [
+          {
+            "key": "tokens",
+            "label": "Tokens",
+            "value": "semantic",
+            "display": "Semantic",
+            "status": "good"
+          },
+          {
+            "key": "modes",
+            "label": "Modes",
+            "value": "light+dark",
+            "display": "Light + Dark",
+            "status": "good"
+          },
+          {
+            "key": "contrast",
+            "label": "Contrast",
+            "value": "wcag-aa",
+            "display": "WCAG AA",
+            "status": "good"
+          }
+        ],
+        "modifiers": [
+          {
+            "trait": "Modes",
+            "value": "Light + Dark",
+            "axis": "coverage",
+            "factor": 0.94,
+            "reason": "No dedicated high-contrast mode"
+          }
+        ],
+        "host": {
+          "id": "react-dom",
+          "name": "Web DOM + React",
+          "overall": 4.7,
+          "tier": null,
+          "factor": 0.955,
+          "inCatalog": false
+        },
+        "takeaway": "Cohesive, opinionated token theme over Radix Primitives with crisp typography and dark mode.",
+        "caveats": [],
+        "confidence": "code-audit",
+        "reviewed": "2026-12"
       },
       "cardThumb": {
         "url": "/screenshots/radix-themes/card-thumb.webp?v=db96deb4",
@@ -4754,30 +5830,96 @@
       "ratingOverall": 4.8,
       "rating": {
         "overall": 4.8,
+        "intrinsic": 4.8,
+        "areaPct": 91,
+        "rawAreaPct": 91,
         "tier": "solid",
         "kind": "component",
         "scores": {
           "completeness": 4.8,
           "modernity": 4.7,
-          "maintenance": 4.8
+          "maintenance": 4.8,
+          "architecture": 4.7,
+          "capabilities": 4.8,
+          "integration": 4.7,
+          "coverage": 4.8
         },
         "axes": [
           {
-            "key": "completeness",
-            "label": "Components & A11y",
-            "score": 4.8
+            "key": "architecture",
+            "label": "Architecture",
+            "score": 4.7,
+            "raw": 4.7,
+            "multiplier": 1,
+            "weight": 0.25,
+            "colorKey": "arch"
           },
           {
-            "key": "modernity",
-            "label": "Modern Architecture",
-            "score": 4.7
+            "key": "capabilities",
+            "label": "Accessibility & UX",
+            "score": 4.8,
+            "raw": 4.8,
+            "multiplier": 1,
+            "weight": 0.25,
+            "colorKey": "cap"
+          },
+          {
+            "key": "integration",
+            "label": "Theming & Escape",
+            "score": 4.7,
+            "raw": 4.7,
+            "multiplier": 1,
+            "weight": 0.15,
+            "colorKey": "int"
+          },
+          {
+            "key": "coverage",
+            "label": "Components",
+            "score": 4.8,
+            "raw": 4.8,
+            "multiplier": 1,
+            "weight": 0.2,
+            "colorKey": "cov"
           },
           {
             "key": "maintenance",
             "label": "Maintenance",
-            "score": 4.8
+            "score": 4.8,
+            "raw": 4.8,
+            "multiplier": 1,
+            "weight": 0.15,
+            "colorKey": "mnt"
           }
-        ]
+        ],
+        "capabilities": [
+          {
+            "key": "styling",
+            "label": "Styling",
+            "value": "css-tokens",
+            "display": "CSS tokens",
+            "status": "good"
+          },
+          {
+            "key": "ssr",
+            "label": "SSR",
+            "value": "first-class",
+            "display": "First-class",
+            "status": "good"
+          },
+          {
+            "key": "a11y",
+            "label": "A11y",
+            "value": "full-aria",
+            "display": "Full ARIA",
+            "status": "good"
+          }
+        ],
+        "modifiers": [],
+        "host": null,
+        "takeaway": "Modern v3 architecture powered by Ark UI primitives and semantic CSS token recipes.",
+        "caveats": [],
+        "confidence": "code-audit",
+        "reviewed": "2026-12"
       },
       "cardThumb": {
         "url": "/screenshots/chakra-ui/card-thumb.webp?v=0bf12517",
@@ -4961,30 +6103,96 @@
       "ratingOverall": 4.9,
       "rating": {
         "overall": 4.9,
+        "intrinsic": 4.9,
+        "areaPct": 94,
+        "rawAreaPct": 94,
         "tier": "solid",
         "kind": "component",
         "scores": {
           "completeness": 4.9,
           "modernity": 4.8,
-          "maintenance": 5
+          "maintenance": 5,
+          "architecture": 4.8,
+          "capabilities": 4.8,
+          "integration": 4.8,
+          "coverage": 4.9
         },
         "axes": [
           {
-            "key": "completeness",
-            "label": "Components & A11y",
-            "score": 4.9
+            "key": "architecture",
+            "label": "Architecture",
+            "score": 4.8,
+            "raw": 4.8,
+            "multiplier": 1,
+            "weight": 0.25,
+            "colorKey": "arch"
           },
           {
-            "key": "modernity",
-            "label": "Modern Architecture",
-            "score": 4.8
+            "key": "capabilities",
+            "label": "Accessibility & UX",
+            "score": 4.8,
+            "raw": 4.8,
+            "multiplier": 1,
+            "weight": 0.25,
+            "colorKey": "cap"
+          },
+          {
+            "key": "integration",
+            "label": "Theming & Escape",
+            "score": 4.8,
+            "raw": 4.8,
+            "multiplier": 1,
+            "weight": 0.15,
+            "colorKey": "int"
+          },
+          {
+            "key": "coverage",
+            "label": "Components",
+            "score": 4.9,
+            "raw": 4.9,
+            "multiplier": 1,
+            "weight": 0.2,
+            "colorKey": "cov"
           },
           {
             "key": "maintenance",
             "label": "Maintenance",
-            "score": 5
+            "score": 5,
+            "raw": 5,
+            "multiplier": 1,
+            "weight": 0.15,
+            "colorKey": "mnt"
           }
-        ]
+        ],
+        "capabilities": [
+          {
+            "key": "styling",
+            "label": "Styling",
+            "value": "css-tokens",
+            "display": "CSS tokens",
+            "status": "good"
+          },
+          {
+            "key": "ssr",
+            "label": "SSR",
+            "value": "first-class",
+            "display": "First-class",
+            "status": "good"
+          },
+          {
+            "key": "a11y",
+            "label": "A11y",
+            "value": "full-aria",
+            "display": "Full ARIA",
+            "status": "good"
+          }
+        ],
+        "modifiers": [],
+        "host": null,
+        "takeaway": "Zero-runtime CSS Modules + variables, extraordinary breadth, hooks, and active maintenance.",
+        "caveats": [],
+        "confidence": "hands-on",
+        "reviewed": "2026-12"
       },
       "cardThumb": {
         "url": "/screenshots/mantine/card-thumb.webp?v=53b366ed",
@@ -5164,33 +6372,109 @@
       "ecosystem": "web",
       "kind": "component",
       "publisherId": "ant-design",
-      "ratingOverall": 4.8,
+      "ratingOverall": 4.4,
       "rating": {
-        "overall": 4.8,
+        "overall": 4.4,
+        "intrinsic": 4.4,
+        "areaPct": 77,
+        "rawAreaPct": 85,
         "tier": "solid",
         "kind": "component",
         "scores": {
           "completeness": 5,
-          "modernity": 4.5,
-          "maintenance": 4.9
+          "modernity": 4.4,
+          "maintenance": 4.9,
+          "architecture": 4.4,
+          "capabilities": 3.5,
+          "integration": 4.3,
+          "coverage": 5
         },
         "axes": [
           {
-            "key": "completeness",
-            "label": "Components & A11y",
-            "score": 5
+            "key": "architecture",
+            "label": "Architecture",
+            "score": 4.4,
+            "raw": 4.4,
+            "multiplier": 1,
+            "weight": 0.25,
+            "colorKey": "arch"
           },
           {
-            "key": "modernity",
-            "label": "Modern Architecture",
-            "score": 4.5
+            "key": "capabilities",
+            "label": "Accessibility & UX",
+            "score": 3.5,
+            "raw": 4.5,
+            "multiplier": 0.78,
+            "weight": 0.25,
+            "colorKey": "cap"
+          },
+          {
+            "key": "integration",
+            "label": "Theming & Escape",
+            "score": 4.3,
+            "raw": 4.3,
+            "multiplier": 1,
+            "weight": 0.15,
+            "colorKey": "int"
+          },
+          {
+            "key": "coverage",
+            "label": "Components",
+            "score": 5,
+            "raw": 5,
+            "multiplier": 1,
+            "weight": 0.2,
+            "colorKey": "cov"
           },
           {
             "key": "maintenance",
             "label": "Maintenance",
-            "score": 4.9
+            "score": 4.9,
+            "raw": 4.9,
+            "multiplier": 1,
+            "weight": 0.15,
+            "colorKey": "mnt"
           }
-        ]
+        ],
+        "capabilities": [
+          {
+            "key": "styling",
+            "label": "Styling",
+            "value": "css-tokens",
+            "display": "CSS tokens",
+            "status": "good"
+          },
+          {
+            "key": "ssr",
+            "label": "SSR",
+            "value": "first-class",
+            "display": "First-class",
+            "status": "good"
+          },
+          {
+            "key": "a11y",
+            "label": "A11y",
+            "value": "partial",
+            "display": "Partial",
+            "status": "warn"
+          }
+        ],
+        "modifiers": [
+          {
+            "trait": "A11y",
+            "value": "Partial",
+            "axis": "capabilities",
+            "factor": 0.78,
+            "reason": "Incomplete ARIA semantics or keyboard navigation"
+          }
+        ],
+        "host": null,
+        "takeaway": "Unmatched enterprise data-entry and table breadth with mature token theming.",
+        "caveats": [
+          "Some complex widgets carry partial ARIA edge cases compared with headless-first peers."
+        ],
+        "confidence": "registry-review",
+        "reviewed": "2026-12"
       },
       "cardThumb": {
         "url": "/screenshots/antd/card-thumb.webp?v=37990125",
@@ -5379,30 +6663,96 @@
       "ratingOverall": 4.9,
       "rating": {
         "overall": 4.9,
+        "intrinsic": 4.9,
+        "areaPct": 96,
+        "rawAreaPct": 96,
         "tier": "solid",
         "kind": "component",
         "scores": {
-          "completeness": 4.9,
+          "completeness": 4.8,
           "modernity": 4.9,
-          "maintenance": 4.9
+          "maintenance": 4.9,
+          "architecture": 4.9,
+          "capabilities": 5,
+          "integration": 4.9,
+          "coverage": 4.8
         },
         "axes": [
           {
-            "key": "completeness",
-            "label": "Components & A11y",
-            "score": 4.9
+            "key": "architecture",
+            "label": "Architecture",
+            "score": 4.9,
+            "raw": 4.9,
+            "multiplier": 1,
+            "weight": 0.25,
+            "colorKey": "arch"
           },
           {
-            "key": "modernity",
-            "label": "Modern Architecture",
-            "score": 4.9
+            "key": "capabilities",
+            "label": "Accessibility & UX",
+            "score": 5,
+            "raw": 5,
+            "multiplier": 1,
+            "weight": 0.25,
+            "colorKey": "cap"
+          },
+          {
+            "key": "integration",
+            "label": "Theming & Escape",
+            "score": 4.9,
+            "raw": 4.9,
+            "multiplier": 1,
+            "weight": 0.15,
+            "colorKey": "int"
+          },
+          {
+            "key": "coverage",
+            "label": "Components",
+            "score": 4.8,
+            "raw": 4.8,
+            "multiplier": 1,
+            "weight": 0.2,
+            "colorKey": "cov"
           },
           {
             "key": "maintenance",
             "label": "Maintenance",
-            "score": 4.9
+            "score": 4.9,
+            "raw": 4.9,
+            "multiplier": 1,
+            "weight": 0.15,
+            "colorKey": "mnt"
           }
-        ]
+        ],
+        "capabilities": [
+          {
+            "key": "styling",
+            "label": "Styling",
+            "value": "headless",
+            "display": "Headless",
+            "status": "good"
+          },
+          {
+            "key": "ssr",
+            "label": "SSR",
+            "value": "first-class",
+            "display": "First-class",
+            "status": "good"
+          },
+          {
+            "key": "a11y",
+            "label": "A11y",
+            "value": "full-aria",
+            "display": "Full ARIA",
+            "status": "good"
+          }
+        ],
+        "modifiers": [],
+        "host": null,
+        "takeaway": "Gold-standard accessibility, i18n, and pointer/keyboard behavior in composable headless React.",
+        "caveats": [],
+        "confidence": "code-audit",
+        "reviewed": "2026-12"
       },
       "cardThumb": {
         "url": "/screenshots/react-aria-components/card-thumb.webp?v=547db59f",
@@ -5586,30 +6936,96 @@
       "ratingOverall": 4.7,
       "rating": {
         "overall": 4.7,
-        "tier": "rising",
+        "intrinsic": 4.7,
+        "areaPct": 88,
+        "rawAreaPct": 88,
+        "tier": "solid",
         "kind": "component",
         "scores": {
           "completeness": 4.5,
           "modernity": 4.8,
-          "maintenance": 4.8
+          "maintenance": 4.8,
+          "architecture": 4.8,
+          "capabilities": 4.6,
+          "integration": 4.7,
+          "coverage": 4.5
         },
         "axes": [
           {
-            "key": "completeness",
-            "label": "Components & A11y",
-            "score": 4.5
+            "key": "architecture",
+            "label": "Architecture",
+            "score": 4.8,
+            "raw": 4.8,
+            "multiplier": 1,
+            "weight": 0.25,
+            "colorKey": "arch"
           },
           {
-            "key": "modernity",
-            "label": "Modern Architecture",
-            "score": 4.8
+            "key": "capabilities",
+            "label": "Accessibility & UX",
+            "score": 4.6,
+            "raw": 4.6,
+            "multiplier": 1,
+            "weight": 0.25,
+            "colorKey": "cap"
+          },
+          {
+            "key": "integration",
+            "label": "Theming & Escape",
+            "score": 4.7,
+            "raw": 4.7,
+            "multiplier": 1,
+            "weight": 0.15,
+            "colorKey": "int"
+          },
+          {
+            "key": "coverage",
+            "label": "Components",
+            "score": 4.5,
+            "raw": 4.5,
+            "multiplier": 1,
+            "weight": 0.2,
+            "colorKey": "cov"
           },
           {
             "key": "maintenance",
             "label": "Maintenance",
-            "score": 4.8
+            "score": 4.8,
+            "raw": 4.8,
+            "multiplier": 1,
+            "weight": 0.15,
+            "colorKey": "mnt"
           }
-        ]
+        ],
+        "capabilities": [
+          {
+            "key": "styling",
+            "label": "Styling",
+            "value": "css-tokens",
+            "display": "CSS tokens",
+            "status": "good"
+          },
+          {
+            "key": "ssr",
+            "label": "SSR",
+            "value": "first-class",
+            "display": "First-class",
+            "status": "good"
+          },
+          {
+            "key": "a11y",
+            "label": "A11y",
+            "value": "full-aria",
+            "display": "Full ARIA",
+            "status": "good"
+          }
+        ],
+        "modifiers": [],
+        "host": null,
+        "takeaway": "Clean shadcn-inspired Flutter widget kit built around explicit design tokens and overrides.",
+        "caveats": [],
+        "confidence": "code-audit",
+        "reviewed": "2026-12"
       },
       "cardThumb": {
         "url": "/screenshots/shadcn-ui-flutter/card-thumb.webp?v=aa4ea2a4",
@@ -5793,30 +7209,96 @@
       "ratingOverall": 4.5,
       "rating": {
         "overall": 4.5,
+        "intrinsic": 4.5,
+        "areaPct": 81,
+        "rawAreaPct": 81,
         "tier": "solid",
         "kind": "component",
         "scores": {
           "completeness": 4.6,
           "modernity": 4.4,
-          "maintenance": 4.6
+          "maintenance": 4.6,
+          "architecture": 4.4,
+          "capabilities": 4.4,
+          "integration": 4.5,
+          "coverage": 4.6
         },
         "axes": [
           {
-            "key": "completeness",
-            "label": "Components & A11y",
-            "score": 4.6
+            "key": "architecture",
+            "label": "Architecture",
+            "score": 4.4,
+            "raw": 4.4,
+            "multiplier": 1,
+            "weight": 0.25,
+            "colorKey": "arch"
           },
           {
-            "key": "modernity",
-            "label": "Modern Architecture",
-            "score": 4.4
+            "key": "capabilities",
+            "label": "Accessibility & UX",
+            "score": 4.4,
+            "raw": 4.4,
+            "multiplier": 1,
+            "weight": 0.25,
+            "colorKey": "cap"
+          },
+          {
+            "key": "integration",
+            "label": "Theming & Escape",
+            "score": 4.5,
+            "raw": 4.5,
+            "multiplier": 1,
+            "weight": 0.15,
+            "colorKey": "int"
+          },
+          {
+            "key": "coverage",
+            "label": "Components",
+            "score": 4.6,
+            "raw": 4.6,
+            "multiplier": 1,
+            "weight": 0.2,
+            "colorKey": "cov"
           },
           {
             "key": "maintenance",
             "label": "Maintenance",
-            "score": 4.6
+            "score": 4.6,
+            "raw": 4.6,
+            "multiplier": 1,
+            "weight": 0.15,
+            "colorKey": "mnt"
           }
-        ]
+        ],
+        "capabilities": [
+          {
+            "key": "styling",
+            "label": "Styling",
+            "value": "css-tokens",
+            "display": "CSS tokens",
+            "status": "good"
+          },
+          {
+            "key": "ssr",
+            "label": "SSR",
+            "value": "first-class",
+            "display": "First-class",
+            "status": "good"
+          },
+          {
+            "key": "a11y",
+            "label": "A11y",
+            "value": "full-aria",
+            "display": "Full ARIA",
+            "status": "good"
+          }
+        ],
+        "modifiers": [],
+        "host": null,
+        "takeaway": "Comprehensive Windows Fluent Design implementation for desktop-focused Flutter apps.",
+        "caveats": [],
+        "confidence": "code-audit",
+        "reviewed": "2026-12"
       },
       "cardThumb": {
         "url": "/screenshots/fluent-ui-flutter/card-thumb.webp?v=f76a5bec",
@@ -5998,33 +7480,107 @@
       "ecosystem": "flutter",
       "kind": "component",
       "publisherId": "macosui",
-      "ratingOverall": 3.8,
+      "ratingOverall": 3.7,
       "rating": {
-        "overall": 3.8,
-        "tier": null,
+        "overall": 3.7,
+        "intrinsic": 3.7,
+        "areaPct": 53,
+        "rawAreaPct": 60,
+        "tier": "niche",
         "kind": "component",
         "scores": {
           "completeness": 4.1,
           "modernity": 3.9,
-          "maintenance": 3.4
+          "maintenance": 3.4,
+          "architecture": 3.9,
+          "capabilities": 3.1,
+          "integration": 3.9,
+          "coverage": 4.1
         },
         "axes": [
           {
-            "key": "completeness",
-            "label": "Components & A11y",
-            "score": 4.1
+            "key": "architecture",
+            "label": "Architecture",
+            "score": 3.9,
+            "raw": 3.9,
+            "multiplier": 1,
+            "weight": 0.25,
+            "colorKey": "arch"
           },
           {
-            "key": "modernity",
-            "label": "Modern Architecture",
-            "score": 3.9
+            "key": "capabilities",
+            "label": "Accessibility & UX",
+            "score": 3.1,
+            "raw": 4,
+            "multiplier": 0.78,
+            "weight": 0.25,
+            "colorKey": "cap"
+          },
+          {
+            "key": "integration",
+            "label": "Theming & Escape",
+            "score": 3.9,
+            "raw": 3.9,
+            "multiplier": 1,
+            "weight": 0.15,
+            "colorKey": "int"
+          },
+          {
+            "key": "coverage",
+            "label": "Components",
+            "score": 4.1,
+            "raw": 4.1,
+            "multiplier": 1,
+            "weight": 0.2,
+            "colorKey": "cov"
           },
           {
             "key": "maintenance",
             "label": "Maintenance",
-            "score": 3.4
+            "score": 3.4,
+            "raw": 3.4,
+            "multiplier": 1,
+            "weight": 0.15,
+            "colorKey": "mnt"
           }
-        ]
+        ],
+        "capabilities": [
+          {
+            "key": "styling",
+            "label": "Styling",
+            "value": "css-tokens",
+            "display": "CSS tokens",
+            "status": "good"
+          },
+          {
+            "key": "ssr",
+            "label": "SSR",
+            "value": "first-class",
+            "display": "First-class",
+            "status": "good"
+          },
+          {
+            "key": "a11y",
+            "label": "A11y",
+            "value": "partial",
+            "display": "Partial",
+            "status": "warn"
+          }
+        ],
+        "modifiers": [
+          {
+            "trait": "A11y",
+            "value": "Partial",
+            "axis": "capabilities",
+            "factor": 0.78,
+            "reason": "Incomplete ARIA semantics or keyboard navigation"
+          }
+        ],
+        "host": null,
+        "takeaway": "Focused macOS-native visual fidelity for Flutter desktop; moderate update velocity.",
+        "caveats": [],
+        "confidence": "registry-review",
+        "reviewed": "2026-12"
       },
       "cardThumb": {
         "url": "/screenshots/macos-ui/card-thumb.webp?v=ea3d6d05",
@@ -6208,30 +7764,96 @@
       "ratingOverall": 4.6,
       "rating": {
         "overall": 4.6,
-        "tier": "rising",
+        "intrinsic": 4.6,
+        "areaPct": 86,
+        "rawAreaPct": 86,
+        "tier": "solid",
         "kind": "component",
         "scores": {
           "completeness": 4.3,
           "modernity": 4.8,
-          "maintenance": 4.8
+          "maintenance": 4.8,
+          "architecture": 4.8,
+          "capabilities": 4.6,
+          "integration": 4.7,
+          "coverage": 4.3
         },
         "axes": [
           {
-            "key": "completeness",
-            "label": "Components & A11y",
-            "score": 4.3
+            "key": "architecture",
+            "label": "Architecture",
+            "score": 4.8,
+            "raw": 4.8,
+            "multiplier": 1,
+            "weight": 0.25,
+            "colorKey": "arch"
           },
           {
-            "key": "modernity",
-            "label": "Modern Architecture",
-            "score": 4.8
+            "key": "capabilities",
+            "label": "Accessibility & UX",
+            "score": 4.6,
+            "raw": 4.6,
+            "multiplier": 1,
+            "weight": 0.25,
+            "colorKey": "cap"
+          },
+          {
+            "key": "integration",
+            "label": "Theming & Escape",
+            "score": 4.7,
+            "raw": 4.7,
+            "multiplier": 1,
+            "weight": 0.15,
+            "colorKey": "int"
+          },
+          {
+            "key": "coverage",
+            "label": "Components",
+            "score": 4.3,
+            "raw": 4.3,
+            "multiplier": 1,
+            "weight": 0.2,
+            "colorKey": "cov"
           },
           {
             "key": "maintenance",
             "label": "Maintenance",
-            "score": 4.8
+            "score": 4.8,
+            "raw": 4.8,
+            "multiplier": 1,
+            "weight": 0.15,
+            "colorKey": "mnt"
           }
-        ]
+        ],
+        "capabilities": [
+          {
+            "key": "styling",
+            "label": "Styling",
+            "value": "css-tokens",
+            "display": "CSS tokens",
+            "status": "good"
+          },
+          {
+            "key": "ssr",
+            "label": "SSR",
+            "value": "first-class",
+            "display": "First-class",
+            "status": "good"
+          },
+          {
+            "key": "a11y",
+            "label": "A11y",
+            "value": "full-aria",
+            "display": "Full ARIA",
+            "status": "good"
+          }
+        ],
+        "modifiers": [],
+        "host": null,
+        "takeaway": "Minimalist, cleanly architected Flutter design system with cohesive touch and desktop aesthetics.",
+        "caveats": [],
+        "confidence": "registry-review",
+        "reviewed": "2026-12"
       },
       "cardThumb": {
         "url": "/screenshots/forui/card-thumb.webp?v=181aef78",
@@ -6412,33 +8034,116 @@
       "ecosystem": "flutter",
       "kind": "component",
       "publisherId": "ionicfirebaseapp",
-      "ratingOverall": 3.7,
+      "ratingOverall": 3.2,
       "rating": {
-        "overall": 3.7,
+        "overall": 3.2,
+        "intrinsic": 3.2,
+        "areaPct": 40,
+        "rawAreaPct": 49,
         "tier": null,
         "kind": "component",
         "scores": {
           "completeness": 4.2,
-          "modernity": 3.4,
-          "maintenance": 3.5
+          "modernity": 3.3,
+          "maintenance": 3.5,
+          "architecture": 3.3,
+          "capabilities": 2.7,
+          "integration": 2.3,
+          "coverage": 4.2
         },
         "axes": [
           {
-            "key": "completeness",
-            "label": "Components & A11y",
-            "score": 4.2
+            "key": "architecture",
+            "label": "Architecture",
+            "score": 3.3,
+            "raw": 3.3,
+            "multiplier": 1,
+            "weight": 0.25,
+            "colorKey": "arch"
           },
           {
-            "key": "modernity",
-            "label": "Modern Architecture",
-            "score": 3.4
+            "key": "capabilities",
+            "label": "Accessibility & UX",
+            "score": 2.7,
+            "raw": 3.4,
+            "multiplier": 0.78,
+            "weight": 0.25,
+            "colorKey": "cap"
+          },
+          {
+            "key": "integration",
+            "label": "Theming & Escape",
+            "score": 2.3,
+            "raw": 3.2,
+            "multiplier": 0.72,
+            "weight": 0.15,
+            "colorKey": "int"
+          },
+          {
+            "key": "coverage",
+            "label": "Components",
+            "score": 4.2,
+            "raw": 4.2,
+            "multiplier": 1,
+            "weight": 0.2,
+            "colorKey": "cov"
           },
           {
             "key": "maintenance",
             "label": "Maintenance",
-            "score": 3.5
+            "score": 3.5,
+            "raw": 3.5,
+            "multiplier": 1,
+            "weight": 0.15,
+            "colorKey": "mnt"
           }
-        ]
+        ],
+        "capabilities": [
+          {
+            "key": "styling",
+            "label": "Styling",
+            "value": "rigid",
+            "display": "Rigid theme",
+            "status": "bad"
+          },
+          {
+            "key": "ssr",
+            "label": "SSR",
+            "value": "first-class",
+            "display": "First-class",
+            "status": "good"
+          },
+          {
+            "key": "a11y",
+            "label": "A11y",
+            "value": "partial",
+            "display": "Partial",
+            "status": "warn"
+          }
+        ],
+        "modifiers": [
+          {
+            "trait": "Styling",
+            "value": "Rigid theme",
+            "axis": "integration",
+            "factor": 0.72,
+            "reason": "Limited styling escape hatches require overrides"
+          },
+          {
+            "trait": "A11y",
+            "value": "Partial",
+            "axis": "capabilities",
+            "factor": 0.78,
+            "reason": "Incomplete ARIA semantics or keyboard navigation"
+          }
+        ],
+        "host": null,
+        "takeaway": "Large grab-bag of pre-styled widgets, but rigid styling and dated Material defaults.",
+        "caveats": [
+          "Customization requires overriding widget internals instead of clean design tokens."
+        ],
+        "confidence": "registry-review",
+        "reviewed": "2026-12"
       },
       "cardThumb": {
         "url": "/screenshots/getwidget/card-thumb.webp?v=23cdadc1",
@@ -6627,35 +8332,108 @@
       "id": "yaru",
       "name": "Yaru",
       "ecosystem": "flutter",
-      "kind": "component",
+      "kind": "theme",
       "publisherId": "ubuntu",
-      "ratingOverall": 4.6,
+      "ratingOverall": 4.3,
       "rating": {
-        "overall": 4.6,
+        "overall": 4.3,
+        "intrinsic": 4.6,
+        "areaPct": 86,
+        "rawAreaPct": 86,
         "tier": "solid",
-        "kind": "component",
+        "kind": "theme",
         "scores": {
-          "completeness": 4.6,
-          "modernity": 4.5,
-          "maintenance": 4.6
+          "completeness": 4.7,
+          "modernity": 4.6,
+          "maintenance": 4.6,
+          "architecture": 4.6,
+          "capabilities": 4.6,
+          "integration": 4.7,
+          "coverage": 4.7
         },
         "axes": [
           {
-            "key": "completeness",
-            "label": "Components & A11y",
-            "score": 4.6
+            "key": "architecture",
+            "label": "Token System",
+            "score": 4.6,
+            "raw": 4.6,
+            "multiplier": 1,
+            "weight": 0.25,
+            "colorKey": "arch"
           },
           {
-            "key": "modernity",
-            "label": "Modern Architecture",
-            "score": 4.5
+            "key": "capabilities",
+            "label": "Visual Craft",
+            "score": 4.6,
+            "raw": 4.6,
+            "multiplier": 1,
+            "weight": 0.25,
+            "colorKey": "cap"
+          },
+          {
+            "key": "integration",
+            "label": "Host Coverage",
+            "score": 4.7,
+            "raw": 4.7,
+            "multiplier": 1,
+            "weight": 0.2,
+            "colorKey": "int"
+          },
+          {
+            "key": "coverage",
+            "label": "Modes & Density",
+            "score": 4.7,
+            "raw": 4.7,
+            "multiplier": 1,
+            "weight": 0.15,
+            "colorKey": "cov"
           },
           {
             "key": "maintenance",
-            "label": "Maintenance",
-            "score": 4.6
+            "label": "Sync & Maintenance",
+            "score": 4.6,
+            "raw": 4.6,
+            "multiplier": 1,
+            "weight": 0.15,
+            "colorKey": "mnt"
           }
-        ]
+        ],
+        "capabilities": [
+          {
+            "key": "tokens",
+            "label": "Tokens",
+            "value": "semantic",
+            "display": "Semantic",
+            "status": "good"
+          },
+          {
+            "key": "modes",
+            "label": "Modes",
+            "value": "light+dark+hc",
+            "display": "Light + Dark + HC",
+            "status": "good"
+          },
+          {
+            "key": "contrast",
+            "label": "Contrast",
+            "value": "wcag-aa",
+            "display": "WCAG AA",
+            "status": "good"
+          }
+        ],
+        "modifiers": [],
+        "host": {
+          "id": "flutter-engine",
+          "name": "Flutter Engine",
+          "overall": 4.6,
+          "tier": null,
+          "factor": 0.939,
+          "inCatalog": false
+        },
+        "takeaway": "Official Ubuntu desktop theme and control pack on Flutter with complete light, dark, and high-contrast support.",
+        "caveats": [],
+        "confidence": "code-audit",
+        "reviewed": "2026-12"
       },
       "cardThumb": {
         "url": "/screenshots/yaru/card-thumb.webp?v=611ef506",
@@ -6837,33 +8615,130 @@
       "ecosystem": "qt",
       "kind": "gui-engine",
       "publisherId": "zhuzichu520",
-      "ratingOverall": 3.4,
+      "ratingOverall": 3.6,
       "rating": {
-        "overall": 3.4,
-        "tier": null,
+        "overall": 3.6,
+        "intrinsic": 3.6,
+        "areaPct": 52,
+        "rawAreaPct": 55,
+        "tier": "caution",
         "kind": "gui-engine",
         "scores": {
           "completeness": 4.1,
-          "modernity": 3.6,
-          "maintenance": 2.6
+          "modernity": 3.8,
+          "maintenance": 2.6,
+          "architecture": 3.8,
+          "capabilities": 4.1,
+          "integration": 3.4,
+          "coverage": 4.1
         },
         "axes": [
           {
-            "key": "completeness",
-            "label": "Toolkit & Widgets",
-            "score": 4.1
+            "key": "architecture",
+            "label": "Architecture",
+            "score": 3.8,
+            "raw": 3.8,
+            "multiplier": 1,
+            "weight": 0.25,
+            "colorKey": "arch"
           },
           {
-            "key": "modernity",
-            "label": "Rendering & API",
-            "score": 3.6
+            "key": "capabilities",
+            "label": "Graphics & Rendering",
+            "score": 4.1,
+            "raw": 4.1,
+            "multiplier": 1,
+            "weight": 0.25,
+            "colorKey": "cap"
+          },
+          {
+            "key": "integration",
+            "label": "OS & Embedding",
+            "score": 3.4,
+            "raw": 3.9,
+            "multiplier": 0.88,
+            "weight": 0.2,
+            "colorKey": "int"
+          },
+          {
+            "key": "coverage",
+            "label": "Widgets & Toolkit",
+            "score": 4.1,
+            "raw": 4.1,
+            "multiplier": 1,
+            "weight": 0.15,
+            "colorKey": "cov"
           },
           {
             "key": "maintenance",
             "label": "Maintenance",
-            "score": 2.6
+            "score": 2.6,
+            "raw": 2.6,
+            "multiplier": 1,
+            "weight": 0.15,
+            "colorKey": "mnt"
           }
-        ]
+        ],
+        "capabilities": [
+          {
+            "key": "vectors",
+            "label": "Vectors",
+            "value": "gpu-vector",
+            "display": "GPU vector",
+            "status": "good"
+          },
+          {
+            "key": "chrome",
+            "label": "Chrome",
+            "value": "native-csd",
+            "display": "Native CSD/DWM",
+            "status": "good"
+          },
+          {
+            "key": "webview",
+            "label": "WebView",
+            "value": "native-host",
+            "display": "Native host",
+            "status": "good"
+          },
+          {
+            "key": "hidpi",
+            "label": "HiDPI",
+            "value": "per-monitor",
+            "display": "Per-monitor",
+            "status": "good"
+          },
+          {
+            "key": "theming",
+            "label": "Theming",
+            "value": "tokens",
+            "display": "Design tokens",
+            "status": "good"
+          },
+          {
+            "key": "a11y",
+            "label": "A11y",
+            "value": "partial",
+            "display": "Partial",
+            "status": "mid"
+          }
+        ],
+        "modifiers": [
+          {
+            "trait": "A11y",
+            "value": "Partial",
+            "axis": "integration",
+            "factor": 0.88,
+            "reason": "Incomplete OS accessibility tree coverage"
+          }
+        ],
+        "host": null,
+        "takeaway": "Polished Fluent controls on Qt Quick, but maintenance activity has stalled.",
+        "caveats": [
+          "Check fork/maintenance status before committing to a long-lived product."
+        ],
+        "confidence": "registry-review",
+        "reviewed": "2026-12"
       },
       "cardThumb": {
         "url": "/screenshots/fluentui-qml/card-thumb.webp?v=79bfcbd3",
@@ -7040,30 +8915,117 @@
       "ratingOverall": 4.7,
       "rating": {
         "overall": 4.7,
+        "intrinsic": 4.7,
+        "areaPct": 87,
+        "rawAreaPct": 87,
         "tier": "solid",
         "kind": "gui-engine",
         "scores": {
           "completeness": 4.8,
           "modernity": 4.5,
-          "maintenance": 4.9
+          "maintenance": 4.9,
+          "architecture": 4.5,
+          "capabilities": 4.6,
+          "integration": 4.6,
+          "coverage": 4.8
         },
         "axes": [
           {
-            "key": "completeness",
-            "label": "Toolkit & Widgets",
-            "score": 4.8
+            "key": "architecture",
+            "label": "Architecture",
+            "score": 4.5,
+            "raw": 4.5,
+            "multiplier": 1,
+            "weight": 0.25,
+            "colorKey": "arch"
           },
           {
-            "key": "modernity",
-            "label": "Rendering & API",
-            "score": 4.5
+            "key": "capabilities",
+            "label": "Graphics & Rendering",
+            "score": 4.6,
+            "raw": 4.6,
+            "multiplier": 1,
+            "weight": 0.25,
+            "colorKey": "cap"
+          },
+          {
+            "key": "integration",
+            "label": "OS & Embedding",
+            "score": 4.6,
+            "raw": 4.6,
+            "multiplier": 1,
+            "weight": 0.2,
+            "colorKey": "int"
+          },
+          {
+            "key": "coverage",
+            "label": "Widgets & Toolkit",
+            "score": 4.8,
+            "raw": 4.8,
+            "multiplier": 1,
+            "weight": 0.15,
+            "colorKey": "cov"
           },
           {
             "key": "maintenance",
             "label": "Maintenance",
-            "score": 4.9
+            "score": 4.9,
+            "raw": 4.9,
+            "multiplier": 1,
+            "weight": 0.15,
+            "colorKey": "mnt"
           }
-        ]
+        ],
+        "capabilities": [
+          {
+            "key": "vectors",
+            "label": "Vectors",
+            "value": "gpu-vector",
+            "display": "GPU vector",
+            "status": "good"
+          },
+          {
+            "key": "chrome",
+            "label": "Chrome",
+            "value": "native-csd",
+            "display": "Native CSD/DWM",
+            "status": "good"
+          },
+          {
+            "key": "webview",
+            "label": "WebView",
+            "value": "native-host",
+            "display": "Native host",
+            "status": "good"
+          },
+          {
+            "key": "hidpi",
+            "label": "HiDPI",
+            "value": "per-monitor",
+            "display": "Per-monitor",
+            "status": "good"
+          },
+          {
+            "key": "theming",
+            "label": "Theming",
+            "value": "tokens",
+            "display": "Design tokens",
+            "status": "good"
+          },
+          {
+            "key": "a11y",
+            "label": "A11y",
+            "value": "native-tree",
+            "display": "Native tree",
+            "status": "good"
+          }
+        ],
+        "modifiers": [],
+        "host": null,
+        "takeaway": "Mature convergent desktop/mobile framework on Qt Quick SceneGraph backed by KDE.",
+        "caveats": [],
+        "confidence": "code-audit",
+        "reviewed": "2026-12"
       },
       "cardThumb": {
         "url": "/screenshots/kirigami/card-thumb.webp?v=d9018b5d",
@@ -7233,33 +9195,165 @@
       "ecosystem": "qt",
       "kind": "gui-engine",
       "publisherId": "lirios",
-      "ratingOverall": 2.9,
+      "ratingOverall": 2.5,
       "rating": {
-        "overall": 2.9,
-        "tier": null,
+        "overall": 2.5,
+        "intrinsic": 2.5,
+        "areaPct": 25,
+        "rawAreaPct": 40,
+        "tier": "caution",
         "kind": "gui-engine",
         "scores": {
           "completeness": 3.7,
-          "modernity": 3,
-          "maintenance": 2.1
+          "modernity": 3.1,
+          "maintenance": 2.1,
+          "architecture": 3.1,
+          "capabilities": 2.4,
+          "integration": 1.7,
+          "coverage": 3.7
         },
         "axes": [
           {
-            "key": "completeness",
-            "label": "Toolkit & Widgets",
-            "score": 3.7
+            "key": "architecture",
+            "label": "Architecture",
+            "score": 3.1,
+            "raw": 3.3,
+            "multiplier": 0.95,
+            "weight": 0.25,
+            "colorKey": "arch"
           },
           {
-            "key": "modernity",
-            "label": "Rendering & API",
-            "score": 3
+            "key": "capabilities",
+            "label": "Graphics & Rendering",
+            "score": 2.4,
+            "raw": 3.5,
+            "multiplier": 0.7,
+            "weight": 0.25,
+            "colorKey": "cap"
+          },
+          {
+            "key": "integration",
+            "label": "OS & Embedding",
+            "score": 1.7,
+            "raw": 3.2,
+            "multiplier": 0.52,
+            "weight": 0.2,
+            "colorKey": "int"
+          },
+          {
+            "key": "coverage",
+            "label": "Widgets & Toolkit",
+            "score": 3.7,
+            "raw": 3.7,
+            "multiplier": 1,
+            "weight": 0.15,
+            "colorKey": "cov"
           },
           {
             "key": "maintenance",
             "label": "Maintenance",
-            "score": 2.1
+            "score": 2.1,
+            "raw": 2.1,
+            "multiplier": 1,
+            "weight": 0.15,
+            "colorKey": "mnt"
           }
-        ]
+        ],
+        "capabilities": [
+          {
+            "key": "vectors",
+            "label": "Vectors",
+            "value": "gpu-basic",
+            "display": "Basic GPU",
+            "status": "mid"
+          },
+          {
+            "key": "chrome",
+            "label": "Chrome",
+            "value": "os-only",
+            "display": "OS frame only",
+            "status": "warn"
+          },
+          {
+            "key": "webview",
+            "label": "WebView",
+            "value": "none",
+            "display": "No WebView host",
+            "status": "warn"
+          },
+          {
+            "key": "hidpi",
+            "label": "HiDPI",
+            "value": "basic",
+            "display": "Basic scaling",
+            "status": "mid"
+          },
+          {
+            "key": "theming",
+            "label": "Theming",
+            "value": "css-like",
+            "display": "CSS-like",
+            "status": "good"
+          },
+          {
+            "key": "a11y",
+            "label": "A11y",
+            "value": "partial",
+            "display": "Partial",
+            "status": "mid"
+          }
+        ],
+        "modifiers": [
+          {
+            "trait": "Vectors",
+            "value": "Basic GPU",
+            "axis": "capabilities",
+            "factor": 0.82,
+            "reason": "Basic GPU primitives lack full vector scene pipeline"
+          },
+          {
+            "trait": "Chrome",
+            "value": "OS frame only",
+            "axis": "integration",
+            "factor": 0.76,
+            "reason": "No custom caption-drag/snap/CSD window chrome path"
+          },
+          {
+            "trait": "WebView",
+            "value": "No WebView host",
+            "axis": "integration",
+            "factor": 0.78,
+            "reason": "Cannot embed native WebView or external child surfaces"
+          },
+          {
+            "trait": "HiDPI",
+            "value": "Basic scaling",
+            "axis": "capabilities",
+            "factor": 0.85,
+            "reason": "Limited multi-monitor DPI scaling and glyph sharpness"
+          },
+          {
+            "trait": "Theming",
+            "value": "CSS-like",
+            "axis": "architecture",
+            "factor": 0.95,
+            "reason": "Stylesheet theming adds minor coupling vs pure tokens"
+          },
+          {
+            "trait": "A11y",
+            "value": "Partial",
+            "axis": "integration",
+            "factor": 0.88,
+            "reason": "Incomplete OS accessibility tree coverage"
+          }
+        ],
+        "host": null,
+        "takeaway": "Older Material QML library with stalled maintenance and superseded Qt Quick patterns.",
+        "caveats": [
+          "Very low maintenance velocity; prefer Kirigami or native Qt Quick Controls."
+        ],
+        "confidence": "registry-review",
+        "reviewed": "2026-12"
       },
       "cardThumb": {
         "url": "/screenshots/lirios-fluid/card-thumb.webp?v=025eb4ee",
@@ -7417,33 +9511,142 @@
       "ecosystem": "qt",
       "kind": "gui-engine",
       "publisherId": "olivierldff",
-      "ratingOverall": 4,
+      "ratingOverall": 3.7,
       "rating": {
-        "overall": 4,
-        "tier": null,
+        "overall": 3.7,
+        "intrinsic": 3.7,
+        "areaPct": 55,
+        "rawAreaPct": 65,
+        "tier": "niche",
         "kind": "gui-engine",
         "scores": {
           "completeness": 4,
-          "modernity": 3.9,
-          "maintenance": 4.1
+          "modernity": 3.8,
+          "maintenance": 4.1,
+          "architecture": 3.8,
+          "capabilities": 4.2,
+          "integration": 2.6,
+          "coverage": 4
         },
         "axes": [
           {
-            "key": "completeness",
-            "label": "Toolkit & Widgets",
-            "score": 4
+            "key": "architecture",
+            "label": "Architecture",
+            "score": 3.8,
+            "raw": 4,
+            "multiplier": 0.95,
+            "weight": 0.25,
+            "colorKey": "arch"
           },
           {
-            "key": "modernity",
-            "label": "Rendering & API",
-            "score": 3.9
+            "key": "capabilities",
+            "label": "Graphics & Rendering",
+            "score": 4.2,
+            "raw": 4.2,
+            "multiplier": 1,
+            "weight": 0.25,
+            "colorKey": "cap"
+          },
+          {
+            "key": "integration",
+            "label": "OS & Embedding",
+            "score": 2.6,
+            "raw": 3.9,
+            "multiplier": 0.67,
+            "weight": 0.2,
+            "colorKey": "int"
+          },
+          {
+            "key": "coverage",
+            "label": "Widgets & Toolkit",
+            "score": 4,
+            "raw": 4,
+            "multiplier": 1,
+            "weight": 0.15,
+            "colorKey": "cov"
           },
           {
             "key": "maintenance",
             "label": "Maintenance",
-            "score": 4.1
+            "score": 4.1,
+            "raw": 4.1,
+            "multiplier": 1,
+            "weight": 0.15,
+            "colorKey": "mnt"
           }
-        ]
+        ],
+        "capabilities": [
+          {
+            "key": "vectors",
+            "label": "Vectors",
+            "value": "gpu-vector",
+            "display": "GPU vector",
+            "status": "good"
+          },
+          {
+            "key": "chrome",
+            "label": "Chrome",
+            "value": "os-only",
+            "display": "OS frame only",
+            "status": "warn"
+          },
+          {
+            "key": "webview",
+            "label": "WebView",
+            "value": "native-host",
+            "display": "Native host",
+            "status": "good"
+          },
+          {
+            "key": "hidpi",
+            "label": "HiDPI",
+            "value": "per-monitor",
+            "display": "Per-monitor",
+            "status": "good"
+          },
+          {
+            "key": "theming",
+            "label": "Theming",
+            "value": "css-like",
+            "display": "CSS-like",
+            "status": "good"
+          },
+          {
+            "key": "a11y",
+            "label": "A11y",
+            "value": "partial",
+            "display": "Partial",
+            "status": "mid"
+          }
+        ],
+        "modifiers": [
+          {
+            "trait": "Chrome",
+            "value": "OS frame only",
+            "axis": "integration",
+            "factor": 0.76,
+            "reason": "No custom caption-drag/snap/CSD window chrome path"
+          },
+          {
+            "trait": "Theming",
+            "value": "CSS-like",
+            "axis": "architecture",
+            "factor": 0.95,
+            "reason": "Stylesheet theming adds minor coupling vs pure tokens"
+          },
+          {
+            "trait": "A11y",
+            "value": "Partial",
+            "axis": "integration",
+            "factor": 0.88,
+            "reason": "Incomplete OS accessibility tree coverage"
+          }
+        ],
+        "host": null,
+        "takeaway": "Well-documented Material components on Qt Quick SceneGraph with active steady upkeep.",
+        "caveats": [],
+        "confidence": "registry-review",
+        "reviewed": "2026-12"
       },
       "cardThumb": {
         "url": "/screenshots/qaterial/card-thumb.webp?v=c1c2be13",
@@ -7617,33 +9820,137 @@
       "ecosystem": "d",
       "kind": "gui-engine",
       "publisherId": "dlang-supplemental",
-      "ratingOverall": 4.6,
+      "ratingOverall": 4.4,
       "rating": {
-        "overall": 4.6,
+        "overall": 4.4,
+        "intrinsic": 4.4,
+        "areaPct": 76,
+        "rawAreaPct": 86,
         "tier": "rising",
         "kind": "gui-engine",
         "scores": {
           "completeness": 3.9,
           "modernity": 4.9,
-          "maintenance": 4.9
+          "maintenance": 4.9,
+          "architecture": 4.9,
+          "capabilities": 4.9,
+          "integration": 3,
+          "coverage": 3.9
         },
         "axes": [
           {
-            "key": "completeness",
-            "label": "Toolkit & Widgets",
-            "score": 3.9
+            "key": "architecture",
+            "label": "Architecture",
+            "score": 4.9,
+            "raw": 4.9,
+            "multiplier": 1,
+            "weight": 0.25,
+            "colorKey": "arch"
           },
           {
-            "key": "modernity",
-            "label": "Rendering & API",
-            "score": 4.9
+            "key": "capabilities",
+            "label": "Graphics & Rendering",
+            "score": 4.9,
+            "raw": 4.9,
+            "multiplier": 1,
+            "weight": 0.25,
+            "colorKey": "cap"
+          },
+          {
+            "key": "integration",
+            "label": "OS & Embedding",
+            "score": 3,
+            "raw": 4.4,
+            "multiplier": 0.69,
+            "weight": 0.2,
+            "colorKey": "int"
+          },
+          {
+            "key": "coverage",
+            "label": "Widgets & Toolkit",
+            "score": 3.9,
+            "raw": 3.9,
+            "multiplier": 1,
+            "weight": 0.15,
+            "colorKey": "cov"
           },
           {
             "key": "maintenance",
             "label": "Maintenance",
-            "score": 4.9
+            "score": 4.9,
+            "raw": 4.9,
+            "multiplier": 1,
+            "weight": 0.15,
+            "colorKey": "mnt"
           }
-        ]
+        ],
+        "capabilities": [
+          {
+            "key": "vectors",
+            "label": "Vectors",
+            "value": "gpu-vector",
+            "display": "GPU vector",
+            "status": "good"
+          },
+          {
+            "key": "chrome",
+            "label": "Chrome",
+            "value": "native-csd",
+            "display": "Native CSD/DWM",
+            "status": "good"
+          },
+          {
+            "key": "webview",
+            "label": "WebView",
+            "value": "none",
+            "display": "No WebView host",
+            "status": "warn"
+          },
+          {
+            "key": "hidpi",
+            "label": "HiDPI",
+            "value": "per-monitor",
+            "display": "Per-monitor",
+            "status": "good"
+          },
+          {
+            "key": "theming",
+            "label": "Theming",
+            "value": "tokens",
+            "display": "Design tokens",
+            "status": "good"
+          },
+          {
+            "key": "a11y",
+            "label": "A11y",
+            "value": "partial",
+            "display": "Partial",
+            "status": "mid"
+          }
+        ],
+        "modifiers": [
+          {
+            "trait": "WebView",
+            "value": "No WebView host",
+            "axis": "integration",
+            "factor": 0.78,
+            "reason": "Cannot embed native WebView or external child surfaces"
+          },
+          {
+            "trait": "A11y",
+            "value": "Partial",
+            "axis": "integration",
+            "factor": 0.88,
+            "reason": "Incomplete OS accessibility tree coverage"
+          }
+        ],
+        "host": null,
+        "takeaway": "Modern GPU-vector retained-mode D engine built to replace legacy raster toolkits like DlangUI.",
+        "caveats": [
+          "Native WebView hosting and full platform accessibility tree are still evolving."
+        ],
+        "confidence": "hands-on",
+        "reviewed": "2026-12"
       },
       "cardThumb": {
         "url": "/screenshots/dew/card-thumb.webp?v=c1ed9162",
@@ -7829,33 +10136,146 @@
       "ecosystem": "d",
       "kind": "gui-engine",
       "publisherId": "dlang-supplemental",
-      "ratingOverall": 4.7,
+      "ratingOverall": 4,
       "rating": {
-        "overall": 4.7,
+        "overall": 4,
+        "intrinsic": 4.4,
+        "areaPct": 78,
+        "rawAreaPct": 89,
         "tier": "rising",
         "kind": "gui-engine",
         "scores": {
           "completeness": 4.2,
           "modernity": 4.9,
-          "maintenance": 4.9
+          "maintenance": 4.9,
+          "architecture": 4.9,
+          "capabilities": 4.9,
+          "integration": 3.1,
+          "coverage": 4.2
         },
         "axes": [
           {
-            "key": "completeness",
-            "label": "Toolkit & Widgets",
-            "score": 4.2
+            "key": "architecture",
+            "label": "Architecture",
+            "score": 4.9,
+            "raw": 4.9,
+            "multiplier": 1,
+            "weight": 0.25,
+            "colorKey": "arch"
           },
           {
-            "key": "modernity",
-            "label": "Rendering & API",
-            "score": 4.9
+            "key": "capabilities",
+            "label": "Graphics & Rendering",
+            "score": 4.9,
+            "raw": 4.9,
+            "multiplier": 1,
+            "weight": 0.25,
+            "colorKey": "cap"
+          },
+          {
+            "key": "integration",
+            "label": "OS & Embedding",
+            "score": 3.1,
+            "raw": 4.5,
+            "multiplier": 0.69,
+            "weight": 0.2,
+            "colorKey": "int"
+          },
+          {
+            "key": "coverage",
+            "label": "Widgets & Toolkit",
+            "score": 4.2,
+            "raw": 4.2,
+            "multiplier": 1,
+            "weight": 0.15,
+            "colorKey": "cov"
           },
           {
             "key": "maintenance",
             "label": "Maintenance",
-            "score": 4.9
+            "score": 4.9,
+            "raw": 4.9,
+            "multiplier": 1,
+            "weight": 0.15,
+            "colorKey": "mnt"
           }
-        ]
+        ],
+        "capabilities": [
+          {
+            "key": "vectors",
+            "label": "Vectors",
+            "value": "gpu-vector",
+            "display": "GPU vector",
+            "status": "good"
+          },
+          {
+            "key": "chrome",
+            "label": "Chrome",
+            "value": "native-csd",
+            "display": "Native CSD/DWM",
+            "status": "good"
+          },
+          {
+            "key": "webview",
+            "label": "WebView",
+            "value": "none",
+            "display": "No WebView host",
+            "status": "warn"
+          },
+          {
+            "key": "hidpi",
+            "label": "HiDPI",
+            "value": "per-monitor",
+            "display": "Per-monitor",
+            "status": "good"
+          },
+          {
+            "key": "theming",
+            "label": "Theming",
+            "value": "tokens",
+            "display": "Design tokens",
+            "status": "good"
+          },
+          {
+            "key": "a11y",
+            "label": "A11y",
+            "value": "partial",
+            "display": "Partial",
+            "status": "mid"
+          }
+        ],
+        "modifiers": [
+          {
+            "trait": "WebView",
+            "value": "No WebView host",
+            "axis": "integration",
+            "factor": 0.78,
+            "reason": "Cannot embed native WebView or external child surfaces"
+          },
+          {
+            "trait": "A11y",
+            "value": "Partial",
+            "axis": "integration",
+            "factor": 0.88,
+            "reason": "Incomplete OS accessibility tree coverage"
+          }
+        ],
+        "host": {
+          "id": "dew",
+          "name": "Dew",
+          "overall": 4.4,
+          "architecture": 4.9,
+          "areaPct": 76,
+          "tier": "rising",
+          "factor": 0.909,
+          "inCatalog": true
+        },
+        "takeaway": "Higher-level D app kit layered directly over Dew with ergonomic state and navigation helpers.",
+        "caveats": [
+          "Inherits Dew's host engine envelope; native WebView hosting and full A11y tree still in progress."
+        ],
+        "confidence": "hands-on",
+        "reviewed": "2026-12"
       },
       "cardThumb": {
         "url": "/screenshots/dui/card-thumb.webp?v=c9cfda33",
@@ -8039,35 +10459,110 @@
       "id": "dui-material",
       "name": "DUI Material",
       "ecosystem": "d",
-      "kind": "component",
+      "kind": "theme",
       "publisherId": "dlang-supplemental",
-      "ratingOverall": 4.6,
+      "ratingOverall": 4.1,
       "rating": {
-        "overall": 4.6,
+        "overall": 4.1,
+        "intrinsic": 4.8,
+        "areaPct": 92,
+        "rawAreaPct": 92,
         "tier": "rising",
-        "kind": "component",
+        "kind": "theme",
         "scores": {
-          "completeness": 4,
+          "completeness": 4.7,
           "modernity": 4.9,
-          "maintenance": 4.9
+          "maintenance": 4.9,
+          "architecture": 4.9,
+          "capabilities": 4.8,
+          "integration": 4.6,
+          "coverage": 4.7
         },
         "axes": [
           {
-            "key": "completeness",
-            "label": "Components & A11y",
-            "score": 4
+            "key": "architecture",
+            "label": "Token System",
+            "score": 4.9,
+            "raw": 4.9,
+            "multiplier": 1,
+            "weight": 0.25,
+            "colorKey": "arch"
           },
           {
-            "key": "modernity",
-            "label": "Modern Architecture",
-            "score": 4.9
+            "key": "capabilities",
+            "label": "Visual Craft",
+            "score": 4.8,
+            "raw": 4.8,
+            "multiplier": 1,
+            "weight": 0.25,
+            "colorKey": "cap"
+          },
+          {
+            "key": "integration",
+            "label": "Host Coverage",
+            "score": 4.6,
+            "raw": 4.6,
+            "multiplier": 1,
+            "weight": 0.2,
+            "colorKey": "int"
+          },
+          {
+            "key": "coverage",
+            "label": "Modes & Density",
+            "score": 4.7,
+            "raw": 4.7,
+            "multiplier": 1,
+            "weight": 0.15,
+            "colorKey": "cov"
           },
           {
             "key": "maintenance",
-            "label": "Maintenance",
-            "score": 4.9
+            "label": "Sync & Maintenance",
+            "score": 4.9,
+            "raw": 4.9,
+            "multiplier": 1,
+            "weight": 0.15,
+            "colorKey": "mnt"
           }
-        ]
+        ],
+        "capabilities": [
+          {
+            "key": "tokens",
+            "label": "Tokens",
+            "value": "semantic",
+            "display": "Semantic",
+            "status": "good"
+          },
+          {
+            "key": "modes",
+            "label": "Modes",
+            "value": "light+dark+hc",
+            "display": "Light + Dark + HC",
+            "status": "good"
+          },
+          {
+            "key": "contrast",
+            "label": "Contrast",
+            "value": "wcag-aa",
+            "display": "WCAG AA",
+            "status": "good"
+          }
+        ],
+        "modifiers": [],
+        "host": {
+          "id": "dui",
+          "name": "DUI",
+          "overall": 4,
+          "architecture": 4.9,
+          "areaPct": 78,
+          "tier": "rising",
+          "factor": 0.846,
+          "inCatalog": true
+        },
+        "takeaway": "Semantic Material Design 3 theme pack and wrappers built on DUI.",
+        "caveats": [],
+        "confidence": "hands-on",
+        "reviewed": "2026-12"
       },
       "cardThumb": {
         "url": "/screenshots/dui-material/card-thumb.webp?v=786cb53d",
@@ -8216,33 +10711,158 @@
       "ecosystem": "d",
       "kind": "gui-engine",
       "publisherId": "samerion",
-      "ratingOverall": 4.4,
+      "ratingOverall": 3.6,
       "rating": {
-        "overall": 4.4,
-        "tier": "rising",
+        "overall": 3.6,
+        "intrinsic": 3.6,
+        "areaPct": 53,
+        "rawAreaPct": 74,
+        "tier": "niche",
         "kind": "gui-engine",
         "scores": {
           "completeness": 4.1,
-          "modernity": 4.6,
-          "maintenance": 4.5
+          "modernity": 4.5,
+          "maintenance": 4.5,
+          "architecture": 4.5,
+          "capabilities": 3.1,
+          "integration": 2.1,
+          "coverage": 4.1
         },
         "axes": [
           {
-            "key": "completeness",
-            "label": "Toolkit & Widgets",
-            "score": 4.1
+            "key": "architecture",
+            "label": "Architecture",
+            "score": 4.5,
+            "raw": 4.5,
+            "multiplier": 1,
+            "weight": 0.25,
+            "colorKey": "arch"
           },
           {
-            "key": "modernity",
-            "label": "Rendering & API",
-            "score": 4.6
+            "key": "capabilities",
+            "label": "Graphics & Rendering",
+            "score": 3.1,
+            "raw": 4.4,
+            "multiplier": 0.7,
+            "weight": 0.25,
+            "colorKey": "cap"
+          },
+          {
+            "key": "integration",
+            "label": "OS & Embedding",
+            "score": 2.1,
+            "raw": 4,
+            "multiplier": 0.52,
+            "weight": 0.2,
+            "colorKey": "int"
+          },
+          {
+            "key": "coverage",
+            "label": "Widgets & Toolkit",
+            "score": 4.1,
+            "raw": 4.1,
+            "multiplier": 1,
+            "weight": 0.15,
+            "colorKey": "cov"
           },
           {
             "key": "maintenance",
             "label": "Maintenance",
-            "score": 4.5
+            "score": 4.5,
+            "raw": 4.5,
+            "multiplier": 1,
+            "weight": 0.15,
+            "colorKey": "mnt"
           }
-        ]
+        ],
+        "capabilities": [
+          {
+            "key": "vectors",
+            "label": "Vectors",
+            "value": "gpu-basic",
+            "display": "Basic GPU",
+            "status": "mid"
+          },
+          {
+            "key": "chrome",
+            "label": "Chrome",
+            "value": "os-only",
+            "display": "OS frame only",
+            "status": "warn"
+          },
+          {
+            "key": "webview",
+            "label": "WebView",
+            "value": "none",
+            "display": "No WebView host",
+            "status": "warn"
+          },
+          {
+            "key": "hidpi",
+            "label": "HiDPI",
+            "value": "basic",
+            "display": "Basic scaling",
+            "status": "mid"
+          },
+          {
+            "key": "theming",
+            "label": "Theming",
+            "value": "tokens",
+            "display": "Design tokens",
+            "status": "good"
+          },
+          {
+            "key": "a11y",
+            "label": "A11y",
+            "value": "partial",
+            "display": "Partial",
+            "status": "mid"
+          }
+        ],
+        "modifiers": [
+          {
+            "trait": "Vectors",
+            "value": "Basic GPU",
+            "axis": "capabilities",
+            "factor": 0.82,
+            "reason": "Basic GPU primitives lack full vector scene pipeline"
+          },
+          {
+            "trait": "Chrome",
+            "value": "OS frame only",
+            "axis": "integration",
+            "factor": 0.76,
+            "reason": "No custom caption-drag/snap/CSD window chrome path"
+          },
+          {
+            "trait": "WebView",
+            "value": "No WebView host",
+            "axis": "integration",
+            "factor": 0.78,
+            "reason": "Cannot embed native WebView or external child surfaces"
+          },
+          {
+            "trait": "HiDPI",
+            "value": "Basic scaling",
+            "axis": "capabilities",
+            "factor": 0.85,
+            "reason": "Limited multi-monitor DPI scaling and glyph sharpness"
+          },
+          {
+            "trait": "A11y",
+            "value": "Partial",
+            "axis": "integration",
+            "factor": 0.88,
+            "reason": "Incomplete OS accessibility tree coverage"
+          }
+        ],
+        "host": null,
+        "takeaway": "Clean declarative D GUI library with solid ergonomics; lighter rendering backend than Dew.",
+        "caveats": [
+          "No custom CSD/DWM chrome or native WebView embedding built in."
+        ],
+        "confidence": "code-audit",
+        "reviewed": "2026-12"
       },
       "cardThumb": {
         "url": "/screenshots/fluid/card-thumb.webp?v=ba459894",
@@ -8428,33 +11048,175 @@
       "ecosystem": "d",
       "kind": "gui-engine",
       "publisherId": "buggins",
-      "ratingOverall": 4,
+      "ratingOverall": 2.4,
       "rating": {
-        "overall": 4,
-        "tier": "solid",
+        "overall": 2.4,
+        "intrinsic": 2.4,
+        "areaPct": 23,
+        "rawAreaPct": 43,
+        "tier": "legacy",
         "kind": "gui-engine",
         "scores": {
-          "completeness": 4.5,
-          "modernity": 3.4,
-          "maintenance": 4.2
+          "completeness": 4.4,
+          "modernity": 1.8,
+          "maintenance": 3.5,
+          "architecture": 1.8,
+          "capabilities": 1.2,
+          "integration": 1.6,
+          "coverage": 4.4
         },
         "axes": [
           {
-            "key": "completeness",
-            "label": "Toolkit & Widgets",
-            "score": 4.5
+            "key": "architecture",
+            "label": "Architecture",
+            "score": 1.8,
+            "raw": 3,
+            "multiplier": 0.61,
+            "weight": 0.25,
+            "colorKey": "arch"
           },
           {
-            "key": "modernity",
-            "label": "Rendering & API",
-            "score": 3.4
+            "key": "capabilities",
+            "label": "Graphics & Rendering",
+            "score": 1.2,
+            "raw": 2.8,
+            "multiplier": 0.44,
+            "weight": 0.25,
+            "colorKey": "cap"
+          },
+          {
+            "key": "integration",
+            "label": "OS & Embedding",
+            "score": 1.6,
+            "raw": 3,
+            "multiplier": 0.52,
+            "weight": 0.2,
+            "colorKey": "int"
+          },
+          {
+            "key": "coverage",
+            "label": "Widgets & Toolkit",
+            "score": 4.4,
+            "raw": 4.4,
+            "multiplier": 1,
+            "weight": 0.15,
+            "colorKey": "cov"
           },
           {
             "key": "maintenance",
             "label": "Maintenance",
-            "score": 4.2
+            "score": 3.5,
+            "raw": 3.5,
+            "multiplier": 1,
+            "weight": 0.15,
+            "colorKey": "mnt"
           }
-        ]
+        ],
+        "capabilities": [
+          {
+            "key": "vectors",
+            "label": "Vectors",
+            "value": "raster-legacy",
+            "display": "Legacy raster/GL",
+            "status": "bad"
+          },
+          {
+            "key": "chrome",
+            "label": "Chrome",
+            "value": "os-only",
+            "display": "OS frame only",
+            "status": "warn"
+          },
+          {
+            "key": "webview",
+            "label": "WebView",
+            "value": "none",
+            "display": "No WebView host",
+            "status": "warn"
+          },
+          {
+            "key": "hidpi",
+            "label": "HiDPI",
+            "value": "basic",
+            "display": "Basic scaling",
+            "status": "mid"
+          },
+          {
+            "key": "theming",
+            "label": "Theming",
+            "value": "xml-static",
+            "display": "Static XML",
+            "status": "warn"
+          },
+          {
+            "key": "a11y",
+            "label": "A11y",
+            "value": "partial",
+            "display": "Partial",
+            "status": "mid"
+          }
+        ],
+        "modifiers": [
+          {
+            "trait": "Vectors",
+            "value": "Legacy raster/GL",
+            "axis": "capabilities",
+            "factor": 0.52,
+            "reason": "Software/GDI or legacy GL rasterization lacks modern vector rendering"
+          },
+          {
+            "trait": "Vectors",
+            "value": "Legacy raster/GL",
+            "axis": "architecture",
+            "factor": 0.78,
+            "reason": "Widget tree coupled to legacy raster DrawBuf pipeline"
+          },
+          {
+            "trait": "Chrome",
+            "value": "OS frame only",
+            "axis": "integration",
+            "factor": 0.76,
+            "reason": "No custom caption-drag/snap/CSD window chrome path"
+          },
+          {
+            "trait": "WebView",
+            "value": "No WebView host",
+            "axis": "integration",
+            "factor": 0.78,
+            "reason": "Cannot embed native WebView or external child surfaces"
+          },
+          {
+            "trait": "HiDPI",
+            "value": "Basic scaling",
+            "axis": "capabilities",
+            "factor": 0.85,
+            "reason": "Limited multi-monitor DPI scaling and glyph sharpness"
+          },
+          {
+            "trait": "Theming",
+            "value": "Static XML",
+            "axis": "architecture",
+            "factor": 0.78,
+            "reason": "Static XML theme resources resist modern token evolution"
+          },
+          {
+            "trait": "A11y",
+            "value": "Partial",
+            "axis": "integration",
+            "factor": 0.88,
+            "reason": "Incomplete OS accessibility tree coverage"
+          }
+        ],
+        "host": null,
+        "takeaway": "Large classic widget catalog, but legacy raster/GL architecture lacks modern vector rendering, WebView hosting, and custom chrome.",
+        "caveats": [
+          "Widget tree is tightly coupled to software/GDI and legacy OpenGL DrawBuf; cannot swap in Vello without rewriting the renderer.",
+          "No native WebView/child-surface hosting (HWND, wl_subsurface, or XEmbed).",
+          "No DWM non-client handling (WM_NCCALCSIZE/WM_NCHITTEST/Snap) or Wayland CSD drag/resize.",
+          "Static XML theme resources resist semantic design tokens; external token packs had to live outside core dlangui."
+        ],
+        "confidence": "hands-on",
+        "reviewed": "2026-12"
       },
       "cardThumb": {
         "url": "/screenshots/dlangui/card-thumb.webp?v=93ed56a2",
@@ -8608,7 +11370,18 @@
         }
       ],
       "examples": [],
-      "related": [],
+      "related": [
+        {
+          "id": "dew",
+          "relation": "modern-alternative",
+          "note": "Modern GPU-vector retained-mode D GUI engine"
+        },
+        {
+          "id": "dui",
+          "relation": "modern-alternative",
+          "note": "Higher-level D app kit built on Dew"
+        }
+      ],
       "demoRun": null,
       "readmes": [
         {

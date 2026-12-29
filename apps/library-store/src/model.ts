@@ -33,17 +33,69 @@ export interface CardPreview {
   alt: string;
   variants?: CardPreviewVariant[];
 }
-export type RatingTier = "rising" | "solid";
+export type RatingTier = "solid" | "rising" | "niche" | "legacy" | "caution";
+export type MetricColorKey = "arch" | "cap" | "int" | "cov" | "mnt";
+export type CapabilityStatus = "good" | "mid" | "warn" | "bad";
+export type ReviewConfidence = "hands-on" | "code-audit" | "registry-review" | "";
+export type RatingScope = "global" | "local";
+
 export interface RatingAxis {
   key: string;
   label: string;
   score: number;
+  raw: number;
+  multiplier: number;
+  weight: number;
+  colorKey: MetricColorKey;
+}
+export interface RatingModifier {
+  trait: string;
+  value: string;
+  axis: string;
+  factor: number;
+  reason: string;
+}
+export interface CapabilityFact {
+  key: string;
+  label: string;
+  value: string;
+  display: string;
+  status: CapabilityStatus;
+}
+export interface HostEnvelope {
+  id: string;
+  name: string;
+  overall: number;
+  architecture?: number;
+  areaPct?: number;
+  tier: RatingTier | null;
+  factor: number;
+  inCatalog: boolean;
 }
 export interface LibraryRating {
   overall: number;
+  intrinsic: number;
+  areaPct: number;
+  rawAreaPct: number;
   tier: RatingTier | null;
+  kind: string;
   axes: RatingAxis[];
-  scores: { completeness: number; modernity: number; maintenance: number };
+  scores: {
+    completeness: number;
+    modernity: number;
+    maintenance: number;
+    architecture?: number;
+    capabilities?: number;
+    integration?: number;
+    coverage?: number;
+  };
+  capabilities: CapabilityFact[];
+  modifiers: RatingModifier[];
+  host: HostEnvelope | null;
+  takeaway: string;
+  caveats: string[];
+  confidence: ReviewConfidence;
+  reviewed: string;
 }
 export type PublisherIconKind = "identity" | "url" | "github-avatar" | "";
 export interface PublisherSummary {

@@ -163,11 +163,12 @@ export const SITE_JS = `(function () {
           ecosystem: { type: "string", description: "web, flutter, qt or d" },
           tag: { type: "string", description: "A tag such as lit or material" },
           publisher: { type: "string", description: "Publisher id such as dlang-supplemental or adobe" },
-          sort: { type: "string", description: "featured, rating, rising, solid, recent or name" }
+          sort: { type: "string", description: "featured, rating, architecture, rising, solid, recent or name" },
+          scope: { type: "string", description: "Rating scope: global (host-envelope factored) or local (intrinsic craft)" }
         } },
         execute: function (input) {
           var p = new URLSearchParams();
-          ["q", "ecosystem", "tag", "publisher", "sort"].forEach(function (k) { if (input && input[k]) p.set(k, input[k]); });
+          ["q", "ecosystem", "tag", "publisher", "sort", "scope"].forEach(function (k) { if (input && input[k]) p.set(k, input[k]); });
           return fetch(api + "/libraries?" + p.toString()).then(function (r) { return r.json(); }).then(text);
         }
       });
