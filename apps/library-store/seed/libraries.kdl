@@ -36,7 +36,7 @@ collection "solid-ui" ecosystem="web" name="Solid UI kits" summary="Component li
 collection "react-ui" ecosystem="web" name="React UI kits" summary="Component libraries for React" sort=3
 collection "flutter-ui" ecosystem="flutter" name="Flutter widget kits" summary="Design-system widget sets" sort=1
 collection "qml-components" ecosystem="qt" name="QML component sets" summary="Controls and styles for Qt Quick" sort=1
-collection "d-gui" ecosystem="d" name="D GUI toolkits" summary="Native GUI for D; dew and dui come first" sort=1
+collection "d-gui" ecosystem="d" name="D GUI toolkits" summary="Native GUI for D; Dew, DUI, and DUI Material" sort=1
 
 // Publishers (preferred: Identity /.well-known/identity.json; fallback: official direct URL / GitHub avatar)
 publisher "dlang-supplemental" name="dlang-supplemental" url="https://dlang-supplemental.github.io" {
@@ -440,7 +440,7 @@ library "qaterial" display="Qaterial" ecosystem="qt" {
 }
 
 // D: dew and dui first (DevCentr's own GUI stack), then the established toolkits
-library "dew" display="dew" ecosystem="d" {
+library "dew" display="Dew" ecosystem="d" {
   dub "dew"
   github "dlang-supplemental/dew"
   kind "gui-engine"
@@ -453,7 +453,7 @@ library "dew" display="dew" ecosystem="d" {
   screenshot-capture mode="d-app"
   featured #true
 }
-library "dui" display="dui" ecosystem="d" {
+library "dui" display="DUI" ecosystem="d" {
   dub "dui"
   github "dlang-supplemental/dui"
   kind "gui-engine"
@@ -464,6 +464,18 @@ library "dui" display="dui" ecosystem="d" {
   demo "DUB Package" "https://code.dlang.org/packages/dui"
   example "GitHub Repository" "https://github.com/dlang-supplemental/dui"
   screenshot-capture mode="d-app"
+  featured #true
+}
+library "dui-material" display="DUI Material" ecosystem="d" {
+  github "dlang-supplemental/dui-material"
+  kind "component"
+  publisher "dlang-supplemental"
+  rating completeness=4.0 modernity=4.9 maintenance=4.9 tier="rising"
+  collections "d-gui"
+  tags "dlang" "material" "themes" "design-system" "devcentr"
+  related "dui" relation="companion" note="Material Design 3 theme pack and wrappers built on DUI"
+  demo "GitHub Releases" "https://github.com/dlang-supplemental/dui-material/releases"
+  example "GitHub Repository" "https://github.com/dlang-supplemental/dui-material"
   featured #true
 }
 library "fluid" display="Fluid" ecosystem="d" {
