@@ -96,10 +96,55 @@ code, pre { font-family: var(--mono); font-size: 0.92em; }
 
 main { max-width: 1200px; margin: 0 auto; padding: 24px 16px 48px; position: relative; z-index: 1; }
 body[data-ui-check-page="directory"] .hero, .icon-guide .hero { position: relative; overflow: hidden; background-color: var(--hero-bg); backdrop-filter: blur(2px); background-image: radial-gradient(var(--dot-grid) 1px, transparent 1px); background-size: 18px 18px; border: 1px solid var(--border-strong); border-radius: 18px 6px 14px 8px; padding: 20px 24px 18px 26px; margin-bottom: 24px; box-shadow: 4px 4px 0 var(--shadow-offset); }
+body[data-ui-check-page="directory"] .hero { border-bottom: 0; border-radius: 18px 6px 0 0; padding: 20px 24px 10px 26px; margin-bottom: 0; box-shadow: 4px 0 0 var(--shadow-offset); }
 body[data-ui-check-page="directory"] .hero::before, .icon-guide .hero::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 5px; background: var(--hero-edge); pointer-events: none; z-index: 2; }
+body[data-ui-check-page="directory"] .hero::before { background-size: 100% 145%; background-position: top; }
 body[data-ui-check-page="directory"] .hero::after, .icon-guide .hero::after { content: ""; position: absolute; inset: 0 0 0 auto; width: min(38%, 360px); background-image: repeating-linear-gradient(-45deg, var(--hatch-line) 0 1px, transparent 1px 8px); -webkit-mask-image: linear-gradient(to left, #000 18%, transparent 100%); mask-image: linear-gradient(to left, #000 18%, transparent 100%); pointer-events: none; }
 body[data-ui-check-page="directory"] .hero > *, .icon-guide .hero > * { position: relative; z-index: 1; }
-body[data-ui-check-page="directory"] .hero .search { margin-bottom: 2px; }
+body[data-ui-check-page="directory"] .hero .lede { margin-bottom: 4px; }
+.search-dock-sentinel { height: 0; margin: 0; padding: 0; }
+.search-dock {
+  position: sticky;
+  top: var(--header-h, 57px);
+  z-index: 4;
+  overflow: hidden;
+  background-color: var(--hero-bg);
+  backdrop-filter: blur(8px);
+  background-image: radial-gradient(var(--dot-grid) 1px, transparent 1px);
+  background-size: 18px 18px;
+  border: 1px solid var(--border-strong);
+  border-top: 0;
+  border-radius: 0 0 14px 8px;
+  padding: 10px 24px 16px 26px;
+  margin-bottom: 24px;
+  box-shadow: 4px 4px 0 var(--shadow-offset);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+}
+.search-dock::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 5px; background: var(--hero-edge); background-size: 100% 240%; background-position: bottom; pointer-events: none; z-index: 2; }
+.search-dock > * { position: relative; z-index: 1; }
+.search-dock .search { margin: 0; align-items: center; }
+.search-dock-preview { display: none; }
+.search-dock.is-stuck {
+  background-color: var(--surface);
+  border-top: 1px solid var(--border-strong);
+  border-radius: 0 0 12px 12px;
+  box-shadow: 0 10px 28px rgb(0 0 0 / 0.16);
+}
+.search-dock.is-stuck .search-dock-preview { display: inline-flex; flex-shrink: 0; }
+.search-dock.is-stuck.is-hidden {
+  transform: translateY(calc(-100% - 16px));
+  opacity: 0;
+  pointer-events: none;
+}
+.search-dock.is-stuck.is-revealed {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+.search-dock-preview .preview-mode-btn { min-height: 36px; padding: 4px 10px; }
+@media (prefers-reduced-motion: reduce) {
+  .search-dock { transition: none; }
+}
 .hero h1 { font-family: var(--font-display); font-size: 2rem; font-weight: 700; letter-spacing: -0.028em; line-height: 1.2; margin: 8px 0 6px; }
 .lede { color: var(--muted); font-size: 1.08rem; margin: 0 0 16px; max-width: 70ch; }
 .search { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 24px; }
@@ -752,7 +797,9 @@ th { font-size: 0.88rem; color: var(--muted); }
   .nav-inline { display: none; }
   .menu { display: block; }
   .brand-sub { display: none; }
-  body[data-ui-check-page="directory"] .hero, .icon-guide .hero { padding: 16px 16px 14px 20px; }
+  .icon-guide .hero { padding: 16px 16px 14px 20px; }
+  body[data-ui-check-page="directory"] .hero { padding: 16px 16px 8px 20px; }
+  .search-dock { padding: 8px 16px 14px 20px; }
   .hero h1, .library-head h1 { font-size: 1.6rem; }
   .library-title-row { align-items: flex-start; gap: 12px; }
 }

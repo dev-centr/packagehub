@@ -272,9 +272,20 @@ export async function homePage(env: Env, url: URL): Promise<Response> {
       </div>`
     : "";
 
+  const previewSwitchHtml = (extraClass = "") =>
+    found.items.length
+      ? `<div class="preview-mode-switch${extraClass}" role="group" aria-label="Preview appearance" data-preview-switch data-explicit-preview="${previewMode ?? ""}">
+          <button type="button" class="preview-mode-btn${previewMode !== "dark" ? " is-current" : ""}" data-preview-mode="light" aria-pressed="${previewMode !== "dark" ? "true" : "false"}" title="Show light screenshot previews">${PREVIEW_SUN_SVG}<span>Light</span></button>
+          <button type="button" class="preview-mode-btn${previewMode === "dark" ? " is-current" : ""}" data-preview-mode="dark" aria-pressed="${previewMode === "dark" ? "true" : "false"}" title="Show dark screenshot previews where available">${PREVIEW_MOON_SVG}<span>Dark</span></button>
+        </div>`
+      : "";
+
   const body = `<section class="hero">
   <h1>Library Store</h1>
   <p class="lede">Component libraries and GUI engines from many ecosystems in one catalog. Open any of them in Library Toolbox to keep reading offline.</p>
+</section>
+<div class="search-dock-sentinel" data-search-dock-sentinel aria-hidden="true"></div>
+<div class="search-dock" data-search-dock>
   <form class="search" action="/" method="get" role="search" toolname="search_libraries" tooldescription="Search the PackageHub Library Store for component libraries by keyword, ecosystem, publisher and sort order.">
     <label class="sr-only" for="q">Search libraries</label>
     <input id="q" name="q" type="search" value="${esc(q ?? "")}" placeholder="Search libraries" autocomplete="off" toolparamdescription="Keywords such as a library name, framework or tag">
@@ -290,8 +301,9 @@ export async function homePage(env: Env, url: URL): Promise<Response> {
     ${scope !== "global" ? `<input type="hidden" name="scope" value="${esc(scope)}">` : ""}
     ${previewMode ? `<input type="hidden" name="preview" value="${esc(previewMode)}">` : ""}
     <button type="submit" class="btn btn-primary">Search</button>
+    ${previewSwitchHtml(" search-dock-preview")}
   </form>
-</section>
+</div>
 <div class="browse">
   <aside class="filters" aria-label="Filters">
     <details class="filter-group" open>
@@ -309,14 +321,7 @@ export async function homePage(env: Env, url: URL): Promise<Response> {
       <div class="results-tools">
         <nav class="sort-bar" aria-label="Sort libraries"><ul class="pills">${sortPills}</ul></nav>
         <nav class="scope-switch" aria-label="Rating context"><ul class="pills">${scopePills}</ul></nav>
-        ${
-          found.items.length
-            ? `<div class="preview-mode-switch" role="group" aria-label="Preview appearance" data-preview-switch data-explicit-preview="${previewMode ?? ""}">
-          <button type="button" class="preview-mode-btn${previewMode !== "dark" ? " is-current" : ""}" data-preview-mode="light" aria-pressed="${previewMode !== "dark" ? "true" : "false"}" title="Show light screenshot previews">${PREVIEW_SUN_SVG}<span>Light</span></button>
-          <button type="button" class="preview-mode-btn${previewMode === "dark" ? " is-current" : ""}" data-preview-mode="dark" aria-pressed="${previewMode === "dark" ? "true" : "false"}" title="Show dark screenshot previews where available">${PREVIEW_MOON_SVG}<span>Dark</span></button>
-        </div>`
-            : ""
-        }
+        ${previewSwitchHtml()}
         ${filtered ? '<a class="clear" href="/">Clear filters</a>' : ""}
       </div>
     </div>

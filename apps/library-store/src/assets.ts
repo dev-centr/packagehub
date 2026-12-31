@@ -73,9 +73,12 @@ export const SITE_JS = `(function () {
     });
   }
 
-  // Directory preview light/dark toggle (strictly Light/Dark, never theme variants).
-  var previewSwitch = document.querySelector("[data-preview-switch]");
-  var previewBtns = previewSwitch ? Array.prototype.slice.call(previewSwitch.querySelectorAll("button[data-preview-mode]")) : [];
+  // Directory preview light/dark toggle (strictly Light/Dark, never theme variants) — synced across results-head and search-dock.
+  var previewSwitches = Array.prototype.slice.call(document.querySelectorAll("[data-preview-switch]"));
+  var previewBtns = [];
+  previewSwitches.forEach(function (sw) {
+    previewBtns = previewBtns.concat(Array.prototype.slice.call(sw.querySelectorAll("button[data-preview-mode]")));
+  });
   var previewImgs = Array.prototype.slice.call(document.querySelectorAll('img[data-preview-dual="true"]'));
   function readSavedPreviewMode() {
     try {
@@ -103,10 +106,12 @@ export const SITE_JS = `(function () {
     });
     if (persist) {
       try { localStorage.setItem("ph-preview-mode", mode); } catch (e) {}
+      var previewHidden = document.querySelector('.search-dock form.search input[type="hidden"][name="preview"]');
+      if (previewHidden) previewHidden.value = mode;
     }
   }
-  if (previewSwitch && previewBtns.length) {
-    var explicitPreview = previewSwitch.getAttribute("data-explicit-preview") || "";
+  if (previewSwitches.length && previewBtns.length) {
+    var explicitPreview = previewSwitches[0].getAttribute("data-explicit-preview") || "";
     var savedPreview = readSavedPreviewMode();
     var initPreview = explicitPreview === "dark" || explicitPreview === "light"
       ? explicitPreview
@@ -117,6 +122,72 @@ export const SITE_JS = `(function () {
         var next = btn.getAttribute("data-preview-mode") === "dark" ? "dark" : "light";
         applyPreviewMode(next, true);
       });
+    });
+  }
+
+  // Sticky scroll-reveal search dock (hides on scroll down past hero, reveals on scroll up or focus).
+  var searchDock = document.querySelector("[data-search-dock]");
+  var dockSentinel = document.querySelector("[data-search-dock-sentinel]");
+  var siteHeader = document.querySelector(".site-header");
+  if (searchDock && dockSentinel) {
+    var headerH = 57;
+    var lastY = window.scrollY || window.pageYOffset || 0;
+    var ticking = false;
+    var THRESHOLD = 8;
+    var HIDE_GRACE = 40;
+
+    function measureHeader() {
+      headerH = siteHeader ? Math.round(siteHeader.getBoundingClientRect().height) : 57;
+      root.style.setProperty("--header-h", headerH + "px");
+    }
+
+    function updateDock() {
+      ticking = false;
+      var y = window.scrollY || window.pageYOffset || 0;
+      var sentinelTop = dockSentinel.getBoundingClientRect().top;
+      if (sentinelTop > headerH) {
+        searchDock.classList.remove("is-stuck", "is-hidden", "is-revealed");
+        lastY = y;
+        return;
+      }
+      searchDock.classList.add("is-stuck");
+      if (searchDock.contains(document.activeElement)) {
+        searchDock.classList.add("is-revealed");
+        searchDock.classList.remove("is-hidden");
+        lastY = y;
+        return;
+      }
+      var dy = y - lastY;
+      if (dy > THRESHOLD) {
+        if (sentinelTop <= headerH - HIDE_GRACE) {
+          searchDock.classList.add("is-hidden");
+          searchDock.classList.remove("is-revealed");
+        }
+        lastY = y;
+      } else if (dy < -THRESHOLD) {
+        searchDock.classList.add("is-revealed");
+        searchDock.classList.remove("is-hidden");
+        lastY = y;
+      }
+    }
+
+    measureHeader();
+    updateDock();
+    window.addEventListener("scroll", function () {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(updateDock);
+      }
+    }, { passive: true });
+    window.addEventListener("resize", function () {
+      measureHeader();
+      updateDock();
+    }, { passive: true });
+    searchDock.addEventListener("focusin", function () {
+      if (searchDock.classList.contains("is-stuck")) {
+        searchDock.classList.add("is-revealed");
+        searchDock.classList.remove("is-hidden");
+      }
     });
   }
 

@@ -842,6 +842,10 @@ describe("Light/dark and theme variant screenshot switching", () => {
 
   it("renders light/dark-only preview toggle on directory page and swaps dual-mode cards on ?preview=dark", async () => {
     const lightHtml = await (await get("/")).text();
+    expect(lightHtml).toContain("data-search-dock-sentinel");
+    expect(lightHtml).toContain("data-search-dock");
+    expect(lightHtml).toContain('class="preview-mode-switch search-dock-preview"');
+    expect((lightHtml.match(/data-preview-switch/g) ?? []).length).toBe(2);
     expect(lightHtml).toContain('class="preview-mode-switch"');
     expect(lightHtml).toContain("data-preview-switch");
     expect(lightHtml).toContain('data-preview-mode="light"');
@@ -856,6 +860,10 @@ describe("Light/dark and theme variant screenshot switching", () => {
     const shoelaceTag = lightHtml.slice(shoelaceIdx, lightHtml.indexOf(">", shoelaceIdx));
     expect(shoelaceTag).not.toContain("data-preview-dual");
     expect(lightHtml).not.toMatch(/\sstyle="/i);
+
+    const emptyHtml = await (await get("/?q=zzz-no-such-library")).text();
+    expect(emptyHtml).toContain("data-search-dock");
+    expect(emptyHtml).not.toContain("search-dock-preview");
 
     const darkHtml = await (await get("/?preview=dark")).text();
     expect(darkHtml).toContain('data-explicit-preview="dark"');
@@ -886,6 +894,16 @@ describe("Light/dark and theme variant screenshot switching", () => {
     expect(js).toContain("is-previewing");
     expect(js).toContain("seg-tooltip");
     expect(js).toContain("data-explain-retry");
+    expect(js).toContain("data-search-dock");
+    expect(js).toContain("data-search-dock-sentinel");
+    expect(js).toContain("is-hidden");
+    expect(js).toContain("is-revealed");
+    expect(js).toContain('querySelectorAll("[data-preview-switch]")');
+
+    const css = await (await get("/assets/site.css")).text();
+    expect(css).toContain(".search-dock");
+    expect(css).toContain(".search-dock.is-stuck.is-hidden");
+    expect(css).toContain(".search-dock.is-stuck.is-revealed");
   });
 
   it("renders per-axis analytics explanation pages, breakout criteria, redirects, and 404s", async () => {
