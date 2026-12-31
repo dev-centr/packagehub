@@ -411,10 +411,14 @@ function analyticsSection(lib: LibraryDetails): string {
           ? `<span class="seg-delta">${esc(a.raw.toFixed(1))} → ${esc(a.score.toFixed(1))} (×${esc(a.multiplier.toFixed(2))})</span>`
           : `<span class="seg-delta is-clean">1.00×</span>`;
       return `<li class="seg-legend-item">
-        <span class="seg-swatch seg-swatch-${a.colorKey}" aria-hidden="true"></span>
-        <span class="seg-legend-label">${esc(a.label)} <span class="seg-legend-w">${pct}%</span></span>
-        <span class="seg-legend-val">${esc(a.score.toFixed(1))}</span>
-        ${delta}
+        <span class="seg-legend-main">
+          <span class="seg-swatch seg-swatch-${a.colorKey}" aria-hidden="true"></span>
+          <span class="seg-legend-label">${esc(a.label)} <span class="seg-legend-w">${pct}%</span></span>
+        </span>
+        <span class="seg-legend-metrics">
+          <span class="seg-legend-val">${esc(a.score.toFixed(1))}</span>
+          ${delta}
+        </span>
       </li>`;
     })
     .join("");

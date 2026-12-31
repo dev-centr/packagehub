@@ -581,6 +581,8 @@ describe("Library Store pages", () => {
     expect(html).toContain("Components &amp; A11y");
     expect(html).toContain('class="analytics-deck"');
     expect(html).toContain('class="seg-bar-svg"');
+    expect(html).toContain('class="seg-legend-main"');
+    expect(html).toContain('class="seg-legend-metrics"');
     expect(html).toContain('class="radar-svg"');
     expect(html).not.toMatch(/\sstyle="/i);
     expect(html).toContain('href="https://shoelace.style/getting-started/overview"');

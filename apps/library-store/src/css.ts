@@ -852,17 +852,19 @@ th { font-size: 0.88rem; color: var(--muted); }
 .seg-env-line { stroke: var(--caution); stroke-width: 2; stroke-dasharray: 4 2; }
 .seg-env-lbl { font-size: 10px; font-weight: 700; fill: var(--caution); font-family: var(--font); }
 
-.seg-legend { list-style: none; margin: 10px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 6px 12px; font-size: 0.84rem; }
-.seg-legend-item { display: flex; align-items: center; gap: 6px; padding: 4px 8px; border-radius: 6px; background: var(--surface-2); }
-.seg-swatch { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
+.seg-legend { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 10px; font-size: 0.84rem; }
+.seg-legend-item { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 6px 10px; border-radius: 6px; background: var(--surface-2); max-width: 100%; }
+.seg-legend-main { display: inline-flex; align-items: flex-start; gap: 6px; min-width: 0; flex: 1 1 auto; }
+.seg-swatch { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; margin-top: 0.28em; }
 .seg-swatch-arch { background: var(--m-arch); }
 .seg-swatch-cap { background: var(--m-cap); }
 .seg-swatch-int { background: var(--m-int); }
 .seg-swatch-cov { background: var(--m-cov); }
 .seg-swatch-mnt { background: var(--m-mnt); }
-.seg-legend-label { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.seg-legend-w { color: var(--muted); font-size: 0.78rem; }
-.seg-legend-val { font-weight: 700; font-variant-numeric: tabular-nums; }
+.seg-legend-label { min-width: 0; line-height: 1.3; overflow-wrap: break-word; }
+.seg-legend-w { color: var(--muted); font-size: 0.78rem; white-space: nowrap; }
+.seg-legend-metrics { display: inline-flex; align-items: baseline; gap: 6px; margin-left: auto; flex-shrink: 0; }
+.seg-legend-val { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .seg-delta { font-size: 0.74rem; color: var(--caution); font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .seg-delta.is-clean { color: var(--muted); font-weight: 500; }
 

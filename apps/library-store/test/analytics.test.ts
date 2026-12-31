@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import catalog from "../seed/catalog.json";
+import { SITE_CSS } from "../src/css";
 import {
   computeRating,
   renderHostEnvelopeSvg,
@@ -156,5 +157,16 @@ describe("architectural analytics rating engine", () => {
       expect(l.rating.areaPct).toBeGreaterThanOrEqual(0);
       expect(l.rating.areaPct).toBeLessThanOrEqual(100);
     }
+  });
+
+  it("wraps architectural analytics legend labels without truncation", () => {
+    const legendMatch = SITE_CSS.match(/\.seg-legend\s*\{([^}]*)\}/);
+    expect(legendMatch?.[1]).toContain("flex-wrap: wrap");
+
+    const labelMatch = SITE_CSS.match(/\.seg-legend-label\s*\{([^}]*)\}/);
+    expect(labelMatch).toBeTruthy();
+    expect(labelMatch?.[1]).not.toContain("text-overflow: ellipsis");
+    expect(labelMatch?.[1]).not.toContain("overflow: hidden");
+    expect(labelMatch?.[1]).not.toContain("white-space: nowrap");
   });
 });
