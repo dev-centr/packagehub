@@ -1,0 +1,5 @@
+# Local Cloudflare Worker secrets for `apps/library-store`.
+# Names only — never commit real values. Copy to `.dev.vars` (gitignored).
+# Full registry: ../../docs/environment-variables.adoc
+
+GEMINI_API_KEY=

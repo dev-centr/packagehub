@@ -1,3 +1,4 @@
+import { buildAxisBreakdown, isAxisKey } from "./analysis";
 import {
   allLibraries,
   catalogRevision,
@@ -14,6 +15,7 @@ import {
 } from "./db";
 import { ID_PATTERN } from "./deeplink";
 import type { Env } from "./env";
+import { getOrGenerateAxisExplanation } from "./gemini-analysis";
 import { parseAcceptLanguage, resolveReadmeVariant } from "./readme-i18n";
 
 export const API_BASE = "/api/catalog/v1";
@@ -97,6 +99,7 @@ export async function handleApi(req: Request, env: Env, url: URL): Promise<Respo
         "/publishers",
         "/libraries",
         "/libraries/{id}",
+        "/libraries/{id}/analytics/{axis}",
         "/libraries/{id}/readme",
         "/libraries/{id}/related",
         "/libraries/{id}/demo",
@@ -144,6 +147,42 @@ export async function handleApi(req: Request, env: Env, url: URL): Promise<Respo
     const since = param(url, "since") ?? "0";
     if (!/^\d+$/.test(since)) return apiError(400, "bad-request", "since must be a revision number from an earlier response.");
     return jsonResponse(req, { since, revision: await catalogRevision(db), ...(await changesSince(db, since)) }, 60);
+  }
+
+  const analyticsMatch = /^\/libraries\/([^/]+)\/analytics\/([^/]+)$/.exec(path);
+  if (analyticsMatch) {
+    const id = decodeURIComponent(analyticsMatch[1]);
+    const axisKey = decodeURIComponent(analyticsMatch[2]);
+    if (!ID_PATTERN.test(id)) return apiError(404, "not-found", `No library with id "${id}".`);
+    if (!isAxisKey(axisKey)) return apiError(404, "not-found", `Unknown analytics axis "${axisKey}".`);
+    const lib = await getLibrary(db, id, env.SITE_URL);
+    if (!lib || !lib.rating) return apiError(404, "not-found", `No analytics found for library "${id}".`);
+    const breakdown = buildAxisBreakdown(lib, axisKey);
+    if (!breakdown) return apiError(404, "not-found", `No "${axisKey}" axis found for library "${id}".`);
+    const explanation = await getOrGenerateAxisExplanation(env, lib, breakdown, {
+      forceRefresh: url.searchParams.get("refresh") === "1",
+    });
+    const isErr = explanation.source === "fallback" && explanation.unavailableReason === "error";
+    return jsonResponse(
+      req,
+      {
+        libraryId: lib.id,
+        libraryName: lib.name,
+        kind: lib.rating.kind || lib.kind,
+        axis: breakdown.axis,
+        weightPct: breakdown.weightPct,
+        weightedContribution: breakdown.weightedContribution,
+        maxContribution: breakdown.maxContribution,
+        band: breakdown.band,
+        rubric: breakdown.rubric,
+        criteria: breakdown.criteria,
+        modifiers: breakdown.axisModifiers,
+        host: lib.rating.host,
+        explanation,
+      },
+      isErr ? 0 : 300,
+      isErr ? { "Cache-Control": "no-store" } : undefined,
+    );
   }
 
   const m = /^\/libraries\/([^/]+)(?:\/(related|demo|download|readme))?$/.exec(path);

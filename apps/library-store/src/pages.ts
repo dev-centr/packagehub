@@ -12,9 +12,11 @@ import {
   searchLibraries,
   type SortMode,
 } from "./db";
+import { buildAxisBreakdown, isAxisKey } from "./analysis";
 import { EMPTY_ICON_X_SVG } from "./assets";
 import { ID_PATTERN } from "./deeplink";
 import type { Env } from "./env";
+import { getOrGenerateAxisExplanation } from "./gemini-analysis";
 import { esc, htmlResponse, qs } from "./html";
 import { layout } from "./layout";
 import { readmeImageHash } from "./media";
@@ -411,14 +413,17 @@ function analyticsSection(lib: LibraryDetails): string {
           ? `<span class="seg-delta">${esc(a.raw.toFixed(1))} → ${esc(a.score.toFixed(1))} (×${esc(a.multiplier.toFixed(2))})</span>`
           : `<span class="seg-delta is-clean">1.00×</span>`;
       return `<li class="seg-legend-item">
-        <span class="seg-legend-main">
-          <span class="seg-swatch seg-swatch-${a.colorKey}" aria-hidden="true"></span>
-          <span class="seg-legend-label">${esc(a.label)} <span class="seg-legend-w">${pct}%</span></span>
-        </span>
-        <span class="seg-legend-metrics">
-          <span class="seg-legend-val">${esc(a.score.toFixed(1))}</span>
-          ${delta}
-        </span>
+        <a class="seg-legend-btn" href="/libraries/${esc(lib.id)}/analytics/${esc(a.key)}" data-axis-key="${esc(a.key)}" data-full-label="${esc(a.label)} (${pct}%)">
+          <span class="seg-legend-main">
+            <span class="seg-swatch seg-swatch-${a.colorKey}" aria-hidden="true"></span>
+            <span class="seg-legend-label">${esc(a.label)} <span class="seg-legend-w">${pct}%</span></span>
+          </span>
+          <span class="seg-legend-metrics">
+            <span class="seg-legend-val">${esc(a.score.toFixed(1))}</span>
+            ${delta}
+            <span class="seg-legend-arrow" aria-hidden="true">→</span>
+          </span>
+        </a>
       </li>`;
     })
     .join("");
@@ -493,10 +498,11 @@ function analyticsSection(lib: LibraryDetails): string {
       <span class="analytics-scope-tag">${r.host ? "global composite" : "fitness score"}</span>
     </div>
   </div>
-  <div class="seg-bar-wrap">
-    <p class="seg-bar-caption">Weighted metric contribution — saturated fills show effective scores over low-saturation potential tracks.${hasPenalty ? " Muted bands show weight lost to architectural penalties." : ""}</p>
-    ${renderSegmentedRatingBarSvg(r, lib.id)}
+  <div class="seg-bar-wrap" data-seg-bar-wrap>
+    <p class="seg-bar-caption">Weighted metric contribution — hover a segment for details or select any legend button for breakout criteria and AI scoring analysis.${hasPenalty ? " Muted bands show weight lost to architectural penalties." : ""}</p>
+    ${renderSegmentedRatingBarSvg(r, lib.id, lib.id)}
     <ul class="seg-legend">${legendItems}</ul>
+    <div class="seg-tooltip" role="tooltip" hidden></div>
   </div>
   ${envBlock}
   <div class="analytics-grid">
@@ -961,6 +967,248 @@ export async function libraryPage(env: Env, id: string, req?: Request, url?: URL
     200,
     300,
     varyAcceptLanguage ? { Vary: "Accept-Language" } : undefined,
+  );
+}
+
+export async function libraryAxisAnalysisPage(
+  env: Env,
+  id: string,
+  rawAxis: string,
+  _req: Request,
+  _url: URL,
+): Promise<Response> {
+  if (!ID_PATTERN.test(id) || !isAxisKey(rawAxis)) return notFoundPage(env);
+  const [lib, ecos] = await Promise.all([getLibrary(env.DB, id, env.SITE_URL), listEcosystems(env.DB)]);
+  if (!lib || !lib.rating) return notFoundPage(env);
+  const breakdown = buildAxisBreakdown(lib, rawAxis);
+  if (!breakdown) return notFoundPage(env);
+
+  const explanation = await getOrGenerateAxisExplanation(env, lib, breakdown);
+  const r = lib.rating;
+  const eco = ecoName(ecos, lib.ecosystem);
+  const axis = breakdown.axis;
+  const tier = r.tier ? `<span class="tier-pill tier-${esc(r.tier)}">${esc(tierLabel(r.tier))}</span>` : "";
+  const confText = confidenceLabel(r.confidence);
+  const confBadge = confText
+    ? `<span class="badge">${esc(confText)}${r.reviewed ? ` · ${esc(r.reviewed)}` : ""}</span>`
+    : "";
+
+  const noteByCriterion = new Map(explanation.criterionNotes.map((n) => [n.criterionId, n.note]));
+  const isAi = explanation.source === "gemini" || explanation.source === "gemini-cached";
+  const aiBadgeLabel = isAi
+    ? `Gemini AI · ${explanation.model}${explanation.source === "gemini-cached" ? " (cached)" : ""}`
+    : "Structured Analysis";
+  const aiFootnote =
+    explanation.source === "fallback" && explanation.unavailableReason === "unconfigured"
+      ? `<p class="ai-footnote">Showing deterministic rubric analysis. Configure <code>GEMINI_API_KEY</code> on the Worker to enable live Gemini narrative explanations (cached in D1).</p>`
+      : explanation.source === "fallback" && explanation.unavailableReason === "error"
+        ? `<div class="ai-retry-row"><p class="ai-footnote">Gemini was temporarily unavailable, so deterministic rubric analysis is shown.</p><button type="button" class="btn btn-small" data-explain-retry>Retry Gemini explanation</button><span class="ai-retry-status" data-explain-status role="status"></span></div>`
+        : `<p class="ai-footnote">Generated from PackageHub's catalog data and cached in D1 (${esc(explanation.generatedAt.slice(0, 10))}).</p>`;
+
+  const tabsHtml = r.axes
+    .map((a) => {
+      const current = a.key === axis.key;
+      return `<a class="axis-tab${current ? " is-current" : ""}" href="/libraries/${esc(lib.id)}/analytics/${esc(a.key)}"${current ? ' aria-current="page"' : ""}>
+        <span class="seg-swatch seg-swatch-${a.colorKey}" aria-hidden="true"></span>
+        <span class="axis-tab-lbl">${esc(a.label)}</span>
+        <span class="axis-tab-val">${esc(a.score.toFixed(1))}</span>
+      </a>`;
+    })
+    .join("");
+
+  const hostBanner = r.host
+    ? `<div class="envelope-card">
+        <div class="envelope-head">
+          <h3>Host Engine Envelope</h3>
+          <span class="envelope-factor">×${esc(r.host.factor.toFixed(2))} envelope</span>
+        </div>
+        <p class="envelope-copy"><strong>${esc(r.intrinsic.toFixed(1))}★</strong> intrinsic craft running inside <strong>${
+          r.host.inCatalog
+            ? `<a href="/libraries/${esc(r.host.id)}">${esc(r.host.name)}</a>`
+            : esc(r.host.name)
+        }</strong> (${esc(r.host.overall.toFixed(1))}★ envelope) yields a <strong>${esc(r.overall.toFixed(1))}★</strong> global composite score.</p>
+        ${renderHostEnvelopeSvg(r, `${lib.id}-${axis.key}`)}
+      </div>`
+    : "";
+
+  const criteriaHtml = breakdown.criteria
+    .map((c) => {
+      const capsHtml = c.matchedCapabilities.length
+        ? `<ul class="cap-chips">${c.matchedCapabilities
+            .map((cap) => `<li class="cap-chip cap-${esc(cap.status)}"><span class="cap-k">${esc(cap.label)}</span> <span class="cap-v">${esc(cap.display)}</span></li>`)
+            .join("")}${c.matchedModifiers
+            .map((m) => `<li class="cap-chip cap-bad"><span class="cap-k">${esc(m.trait)} penalty</span> <span class="cap-v">×${esc(m.factor.toFixed(2))}</span></li>`)
+            .join("")}</ul>`
+        : "";
+      const aiNote = noteByCriterion.get(c.id);
+      return `<article class="criterion-card" id="criterion-${esc(c.id)}">
+        <div class="criterion-head">
+          <h3>${esc(c.title)}</h3>
+          <span class="criterion-emphasis">${esc(c.emphasis)}</span>
+        </div>
+        <p class="criterion-measure">${esc(c.whatItMeasures)}</p>
+        ${capsHtml}
+        <dl class="criterion-meta">
+          <div><dt>High bar (4.5–5.0)</dt><dd>${esc(c.highBar)}</dd></div>
+          <div><dt>Penalty trigger</dt><dd>${esc(c.penaltySignal)}</dd></div>
+        </dl>
+        <p class="criterion-ai-note" data-criterion-note="${esc(c.id)}"${aiNote ? "" : " hidden"}>${aiNote ? esc(aiNote) : ""}</p>
+      </article>`;
+    })
+    .join("");
+
+  const modsHtml = breakdown.axisModifiers.length
+    ? `<ul class="modifiers-list">${breakdown.axisModifiers
+        .map(
+          (m) => `<li><span class="mod-factor">×${esc(m.factor.toFixed(2))}</span> <span class="mod-axis">${esc(m.trait)}: ${esc(m.value)}</span> — ${esc(m.reason)}</li>`,
+        )
+        .join("")}</ul>`
+    : `<p class="mod-clean">Full weight (1.00×) — no architectural penalty modifiers applied to ${esc(axis.label)}.</p>`;
+
+  const bandsHtml = breakdown.rubric.scoringBands
+    .map(
+      (b) => `<tr class="band-row${b.id === breakdown.band.id ? " is-current" : ""}">
+        <td><strong>${esc(b.range)}</strong></td>
+        <td>${esc(b.label)}${b.id === breakdown.band.id ? ' <span class="badge badge-area">Current</span>' : ""}</td>
+        <td>${esc(b.description)}</td>
+      </tr>`,
+    )
+    .join("");
+
+  const extraContext =
+    r.caveats.length || lib.related.length
+      ? `<div class="axis-extra-grid">
+          ${r.caveats.length ? `<section class="axis-card"><h2>Caveats &amp; Watch-outs</h2><ul class="caveats-list">${r.caveats.map((c) => `<li>${esc(c)}</li>`).join("")}</ul></section>` : ""}
+          ${lib.related.length ? `<section class="axis-card"><h2>Related &amp; Alternatives</h2><ul class="related-list">${lib.related.map((rel) => `<li><span class="badge">${esc(rel.relation.replace(/-/g, " "))}</span> <a href="/libraries/${esc(rel.id)}">${esc(rel.id)}</a>${rel.note ? ` — ${esc(rel.note)}` : ""}</li>`).join("")}</ul></section>` : ""}
+        </div>`
+      : "";
+
+  const body = `<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Library Store</a></li><li><a href="/${qs({ ecosystem: lib.ecosystem })}">${esc(eco)}</a></li><li><a href="/libraries/${esc(lib.id)}">${esc(lib.name)}</a></li><li><a href="/libraries/${esc(lib.id)}#analytics">Architectural Analytics</a></li><li aria-current="page">${esc(axis.label)}</li></ol></nav>
+<article class="axis-page" data-library-id="${esc(lib.id)}" data-axis-key="${esc(axis.key)}">
+  <header class="axis-hero">
+    <div class="axis-hero-top">
+      <div class="library-title-row">
+        ${libraryIcon(lib.icon, "detail")}
+        <div class="library-title-text">
+          <div class="analytics-title-group">
+            <span class="seg-swatch seg-swatch-${axis.colorKey}" aria-hidden="true"></span>
+            <h1>${esc(lib.name)} — ${esc(axis.label)} Analysis</h1>
+          </div>
+          <div class="analytics-title-group">
+            ${tier}
+            <span class="badge badge-area">${esc(breakdown.band.label)}</span>
+            ${confBadge}
+          </div>
+        </div>
+      </div>
+      <div class="analytics-score-summary">
+        <span class="analytics-big">${esc(axis.score.toFixed(1))}</span><span class="analytics-outof"> / 5</span>
+        <span class="analytics-scope-tag">${breakdown.weightPct}% weight</span>
+      </div>
+    </div>
+    <p class="lede">${esc(breakdown.rubric.summary)}</p>
+    <div class="actions">
+      <a class="btn" href="/libraries/${esc(lib.id)}#analytics">← Back to ${esc(lib.name)}</a>
+      <a class="btn" href="/libraries/${esc(lib.id)}">Library overview</a>
+    </div>
+  </header>
+
+  <nav class="axis-tabs" aria-label="Analytics axes">${tabsHtml}</nav>
+
+  <section class="axis-card" aria-labelledby="math-h">
+    <h2 id="math-h">Score Math &amp; Weighting</h2>
+    <div class="axis-math-grid">
+      <div class="axis-math-cell"><span class="axis-math-k">Raw score</span><span class="axis-math-v">${esc(axis.raw.toFixed(1))} / 5</span></div>
+      <div class="axis-math-cell"><span class="axis-math-k">Modifier</span><span class="axis-math-v${axis.multiplier < 0.99 ? " is-penalized" : ""}">×${esc(axis.multiplier.toFixed(2))}</span></div>
+      <div class="axis-math-cell"><span class="axis-math-k">Effective score</span><span class="axis-math-v">${esc(axis.score.toFixed(1))} / 5</span></div>
+      <div class="axis-math-cell"><span class="axis-math-k">Axis weight</span><span class="axis-math-v">${breakdown.weightPct}%</span></div>
+      <div class="axis-math-cell"><span class="axis-math-k">Contribution</span><span class="axis-math-v">+${esc(breakdown.weightedContribution.toFixed(2))} / ${esc(breakdown.maxContribution.toFixed(2))}</span></div>
+    </div>
+    ${hostBanner}
+  </section>
+
+  <section class="ai-explain-card" aria-labelledby="explain-h" data-explain-card data-explain-url="/api/catalog/v1/libraries/${esc(lib.id)}/analytics/${esc(axis.key)}">
+    <div class="ai-explain-head">
+      <h2 id="explain-h">Scoring Explanation</h2>
+      <span class="ai-badge${isAi ? " is-ai" : ""}" data-explain-badge>${esc(aiBadgeLabel)}</span>
+    </div>
+    <p class="ai-summary" data-explain-summary>${esc(explanation.summary)}</p>
+    <div class="ai-cols">
+      <div>
+        <h3>Strengths</h3>
+        <ul class="ai-list" data-explain-strengths>${explanation.strengths.map((s) => `<li>${esc(s)}</li>`).join("")}</ul>
+      </div>
+      <div>
+        <h3>Gaps &amp; Trade-offs</h3>
+        <ul class="ai-list" data-explain-gaps>${explanation.gaps.map((g) => `<li>${esc(g)}</li>`).join("")}</ul>
+      </div>
+    </div>
+    <p class="ai-rec"><strong>Recommendation:</strong> <span data-explain-rec>${esc(explanation.recommendation)}</span></p>
+    ${aiFootnote}
+  </section>
+
+  <section class="axis-section" aria-labelledby="criteria-h">
+    <h2 id="criteria-h">Breakout Criteria</h2>
+    <p class="axis-section-lede">Sub-criteria evaluated when scoring <strong>${esc(axis.label)}</strong> for <code>${esc(r.kind || lib.kind)}</code> packages.</p>
+    <div class="criteria-grid">${criteriaHtml}</div>
+  </section>
+
+  <section class="axis-card" aria-labelledby="mods-h">
+    <h2 id="mods-h">Applied Weight Modifiers</h2>
+    ${modsHtml}
+  </section>
+
+  <section class="axis-card" aria-labelledby="bands-h">
+    <h2 id="bands-h">Score Band Reference</h2>
+    <div class="band-table-wrap">
+      <table class="band-table">
+        <thead><tr><th>Range</th><th>Band</th><th>Interpretation</th></tr></thead>
+        <tbody>${bandsHtml}</tbody>
+      </table>
+    </div>
+  </section>
+
+  ${extraContext}
+</article>`;
+
+  const pageUrl = `${env.SITE_URL}/libraries/${lib.id}/analytics/${axis.key}`;
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "TechArticle",
+      headline: `${lib.name} — ${axis.label} Analysis`,
+      description: explanation.summary,
+      url: pageUrl,
+      about: { "@type": "SoftwareSourceCode", name: lib.name, url: lib.packagehubUrl },
+      publisher: ORG,
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Library Store", item: env.SITE_URL + "/" },
+        { "@type": "ListItem", position: 2, name: eco, item: `${env.SITE_URL}/?ecosystem=${lib.ecosystem}` },
+        { "@type": "ListItem", position: 3, name: lib.name, item: lib.packagehubUrl },
+        { "@type": "ListItem", position: 4, name: "Architectural Analytics", item: `${lib.packagehubUrl}#analytics` },
+        { "@type": "ListItem", position: 5, name: axis.label, item: pageUrl },
+      ],
+    },
+  ];
+  const maxAge = explanation.source === "fallback" && explanation.unavailableReason === "error" ? 30 : 300;
+  return htmlResponse(
+    layout(
+      env,
+      {
+        title: `${lib.name} — ${axis.label} Analysis | PackageHub Library Store`,
+        description: `${axis.label} breakout criteria and scoring explanation for ${lib.name} (${axis.score.toFixed(1)}/5, ${breakdown.weightPct}% weight).`,
+        path: `/libraries/${lib.id}/analytics/${axis.key}`,
+        pageClass: "document",
+        jsonLd,
+      },
+      body,
+    ),
+    200,
+    maxAge,
   );
 }
 

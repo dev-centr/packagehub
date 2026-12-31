@@ -4,7 +4,7 @@ import { SITE_CSS, SITE_CSS_HASH } from "./css";
 import type { Env } from "./env";
 import { iconGuidePage } from "./icon-guide";
 import { handleCardPreview, handleMediaImage, handleOrgIcon } from "./media";
-import { homePage, libraryPage, notFoundPage, robotsTxt, sitemapXml } from "./pages";
+import { homePage, libraryAxisAnalysisPage, libraryPage, notFoundPage, robotsTxt, sitemapXml } from "./pages";
 
 export type { Env } from "./env";
 
@@ -41,6 +41,14 @@ export default {
     if (orgIcon) return handleOrgIcon(req, env, decodeURIComponent(orgIcon[1]), ctx);
     const preview = /^\/media\/preview\/([^/]+)$/.exec(path);
     if (preview) return handleCardPreview(req, env, decodeURIComponent(preview[1]), ctx);
+    const analyticsRoot = /^\/libraries\/([^/]+)\/analytics\/?$/.exec(path);
+    if (analyticsRoot) {
+      return Response.redirect(`${env.SITE_URL}/libraries/${encodeURIComponent(decodeURIComponent(analyticsRoot[1]))}#analytics`, 302);
+    }
+    const analyticsAxis = /^\/libraries\/([^/]+)\/analytics\/([^/]+)\/?$/.exec(path);
+    if (analyticsAxis) {
+      return libraryAxisAnalysisPage(env, decodeURIComponent(analyticsAxis[1]), decodeURIComponent(analyticsAxis[2]), req, url);
+    }
     const m = /^\/libraries\/([^/]+)\/?$/.exec(path);
     if (m) return libraryPage(env, decodeURIComponent(m[1]), req, url);
     return notFoundPage(env);

@@ -6,6 +6,7 @@ import type { Env } from "../src/env";
 import { sha256Hex } from "../src/identity";
 import worker from "../src/index";
 import { readmeImageHash } from "../src/media";
+import { computeRating } from "../src/ratings";
 
 const E = env as unknown as Env;
 const get = (path: string, init?: RequestInit) => worker.fetch(new Request(`https://packagehub.dev${path}`, init), E);
@@ -581,6 +582,9 @@ describe("Library Store pages", () => {
     expect(html).toContain("Components &amp; A11y");
     expect(html).toContain('class="analytics-deck"');
     expect(html).toContain('class="seg-bar-svg"');
+    expect(html).toContain('class="seg-legend-btn"');
+    expect(html).toContain('href="/libraries/shoelace/analytics/maintenance"');
+    expect(html).toContain('data-full-label="');
     expect(html).toContain('class="seg-legend-main"');
     expect(html).toContain('class="seg-legend-metrics"');
     expect(html).toContain('class="radar-svg"');
@@ -880,5 +884,164 @@ describe("Light/dark and theme variant screenshot switching", () => {
     expect(js).toContain("data-shot-controls");
     expect(js).toContain("is-filtered-out");
     expect(js).toContain("is-previewing");
+    expect(js).toContain("seg-tooltip");
+    expect(js).toContain("data-explain-retry");
+  });
+
+  it("renders per-axis analytics explanation pages, breakout criteria, redirects, and 404s", async () => {
+    const rating5 = computeRating({
+      kind: "component",
+      rawScores: { architecture: 4.6, capabilities: 4.4, integration: 4.2, coverage: 4.5, maintenance: 4.8 },
+      capabilities: { styling: "css-tokens", ssr: "first-class", a11y: "full-aria", superseded: false },
+      takeaway: "Solid modern web component foundation.",
+    });
+    await E.DB.prepare(
+      `INSERT INTO libraries (
+         id, name, summary, description, ecosystem, kind, collections_json, tags_json, icon,
+         repo, homepage, screenshots_json, demos_json, examples_json, related_json, demo_run_json,
+         download_json, versions_json, install_json, registries_json, readmes_json, facts_json,
+         card_thumb_json, rating_overall, rating_json, publisher_id, latest_version, latest_published_at,
+         license, featured, search_text, revision, updated_at
+       ) VALUES (
+         ?1, 'Axis Demo', '5-axis analytics fixture', '', 'web', 'component', '["web-components"]', '["lit"]', '',
+         'https://github.com/example/axis-demo', '', '[]', '[]', '[]', '[]', 'null',
+         'null', '[]', '[]', '[]', '[]', '{}',
+         'null', ?2, ?3, '', '1.0.0', '2026-10-01T00:00:00.000Z',
+         'MIT', 0, 'axis demo web', '200', '2026-12-28T00:00:00.000Z'
+       )`,
+    )
+      .bind("axis-demo", rating5.overall, JSON.stringify(rating5))
+      .run();
+
+    try {
+      const rootRes = await get("/libraries/axis-demo/analytics", { redirect: "manual" });
+      expect(rootRes.status).toBe(302);
+      expect(rootRes.headers.get("Location")).toBe("https://packagehub.dev/libraries/axis-demo#analytics");
+
+      const pageRes = await get("/libraries/axis-demo/analytics/architecture");
+      expect(pageRes.status).toBe(200);
+      const html = await pageRes.text();
+      expect(html).toContain("Architectural Analytics");
+      expect(html).toContain("Score Math &amp; Weighting");
+      expect(html).toContain("Breakout Criteria");
+      expect(html).toContain("Applied Weight Modifiers");
+      expect(html).toContain("Score Band Reference");
+      expect(html).toContain("Structured Analysis");
+      expect(html).toContain("GEMINI_API_KEY");
+      expect(html).toContain('"@type":"TechArticle"');
+      expect(html).toContain('class="axis-tabs"');
+      expect(html).toContain('href="/libraries/axis-demo/analytics/maintenance"');
+      expect(html).not.toMatch(/\sstyle="/i);
+
+      const badAxis = await get("/libraries/axis-demo/analytics/nonexistent");
+      expect(badAxis.status).toBe(404);
+      const missingLib = await get("/libraries/does-not-exist/analytics/architecture");
+      expect(missingLib.status).toBe(404);
+    } finally {
+      await E.DB.prepare("DELETE FROM libraries WHERE id = ?1").bind("axis-demo").run();
+    }
+  });
+
+  it("generates, escapes, caches in D1, and serves Gemini scoring explanations with error fallback", async () => {
+    const rating5 = computeRating({
+      kind: "component",
+      rawScores: { architecture: 4.4, capabilities: 4.1, integration: 4.0, coverage: 4.3, maintenance: 4.5 },
+      capabilities: { styling: "css-in-js", ssr: "first-class", a11y: "full-aria" },
+      takeaway: "Mature component API with runtime styling trade-off.",
+    });
+    await E.DB.prepare(
+      `INSERT INTO libraries (
+         id, name, summary, description, ecosystem, kind, collections_json, tags_json, icon,
+         repo, homepage, screenshots_json, demos_json, examples_json, related_json, demo_run_json,
+         download_json, versions_json, install_json, registries_json, readmes_json, facts_json,
+         card_thumb_json, rating_overall, rating_json, publisher_id, latest_version, latest_published_at,
+         license, featured, search_text, revision, updated_at
+       ) VALUES (
+         ?1, 'Gemini Demo', 'Gemini test fixture', '', 'web', 'component', '["web-components"]', '["lit"]', '',
+         'https://github.com/example/gemini-demo', '', '[]', '[]', '[]', '[]', 'null',
+         'null', '[]', '[]', '[]', '[]', '{}',
+         'null', ?2, ?3, '', '1.0.0', '2026-10-01T00:00:00.000Z',
+         'MIT', 0, 'gemini demo web', '200', '2026-12-28T00:00:00.000Z'
+       )`,
+    )
+      .bind("gemini-demo", rating5.overall, JSON.stringify(rating5))
+      .run();
+
+    const geminiEnv: Env = { ...E, GEMINI_API_KEY: "test-gemini-key", GEMINI_MODEL: "gemini-2.5-flash" };
+    const fetchSpy = vi.spyOn(globalThis, "fetch").mockResolvedValueOnce(
+      new Response(
+        JSON.stringify({
+          candidates: [
+            {
+              content: {
+                parts: [
+                  {
+                    text: JSON.stringify({
+                      summary: "Gemini explains <script>alert(1)</script> score math cleanly.",
+                      strengths: ["Strong semantic foundation."],
+                      gaps: ["Minor hydration trade-off."],
+                      criterionNotes: [
+                        {
+                          criterionId: "comp-arch-styling",
+                          note: "Styling model aligns with catalog facts.",
+                        },
+                      ],
+                      recommendation: "Good fit for modern web apps.",
+                    }),
+                  },
+                ],
+              },
+            },
+          ],
+        }),
+        { status: 200, headers: { "Content-Type": "application/json" } },
+      ),
+    );
+
+    try {
+      // First request calls Gemini and caches in D1
+      const firstRes = await worker.fetch(new Request("https://packagehub.dev/libraries/gemini-demo/analytics/architecture"), geminiEnv);
+      expect(firstRes.status).toBe(200);
+      const firstHtml = await firstRes.text();
+      expect(firstHtml).toContain("Gemini AI · gemini-2.5-flash");
+      expect(firstHtml).toContain("&lt;script&gt;alert(1)&lt;/script&gt;");
+      expect(firstHtml).not.toContain("<script>alert(1)</script>");
+      expect(firstHtml).toContain("Styling model aligns with catalog facts.");
+      expect(firstHtml).not.toMatch(/\sstyle="/i);
+      expect(fetchSpy).toHaveBeenCalledTimes(1);
+      const [calledUrl, calledInit] = fetchSpy.mock.calls[0];
+      expect(String(calledUrl)).toContain("generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent");
+      const reqHeaders = new Headers((calledInit as RequestInit)?.headers);
+      expect(reqHeaders.get("x-goog-api-key")).toBe("test-gemini-key");
+      const reqBody = JSON.parse(String((calledInit as RequestInit)?.body));
+      expect(reqBody.generationConfig.responseMimeType).toBe("application/json");
+      expect(reqBody.generationConfig.responseSchema).toBeTruthy();
+
+      // Second request hits D1 cache with zero extra fetch calls
+      const cachedRes = await worker.fetch(new Request("https://packagehub.dev/libraries/gemini-demo/analytics/architecture"), geminiEnv);
+      const cachedHtml = await cachedRes.text();
+      expect(cachedHtml).toContain("Gemini AI · gemini-2.5-flash (cached)");
+      expect(fetchSpy).toHaveBeenCalledTimes(1);
+
+      // API endpoint returns cached structured JSON
+      const apiRes = await worker.fetch(new Request("https://packagehub.dev/api/catalog/v1/libraries/gemini-demo/analytics/architecture"), geminiEnv);
+      expect(apiRes.status).toBe(200);
+      const apiJson = (await apiRes.json()) as Record<string, any>;
+      expect(apiJson.explanation.source).toBe("gemini-cached");
+      expect(apiJson.criteria).toHaveLength(4);
+      expect(fetchSpy).toHaveBeenCalledTimes(1);
+
+      // Upstream 500 falls back cleanly with retry button
+      fetchSpy.mockResolvedValueOnce(new Response("upstream error", { status: 500 }));
+      const errRes = await worker.fetch(new Request("https://packagehub.dev/libraries/gemini-demo/analytics/capabilities"), geminiEnv);
+      expect(errRes.status).toBe(200);
+      const errHtml = await errRes.text();
+      expect(errHtml).toContain("Structured Analysis");
+      expect(errHtml).toContain("data-explain-retry");
+      expect(errHtml).not.toMatch(/\sstyle="/i);
+    } finally {
+      await E.DB.prepare("DELETE FROM analysis_explanations WHERE library_id = ?1").bind("gemini-demo").run();
+      await E.DB.prepare("DELETE FROM libraries WHERE id = ?1").bind("gemini-demo").run();
+    }
   });
 });

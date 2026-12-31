@@ -19,4 +19,17 @@ catalog "file-ownership" version "1" {
       role "Pinned project typeface lockfile for PackageHub."
     }
   }
+
+  owner "dev-centr/env-names-registry" {
+    repository "https://github.com/dev-centr/agent-rules"
+    glyph agents
+    file "docs/environment-variables.adoc" {
+      scope sole
+      role "Names-only registry of environment variables and secrets used by PackageHub."
+    }
+    file "apps/library-store/.dev.vars.example" {
+      scope sole
+      role "Empty local secret template for the Library Store Worker."
+    }
+  }
 }

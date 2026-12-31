@@ -839,10 +839,14 @@ export function renderStarsSvg(score: number, uid: string, size: "sm" | "md" = "
  * low-saturation full-potential track, plus hatched/muted penalty delta for
  * architectural weight down-scaling and an optional host-envelope ceiling line.
  */
-export function renderSegmentedRatingBarSvg(rating: LibraryRating, uid: string): string {
+export function renderSegmentedRatingBarSvg(rating: LibraryRating, uid: string, libraryId?: string): string {
   const W = 600;
-  const barY = 20;
+  const hasEnvMarker = Boolean(rating.host && rating.overall < rating.intrinsic - 0.1);
+  const barY = hasEnvMarker ? 30 : 20;
   const barH = 30;
+  const H = hasEnvMarker ? 84 : 74;
+  const scoreLblY = hasEnvMarker ? 23 : 13;
+  const axisLblY = hasEnvMarker ? 75 : 65;
   const gap = 3;
   const axes = rating.axes;
   if (!axes.length) return "";
@@ -852,12 +856,15 @@ export function renderSegmentedRatingBarSvg(rating: LibraryRating, uid: string):
   const usableW = W - gap * (axes.length - 1);
 
   let x = 0;
-  const pieces: string[] = [];
+  const barRects: string[] = [];
+  const barLabels: string[] = [];
+  const hitTargets: string[] = [];
   const ariaParts: string[] = [];
 
   for (let i = 0; i < axes.length; i++) {
     const a = axes[i];
     const wNorm = (a.weight > 0 ? a.weight : 1) / totalW;
+    const wPct = Math.round(wNorm * 100);
     const segW = i === axes.length - 1 ? Math.max(8, W - x) : Math.max(8, wNorm * usableW);
     const effW = segW * (clamp5(a.score) / 5);
     const rawW = segW * (clamp5(a.raw) / 5);
@@ -865,42 +872,67 @@ export function renderSegmentedRatingBarSvg(rating: LibraryRating, uid: string):
     const shortLbl = shortLabelFor(rating.kind, a);
 
     // Low-saturation full-potential track
-    pieces.push(
+    barRects.push(
       `<rect class="seg-bg seg-bg-${a.colorKey}" x="${x.toFixed(1)}" y="${barY}" width="${segW.toFixed(1)}" height="${barH}"/>`,
     );
     // Ghost band showing exact score lost to architectural penalty modifiers
     if (a.raw > a.score + 0.05 && rawW > effW + 0.5) {
-      pieces.push(
+      barRects.push(
         `<rect class="seg-lost seg-lost-${a.colorKey}" x="${(x + effW).toFixed(1)}" y="${barY}" width="${(rawW - effW).toFixed(1)}" height="${barH}"/>`,
       );
     }
     // Saturated foreground fill for effective score
     if (effW > 0.5) {
-      pieces.push(
+      barRects.push(
         `<rect class="seg-fill seg-fill-${a.colorKey}" x="${x.toFixed(1)}" y="${barY}" width="${effW.toFixed(1)}" height="${barH}"/>`,
       );
     }
     if (segW >= 54) {
-      pieces.push(
-        `<text class="seg-score-lbl" x="${cx.toFixed(1)}" y="13" text-anchor="middle">${esc(a.score.toFixed(1))}${a.multiplier < 0.99 ? ` ×${a.multiplier.toFixed(2)}` : ""}</text>`,
+      barLabels.push(
+        `<text class="seg-score-lbl" x="${cx.toFixed(1)}" y="${scoreLblY}" text-anchor="middle">${esc(a.score.toFixed(1))}${a.multiplier < 0.99 ? ` ×${a.multiplier.toFixed(2)}` : ""}</text>`,
       );
-      pieces.push(
-        `<text class="seg-axis-lbl" x="${cx.toFixed(1)}" y="65" text-anchor="middle">${esc(shortLbl)} (${Math.round(wNorm * 100)}%)</text>`,
+      barLabels.push(
+        `<text class="seg-axis-lbl" x="${cx.toFixed(1)}" y="${axisLblY}" text-anchor="middle">${esc(shortLbl)} (${wPct}%)</text>`,
       );
     }
+
+    const axisReasons = rating.modifiers.filter((m) => m.axis === a.key).map((m) => m.reason);
+    const deltaText =
+      a.multiplier < 0.99
+        ? `${a.raw.toFixed(1)} → ${a.score.toFixed(1)} (×${a.multiplier.toFixed(2)})`
+        : "1.00× (no penalty)";
+    const titleText =
+      `${a.label} (${wPct}% weight): ${a.score.toFixed(1)} / 5` +
+      (a.multiplier < 0.99 ? ` (raw ${a.raw.toFixed(1)}, ×${a.multiplier.toFixed(2)})` : " (1.00×)") +
+      (axisReasons.length ? ` — ${axisReasons.join("; ")}` : "");
+    const tipAttrs =
+      `class="seg-hit" data-axis-key="${esc(a.key)}"` +
+      ` data-tip-title="${esc(a.label)}"` +
+      ` data-tip-weight="${wPct}%"` +
+      ` data-tip-score="${esc(a.score.toFixed(1))} / 5"` +
+      ` data-tip-delta="${esc(deltaText)}"` +
+      ` data-tip-reasons="${esc(axisReasons.join(" · "))}"` +
+      ` aria-label="${esc(titleText)}"`;
+    const hitInner = `<rect class="seg-hit-rect" x="${x.toFixed(1)}" y="${barY}" width="${segW.toFixed(1)}" height="${barH}" rx="4" ry="4"/><title>${esc(titleText)}</title>`;
+    hitTargets.push(
+      libraryId
+        ? `<a ${tipAttrs} href="/libraries/${esc(libraryId)}/analytics/${esc(a.key)}">${hitInner}</a>`
+        : `<g ${tipAttrs} tabindex="0" role="group">${hitInner}</g>`,
+    );
+
     ariaParts.push(`${a.label} ${a.score.toFixed(1)} of 5`);
     x += segW + gap;
   }
 
   let envMarker = "";
-  if (rating.host && rating.overall < rating.intrinsic - 0.1) {
+  if (hasEnvMarker && rating.host) {
     const envX = Math.min(W - 2, Math.max(2, (clamp5(rating.host.overall) / 5) * W));
     const anchor = envX > W - 90 ? "end" : envX < 90 ? "start" : "middle";
     envMarker = `<line class="seg-env-line" x1="${envX.toFixed(1)}" y1="${barY - 5}" x2="${envX.toFixed(1)}" y2="${barY + barH + 5}"/>` +
-      `<text class="seg-env-lbl" x="${envX.toFixed(1)}" y="${barY - 9}" text-anchor="${anchor}">Host ${esc(rating.host.overall.toFixed(1))}</text>`;
+      `<text class="seg-env-lbl" x="${envX.toFixed(1)}" y="11" text-anchor="${anchor}">Host ${esc(rating.host.overall.toFixed(1))}</text>`;
   }
 
-  return `<svg class="seg-bar-svg" viewBox="0 0 ${W} 74" role="img" aria-label="Weighted score breakdown: ${esc(ariaParts.join(", "))}"><defs><clipPath id="${clipId}"><rect x="0" y="${barY}" width="${W}" height="${barH}" rx="7" ry="7"/></clipPath></defs><g clip-path="url(#${clipId})">${pieces.join("")}</g>${envMarker}</svg>`;
+  return `<svg class="seg-bar-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Weighted score breakdown: ${esc(ariaParts.join(", "))}"><defs><clipPath id="${clipId}"><rect x="0" y="${barY}" width="${W}" height="${barH}" rx="7" ry="7"/></clipPath></defs><g clip-path="url(#${clipId})">${barRects.join("")}</g>${barLabels.join("")}${envMarker}${hitTargets.join("")}</svg>`;
 }
 
 /**

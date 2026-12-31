@@ -8,4 +8,8 @@ export interface Env {
   DOCS_URL: string;
   /** Release broker status page. */
   BROKER_URL: string;
+  /** Optional Gemini API key (Cloudflare Worker secret) for live scoring explanations. */
+  GEMINI_API_KEY?: string;
+  /** Optional Gemini model override (defaults to gemini-2.5-flash). */
+  GEMINI_MODEL?: string;
 }

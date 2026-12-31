@@ -1,0 +1,59 @@
+= Environment Variables
+
+Names-only registry of environment variables and secrets used by PackageHub. Never commit real secret values to git, docs, or example files.
+
+== Library Store Worker (`apps/library-store`)
+
+[cols="2,3,1,2,3",options="header"]
+|===
+| Variable | Purpose | Required | If unset | Source
+
+| `GEMINI_API_KEY`
+| Authenticates requests to the Gemini API to generate D1-cached scoring explanations on `/libraries/{id}/analytics/{axis}`.
+| Optional
+| Axis analysis pages fall back to deterministic structured analysis derived from catalog scores, modifiers, and breakout criteria.
+| https://aistudio.google.com/apikey[Google AI Studio] > API keys. Set with `wrangler secret put GEMINI_API_KEY` (production) and local `apps/library-store/.dev.vars`.
+
+| `GEMINI_MODEL`
+| Selects the Gemini model used for axis scoring explanations.
+| No
+| Defaults to `gemini-2.5-flash`.
+| Set under `vars` in `apps/library-store/wrangler.jsonc`.
+
+| `SITE_URL`
+| Canonical public origin for links, sitemaps, and apex redirects.
+| Yes
+| Links and canonical URLs break.
+| Set under `vars` in `apps/library-store/wrangler.jsonc`.
+
+| `LIBTOOLBOX_DOWNLOAD_URL`
+| Download URL shown when the `libtoolbox://` deep link does not open the app.
+| Yes
+| Fallback download link is empty.
+| Set under `vars` in `apps/library-store/wrangler.jsonc`.
+
+| `DOCS_URL`
+| Base URL for PackageHub documentation links.
+| Yes
+| Docs links are malformed.
+| Set under `vars` in `apps/library-store/wrangler.jsonc`.
+
+| `BROKER_URL`
+| Base URL for the release broker status page.
+| Yes
+| Release broker nav link is empty.
+| Set under `vars` in `apps/library-store/wrangler.jsonc`.
+|===
+
+== Seeding scripts (`apps/library-store/scripts`)
+
+[cols="2,3,1,2,3",options="header"]
+|===
+| Variable | Purpose | Required | If unset | Source
+
+| `GITHUB_TOKEN`
+| Authenticates GitHub API reads during `scripts/seed.mjs` catalog refreshes.
+| Optional
+| Falls back to `gh auth token` or lower unauthenticated GitHub rate limits.
+| GitHub Settings > Developer settings > Personal access tokens (or `gh auth login`). Export in your local shell or CI secret.
+|===

@@ -305,6 +305,216 @@ export const SITE_JS = `(function () {
     if (det) det.open = false;
   });
 
+  // Architectural Analytics fitness bar hover/focus tooltips, truncated-only legend tooltips, and cross-highlighting.
+  var segWraps = Array.prototype.slice.call(document.querySelectorAll("[data-seg-bar-wrap]"));
+  segWraps.forEach(function (wrap) {
+    var tip = wrap.querySelector(".seg-tooltip");
+    var hits = Array.prototype.slice.call(wrap.querySelectorAll(".seg-hit"));
+    var btns = Array.prototype.slice.call(wrap.querySelectorAll(".seg-legend-btn"));
+    if (!tip) return;
+
+    function clearEl(el) {
+      while (el.firstChild) el.removeChild(el.firstChild);
+    }
+
+    function setHoverPair(axisKey, on) {
+      hits.forEach(function (h) {
+        if (h.getAttribute("data-axis-key") === axisKey) h.classList.toggle("is-hovered", on);
+      });
+      btns.forEach(function (b) {
+        if (b.getAttribute("data-axis-key") === axisKey) b.classList.toggle("is-hovered", on);
+      });
+    }
+
+    function positionTip(anchorEl) {
+      var wr = wrap.getBoundingClientRect();
+      var ar = anchorEl.getBoundingClientRect();
+      tip.hidden = false;
+      var tw = tip.offsetWidth || 220;
+      var th = tip.offsetHeight || 64;
+      var x = ar.left - wr.left + ar.width / 2 - tw / 2;
+      x = Math.max(4, Math.min(x, Math.max(4, wr.width - tw - 4)));
+      var y = ar.top - wr.top - th - 8;
+      if (y < 0) y = ar.bottom - wr.top + 8;
+      tip.style.setProperty("--tip-x", Math.round(x) + "px");
+      tip.style.setProperty("--tip-y", Math.round(y) + "px");
+    }
+
+    function hideTip() {
+      tip.hidden = true;
+    }
+
+    function showSegmentTip(hit) {
+      clearEl(tip);
+      var head = document.createElement("div");
+      head.className = "seg-tip-head";
+      var t = document.createElement("span");
+      t.className = "seg-tip-title";
+      t.textContent = hit.getAttribute("data-tip-title") || "";
+      var w = document.createElement("span");
+      w.className = "seg-tip-weight";
+      w.textContent = (hit.getAttribute("data-tip-weight") || "") + " weight";
+      head.appendChild(t);
+      head.appendChild(w);
+      tip.appendChild(head);
+
+      var sc = document.createElement("div");
+      sc.className = "seg-tip-score";
+      sc.textContent = hit.getAttribute("data-tip-score") || "";
+      tip.appendChild(sc);
+
+      var deltaVal = hit.getAttribute("data-tip-delta") || "";
+      if (deltaVal) {
+        var dl = document.createElement("div");
+        dl.className = deltaVal.indexOf("1.00") === 0 ? "seg-tip-delta is-clean" : "seg-tip-delta";
+        dl.textContent = deltaVal;
+        tip.appendChild(dl);
+      }
+
+      var reasons = hit.getAttribute("data-tip-reasons") || "";
+      if (reasons) {
+        var rEl = document.createElement("p");
+        rEl.className = "seg-tip-reasons";
+        rEl.textContent = reasons;
+        tip.appendChild(rEl);
+      }
+
+      if (hit.tagName && hit.tagName.toLowerCase() === "a") {
+        var hint = document.createElement("p");
+        hint.className = "seg-tip-hint";
+        hint.textContent = "Click for breakdown →";
+        tip.appendChild(hint);
+      }
+
+      positionTip(hit);
+    }
+
+    function showLegendTruncTip(btn, text) {
+      clearEl(tip);
+      var p = document.createElement("div");
+      p.className = "seg-tip-title";
+      p.textContent = text;
+      tip.appendChild(p);
+      positionTip(btn);
+    }
+
+    function isLegendTruncated(btn) {
+      var lbl = btn.querySelector(".seg-legend-label");
+      if (!lbl) return false;
+      var main = btn.querySelector(".seg-legend-main");
+      var overW = lbl.scrollWidth > lbl.clientWidth + 1;
+      var overH = lbl.scrollHeight > lbl.clientHeight + 1;
+      var overMain = Boolean(main && lbl.getBoundingClientRect().right > main.getBoundingClientRect().right + 1);
+      return overW || overH || overMain;
+    }
+
+    hits.forEach(function (hit) {
+      var axisKey = hit.getAttribute("data-axis-key") || "";
+      var titleEl = hit.querySelector("title");
+      if (titleEl && titleEl.textContent) {
+        hit.setAttribute("data-native-title", titleEl.textContent);
+      }
+      function enter() {
+        if (titleEl) titleEl.textContent = "";
+        setHoverPair(axisKey, true);
+        showSegmentTip(hit);
+      }
+      function leave() {
+        var orig = hit.getAttribute("data-native-title");
+        if (titleEl && orig) titleEl.textContent = orig;
+        setHoverPair(axisKey, false);
+        hideTip();
+      }
+      hit.addEventListener("mouseenter", enter);
+      hit.addEventListener("focus", enter);
+      hit.addEventListener("mouseleave", leave);
+      hit.addEventListener("blur", leave);
+    });
+
+    btns.forEach(function (btn) {
+      var axisKey = btn.getAttribute("data-axis-key") || "";
+      var fullLabel = btn.getAttribute("data-full-label") || "";
+      function enter() {
+        setHoverPair(axisKey, true);
+        if (fullLabel && isLegendTruncated(btn)) {
+          btn.title = fullLabel;
+          showLegendTruncTip(btn, fullLabel);
+        } else {
+          btn.removeAttribute("title");
+          hideTip();
+        }
+      }
+      function leave() {
+        setHoverPair(axisKey, false);
+        hideTip();
+      }
+      btn.addEventListener("mouseenter", enter);
+      btn.addEventListener("focus", enter);
+      btn.addEventListener("mouseleave", leave);
+      btn.addEventListener("blur", leave);
+    });
+  });
+
+  // Retry button for Gemini scoring explanations when upstream temporarily failed.
+  var explainCard = document.querySelector("[data-explain-card]");
+  var retryBtn = explainCard ? explainCard.querySelector("[data-explain-retry]") : null;
+  if (explainCard && retryBtn) {
+    retryBtn.addEventListener("click", function () {
+      var baseUrl = explainCard.getAttribute("data-explain-url") || "";
+      var statusEl = explainCard.querySelector("[data-explain-status]");
+      if (!baseUrl) return;
+      retryBtn.disabled = true;
+      if (statusEl) statusEl.textContent = "Generating explanation…";
+      fetch(baseUrl + "?refresh=1")
+        .then(function (r) { return r.json(); })
+        .then(function (data) {
+          var ex = data && data.explanation;
+          if (!ex || ex.source === "fallback") {
+            if (statusEl) statusEl.textContent = "Still unavailable. Please try again shortly.";
+            retryBtn.disabled = false;
+            return;
+          }
+          var badge = explainCard.querySelector("[data-explain-badge]");
+          if (badge) {
+            badge.textContent = "Gemini AI · " + (ex.model || "gemini-2.5-flash") + (ex.source === "gemini-cached" ? " (cached)" : "");
+            badge.classList.add("is-ai");
+          }
+          var sum = explainCard.querySelector("[data-explain-summary]");
+          if (sum) sum.textContent = ex.summary || "";
+          var rec = explainCard.querySelector("[data-explain-rec]");
+          if (rec) rec.textContent = ex.recommendation || "";
+          function fillList(sel, items) {
+            var ul = explainCard.querySelector(sel);
+            if (!ul || !Array.isArray(items)) return;
+            while (ul.firstChild) ul.removeChild(ul.firstChild);
+            items.forEach(function (txt) {
+              var li = document.createElement("li");
+              li.textContent = String(txt);
+              ul.appendChild(li);
+            });
+          }
+          fillList("[data-explain-strengths]", ex.strengths);
+          fillList("[data-explain-gaps]", ex.gaps);
+          if (Array.isArray(ex.criterionNotes)) {
+            ex.criterionNotes.forEach(function (cn) {
+              if (!cn || !cn.criterionId || !cn.note) return;
+              var el = document.querySelector('[data-criterion-note="' + cn.criterionId + '"]');
+              if (el) {
+                el.textContent = String(cn.note);
+                el.hidden = false;
+              }
+            });
+          }
+          if (statusEl) statusEl.textContent = "Updated from Gemini.";
+          retryBtn.hidden = true;
+        })
+        .catch(function () {
+          if (statusEl) statusEl.textContent = "Request failed. Please try again shortly.";
+          retryBtn.disabled = false;
+        });
+    });
+  }
+
   // "Open in Library Toolbox": try the deep link, then offer the download when nothing took it.
   var open = document.getElementById("open-in-app");
   var fallback = document.getElementById("open-fallback");
@@ -371,6 +581,17 @@ export const SITE_JS = `(function () {
         execute: function (input) {
           var q = input && input.lang ? "?lang=" + encodeURIComponent(input.lang) : "";
           return fetch(api + "/libraries/" + encodeURIComponent(input.id) + "/readme" + q).then(function (r) { return r.json(); }).then(text);
+        }
+      });
+      mc.registerTool({
+        name: "get_library_axis_analysis",
+        description: "Read a library's per-axis architectural analysis breakdown, breakout criteria, weight modifiers, and Gemini explanation (when configured).",
+        inputSchema: { type: "object", properties: {
+          id: { type: "string" },
+          axis: { type: "string", description: "architecture, capabilities, integration, coverage or maintenance" }
+        }, required: ["id", "axis"] },
+        execute: function (input) {
+          return fetch(api + "/libraries/" + encodeURIComponent(input.id) + "/analytics/" + encodeURIComponent(input.axis)).then(function (r) { return r.json(); }).then(text);
         }
       });
       mc.registerTool({
