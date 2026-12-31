@@ -17,7 +17,7 @@ Names-only registry of environment variables and secrets used by PackageHub. Nev
 | `GEMINI_MODEL`
 | Selects the Gemini model used for axis scoring explanations.
 | No
-| Defaults to `gemini-2.5-flash`.
+| Defaults to `gemini-3.5-flash-lite`.
 | Set under `vars` in `apps/library-store/wrangler.jsonc`.
 
 | `SITE_URL`

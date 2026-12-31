@@ -547,7 +547,7 @@ export const SITE_JS = `(function () {
           }
           var badge = explainCard.querySelector("[data-explain-badge]");
           if (badge) {
-            badge.textContent = "Gemini AI · " + (ex.model || "gemini-2.5-flash") + (ex.source === "gemini-cached" ? " (cached)" : "");
+            badge.textContent = "Gemini AI · " + (ex.model || "gemini-3.5-flash-lite") + (ex.source === "gemini-cached" ? " (cached)" : "");
             badge.classList.add("is-ai");
           }
           var sum = explainCard.querySelector("[data-explain-summary]");

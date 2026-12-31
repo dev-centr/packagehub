@@ -11,9 +11,9 @@ import type { Env } from "./env";
 import { sha256Hex } from "./identity";
 import type { LibraryDetails } from "./model";
 
-export const DEFAULT_GEMINI_MODEL = "gemini-2.5-flash";
+export const DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite";
 const PROMPT_VERSION = "v1";
-const GEMINI_TIMEOUT_MS = 6500;
+const GEMINI_TIMEOUT_MS = 12000;
 
 export interface CriterionNote {
   criterionId: string;
@@ -299,7 +299,7 @@ export async function getOrGenerateAxisExplanation(
         ],
         generationConfig: {
           temperature: 0.3,
-          maxOutputTokens: 1024,
+          maxOutputTokens: 1536,
           responseMimeType: "application/json",
           responseSchema: RESPONSE_SCHEMA,
         },

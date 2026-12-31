@@ -985,7 +985,7 @@ describe("Light/dark and theme variant screenshot switching", () => {
       .bind("gemini-demo", rating5.overall, JSON.stringify(rating5))
       .run();
 
-    const geminiEnv: Env = { ...E, GEMINI_API_KEY: "test-gemini-key", GEMINI_MODEL: "gemini-2.5-flash" };
+    const geminiEnv: Env = { ...E, GEMINI_API_KEY: "test-gemini-key", GEMINI_MODEL: "gemini-3.5-flash-lite" };
     const fetchSpy = vi.spyOn(globalThis, "fetch").mockResolvedValueOnce(
       new Response(
         JSON.stringify({
@@ -1021,14 +1021,14 @@ describe("Light/dark and theme variant screenshot switching", () => {
       const firstRes = await worker.fetch(new Request("https://packagehub.dev/libraries/gemini-demo/analytics/architecture"), geminiEnv);
       expect(firstRes.status).toBe(200);
       const firstHtml = await firstRes.text();
-      expect(firstHtml).toContain("Gemini AI · gemini-2.5-flash");
+      expect(firstHtml).toContain("Gemini AI · gemini-3.5-flash-lite");
       expect(firstHtml).toContain("&lt;script&gt;alert(1)&lt;/script&gt;");
       expect(firstHtml).not.toContain("<script>alert(1)</script>");
       expect(firstHtml).toContain("Styling model aligns with catalog facts.");
       expect(firstHtml).not.toMatch(/\sstyle="/i);
       expect(fetchSpy).toHaveBeenCalledTimes(1);
       const [calledUrl, calledInit] = fetchSpy.mock.calls[0];
-      expect(String(calledUrl)).toContain("generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent");
+      expect(String(calledUrl)).toContain("generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent");
       const reqHeaders = new Headers((calledInit as RequestInit)?.headers);
       expect(reqHeaders.get("x-goog-api-key")).toBe("test-gemini-key");
       const reqBody = JSON.parse(String((calledInit as RequestInit)?.body));
@@ -1038,7 +1038,7 @@ describe("Light/dark and theme variant screenshot switching", () => {
       // Second request hits D1 cache with zero extra fetch calls
       const cachedRes = await worker.fetch(new Request("https://packagehub.dev/libraries/gemini-demo/analytics/architecture"), geminiEnv);
       const cachedHtml = await cachedRes.text();
-      expect(cachedHtml).toContain("Gemini AI · gemini-2.5-flash (cached)");
+      expect(cachedHtml).toContain("Gemini AI · gemini-3.5-flash-lite (cached)");
       expect(fetchSpy).toHaveBeenCalledTimes(1);
 
       // API endpoint returns cached structured JSON

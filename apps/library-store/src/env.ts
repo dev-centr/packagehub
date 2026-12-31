@@ -10,6 +10,6 @@ export interface Env {
   BROKER_URL: string;
   /** Optional Gemini API key (Cloudflare Worker secret) for live scoring explanations. */
   GEMINI_API_KEY?: string;
-  /** Optional Gemini model override (defaults to gemini-2.5-flash). */
+  /** Optional Gemini model override (defaults to gemini-3.5-flash-lite). */
   GEMINI_MODEL?: string;
 }

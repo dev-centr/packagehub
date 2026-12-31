@@ -27,6 +27,6 @@
     "LIBTOOLBOX_DOWNLOAD_URL": "https://github.com/dev-centr/library-toolbox/releases/latest",
     "DOCS_URL": "https://dev-centr.github.io/packagehub/docs",
     "BROKER_URL": "https://broker.packagehub.dev",
-    "GEMINI_MODEL": "gemini-2.5-flash"
+    "GEMINI_MODEL": "gemini-3.5-flash-lite"
   }
 }
